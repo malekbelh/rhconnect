@@ -1,6 +1,7 @@
 package com.rhconnect.dto.request;
 
 import com.rhconnect.model.enums.NiveauExperience;
+import com.rhconnect.model.enums.OfferStatus;
 import com.rhconnect.model.enums.TypeContrat;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
@@ -28,4 +29,5 @@ public class UpdateOfferRequest {
     private Integer salaireMax;
     private LocalDate dateExpiration;
     private List<String> matchingTags;
+    private OfferStatus statut;
 }

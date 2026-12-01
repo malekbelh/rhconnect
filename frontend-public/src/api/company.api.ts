@@ -48,6 +48,10 @@ export const updateOffer = async (
   return response.data;
 };
 
+export const submitOfferForModeration = async (id: string): Promise<void> => {
+  await client.post(`/offers/${id}/submit-for-moderation`);
+};
+
 export const deleteOffer = async (id: string): Promise<void> => {
   await client.delete(`/offers/${id}`);
 };

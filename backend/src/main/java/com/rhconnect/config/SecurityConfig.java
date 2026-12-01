@@ -1,6 +1,7 @@
 package com.rhconnect.config;
 
 import com.rhconnect.security.JwtAuthFilter;
+import com.rhconnect.security.SecurityResponses;
 import com.rhconnect.security.XssFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,6 +71,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/offers/{id:[a-zA-Z0-9]+}").permitAll()
                         .requestMatchers(AUTH_WHITELIST).permitAll()
                         .anyRequest().authenticated()
+                )
+                // 401 = non authentifié (le client rafraîchit sa session), 403 = droits insuffisants
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint((req, res, ex) -> SecurityResponses.unauthorized(res))
+                        .accessDeniedHandler((req, res, ex) -> SecurityResponses.forbidden(res))
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(xssFilter, UsernamePasswordAuthenticationFilter.class);

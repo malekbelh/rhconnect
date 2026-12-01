@@ -46,6 +46,7 @@ public class JwtService {
     private static String buildToken(Map<String, Object> claims, String subject, long ttlSeconds) {
         return Jwts.builder()
                 .claims(claims)
+                .id(UUID.randomUUID().toString()) // deux tokens émis dans la même seconde doivent différer
                 .subject(subject)
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + ttlSeconds * 1000))

@@ -38,12 +38,17 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Value("${rhconnect.seed.force:false}")
     private boolean forceSeed;
 
+    /** Mot de passe des comptes de démonstration, utilisé uniquement à leur création. */
+    @Value("${rhconnect.seed.password:RhConnect2026!}")
+    private String seedPassword;
+
+    private static final String ADMIN_EMAIL = "admin@rhconnect.tn";
+
     @Override
     public void run(String... args) {
         if (!forceSeed && userRepository.count() > 0) {
-            ensureDocumentedAdminAccount();
-            ensureMarieNotification();
-            ensureCandidateProfilesAndVerifications();
+            // Base existante : ne jamais modifier les données des utilisateurs au démarrage.
+            ensureAdminExists();
             log.info("=== RHCONNECT SEED SKIP: base déjà remplie et force=false ===");
             return;
         }
@@ -62,8 +67,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             log.info("Collections nettoyées");
         }
 
-        String rawPassword = "RhConnect2026!";
-        String encodedPassword = passwordEncoder.encode(rawPassword);
+        String encodedPassword = passwordEncoder.encode(seedPassword);
 
         // 1. Admin & Recruteur (domaine rhconnect.tn)
         User admin = userRepository.save(User.builder()
@@ -663,103 +667,20 @@ public class DatabaseSeeder implements CommandLineRunner {
                 usersCount, candidatesCount, companiesCount, offersCount, applicationsCount, verificationsCount);
     }
 
-    private void ensureDocumentedAdminAccount() {
-        String rawPassword = "RhConnect2026!";
-        List<String> adminEmails = List.of("admin@rhconnect.tn", "recruteur@rhconnect.tn");
-
-        for (String email : adminEmails) {
-            Role targetRole = email.startsWith("recruteur") ? Role.RECRUITER : Role.ADMIN;
-            userRepository.findByEmail(email).ifPresentOrElse(user -> {
-                user.setPassword(passwordEncoder.encode(rawPassword));
-                user.setRoles(List.of(targetRole));
-                user.setEnabled(true);
-                userRepository.save(user);
-            }, () -> userRepository.save(User.builder()
-                .email(email)
-                .password(passwordEncoder.encode(rawPassword))
-                .roles(List.of(targetRole))
-                .enabled(true)
-                .createdAt(LocalDateTime.now())
-                .build()));
+    /** Filet de sécurité : crée un administrateur uniquement si la base n'en contient aucun. */
+    private void ensureAdminExists() {
+        if (!userRepository.findByRolesContaining(Role.ADMIN).isEmpty()
+                || userRepository.existsByEmail(ADMIN_EMAIL)) {
+            return;
         }
-
-        // Assurer l'existence du profil candidat Yassine Trabelsi
-        userRepository.findByEmail("yassine.trabelsi@rhconnect.tn").ifPresentOrElse(u -> {}, () -> {
-            User yassine = userRepository.save(User.builder()
-                .email("yassine.trabelsi@rhconnect.tn")
-                .password(passwordEncoder.encode(rawPassword))
-                .roles(List.of(Role.CANDIDATE))
+        userRepository.save(User.builder()
+                .email(ADMIN_EMAIL)
+                .password(passwordEncoder.encode(seedPassword))
+                .roles(List.of(Role.ADMIN))
                 .enabled(true)
                 .createdAt(LocalDateTime.now())
                 .build());
-
-            if (candidateProfileRepository.findByUserId(yassine.getId()) == null) {
-                candidateProfileRepository.save(CandidateProfile.builder()
-                    .userId(yassine.getId())
-                    .firstName("Yassine")
-                    .lastName("Trabelsi")
-                    .address("Kantaoui, Sousse")
-                    .bio("Data Scientist & Ingénieur IA avec 4 ans d'expérience en Machine Learning.")
-                    .competences(List.of("Python", "TensorFlow", "FastAPI", "SQL", "Docker"))
-                    .matchingTags(List.of("python", "data", "ia", "sousse"))
-                    .cvFileName("CV_Yassine_Trabelsi.pdf")
-                    .build());
-            }
-        });
-
-        // Assurer l'existence du profil candidat Mariem Gharbi
-        userRepository.findByEmail("mariem.gharbi@rhconnect.tn").ifPresentOrElse(u -> {}, () -> {
-            User mariem = userRepository.save(User.builder()
-                .email("mariem.gharbi@rhconnect.tn")
-                .password(passwordEncoder.encode(rawPassword))
-                .roles(List.of(Role.CANDIDATE))
-                .enabled(true)
-                .createdAt(LocalDateTime.now())
-                .build());
-
-            if (candidateProfileRepository.findByUserId(mariem.getId()) == null) {
-                candidateProfileRepository.save(CandidateProfile.builder()
-                    .userId(mariem.getId())
-                    .firstName("Mariem")
-                    .lastName("Gharbi")
-                    .address("Centre Urbain Nord, Tunis")
-                    .bio("Développeuse Fullstack passionnée par Java Spring Boot et Angular/React.")
-                    .competences(List.of("Java", "Spring Boot", "Angular", "React", "TypeScript", "REST"))
-                    .matchingTags(List.of("java", "spring", "fullstack", "tunis"))
-                    .cvFileName("CV_Mariem_Gharbi.pdf")
-                    .build());
-            }
-        });
-    }
-
-    private void ensureMarieNotification() {
-        User targetUser = userRepository.findByEmail("mariem.gharbi@rhconnect.tn")
-            .orElse(null);
-        if (targetUser == null) {
-            return;
-        }
-
-        boolean alreadyExists = userNotificationRepository.findByUserIdOrderByCreatedAtDesc(targetUser.getId())
-            .stream()
-            .anyMatch(notification -> "PROFILE_INCOMPLETE".equals(notification.getType())
-                && "Profil incomplet".equals(notification.getTitle()));
-
-        if (alreadyExists) {
-            return;
-        }
-
-        userNotificationRepository.save(UserNotification.builder()
-            .id(UUID.randomUUID().toString())
-            .userId(targetUser.getId())
-            .type("PROFILE_INCOMPLETE")
-            .title("Profil incomplet")
-            .message("Complétez votre profil pour augmenter votre visibilité auprès des recruteurs.")
-            .link("/candidate/profile")
-            .read(false)
-            .createdAt(LocalDateTime.now())
-            .build());
-
-        log.info("Notification de test ajoutée pour {}", targetUser.getEmail());
+        log.warn("Aucun administrateur en base : compte {} créé. Changez son mot de passe.", ADMIN_EMAIL);
     }
 
     private List<ApplicationTimelineEntry> buildTimeline(String recruiterId, ApplicationStatus... statuses) {
@@ -785,116 +706,5 @@ public class DatabaseSeeder implements CommandLineRunner {
                     .build());
         }
         return timeline;
-    }
-
-    private void ensureCandidateProfilesAndVerifications() {
-        try {
-            List<User> candidates = userRepository.findAll().stream()
-                    .filter(u -> u.getRoles() != null && u.getRoles().contains(Role.CANDIDATE))
-                    .toList();
-
-            for (User u : candidates) {
-                CandidateProfile cp = candidateProfileRepository.findByUserId(u.getId()).orElse(null);
-                if (cp == null) {
-                    String[] names = deriveNamesFromEmail(u.getEmail());
-                    candidateProfileRepository.save(CandidateProfile.builder()
-                            .userId(u.getId())
-                            .firstName(names[0])
-                            .lastName(names[1])
-                            .phone("+216 20 123 456")
-                            .address("Tunis, Tunisie")
-                            .build());
-                    log.info("Profil candidat généré pour {}: {} {}", u.getEmail(), names[0], names[1]);
-                } else if (cp.getFirstName() == null || cp.getFirstName().isBlank() || cp.getLastName() == null || cp.getLastName().isBlank()) {
-                    String[] names = deriveNamesFromEmail(u.getEmail());
-                    if (cp.getFirstName() == null || cp.getFirstName().isBlank()) cp.setFirstName(names[0]);
-                    if (cp.getLastName() == null || cp.getLastName().isBlank()) cp.setLastName(names[1]);
-                    candidateProfileRepository.save(cp);
-                    log.info("Nom candidat complété pour {}: {} {}", u.getEmail(), cp.getFirstName(), cp.getLastName());
-                }
-            }
-
-            for (CandidateProfile cp : candidateProfileRepository.findAll()) {
-                if (cp.getFirstName() == null || cp.getFirstName().isBlank() || cp.getLastName() == null || cp.getLastName().isBlank()) {
-                    String email = cp.getUserId() != null ? userRepository.findById(cp.getUserId()).map(User::getEmail).orElse(null) : null;
-                    String[] names = deriveNamesFromEmail(email != null ? email : "yassine.trabelsi@rhconnect.tn");
-                    cp.setFirstName(names[0]);
-                    cp.setLastName(names[1]);
-                    candidateProfileRepository.save(cp);
-                }
-            }
-
-            List<Verification> verifs = verificationRepository.findAll();
-            Set<String> usedCandidateIds = new HashSet<>();
-            for (Verification v : verifs) {
-                CandidateProfile cp = candidateProfileRepository.findById(v.getCandidateId())
-                        .or(() -> candidateProfileRepository.findByUserId(v.getCandidateId()))
-                        .orElse(null);
-
-                if (cp == null) {
-                    CandidateProfile available = candidateProfileRepository.findAll().stream()
-                            .filter(p -> !usedCandidateIds.contains(p.getId()) && !usedCandidateIds.contains(p.getUserId()))
-                            .findFirst()
-                            .orElse(null);
-                    if (available != null) {
-                        v.setCandidateId(available.getId());
-                        cp = available;
-                        usedCandidateIds.add(available.getId());
-                    } else {
-                        verificationRepository.delete(v);
-                        log.info("Dossier orphelin supprimé: {}", v.getId());
-                        continue;
-                    }
-                } else {
-                    usedCandidateIds.add(v.getCandidateId());
-                }
-
-                String nameSlug = cp.getLastName() != null ? cp.getLastName().toLowerCase().replace(" ", "_") : "dossier";
-                v.setPieces(new ArrayList<>(List.of(
-                        VerificationDoc.builder()
-                                .id(UUID.randomUUID().toString())
-                                .nomFichier("CIN_" + nameSlug + ".pdf")
-                                .type("IDENTITE")
-                                .taille(425000L)
-                                .fileId("cin-" + v.getId())
-                                .uploadedAt(v.getCreatedAt() != null ? v.getCreatedAt() : LocalDateTime.now().minusDays(1))
-                                .build(),
-                        VerificationDoc.builder()
-                                .id(UUID.randomUUID().toString())
-                                .nomFichier("Diplome_Universitaire_" + nameSlug + ".pdf")
-                                .type("DIPLOME")
-                                .taille(850000L)
-                                .fileId("diploma-" + v.getId())
-                                .uploadedAt(v.getCreatedAt() != null ? v.getCreatedAt() : LocalDateTime.now().minusDays(1))
-                                .build()
-                )));
-                verificationRepository.save(v);
-                log.info("Vérification mise à jour pour candidat: {} {}", cp.getFirstName(), cp.getLastName());
-            }
-        } catch (Exception ex) {
-            log.warn("Notice: ensureCandidateProfilesAndVerifications: {}", ex.getMessage());
-        }
-    }
-
-    private String[] deriveNamesFromEmail(String email) {
-        if (email == null || email.isBlank()) {
-            return new String[]{"Candidat", "Inconnu"};
-        }
-        String prefix = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
-        String[] parts = prefix.split("[._-]");
-        if (parts.length >= 2) {
-            return new String[]{
-                    capitalize(parts[0]),
-                    capitalize(parts[1])
-            };
-        } else if (parts.length == 1 && !parts[0].isBlank()) {
-            return new String[]{capitalize(parts[0]), "Candidat"};
-        }
-        return new String[]{"Candidat", "Inconnu"};
-    }
-
-    private String capitalize(String str) {
-        if (str == null || str.isBlank()) return str;
-        return Character.toUpperCase(str.charAt(0)) + (str.length() > 1 ? str.substring(1).toLowerCase() : "");
     }
 }

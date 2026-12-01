@@ -830,8 +830,19 @@ export class VerificationsComponent implements OnInit {
   previewPiece(p: AdminVerificationDoc): void {
     const v = this.inspectedVerification();
     if (!v || !p?.id) return;
-    const url = `http://localhost:8080/api/verifications/${v.id}/download/${p.id}`;
-    window.open(url, '_blank');
+    // Ouvrir l'onglet tout de suite (sinon bloqué comme pop-up), puis y charger le fichier authentifié
+    const tab = window.open('', '_blank');
+    this.api.downloadVerificationPiece(v.id, p.id).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        if (tab) tab.location.href = url;
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      },
+      error: () => {
+        tab?.close();
+        this.decisionError = 'Impossible d\'ouvrir ce document.';
+      }
+    });
   }
 
   downloadPiece(p: AdminVerificationDoc): void {
