@@ -111,7 +111,7 @@ public class EmailService {
      */
     public void sendCandidateWelcomeEmail(String email, String firstName) {
         String subject = "Bienvenue sur RhConnect - Complétez votre profil";
-        String htmlContent = buildCandidateWelcomeTemplate(firstName);
+        String htmlContent = buildCandidateWelcomeTemplate(esc(firstName));
         sendHtmlEmail(email, subject, htmlContent);
     }
 
@@ -120,7 +120,7 @@ public class EmailService {
      */
     public void sendCompanyWelcomeEmail(String email, String companyName) {
         String subject = "Bienvenue sur RhConnect - Publiez vos offres d'emploi";
-        String htmlContent = buildCompanyWelcomeTemplate(companyName);
+        String htmlContent = buildCompanyWelcomeTemplate(esc(companyName));
         sendHtmlEmail(email, subject, htmlContent);
     }
 
@@ -129,7 +129,7 @@ public class EmailService {
      */
     public void sendNewApplicationNotification(String recipientEmail, String candidateName, String offerTitle) {
         String subject = "Nouvelle candidature reçue: " + offerTitle;
-        String htmlContent = buildNewApplicationTemplate(candidateName, offerTitle);
+        String htmlContent = buildNewApplicationTemplate(esc(candidateName), esc(offerTitle));
         sendHtmlEmail(recipientEmail, subject, htmlContent);
     }
 
@@ -138,7 +138,7 @@ public class EmailService {
      */
     public void sendApplicationStatusUpdateNotification(String recipientEmail, String offerTitle, String status, String statusLabel) {
         String subject = "Mise à jour de votre candidature: " + offerTitle;
-        String htmlContent = buildApplicationStatusUpdateTemplate(offerTitle, statusLabel);
+        String htmlContent = buildApplicationStatusUpdateTemplate(esc(offerTitle), esc(statusLabel));
         sendHtmlEmail(recipientEmail, subject, htmlContent);
     }
 
@@ -147,7 +147,7 @@ public class EmailService {
      */
     public void sendVerificationRequestedNotification(String recipientEmail, String userName) {
         String subject = "Vérification de votre dossier demandée";
-        String htmlContent = buildVerificationRequestTemplate(userName);
+        String htmlContent = buildVerificationRequestTemplate(esc(userName));
         sendHtmlEmail(recipientEmail, subject, htmlContent);
     }
 
@@ -156,7 +156,7 @@ public class EmailService {
      */
     public void sendVerificationApprovedNotification(String recipientEmail, String userName) {
         String subject = "Votre dossier a été vérifié et approuvé";
-        String htmlContent = buildVerificationApprovedTemplate(userName);
+        String htmlContent = buildVerificationApprovedTemplate(esc(userName));
         sendHtmlEmail(recipientEmail, subject, htmlContent);
     }
 
@@ -165,7 +165,7 @@ public class EmailService {
      */
     public void sendVerificationRejectedNotification(String recipientEmail, String userName, String reason) {
         String subject = "Votre dossier a été rejeté";
-        String htmlContent = buildVerificationRejectedTemplate(userName, reason);
+        String htmlContent = buildVerificationRejectedTemplate(esc(userName), esc(reason));
         sendHtmlEmail(recipientEmail, subject, htmlContent);
     }
 
@@ -179,6 +179,11 @@ public class EmailService {
     }
 
     // === Templates HTML ===
+
+    /** Échappe une valeur utilisateur avant insertion dans un email HTML. */
+    private static String esc(String value) {
+        return value == null ? "" : org.springframework.web.util.HtmlUtils.htmlEscape(value, "UTF-8");
+    }
 
     private String buildCandidateWelcomeTemplate(String firstName) {
         return """

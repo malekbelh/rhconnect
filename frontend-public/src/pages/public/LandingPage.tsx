@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   UsersRound,
 } from 'lucide-react';
+import { API_BASE_URL } from '../../api/client';
 import axios from 'axios';
 
 interface PublicStats {
@@ -176,7 +177,7 @@ const LandingPage: React.FC = () => {
 
     // Charge les stats publiques depuis l'API (sans auth requise)
     axios
-      .get<PublicStats>('http://localhost:8080/api/public/stats')
+      .get<PublicStats>(`${API_BASE_URL}/public/stats`)
       .then((res) => setStats(res.data))
       .catch(() => {
         // En cas d'erreur, conserver les valeurs initiales (0)

@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
@@ -66,16 +67,21 @@ public class OfferService {
         List<Criteria> criteriaList = new ArrayList<>();
 
         criteriaList.add(Criteria.where("statut").is(OfferStatus.ACTIVE));
+        // Même règle que Offer.isOpen() : les offres expirées ne sont plus proposées
+        criteriaList.add(new Criteria().orOperator(
+                Criteria.where("dateExpiration").is(null),
+                Criteria.where("dateExpiration").gte(LocalDate.now())
+        ));
 
         if (keyword != null && !keyword.isBlank()) {
             criteriaList.add(new Criteria().orOperator(
-                    Criteria.where("title").regex(keyword, "i"),
-                    Criteria.where("description").regex(keyword, "i")
+                    Criteria.where("title").regex(Pattern.quote(keyword), "i"),
+                    Criteria.where("description").regex(Pattern.quote(keyword), "i")
             ));
         }
 
         if (competence != null && !competence.isBlank()) {
-            criteriaList.add(Criteria.where("competencesRequises").regex(competence, "i"));
+            criteriaList.add(Criteria.where("competencesRequises").regex(Pattern.quote(competence), "i"));
         }
 
         if (niveauExperience != null) {
@@ -87,7 +93,7 @@ public class OfferService {
         }
 
         if (localisation != null && !localisation.isBlank()) {
-            criteriaList.add(Criteria.where("localisation").regex(localisation, "i"));
+            criteriaList.add(Criteria.where("localisation").regex(Pattern.quote(localisation), "i"));
         }
 
         if (!criteriaList.isEmpty()) {
@@ -112,11 +118,12 @@ public class OfferService {
         return new PageImpl<>(responses, pageable, total);
     }
 
-    @Cacheable(value = "offer_by_id", key = "#id")
+    // Pas de cache : la réponse dépend de l'utilisateur (visibilité, score de matching)
     public OfferResponse getOfferById(String id) {
         Offer offer = offerRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
-        
+        checkVisibility(offer);
+
         // Fetch company details
         CompanyProfile company = offer.getCompanyId() != null 
                 ? resolveCompany(offer.getCompanyId())
@@ -129,6 +136,9 @@ public class OfferService {
 
     @CacheEvict(value = {"offers_search", "my_offers", "admin_offers"}, allEntries = true)
     public OfferResponse createOffer(CreateOfferRequest request, String companyIdFromAdmin) {
+        validateSalary(request.getSalaireMin(), request.getSalaireMax());
+        validateExpiration(request.getDateExpiration());
+
         String currentUserId = CurrentUserService.getCurrentUserId();
         boolean isAdmin = isCurrentUserAdmin();
 
@@ -192,7 +202,7 @@ public class OfferService {
         return toResponse(offerRepository.save(offer), false, null);
     }
 
-    @Cacheable(value = "my_offers")
+    // Pas de cache : la réponse dépend de l'utilisateur
     public List<OfferResponse> getMyOffers() {
         String currentUserId = CurrentUserService.getCurrentUserId();
         CompanyProfile companyProfile = companyProfileRepository.findByUserId(currentUserId)
@@ -211,6 +221,16 @@ public class OfferService {
                 .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
 
         checkOwnership(offer);
+
+        validateSalary(
+                request.getSalaireMin() != null ? request.getSalaireMin() : offer.getSalaireMin(),
+                request.getSalaireMax() != null ? request.getSalaireMax() : offer.getSalaireMax());
+        // Une date déjà passée et inchangée n'empêche pas de modifier le reste de l'offre
+        if (request.getDateExpiration() != null && !request.getDateExpiration().equals(offer.getDateExpiration())
+                && !request.getDateExpiration().equals(resolveDateExpiration(offer, offer.getDatePublication()))) {
+            validateExpiration(request.getDateExpiration());
+        }
+        applyCompanyStatus(offer, request.getStatut());
 
         if (request.getTitle() != null) offer.setTitle(request.getTitle());
         if (request.getDescription() != null) offer.setDescription(request.getDescription());
@@ -235,7 +255,7 @@ public class OfferService {
         offerRepository.delete(offer);
     }
 
-    // â”€â”€â”€ Admin endpoints â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ─── Admin endpoints ───────────────────────────────────────────────────────
 
     @Cacheable(value = "admin_offers", unless = "#result.isEmpty()")
     public List<OfferResponse> getAllOffersForAdmin() {
@@ -263,7 +283,7 @@ public class OfferService {
         ModerationAction modAction;
         OfferStatus newStatus;
 
-        switch (action.toUpperCase()) {
+        switch (action == null ? "" : action.toUpperCase()) {
             case "APPROVE" -> {
                 modAction = ModerationAction.APPROVE;
                 newStatus = OfferStatus.ACTIVE;
@@ -304,7 +324,7 @@ public class OfferService {
 
         // Send notifications based on moderation action
         try {
-            CompanyProfile company = companyProfileRepository.findByUserId(offer.getCompanyId()).orElse(null);
+            CompanyProfile company = resolveCompany(offer.getCompanyId());
             if (company != null && company.getUserId() != null) {
                 switch (action.toUpperCase()) {
                     case "APPROVE" ->
@@ -313,7 +333,7 @@ public class OfferService {
                                     "OFFER_APPROVED",
                                     "Votre offre a été approuvée",
                                     "L'offre \"" + offer.getTitle() + "\" est maintenant publiée et visible aux candidats.",
-                                    "/company/offers/" + offer.getId()
+                                    "/company/offers"
                             );
                     case "REJECT" ->
                             userNotificationService.createCandidateNotification(
@@ -321,7 +341,7 @@ public class OfferService {
                                     "OFFER_REJECTED",
                                     "Votre offre a été rejetée",
                                     "L'offre \"" + offer.getTitle() + "\" a été rejetée. Raison : " + comment,
-                                    "/company/offers/" + offer.getId()
+                                    "/company/offers"
                             );
                     case "REQUEST_EDIT" ->
                             userNotificationService.createCandidateNotification(
@@ -329,7 +349,7 @@ public class OfferService {
                                     "OFFER_MODIFICATIONS_REQUESTED",
                                     "Modifications demandées sur votre offre",
                                     "L'offre \"" + offer.getTitle() + "\" nécessite des corrections. Consultez le détail pour les corrections demandées.",
-                                    "/company/offers/" + offer.getId()
+                                    "/company/offers"
                             );
                 }
             }
@@ -428,7 +448,7 @@ public class OfferService {
         return stats;
     }
 
-    // â”€â”€â”€ Private helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ─── Private helpers ───────────────────────────────────────────────────────
 
     private void checkOwnership(Offer offer) {
         if (isCurrentUserAdmin()) return;
@@ -436,8 +456,57 @@ public class OfferService {
         CompanyProfile companyProfile = companyProfileRepository.findByUserId(currentUserId)
                 .orElseThrow(() -> new BusinessException("Profil entreprise introuvable", "COMPANY_PROFILE_NOT_FOUND"));
         if (!offer.getCompanyId().equals(companyProfile.getId())) {
-            throw new BusinessException("AccÃ¨s refusÃ©: vous n'Ãªtes pas propriÃ©taire de cette offre", "FORBIDDEN");
+            throw new BusinessException("Accès refusé: vous n'êtes pas propriétaire de cette offre", "FORBIDDEN");
         }
+    }
+
+    /** Une offre non publiée ou expirée n'est visible que de l'équipe, de son entreprise et des candidats y ayant postulé. */
+    private void checkVisibility(Offer offer) {
+        if (offer.isOpen() || isCurrentUserAdmin() || hasRole(Role.RECRUITER)) return;
+
+        String userId = CurrentUserService.getCurrentUserId();
+        if (hasRole(Role.COMPANY) && companyProfileRepository.findByUserId(userId)
+                .map(cp -> cp.getId().equals(offer.getCompanyId())).orElse(false)) {
+            return;
+        }
+        if (isCurrentUserCandidate()) {
+            String profileId = candidateService.getCurrentCandidateProfile().getId();
+            if (applicationRepository.findByCandidateId(profileId).stream()
+                    .anyMatch(a -> offer.getId().equals(a.getOfferId()))) {
+                return;
+            }
+        }
+        throw new BusinessException("Offre introuvable", "OFFER_NOT_FOUND");
+    }
+
+    private void validateSalary(Integer min, Integer max) {
+        if ((min != null && min < 0) || (max != null && max < 0)) {
+            throw new BusinessException("Le salaire ne peut pas être négatif", "INVALID_SALARY", 400);
+        }
+        if (min != null && max != null && min > max) {
+            throw new BusinessException("Le salaire minimum doit être inférieur ou égal au salaire maximum", "INVALID_SALARY", 400);
+        }
+    }
+
+    private void validateExpiration(LocalDate dateExpiration) {
+        if (dateExpiration != null && dateExpiration.isBefore(LocalDate.now())) {
+            throw new BusinessException("La date d'expiration ne peut pas être dans le passé", "INVALID_EXPIRATION_DATE", 400);
+        }
+    }
+
+    /** Changements de statut permis à l'entreprise ; la publication (ACTIVE) reste réservée à la modération. */
+    private void applyCompanyStatus(Offer offer, OfferStatus target) {
+        OfferStatus current = offer.getStatut();
+        if (target == null || target == current) return;
+        boolean allowed = isCurrentUserAdmin() || switch (target) {
+            case DRAFT -> true;
+            case UNPUBLISHED -> current == OfferStatus.ACTIVE;
+            default -> false; // la soumission passe par /submit-for-moderation
+        };
+        if (!allowed) {
+            throw new BusinessException("Changement de statut non autorisé", "INVALID_STATUS_TRANSITION");
+        }
+        offer.setStatut(target);
     }
 
     private boolean isCurrentUserCandidate() {

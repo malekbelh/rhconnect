@@ -4,16 +4,23 @@ import com.rhconnect.dto.request.UpdateCandidateRequest;
 import com.rhconnect.dto.response.CandidateProfileResponse;
 import com.rhconnect.exception.BusinessException;
 import com.rhconnect.model.CandidateProfile;
+import com.rhconnect.model.CompanyProfile;
+import com.rhconnect.model.enums.ApplicationStatus;
+import com.rhconnect.model.enums.Role;
+import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CandidateProfileRepository;
+import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.service.util.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.bson.types.ObjectId;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor
@@ -21,6 +28,8 @@ public class CandidateService {
 
     private final CandidateProfileRepository candidateProfileRepository;
     private final FileStorageService fileStorageService;
+    private final ApplicationRepository applicationRepository;
+    private final CompanyProfileRepository companyProfileRepository;
 
     public CandidateProfileResponse getMyProfile() {
         String userId = CurrentUserService.getCurrentUserId();
@@ -52,9 +61,7 @@ public class CandidateService {
         CandidateProfile profile = candidateProfileRepository.findByUserId(userId)
                 .orElseGet(() -> createEmptyProfile(userId));
 
-        if (profile.getCvFileId() != null) {
-            fileStorageService.deleteFile(profile.getCvFileId());
-        }
+        String previousFileId = profile.getCvFileId();
 
         String ext = "";
         String orig = file.getOriginalFilename();
@@ -65,8 +72,11 @@ public class CandidateService {
         String fileId = fileStorageService.uploadFile(filename, file);
         profile.setCvFileId(fileId);
         profile.setCvFileName(file.getOriginalFilename());
+        CandidateProfile saved = candidateProfileRepository.save(profile);
 
-        return toResponse(candidateProfileRepository.save(profile));
+        // L'ancien fichier n'est supprimé qu'une fois le nouveau validé et enregistré
+        fileStorageService.deleteFile(previousFileId);
+        return toResponse(saved);
     }
 
     public CandidateProfileResponse uploadPhoto(MultipartFile file) throws IOException {
@@ -74,9 +84,7 @@ public class CandidateService {
         CandidateProfile profile = candidateProfileRepository.findByUserId(userId)
                 .orElseGet(() -> createEmptyProfile(userId));
 
-        if (profile.getPhotoFileId() != null) {
-            fileStorageService.deleteFile(profile.getPhotoFileId());
-        }
+        String previousFileId = profile.getPhotoFileId();
 
         String ext = "";
         String orig = file.getOriginalFilename();
@@ -87,8 +95,11 @@ public class CandidateService {
         String fileId = fileStorageService.uploadFile(filename, file);
         profile.setPhotoFileId(fileId);
         profile.setPhotoFileName(file.getOriginalFilename());
+        CandidateProfile saved = candidateProfileRepository.save(profile);
 
-        return toResponse(candidateProfileRepository.save(profile));
+        // L'ancien fichier n'est supprimé qu'une fois le nouveau validé et enregistré
+        fileStorageService.deleteFile(previousFileId);
+        return toResponse(saved);
     }
 
     public Resource downloadPhoto() {
@@ -131,7 +142,7 @@ public class CandidateService {
         CandidateProfile profile = resolveCandidateProfile(candidateId);
 
         if (profile.getCvFileId() == null || !isValidObjectId(profile.getCvFileId())) {
-            return new ByteArrayResource("PDF vide".getBytes());
+            throw new BusinessException("CV non téléchargé", "CV_NOT_FOUND");
         }
         return fileStorageService.downloadFile(profile.getCvFileId());
     }
@@ -168,10 +179,31 @@ public class CandidateService {
         return candidateProfileRepository.save(profile);
     }
 
+    /** Résout un candidat pour un tiers, en vérifiant que ce tiers a le droit de le consulter. */
     private CandidateProfile resolveCandidateProfile(String candidateId) {
-        return candidateProfileRepository.findById(candidateId)
+        CandidateProfile profile = candidateProfileRepository.findById(candidateId)
                 .or(() -> candidateProfileRepository.findByUserId(candidateId))
                 .orElseThrow(() -> new BusinessException("Profil candidat introuvable", "PROFILE_NOT_FOUND"));
+        checkThirdPartyAccess(profile);
+        return profile;
+    }
+
+    /** ADMIN/RECRUITER : tous les candidats. COMPANY : uniquement ceux dont elle a reçu une candidature. */
+    private void checkThirdPartyAccess(CandidateProfile profile) {
+        if (CurrentUserService.hasRole(Role.ADMIN) || CurrentUserService.hasRole(Role.RECRUITER)) {
+            return;
+        }
+        String companyId = companyProfileRepository.findByUserId(CurrentUserService.getCurrentUserId())
+                .map(CompanyProfile::getId)
+                .orElse(null);
+        List<String> candidateIds = Stream.of(profile.getId(), profile.getUserId()).filter(Objects::nonNull).toList();
+        boolean hasApplied = companyId != null && applicationRepository.findByCandidateIdIn(candidateIds).stream()
+                .anyMatch(a -> companyId.equals(a.getCompanyId())
+                        && a.getStatut() != null
+                        && a.getStatut().ordinal() >= ApplicationStatus.VERIFIE.ordinal());
+        if (!hasApplied) {
+            throw new BusinessException("Accès refusé : ce candidat n'a pas postulé à vos offres", "FORBIDDEN");
+        }
     }
 
     private CandidateProfileResponse toResponse(CandidateProfile p) {

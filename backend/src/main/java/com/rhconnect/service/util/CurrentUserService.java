@@ -46,6 +46,12 @@ public class CurrentUserService {
         return null;
     }
 
+    public static boolean hasRole(com.rhconnect.model.enums.Role role) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_" + role.name()));
+    }
+
     public static boolean isAuthenticated() {
         return getCurrentUserId() != null;
     }

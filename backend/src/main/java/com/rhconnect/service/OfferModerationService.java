@@ -1,10 +1,11 @@
 package com.rhconnect.service;
 
-import com.rhconnect.dto.response.ApiResponse;
 import com.rhconnect.exception.BusinessException;
+import com.rhconnect.model.ModerationHistoryEntry;
 import com.rhconnect.model.Offer;
 import com.rhconnect.model.enums.OfferStatus;
-import com.rhconnect.model.ModerationHistoryEntry;
+import com.rhconnect.model.enums.Role;
+import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.service.util.CurrentUserService;
 import lombok.RequiredArgsConstructor;
@@ -12,17 +13,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import java.time.Instant;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Service pour modérer les offres d'emploi avant publication.
- * Workflow: DRAFT → PENDING_MODERATION → APPROVED → ACTIVE
- * ou REJECTED (retour à DRAFT)
+ * Workflow: DRAFT → PENDING_MODERATION → ACTIVE ou REJECTED
  */
 @Service
 @RequiredArgsConstructor
@@ -30,83 +28,66 @@ import java.util.stream.Collectors;
 public class OfferModerationService {
 
     private final OfferRepository offerRepository;
+    private final CompanyProfileRepository companyProfileRepository;
+    private final OfferService offerService;
+    private final UserNotificationService userNotificationService;
 
     /**
-     * Soumet une offre pour modération
-     * Change le statut de DRAFT à PENDING_MODERATION
+     * Soumet une offre pour modération (DRAFT, REJECTED ou UNPUBLISHED → PENDING_MODERATION).
+     * Seule l'entreprise propriétaire (ou un ADMIN) peut soumettre.
      */
-    @Transactional
     public Offer submitForModeration(String offerId) {
-        Offer offer = offerRepository.findById(offerId)
-                .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
+        Offer offer = findOffer(offerId);
+        checkOwnership(offer);
 
-        if (offer.getStatut() != OfferStatus.DRAFT) {
-            throw new BusinessException("Seules les offres en brouillon peuvent être soumises", "INVALID_STATUS");
+        if (offer.getStatut() != OfferStatus.DRAFT
+                && offer.getStatut() != OfferStatus.REJECTED
+                && offer.getStatut() != OfferStatus.UNPUBLISHED) {
+            throw new BusinessException("Seules les offres en brouillon, rejetées ou dépubliées peuvent être soumises", "INVALID_STATUS");
         }
 
         offer.setStatut(OfferStatus.PENDING_MODERATION);
-        
-        // Ajouter à l'historique
-        addModerationHistory(offer, "SUBMITTED_FOR_MODERATION", "Offre soumise pour modération", null);
-        
+        offer.setUpdatedAt(Instant.now());
+        if (offer.getModerationHistory() == null) {
+            offer.setModerationHistory(new ArrayList<>());
+        }
+        offer.getModerationHistory().add(ModerationHistoryEntry.builder()
+                .actorId(CurrentUserService.getCurrentUserId())
+                .action(ModerationHistoryEntry.ModerationAction.SUBMIT)
+                .comment("Offre soumise pour modération")
+                .timestamp(Instant.now())
+                .build());
+        Offer saved = offerRepository.save(offer);
+
+        userNotificationService.createAdminNotification(
+                "OFFER_SUBMITTED",
+                "Offre à modérer",
+                "L'offre \"" + offer.getTitle() + "\" attend votre validation.",
+                "/admin/offers");
         log.info("Offre {} soumise pour modération", offerId);
-        return offerRepository.save(offer);
+        return saved;
     }
 
-    /**
-     * Approuve une offre (admin/modérateur)
-     * Change le statut de PENDING_MODERATION à ACTIVE
-     */
-    @Transactional
+    /** Approuve une offre en attente (PENDING_MODERATION → ACTIVE). */
     public Offer approveOffer(String offerId, String approvalComment) {
-        String moderatorId = CurrentUserService.getCurrentUserId();
-        
-        Offer offer = offerRepository.findById(offerId)
-                .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
-
-        if (offer.getStatut() != OfferStatus.PENDING_MODERATION) {
+        if (findOffer(offerId).getStatut() != OfferStatus.PENDING_MODERATION) {
             throw new BusinessException("Seules les offres en attente de modération peuvent être approuvées", "INVALID_STATUS");
         }
-
-        offer.setStatut(OfferStatus.ACTIVE);
-        offer.setModeratorId(moderatorId);
-        offer.setModerationComment(approvalComment);
-        offer.setModeratedAt(Instant.now());
-        
-        addModerationHistory(offer, "APPROVED", approvalComment != null ? approvalComment : "Offre approuvée", moderatorId);
-        
-        log.info("Offre {} approuvée par {}", offerId, moderatorId);
-        return offerRepository.save(offer);
+        offerService.moderateOffer(offerId, "APPROVE", approvalComment != null ? approvalComment : "Offre approuvée");
+        return findOffer(offerId);
     }
 
-    /**
-     * Rejette une offre (admin/modérateur)
-     * Retourne la statut à DRAFT pour correction
-     */
-    @Transactional
+    /** Rejette une offre en attente ou publiée (→ REJECTED). L'entreprise peut la corriger et la resoumettre. */
     public Offer rejectOffer(String offerId, String rejectionReason) {
-        String moderatorId = CurrentUserService.getCurrentUserId();
-        
         if (rejectionReason == null || rejectionReason.isBlank()) {
             throw new BusinessException("La raison du rejet est obligatoire", "MISSING_REJECTION_REASON");
         }
-
-        Offer offer = offerRepository.findById(offerId)
-                .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
-
-        if (offer.getStatut() != OfferStatus.PENDING_MODERATION && offer.getStatut() != OfferStatus.ACTIVE) {
+        OfferStatus statut = findOffer(offerId).getStatut();
+        if (statut != OfferStatus.PENDING_MODERATION && statut != OfferStatus.ACTIVE) {
             throw new BusinessException("Seules les offres en modération ou publiées peuvent être rejetées", "INVALID_STATUS");
         }
-
-        offer.setStatut(OfferStatus.DRAFT);
-        offer.setModeratorId(moderatorId);
-        offer.setModerationComment(rejectionReason);
-        offer.setModeratedAt(Instant.now());
-        
-        addModerationHistory(offer, "REJECTED", "Offre rejetée: " + rejectionReason, moderatorId);
-        
-        log.info("Offre {} rejetée par {}", offerId, moderatorId);
-        return offerRepository.save(offer);
+        offerService.moderateOffer(offerId, "REJECT", rejectionReason);
+        return findOffer(offerId);
     }
 
     /**
@@ -117,29 +98,28 @@ public class OfferModerationService {
     }
 
     /**
-     * Récupère l'historique de modération d'une offre
+     * Récupère l'historique de modération d'une offre (équipe ou entreprise propriétaire)
      */
     public List<ModerationHistoryEntry> getModerationHistory(String offerId) {
-        Offer offer = offerRepository.findById(offerId)
-                .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
-
+        Offer offer = findOffer(offerId);
+        if (!CurrentUserService.hasRole(Role.RECRUITER)) {
+            checkOwnership(offer);
+        }
         return offer.getModerationHistory() != null ? offer.getModerationHistory() : List.of();
     }
 
-    /**
-     * Ajoute une entrée à l'historique de modération
-     */
-    private void addModerationHistory(Offer offer, String action, String comment, String moderatorId) {
-        if (offer.getModerationHistory() == null) {
-            offer.setModerationHistory(new java.util.ArrayList<>());
+    private Offer findOffer(String offerId) {
+        return offerRepository.findById(offerId)
+                .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
+    }
+
+    private void checkOwnership(Offer offer) {
+        if (CurrentUserService.hasRole(Role.ADMIN)) return;
+        boolean owner = companyProfileRepository.findByUserId(CurrentUserService.getCurrentUserId())
+                .map(cp -> cp.getId().equals(offer.getCompanyId()))
+                .orElse(false);
+        if (!owner) {
+            throw new BusinessException("Accès refusé : vous n'êtes pas propriétaire de cette offre", "FORBIDDEN");
         }
-
-        ModerationHistoryEntry entry = ModerationHistoryEntry.builder()
-                .action(ModerationHistoryEntry.ModerationAction.valueOf(action))
-                .comment(comment)
-                .timestamp(Instant.now())
-                .build();
-
-        offer.getModerationHistory().add(entry);
     }
 }

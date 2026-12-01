@@ -22,6 +22,6 @@ public interface PasswordResetTokenRepository extends MongoRepository<PasswordRe
     /**
      * Supprime les tokens expirés ou utilisés
      */
-    @Query("{ $or: [ { 'expiresAt': { $lt: ?0 } }, { 'used': true } ] }")
+    @Query(value = "{ $or: [ { 'expiresAt': { $lt: ?0 } }, { 'used': true } ] }", delete = true)
     long deleteExpiredOrUsedTokens(LocalDateTime now);
 }

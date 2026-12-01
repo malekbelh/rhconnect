@@ -41,6 +41,12 @@ public class Offer {
 
     private OfferStatus statut;
 
+    /** Ouverte aux candidats : publiée et date d'expiration non dépassée (le jour même est inclus). */
+    public boolean isOpen() {
+        return statut == OfferStatus.ACTIVE
+                && (dateExpiration == null || !dateExpiration.isBefore(LocalDate.now()));
+    }
+
     private List<String> matchingTags;
 
     private Integer viewCount;

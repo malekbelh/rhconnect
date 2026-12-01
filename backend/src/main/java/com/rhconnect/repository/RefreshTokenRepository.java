@@ -22,6 +22,6 @@ public interface RefreshTokenRepository extends MongoRepository<RefreshToken, St
     /**
      * Supprime tous les tokens expirés ou révoqués
      */
-    @Query("{ $or: [ { 'expiresAt': { $lt: ?0 } }, { 'revoked': true } ] }")
+    @Query(value = "{ $or: [ { 'expiresAt': { $lt: ?0 } }, { 'revoked': true } ] }", delete = true)
     long deleteExpiredOrRevokedTokens(LocalDateTime now);
 }

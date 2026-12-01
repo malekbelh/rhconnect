@@ -74,53 +74,6 @@ async function fetchFromBackend(): Promise<Notification[] | null> {
   }
 }
 
-/** Construit les notifications à partir des données réelles de l'entreprise */
-async function buildFromCompanyData(): Promise<Notification[]> {
-  type RawNotif = Omit<Notification, 'read'>;
-  const notifs: RawNotif[] = [];
-
-  // Pour company: notifications de contacts/messages reçus
-  try {
-    const contactsRes = await client.get<any[]>('/company/contacts');
-    const contacts = (contactsRes.data || []);
-
-    for (const contact of contacts) {
-      const senderName = contact.senderName || contact.senderEmail?.split('@')[0] || 'Contact anonyme';
-      const subject = contact.subject || contact.message?.substring(0, 50) || 'Message sans sujet';
-      const dateStr = contact.createdAt || contact.receivedAt || new Date().toISOString();
-
-      // Nouveau contact/message reçu (non lu)
-      if (!contact.read) {
-        notifs.push({
-          id: `contact-${contact.id}`,
-          type: 'APPLICATION_STATUS',
-          title: 'Nouveau message reçu',
-          message: `${senderName} a envoyé: "${subject}"`,
-          link: '/company/profile', // Lier vers la section messages/contacts
-          createdAt: dateStr,
-        });
-      }
-    }
-  } catch (err) {
-    // Silencieux: endpoint peut ne pas exister
-    console.debug('Company contacts fetch failed (graceful)', err);
-  }
-
-  // Tri anti-chronologique (plus récentes d'abord)
-  notifs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-
-  // Déduplique par id (au cas où il y a des doublons)
-  const seen = new Set<string>();
-  return notifs
-    .filter((n) => {
-      if (seen.has(n.id)) return false;
-      seen.add(n.id);
-      return true;
-    })
-    .map((n) => ({ ...n, read: false }));
-}
-
-
 /** Détecte le contexte actuel (candidat ou company) */
 function getCurrentRole(): string {
   try {
@@ -142,7 +95,7 @@ async function buildFromData(): Promise<Notification[]> {
   const isCompany = role === 'COMPANY' || role === 'RECRUITER';
 
   if (isCompany) {
-    return buildFromCompanyData();
+    return []; // les notifications entreprise viennent toutes du backend
   }
 
   // ===== CANDIDAT =====
@@ -354,9 +307,8 @@ export function markAsRead(id: string): void {
   const ids = getReadIds();
   ids.add(id);
   saveReadIds(ids);
-  try {
-    void client.patch('/notifications/read-all');
-  } catch {}
+  // Les notifications locales (non stockées en base) sont simplement ignorées par le backend
+  client.patch(`/notifications/${encodeURIComponent(id)}/read`).catch(() => {});
 }
 
 export async function markAllAsRead(notifications: Notification[]): Promise<void> {

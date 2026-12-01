@@ -89,6 +89,11 @@ public class XssSanitizationAspect {
 
         String lowerFieldName = fieldName.toLowerCase();
 
+        // Secrets : ne jamais les altérer
+        if (lowerFieldName.contains("password") || lowerFieldName.contains("token")) {
+            return value;
+        }
+
         // Champs qui permettent du contenu long (descriptions, bios)
         if (lowerFieldName.contains("description") || 
             lowerFieldName.contains("bio") || 
@@ -104,15 +109,16 @@ public class XssSanitizationAspect {
         if (lowerFieldName.contains("url") || 
             lowerFieldName.contains("website") ||
             lowerFieldName.contains("link")) {
-            if (!XssSanitizer.isSafeUrl(value)) {
-                return ""; // Bloquer les URLs dangereuses
+            String url = value.trim();
+            if (url.matches("(?i)^[a-z0-9-]+(\\.[a-z0-9-]+)+([:/?#].*)?$")) {
+                url = "https://" + url; // "www.exemple.tn" saisi sans protocole
             }
-            return value;
+            return XssSanitizer.isSafeUrl(url) ? url : ""; // Bloquer les URLs dangereuses
         }
 
         // Champs d'email
         if (lowerFieldName.contains("email")) {
-            if (!XssSanitizer.isValidEmail(value)) {
+            if (!XssSanitizer.isValidEmail(value.trim())) {
                 return ""; // Email invalide
             }
             return value.toLowerCase().trim();

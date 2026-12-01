@@ -22,7 +22,6 @@ import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.PasswordResetTokenRepository;
 import com.rhconnect.repository.RefreshTokenRepository;
 import com.rhconnect.repository.UserRepository;
-import com.rhconnect.repository.UserSettingsRepository;
 import com.rhconnect.security.JwtService;
 import com.rhconnect.service.util.CurrentUserService;
 import io.jsonwebtoken.Claims;
@@ -53,12 +52,12 @@ public class AuthService {
     private final CompanyProfileRepository companyProfileRepository;
     private final RefreshTokenService refreshTokenService;
     private final RefreshTokenRepository refreshTokenRepository;
-    private final UserSettingsRepository userSettingsRepository;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuditService auditService;
     private final EmailNotificationService emailNotificationService;
     private final UserNotificationService userNotificationService;
+    private final AccountDataService accountDataService;
     private final com.rhconnect.repository.VerificationRepository verificationRepository;
 
     @Value("${rhconnect.password.reset.token-ttl-minutes:30}")
@@ -75,6 +74,7 @@ public class AuthService {
         if (request.getRole() == Role.ADMIN || request.getRole() == Role.RECRUITER) {
             throw new BusinessException("Ce rôle n'est pas autorisé à l'inscription", "ROLE_NOT_ALLOWED", 400);
         }
+        request.setEmail(normalizeEmail(request.getEmail()));
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new BusinessException("Cet email est déjà utilisé", "EMAIL_ALREADY_EXISTS", 409);
         }
@@ -153,6 +153,7 @@ public class AuthService {
 
     @Transactional
     public AuthResponse login(LoginRequest request) {
+        request.setEmail(normalizeEmail(request.getEmail()));
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> {
                     Map<String, Object> failDetails = new HashMap<>();
@@ -170,6 +171,16 @@ public class AuthService {
             auditService.logAsUser(null, request.getEmail(), null,
                     "LOGIN_FAILURE", "Auth", null, failDetails, extractClientIp());
             throw new BusinessException("Identifiants invalides", "INVALID_CREDENTIALS", 401);
+        }
+
+        // Vérifié après le mot de passe pour ne pas révéler l'état d'un compte à un tiers
+        if (!user.isEnabled()) {
+            Map<String, Object> failDetails = new HashMap<>();
+            failDetails.put("email", request.getEmail());
+            failDetails.put("reason", "ACCOUNT_DISABLED");
+            auditService.logAsUser(user.getId(), user.getEmail(), user.getRoles(),
+                    "LOGIN_FAILURE", "Auth", user.getId(), failDetails, extractClientIp());
+            throw new BusinessException("Votre compte a été désactivé. Contactez le support.", "ACCOUNT_DISABLED", 403);
         }
 
         user.setLastLogin(LocalDateTime.now());
@@ -190,6 +201,10 @@ public class AuthService {
         User user = refreshTokenService.getUserFromRefreshToken(refreshToken);
 
         refreshTokenService.revokeRefreshToken(refreshTokenStr);
+
+        if (!user.isEnabled()) {
+            throw new BusinessException("Votre compte a été désactivé. Contactez le support.", "ACCOUNT_DISABLED", 401);
+        }
 
         return buildAuthResponse(user);
     }
@@ -230,12 +245,15 @@ public class AuthService {
                 .orElseThrow(() -> new BusinessException("Utilisateur non trouvé", "USER_NOT_FOUND", 404));
 
         if (password == null || password.isBlank() || !passwordEncoder.matches(password, user.getPassword())) {
-            throw new BusinessException("Mot de passe actuel incorrect", "INVALID_CURRENT_PASSWORD", 401);
+            throw new BusinessException("Mot de passe actuel incorrect", "INVALID_CURRENT_PASSWORD", 400);
         }
 
-        String normalizedEmail = newEmail == null ? "" : newEmail.trim();
+        String normalizedEmail = normalizeEmail(newEmail);
         if (normalizedEmail.isBlank()) {
             throw new BusinessException("Le nouvel email est requis", "MISSING_EMAIL", 400);
+        }
+        if (!com.rhconnect.util.XssSanitizer.isValidEmail(normalizedEmail)) {
+            throw new BusinessException("Email invalide", "INVALID_EMAIL", 400);
         }
 
         userRepository.findByEmail(normalizedEmail)
@@ -260,7 +278,7 @@ public class AuthService {
                 .orElseThrow(() -> new BusinessException("Utilisateur non trouvé", "USER_NOT_FOUND", 404));
 
         if (currentPassword == null || currentPassword.isBlank() || !passwordEncoder.matches(currentPassword, user.getPassword())) {
-            throw new BusinessException("Mot de passe actuel incorrect", "INVALID_CURRENT_PASSWORD", 401);
+            throw new BusinessException("Mot de passe actuel incorrect", "INVALID_CURRENT_PASSWORD", 400);
         }
 
         if (newPassword == null || newPassword.isBlank()) {
@@ -285,15 +303,10 @@ public class AuthService {
                 .orElseThrow(() -> new BusinessException("Utilisateur non trouvé", "USER_NOT_FOUND", 404));
 
         if (password == null || password.isBlank() || !passwordEncoder.matches(password, user.getPassword())) {
-            throw new BusinessException("Mot de passe actuel incorrect", "INVALID_CURRENT_PASSWORD", 401);
+            throw new BusinessException("Mot de passe actuel incorrect", "INVALID_CURRENT_PASSWORD", 400);
         }
 
-        refreshTokenService.revokeAllUserRefreshTokens(userId);
-
-        candidateProfileRepository.findByUserId(userId).ifPresent(candidateProfileRepository::delete);
-        companyProfileRepository.findByUserId(userId).ifPresent(companyProfileRepository::delete);
-        userSettingsRepository.findByUserId(userId).ifPresent(userSettingsRepository::delete);
-
+        accountDataService.deleteAllDataOf(userId);
         userRepository.delete(user);
     }
 
@@ -353,6 +366,9 @@ public class AuthService {
                 .orElseThrow(() -> new EntityNotFoundException("User", userId));
         user.setEnabled(!user.isEnabled());
         user = userRepository.save(user);
+        if (!user.isEnabled()) {
+            refreshTokenService.revokeAllUserRefreshTokens(userId);
+        }
         return buildSimpleUserResponse(user);
     }
 
@@ -365,7 +381,7 @@ public class AuthService {
         }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new EntityNotFoundException("User", userId));
-        refreshTokenService.revokeAllUserRefreshTokens(userId);
+        accountDataService.deleteAllDataOf(userId);
         userRepository.delete(user);
     }
 
@@ -387,6 +403,7 @@ public class AuthService {
                 .orElseThrow(() -> new EntityNotFoundException("User", userId));
         user.setPassword(passwordEncoder.encode(newPassword));
         userRepository.save(user);
+        refreshTokenService.revokeAllUserRefreshTokens(userId);
     }
 
     @Audit(action = "USER_VIEW_DETAIL", entityType = "User", captureEntityIdFromArg = true, entityIdArgIndex = 0)
@@ -454,7 +471,7 @@ public class AuthService {
             throw new BusinessException("L'email est requis", "MISSING_EMAIL", 400);
         }
 
-        String normalizedEmail = email.trim().toLowerCase();
+        String normalizedEmail = normalizeEmail(email);
 
         java.util.Optional<User> userOpt = userRepository.findByEmail(normalizedEmail);
         if (userOpt.isEmpty()) {
@@ -524,6 +541,10 @@ public class AuthService {
         details.put("reason", "Password reset");
         auditService.logAsUser(user.getId(), user.getEmail(), user.getRoles(),
                 "PASSWORD_RESET_CONFIRMED", "User", user.getId(), details, extractClientIp());
+    }
+
+    private static String normalizeEmail(String email) {
+        return email == null ? "" : email.trim().toLowerCase(java.util.Locale.ROOT);
     }
 
     private void checkNotSelfOrThrow(String userId, String actionVerb) {

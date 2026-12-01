@@ -1,3 +1,4 @@
+import { API_BASE } from '../api-base';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, interval } from 'rxjs';
@@ -12,6 +13,12 @@ export interface AdminNotification {
   link?: string;
   createdAt: string;
   read: boolean;
+}
+
+function toBackofficeRoute(link?: string): string | undefined {
+  if (!link) return undefined;
+  const section = link.replace(/^\/admin(?=\/|$)/, '').split('/')[1] ?? '';
+  return '/' + (section === 'candidates' ? 'users' : section || 'dashboard');
 }
 
 export interface UnreadCountResponse {
@@ -37,8 +44,11 @@ export class AdminNotificationService {
    * Récupère les notifications non lues pour l'admin
    */
   getAdminNotifications(): Observable<AdminNotification[]> {
-    return this.http.get<AdminNotification[]>('/api/admin/notifications')
+    return this.http.get<AdminNotification[]>(`${API_BASE}/admin/notifications`)
       .pipe(
+        // Le backend préfixe ses liens par /admin et peut viser un détail (/admin/applications/{id}) ;
+        // le back-office n'a qu'une page par section.
+        map(notifications => notifications.map(n => ({ ...n, link: toBackofficeRoute(n.link) }))),
         tap(notifications => this.notificationsSubject.next(notifications)),
         catchError(error => {
           console.error('Erreur lors de la récupération des notifications:', error);
@@ -51,7 +61,7 @@ export class AdminNotificationService {
    * Récupère le nombre de notifications non lues
    */
   getUnreadCount(): Observable<number> {
-    return this.http.get<UnreadCountResponse>('/api/admin/notifications/count')
+    return this.http.get<UnreadCountResponse>(`${API_BASE}/admin/notifications/count`)
       .pipe(
         map(response => response.unreadCount),
         tap(count => this.unreadCountSubject.next(count)),
@@ -66,7 +76,7 @@ export class AdminNotificationService {
    * Marque une notification comme lue
    */
   markAsRead(notificationId: string): Observable<void> {
-    return this.http.patch<void>(`/api/admin/notifications/${notificationId}/read`, {})
+    return this.http.patch<void>(`${API_BASE}/admin/notifications/${notificationId}/read`, {})
       .pipe(
         tap(() => {
           const notifications = this.notificationsSubject.value;
@@ -89,7 +99,7 @@ export class AdminNotificationService {
    * Supprime une notification
    */
   deleteNotification(notificationId: string): Observable<void> {
-    return this.http.delete<void>(`/api/admin/notifications/${notificationId}`)
+    return this.http.delete<void>(`${API_BASE}/admin/notifications/${notificationId}`)
       .pipe(
         tap(() => {
           const notifications = this.notificationsSubject.value
@@ -116,12 +126,15 @@ export class AdminNotificationService {
     // Puis poll toutes les 30 secondes
     interval(30000)
       .pipe(
-        switchMap(() => this.getUnreadCount())
+        switchMap(() => {
+          const previous = this.unreadCountSubject.value;
+          return this.getUnreadCount().pipe(map(count => ({ count, previous })));
+        })
       )
       .subscribe({
-        next: (count) => {
-          // Si le nombre a changé, recharger les notifications
-          if (count > this.unreadCountSubject.value) {
+        next: ({ count, previous }) => {
+          // getUnreadCount() met déjà le compteur à jour : comparer avec la valeur précédente
+          if (count > previous) {
             this.loadNotifications();
           }
         },
