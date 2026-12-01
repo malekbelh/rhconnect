@@ -2,6 +2,7 @@ package com.rhconnect.security;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -24,15 +25,22 @@ public class RateLimitingFilter extends OncePerRequestFilter {
 
     private final RateLimitingService rateLimitingService;
 
+    @Value("${rhconnect.security.trust-forwarded-headers:false}")
+    private boolean trustForwardedHeaders;
+
     // Endpoints soumis au rate limiting
     private static final Map<String, String> RATE_LIMITED_ENDPOINTS = new HashMap<>();
 
     static {
         RATE_LIMITED_ENDPOINTS.put("/api/auth/login", "login");
         RATE_LIMITED_ENDPOINTS.put("/api/auth/register", "register");
+        RATE_LIMITED_ENDPOINTS.put("/api/auth/forgot-password", "password_reset");
+        RATE_LIMITED_ENDPOINTS.put("/api/auth/reset-password", "password_reset_confirm");
         RATE_LIMITED_ENDPOINTS.put("/api/verifications/upload-piece", "upload");
-        RATE_LIMITED_ENDPOINTS.put("/api/candidates/profile/upload-cv", "upload");
-        RATE_LIMITED_ENDPOINTS.put("/api/companies/profile/upload-logo", "upload");
+        RATE_LIMITED_ENDPOINTS.put("/api/verifications/company/upload-piece", "upload");
+        RATE_LIMITED_ENDPOINTS.put("/api/candidates/me/cv", "upload");
+        RATE_LIMITED_ENDPOINTS.put("/api/candidates/me/photo", "upload");
+        RATE_LIMITED_ENDPOINTS.put("/api/companies/me/logo", "upload");
         RATE_LIMITED_ENDPOINTS.put("/api/ai", "ai");
         RATE_LIMITED_ENDPOINTS.put("/api/auth/refresh-token", "api_general");
     }
@@ -47,7 +55,8 @@ public class RateLimitingFilter extends OncePerRequestFilter {
 
         // Trouver l'endpoint correspondant
         for (Map.Entry<String, String> entry : RATE_LIMITED_ENDPOINTS.entrySet()) {
-            if (path.startsWith(entry.getKey())) {
+            boolean isDownload = "upload".equals(entry.getValue()) && "GET".equals(request.getMethod());
+            if (path.startsWith(entry.getKey()) && !isDownload) {
                 endpoint = entry.getValue();
                 break;
             }
@@ -61,10 +70,10 @@ public class RateLimitingFilter extends OncePerRequestFilter {
                 // Rate limit dépassé
                 long remainingTokens = rateLimitingService.getRemainingTokens(identifier, endpoint);
                 
-                response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
                 response.setHeader("Retry-After", "60");
                 response.setHeader("X-RateLimit-Remaining", String.valueOf(remainingTokens));
-                response.getWriter().write("{\"error\":\"Trop de requêtes. Veuillez réessayer plus tard.\",\"code\":\"RATE_LIMIT_EXCEEDED\"}");
+                SecurityResponses.write(response, HttpStatus.TOO_MANY_REQUESTS.value(),
+                        "Trop de requêtes. Veuillez réessayer plus tard.", "RATE_LIMIT_EXCEEDED");
                 
                 log.warn("Rate limit triggered - IP: {}, Endpoint: {}, User: {}", 
                     request.getRemoteAddr(), endpoint, identifier);
@@ -80,29 +89,27 @@ public class RateLimitingFilter extends OncePerRequestFilter {
     }
 
     /**
-     * Récupère l'identifiant unique pour le rate limiting (IP ou userId si authentifié)
+     * Identifie l'appelant par son adresse IP.
+     * Aucun en-tête fourni par le client n'est pris en compte (il suffirait de le falsifier),
+     * sauf X-Forwarded-For si l'application est explicitement déclarée derrière un proxy de confiance.
      */
     private String getIdentifier(HttpServletRequest request) {
-        // Si l'utilisateur est authentifié, utiliser son ID
-        String userIdHeader = request.getHeader("X-User-Id");
-        if (userIdHeader != null && !userIdHeader.isEmpty()) {
-            return "user:" + userIdHeader;
+        if (trustForwardedHeaders) {
+            String forwarded = request.getHeader("X-Forwarded-For");
+            if (forwarded != null && !forwarded.isBlank()) {
+                // La dernière valeur est celle ajoutée par notre proxy ; les précédentes viennent du client.
+                String[] hops = forwarded.split(",");
+                return "ip:" + hops[hops.length - 1].trim();
+            }
         }
-
-        // Sinon, utiliser l'adresse IP (avec support X-Forwarded-For pour load balancer)
-        String clientIp = request.getHeader("X-Forwarded-For");
-        if (clientIp == null || clientIp.isEmpty()) {
-            clientIp = request.getRemoteAddr();
-        } else {
-            // X-Forwarded-For peut contenir plusieurs IPs séparées par des virgules
-            clientIp = clientIp.split(",")[0].trim();
-        }
-
-        return "ip:" + clientIp;
+        return "ip:" + request.getRemoteAddr();
     }
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        if ("OPTIONS".equals(request.getMethod())) {
+            return true; // pré-requêtes CORS
+        }
         // Ne pas filtrer les requêtes static/health check
         String path = request.getServletPath();
         return path.startsWith("/swagger-ui") || 

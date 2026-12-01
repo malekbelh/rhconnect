@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -202,6 +202,7 @@ type PeriodFilter = 'ALL' | 'TODAY' | 'WEEK' | 'MONTH';
   `]
 })
 export class NotificationsComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   private notificationService = inject(AdminNotificationService);
 
   notifications: AdminNotification[] = [];
@@ -235,14 +236,14 @@ export class NotificationsComponent implements OnInit {
 
   private subscribeToNotifications(): void {
     this.notificationService.notifications$
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(notifs => {
         this.notifications = notifs;
         this.applyFilters();
       });
 
     this.notificationService.unreadCount$
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(count => {
         this.unreadCount = count;
       });

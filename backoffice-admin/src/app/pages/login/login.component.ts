@@ -592,6 +592,10 @@ export class LoginComponent implements OnInit {
           this.loading = false;
           if (err.status === 401) {
             this.error = 'Email ou mot de passe incorrect.';
+          } else if (err.status === 403) {
+            this.error = err.error?.message || 'Ce compte n\'est pas autorisé à se connecter.';
+          } else if (err.status === 429) {
+            this.error = 'Trop de tentatives. Veuillez patienter quelques minutes.';
           } else if (err.status === 0) {
             this.error = 'Impossible de contacter le serveur backend sur localhost:8080.';
           } else {

@@ -220,6 +220,7 @@ public class OllamaAIProvider implements AIProvider {
             sb.append("\n=== RÈGLES OBLIGATOIRES ===\n");
             if (hasPhoto) {
                 sb.append("⚠️ TRÈS IMPORTANT: Le candidat a déjà une photo de profil. NE JAMAIS recommander d'ajouter une photo, de changer de photo, ou de parler de photo de profil. Ignorez complètement ce sujet.\n");
+                sb.append("- Ne recommandez pas d'ajouter une photo si elle est déjà présente.\n");
             } else {
                 sb.append("- Le candidat n'a pas de photo: recommander une photo professionnelle est autorisé et encouragé.\n");
             }

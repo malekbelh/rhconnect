@@ -1,4 +1,4 @@
-import client from './client';
+import client, { API_BASE_URL } from './client';
 import type {
   CandidateProfile,
   Offer,
@@ -41,10 +41,10 @@ export const getProfile = async (): Promise<CandidateProfile> => {
       description: e.description || '',
     })),
     cvFileName: d.cvFileName || '',
-    cvFileUrl: d.cvFileId ? 'http://localhost:8080/api/candidates/me/cv' : '',
+    cvFileUrl: d.cvFileId ? `${API_BASE_URL}/candidates/me/cv` : '',
     photoFileId: d.photoFileId || '',
     photoFileName: d.photoFileName || '',
-    photoFileUrl: d.photoFileId ? 'http://localhost:8080/api/candidates/me/photo' : '',
+    photoFileUrl: d.photoFileId ? `${API_BASE_URL}/candidates/me/photo` : '',
     createdAt: d.createdAt || '',
     updatedAt: d.updatedAt || '',
   };
@@ -86,7 +86,7 @@ export const uploadCV = async (file: File): Promise<{ fileName: string; fileUrl:
   const response = await client.post<any>('/candidates/me/cv', formData);
   return {
     fileName: response.data.cvFileName || file.name,
-    fileUrl: 'http://localhost:8080/api/candidates/me/cv',
+    fileUrl: `${API_BASE_URL}/candidates/me/cv`,
   };
 };
 
@@ -97,7 +97,7 @@ export const uploadPhoto = async (file: File): Promise<{ photoFileId: string; ph
   return {
     photoFileId: response.data.photoFileId || '',
     photoFileName: response.data.photoFileName || file.name,
-    photoFileUrl: response.data.photoFileId ? 'http://localhost:8080/api/candidates/me/photo' : '',
+    photoFileUrl: response.data.photoFileId ? `${API_BASE_URL}/candidates/me/photo` : '',
   };
 };
 
@@ -193,7 +193,7 @@ export const getMyVerification = async (): Promise<Verification | null> => {
         id: p.id,
         type: p.type,
         nomFichier: p.nomFichier,
-        fileUrl: p.fileUrl || `http://localhost:8080/api/verifications/${d.id}/download/${p.id}`,
+        fileUrl: p.fileUrl || `${API_BASE_URL}/verifications/${d.id}/download/${p.id}`,
         status: p.status || (d.statut === 'VALIDE' ? 'VERIFIE' : 'EN_COURS'),
         commentaire: p.commentaire,
         uploadedAt: p.uploadedAt,
@@ -225,7 +225,7 @@ export const uploadVerificationPiece = async (
       id: p.id,
       type: p.type,
       nomFichier: p.nomFichier,
-      fileUrl: p.fileUrl || `http://localhost:8080/api/verifications/${d.id}/download/${p.id}`,
+      fileUrl: p.fileUrl || `${API_BASE_URL}/verifications/${d.id}/download/${p.id}`,
       status: p.status || (d.statut === 'VALIDE' ? 'VERIFIE' : 'EN_COURS'),
       commentaire: p.commentaire,
       uploadedAt: p.uploadedAt,

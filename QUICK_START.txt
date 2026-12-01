@@ -1,6 +1,6 @@
 ╔════════════════════════════════════════════════════════════════════════════════╗
 ║                    RHCONNECT - QUICK START GUIDE                              ║
-║                          All Systems Running ✅                                 ║
+║                                                                                ║
 ╚════════════════════════════════════════════════════════════════════════════════╝
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -8,41 +8,25 @@
 🚀 ACCESS POINTS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Frontend (React):  http://localhost:5173  ✅ RUNNING
-Backend (API):     http://localhost:8080  ✅ RUNNING
-Database:          mongodb://localhost:27017 ✅ RUNNING
+Frontend (React):  http://localhost:5173
+Back-office:       http://localhost:4200
+Backend (API):     http://localhost:8080
+Database:          mongodb://localhost:27017
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 👤 TEST ACCOUNTS - QUICK COPY/PASTE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-CANDIDATE #1 (Full Profile - Verified ✅)
-  Email:    lucas.martin@rhconnect.tn
-  Password: RhConnect2026!
-  Status:   Dossier Certifié Conforme
+Comptes créés automatiquement au premier démarrage sur une base vide
+(mot de passe : RhConnect2026!, modifiable via SEED_PASSWORD)
 
-CANDIDATE #2 (Partial Profile - Pending ⏳)
-  Email:    marie.dupont@rhconnect.tn
-  Password: RhConnect2026!
-  Status:   Verification Pending
-
-COMPANY #1 (Active - Verified ✅)
-  Email:    recruiter@techcorp-tn.com
-  Password: RhConnect2026!
-  Company:  TechCorp Tunisia
-  Status:   Company Verified
-
-COMPANY #2 (Moderate - Pending ⏳)
-  Email:    hr@innovationlabs.tn
-  Password: RhConnect2026!
-  Company:  Innovation Labs
-  Status:   Verification Pending
-
-ADMIN
-  Email:    admin@rhconnect.tn
-  Password: RhConnect2026!
-  Access:   Full System
+  Admin       admin@rhconnect.tn
+  Recruteur   recruteur@rhconnect.tn
+  Candidats   mariem.gharbi@rhconnect.tn   yassine.trabelsi@rhconnect.tn
+              nour.bensalem@rhconnect.tn   amine.khemir@rhconnect.tn
+  Entreprises contact@instadeep.tn   rh@vermeg.tn
+              contact@telnet.tn      contact@jumia.tn
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -54,7 +38,7 @@ STEP 1: Open Frontend
   2. You should see the login page
 
 STEP 2: Login as Candidate
-  1. Enter: lucas.martin@rhconnect.tn
+  1. Enter: mariem.gharbi@rhconnect.tn
   2. Password: RhConnect2026!
   3. Click "Se connecter"
   4. You should see the candidate dashboard
@@ -79,7 +63,7 @@ STEP 5: Test Responsive Design
 
 STEP 6: Login as Company
   1. Click "Déconnexion" or navigate to /auth/login
-  2. Enter: recruiter@techcorp-tn.com
+  2. Enter: contact@instadeep.tn
   3. Password: RhConnect2026!
   4. You should see the company dashboard
 
@@ -132,17 +116,9 @@ STEP 7: Explore Company Space
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 CANDIDATE DASHBOARD (/candidate/dashboard)
-  • Profile completion: 100%
-  • Recent applications: 30+
-  • Recommended offers: 4
-  • Verification status: Verified ✅
   • Quick actions: View profile, Apply, Browse offers
 
 COMPANY DASHBOARD (/company/dashboard)
-  • Active positions: 5
-  • Applications received: 25
-  • Profile completion: 95%
-  • Company status: Verified ✅
   • Quick actions: Create offer, Review applications, View stats
 
 VERIFICATION PAGE (/candidate/verification)
@@ -212,11 +188,8 @@ Problem: Styling looks wrong
 📚 DOCUMENTATION
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-For more details, see:
-  • TEST_CREDENTIALS.md - Full test account info
-  • FRONTEND_MODERNIZATION_REPORT.md - Design system details
-  • MODERNIZATION_SUMMARY.txt - Project summary
-  • FILES_MODIFIED.txt - All changes made
+  • backend/README.md, frontend-public/README.md, backoffice-admin/README.md
+  • docs/architecture.md
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

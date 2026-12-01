@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Save, Loader2, ShieldAlert, ShieldCheck, ArrowRight, Lock } from 'lucide-react';
-import client from '../../api/client';
-import { getProfile } from '../../api/company.api';
+import { ArrowLeft, Save, Loader2, ArrowRight, Lock } from 'lucide-react';
+import { createOffer, getProfile, submitOfferForModeration } from '../../api/company.api';
 import Alert from '../../components/alert/Alert';
 
 const CreateOfferPage: React.FC = () => {
@@ -17,10 +16,11 @@ const CreateOfferPage: React.FC = () => {
     title: '',
     description: '',
     requirements: '',
-    salary: '',
+    salaryMin: '',
+    salaryMax: '',
     location: '',
-    jobType: 'CDI', // CDI, CDD, Stage, Freelance
-    seniority: 'Confirmé', // Junior, Confirmé, Senior, Expert
+    jobType: 'CDI',
+    seniority: 'INTERMEDIAIRE',
     startDate: '',
     contractDuration: '',
   });
@@ -56,27 +56,36 @@ const CreateOfferPage: React.FC = () => {
       setLoading(true);
       setError(null);
 
-      const response = await client.post('/offers', {
-        title: formData.title,
-        description: formData.description,
-        requirements: formData.requirements,
-        salary: formData.salary,
-        location: formData.location,
-        jobType: formData.jobType,
-        seniority: formData.seniority,
-        startDate: formData.startDate,
-        contractDuration: formData.contractDuration,
-        status: 'PUBLISHED', // Publier immédiatement
-      });
-
-      if (response.status < 400) {
-        setSuccess(true);
-        setTimeout(() => {
-          navigate('/company/offers');
-        }, 2000);
-      } else {
-        setError(response.data?.message || 'Erreur lors de la création de l\'offre');
+      const salaireMin = formData.salaryMin ? parseInt(formData.salaryMin, 10) : null;
+      const salaireMax = formData.salaryMax ? parseInt(formData.salaryMax, 10) : null;
+      if (salaireMin !== null && salaireMax !== null && salaireMin > salaireMax) {
+        setError('Le salaire minimum doit être inférieur ou égal au salaire maximum.');
+        return;
       }
+
+      // Ces deux informations n'ont pas de champ dédié côté API : elles complètent la description.
+      const extras = [
+        formData.startDate && `Date de début souhaitée : ${new Date(formData.startDate).toLocaleDateString('fr-FR')}`,
+        formData.contractDuration && `Durée du contrat : ${formData.contractDuration}`,
+      ].filter(Boolean);
+
+      const offer = await createOffer({
+        title: formData.title,
+        description: [formData.description, ...extras].join('\n'),
+        competencesRequises: formData.requirements
+          .split(/[,;\n]/)
+          .map((c) => c.trim())
+          .filter(Boolean),
+        salaireMin,
+        salaireMax,
+        localisation: formData.location,
+        typeContrat: formData.jobType,
+        niveauExperience: formData.seniority,
+      });
+      await submitOfferForModeration(offer.id);
+
+      setSuccess(true);
+      setTimeout(() => navigate('/company/offers'), 2000);
     } catch (err: any) {
       const serverMsg = err?.response?.data?.message || err.message || 'Une erreur est survenue';
       setError(serverMsg);
@@ -155,7 +164,7 @@ const CreateOfferPage: React.FC = () => {
         {success && (
           <Alert 
             type="success" 
-            message="✨ Offre créée avec succès !"
+            message="✨ Offre créée et soumise à validation !"
             onClose={() => setSuccess(false)}
             compact={true}
           />
@@ -280,15 +289,22 @@ const CreateOfferPage: React.FC = () => {
                 <label className="block text-sm font-bold text-[#172A3A] dark:text-white">
                   Fourchette salariale (TND)
                 </label>
-                <input
-                  type="text"
-                  name="salary"
-                  value={formData.salary}
-                  onChange={handleChange}
-                  disabled={!isVerified}
-                  placeholder="ex: 2000 - 3000 DT / mois"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm text-[#172A3A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  {(['salaryMin', 'salaryMax'] as const).map((field) => (
+                    <input
+                      key={field}
+                      type="number"
+                      min={0}
+                      name={field}
+                      value={formData[field]}
+                      onChange={handleChange}
+                      disabled={!isVerified}
+                      aria-label={field === 'salaryMin' ? 'Salaire minimum' : 'Salaire maximum'}
+                      placeholder={field === 'salaryMin' ? 'Min, ex: 2000' : 'Max, ex: 3000'}
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm text-[#172A3A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
+                    />
+                  ))}
+                </div>
               </div>
 
               {/* Start Date */}
@@ -342,7 +358,7 @@ const CreateOfferPage: React.FC = () => {
                 ) : (
                   <Save className="w-4 h-4" />
                 )}
-                {loading ? 'Création en cours...' : 'Publier l\'offre'}
+                {loading ? 'Création en cours...' : 'Soumettre l\'offre'}
               </button>
             </div>
           </form>

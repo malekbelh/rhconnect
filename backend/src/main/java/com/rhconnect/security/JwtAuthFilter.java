@@ -1,10 +1,14 @@
 package com.rhconnect.security;
 
+import com.rhconnect.model.User;
+import com.rhconnect.repository.UserRepository;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import io.jsonwebtoken.Claims;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,10 +17,17 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * Authentifie la requête à partir de l'access token.
+ * Le compte est relu en base à chaque requête : un compte désactivé ou supprimé,
+ * ou un rôle modifié, prend effet immédiatement sans attendre l'expiration du token.
+ */
 @Component
+@RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
+
+    private final UserRepository userRepository;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -27,24 +38,48 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-        final String token = authHeader.substring(7);
-        try {
-            Claims claims = JwtService.extractAllClaims(token);
-            String userId = claims.getSubject();
-            @SuppressWarnings("unchecked")
-            List<String> roles = (List<String>) claims.get("roles");
-            if (userId != null && roles != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                List<SimpleGrantedAuthority> authorities = roles.stream()
-                        .map(r -> new SimpleGrantedAuthority("ROLE_" + r))
-                        .collect(Collectors.toList());
-                UsernamePasswordAuthenticationToken auth =
-                        new UsernamePasswordAuthenticationToken(userId, null, authorities);
-                auth.setDetails(claims);
-                SecurityContextHolder.getContext().setAuthentication(auth);
-            }
-        } catch (Exception e) {
+
+        Claims claims = parseAccessToken(authHeader.substring(7));
+        User user = claims != null ? userRepository.findById(claims.getSubject()).orElse(null) : null;
+
+        if (user == null || !user.isEnabled() || user.getRoles() == null) {
             SecurityContextHolder.clearContext();
+            if (toleratesInvalidToken(request)) {
+                filterChain.doFilter(request, response);
+            } else {
+                // 401 explicite, y compris sur les routes publiques (ex. liste des offres) :
+                // le client sait alors qu'il doit rafraîchir sa session.
+                SecurityResponses.unauthorized(response);
+            }
+            return;
+        }
+
+        if (SecurityContextHolder.getContext().getAuthentication() == null) {
+            List<SimpleGrantedAuthority> authorities = user.getRoles().stream()
+                    .map(r -> new SimpleGrantedAuthority("ROLE_" + r.name()))
+                    .toList();
+            UsernamePasswordAuthenticationToken auth =
+                    new UsernamePasswordAuthenticationToken(user.getId(), null, authorities);
+            auth.setDetails(claims);
+            SecurityContextHolder.getContext().setAuthentication(auth);
         }
         filterChain.doFilter(request, response);
+    }
+
+    private Claims parseAccessToken(String token) {
+        try {
+            Claims claims = JwtService.extractAllClaims(token);
+            boolean isAccess = "access".equals(claims.get("type", String.class));
+            return isAccess && claims.getSubject() != null ? claims : null;
+        } catch (JwtException | IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /** Connexion, refresh, inscription... doivent rester joignables avec un token périmé. */
+    private boolean toleratesInvalidToken(HttpServletRequest request) {
+        String path = request.getServletPath();
+        return (path.startsWith("/api/auth/") && !path.startsWith("/api/auth/me") && !path.startsWith("/api/auth/admin"))
+                || path.startsWith("/api/public/");
     }
 }

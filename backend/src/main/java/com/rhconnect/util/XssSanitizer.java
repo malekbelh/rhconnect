@@ -10,19 +10,11 @@ import java.util.regex.Pattern;
  */
 public class XssSanitizer {
 
-    // Pattern pour détecter les balises HTML/script
-    private static final Pattern HTML_TAG_PATTERN = Pattern.compile("<[^>]*>");
-    private static final Pattern SCRIPT_PATTERN = Pattern.compile(
-        "(?i)<script[^>]*>.*?</script>|" +
-        "(?i)javascript:|" +
-        "(?i)onerror=|" +
-        "(?i)onload=|" +
-        "(?i)onclick=|" +
-        "(?i)onmouseover=|" +
-        "(?i)onfocus=|" +
-        "(?i)onblur=|" +
-        "(?i)on[a-z]+\\s*="
-    );
+    // Blocs script/style complets, puis toute balise ou commentaire HTML.
+    // Une balise commence par une lettre, "/" ou "!" : "a < b" ou "salaire <3000" sont conservés.
+    private static final Pattern DANGEROUS_BLOCK_PATTERN =
+            Pattern.compile("(?is)<(script|style|iframe|object)\\b[^>]*>.*?</\\1\\s*>");
+    private static final Pattern HTML_TAG_PATTERN = Pattern.compile("(?s)<[a-zA-Z/!][^>]*>");
 
     /**
      * Échappe les caractères HTML dangereux pour prévenir XSS.
@@ -56,14 +48,14 @@ public class XssSanitizer {
             return input;
         }
 
-        // Supprimer les balises script complètes
-        String cleaned = input.replaceAll("(?i)<script[^>]*>.*?</script>", "");
-        
-        // Supprimer les handlers d'événements (onclick, onerror, etc.)
-        cleaned = SCRIPT_PATTERN.matcher(cleaned).replaceAll("");
-        
-        // Supprimer toutes les autres balises HTML
-        cleaned = HTML_TAG_PATTERN.matcher(cleaned).replaceAll("");
+        // Répéter jusqu'à stabilité pour neutraliser les balises imbriquées (<scr<script>ipt>)
+        String cleaned = input;
+        String previous;
+        do {
+            previous = cleaned;
+            cleaned = DANGEROUS_BLOCK_PATTERN.matcher(cleaned).replaceAll("");
+            cleaned = HTML_TAG_PATTERN.matcher(cleaned).replaceAll("");
+        } while (!cleaned.equals(previous));
 
         return cleaned.trim();
     }
@@ -96,8 +88,9 @@ public class XssSanitizer {
             return "";
         }
 
-        // D'abord, échapper les caractères HTML
-        String sanitized = escapeHtml(input);
+        // Retirer les balises sans encoder : l'échappement HTML se fait à l'affichage,
+        // encoder ici corromprait les données (N'Golo -> N&#x27;Golo -> N&amp;#x27;Golo...)
+        String sanitized = stripHtmlAndScripts(input);
         
         // Tronquer à la longueur maximale
         if (sanitized.length() > maxLength) {
@@ -109,7 +102,7 @@ public class XssSanitizer {
 
     /**
      * Nettoie les entrées utilisateur pour un champ texte long (description, contenu)
-     * Autorise les sauts de ligne mais échappe le HTML.
+     * Autorise les sauts de ligne et retire les balises HTML.
      * 
      * @param input Texte utilisateur
      * @param maxLength Longueur maximale
@@ -120,11 +113,7 @@ public class XssSanitizer {
             return "";
         }
 
-        // D'abord, supprimer les scripts/handlers dangereux
-        String cleaned = stripHtmlAndScripts(input);
-        
-        // Puis, échapper ce qui reste
-        String sanitized = escapeHtml(cleaned);
+        String sanitized = stripHtmlAndScripts(input);
         
         // Tronquer à la longueur maximale
         if (sanitized.length() > maxLength) {

@@ -78,8 +78,8 @@ public class MatchingService {
         if (anneesTotal < 2) return 1; // JUNIOR
         if (anneesTotal < 3) return 2; // MID
         if (anneesTotal < 5) return 3; // INTERMEDIAIRE
-        if (anneesTotal < 10) return 4; // SENIOR
-        return 5; // EXPERT
+        if (anneesTotal < 10) return NiveauExperience.SENIOR.ordinal();
+        return NiveauExperience.EXPERT.ordinal();
     }
 
     private int calculLocalisation(CandidateProfile c, Offer o) {

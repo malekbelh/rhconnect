@@ -53,9 +53,7 @@ public class CompanyService {
         CompanyProfile profile = companyProfileRepository.findByUserId(userId)
                 .orElseGet(() -> createEmptyProfile(userId));
 
-        if (profile.getLogoFileId() != null) {
-            fileStorageService.deleteFile(profile.getLogoFileId());
-        }
+        String previousFileId = profile.getLogoFileId();
 
         String ext = "";
         String orig = file.getOriginalFilename();
@@ -74,6 +72,7 @@ public class CompanyService {
         String logoDataUrl = "data:" + contentType + ";base64," + base64Image;
 
         CompanyProfileResponse response = toResponse(companyProfileRepository.save(profile));
+        fileStorageService.deleteFile(previousFileId);
         response.setLogoBase64Data(logoDataUrl);
         return response;
     }

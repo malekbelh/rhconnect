@@ -35,6 +35,14 @@ public class UserNotificationController {
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("/notifications/{id}/read")
+    @PreAuthorize("hasAnyRole('CANDIDATE','COMPANY','RECRUITER')")
+    @Operation(summary = "Marquer une notification comme lue", description = "Marque comme lue une notification de l'utilisateur connecté.")
+    public ResponseEntity<Void> markAsRead(@PathVariable String id) {
+        userNotificationService.markNotificationAsRead(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping("/notifications/{id}")
     @PreAuthorize("hasAnyRole('CANDIDATE','COMPANY','RECRUITER')")
     @Operation(summary = "Supprimer une notification", description = "Supprime une notification appartenant à l'utilisateur courant.")
@@ -56,14 +64,14 @@ public class UserNotificationController {
      */
 
     @GetMapping("/admin/notifications")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Operation(summary = "Notifications admin", description = "Retourne les notifications non lues pour l'admin courant.")
     public ResponseEntity<List<NotificationResponse>> getAdminNotifications() {
         return ResponseEntity.ok(userNotificationService.getAdminNotifications());
     }
 
     @GetMapping("/admin/notifications/count")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Operation(summary = "Compte des notifications non lues", description = "Retourne le nombre de notifications non lues pour l'admin courant.")
     public ResponseEntity<Map<String, Long>> getUnreadNotificationCount() {
         long count = userNotificationService.getUnreadNotificationCount();
@@ -71,7 +79,7 @@ public class UserNotificationController {
     }
 
     @PatchMapping("/admin/notifications/{id}/read")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Operation(summary = "Marquer comme lu", description = "Marque une notification comme lue.")
     public ResponseEntity<Void> markAdminNotificationAsRead(@PathVariable String id) {
         userNotificationService.markNotificationAsRead(id);
@@ -79,7 +87,7 @@ public class UserNotificationController {
     }
 
     @DeleteMapping("/admin/notifications/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Operation(summary = "Supprimer une notification", description = "Supprime une notification admin.")
     public ResponseEntity<Void> deleteAdminNotification(@PathVariable String id) {
         userNotificationService.deleteAdminNotification(id);

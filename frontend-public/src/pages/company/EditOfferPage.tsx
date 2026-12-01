@@ -2,7 +2,28 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Save, Loader2 } from 'lucide-react';
 import client from '../../api/client';
+import { submitOfferForModeration } from '../../api/company.api';
 import Alert from '../../components/alert/Alert';
+
+const STATUS_LABELS: Record<string, string> = {
+  ACTIVE: 'Publiée',
+  DRAFT: 'Brouillon',
+  PENDING_MODERATION: 'Soumettre à modération',
+  UNPUBLISHED: 'Clôturée (dépubliée)',
+  REJECTED: 'Rejetée',
+  EXPIRED: 'Expirée',
+};
+
+/** Statut actuel + changements que l'API autorise à l'entreprise (la publication relève de la modération). */
+const statusOptions = (current: string): [string, string][] => {
+  const next = ['DRAFT'];
+  if (current === 'ACTIVE') next.push('UNPUBLISHED');
+  if (['DRAFT', 'REJECTED', 'UNPUBLISHED'].includes(current)) next.push('PENDING_MODERATION');
+  return [...new Set([current, ...next])].map((value) => [
+    value,
+    value === 'PENDING_MODERATION' && current === value ? 'En attente de modération' : STATUS_LABELS[value] ?? value,
+  ]);
+};
 
 const EditOfferPage: React.FC = () => {
   const navigate = useNavigate();
@@ -11,6 +32,7 @@ const EditOfferPage: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [initialStatut, setInitialStatut] = useState('DRAFT');
 
   const [formData, setFormData] = useState({
     title: '',
@@ -30,11 +52,9 @@ const EditOfferPage: React.FC = () => {
     const loadOffer = async () => {
       try {
         setLoading(true);
-        console.log('[EditOfferPage] Loading offer with id:', id);
-        const response = await client.get(`/api/offers/${id}`);
-        console.log('[EditOfferPage] API Response:', response.data);
-        
+        const response = await client.get(`/offers/${id}`);
         if (response.status < 400 && response.data) {
+          setInitialStatut(response.data.statut || 'DRAFT');
           setFormData({
             title: response.data.title || '',
             description: response.data.description || '',
@@ -52,7 +72,7 @@ const EditOfferPage: React.FC = () => {
         }
       } catch (err: any) {
         console.error('[EditOfferPage] Error loading offer:', err);
-        setError(err.message || 'Erreur lors du chargement');
+        setError(err.response?.data?.message || err.message || 'Erreur lors du chargement');
       } finally {
         setLoading(false);
       }
@@ -78,18 +98,22 @@ const EditOfferPage: React.FC = () => {
         .map((c) => c.trim())
         .filter((c) => c.length > 0);
 
-      const response = await client.put(`/api/offers/${id}`, {
+      const submitting = formData.statut === 'PENDING_MODERATION' && initialStatut !== 'PENDING_MODERATION';
+
+      const response = await client.put(`/offers/${id}`, {
         title: formData.title,
         description: formData.description,
         competencesRequises: competences,
-        salaireMin: formData.salaireMin ? parseInt(formData.salaireMin) : null,
-        salaireMax: formData.salaireMax ? parseInt(formData.salaireMax) : null,
+        salaireMin: formData.salaireMin ? parseInt(formData.salaireMin, 10) : null,
+        salaireMax: formData.salaireMax ? parseInt(formData.salaireMax, 10) : null,
         localisation: formData.localisation,
         typeContrat: formData.typeContrat,
         niveauExperience: formData.niveauExperience,
         dateExpiration: formData.dateExpiration || null,
-        statut: formData.statut,
+        // La soumission à modération passe par son propre endpoint
+        statut: submitting ? undefined : formData.statut,
       });
+      if (submitting) await submitOfferForModeration(id!);
 
       if (response.status < 400) {
         setSuccess(true);
@@ -100,7 +124,7 @@ const EditOfferPage: React.FC = () => {
         setError(response.data?.message || 'Erreur lors de la mise à jour');
       }
     } catch (err: any) {
-      setError(err.message || 'Une erreur est survenue');
+      setError(err.response?.data?.message || err.message || 'Une erreur est survenue');
     } finally {
       setSaving(false);
     }
@@ -330,10 +354,9 @@ const EditOfferPage: React.FC = () => {
               required
               className="w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#172A3A] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] bg-white"
             >
-              <option value="ACTIVE">Publiée</option>
-              <option value="DRAFT">Brouillon</option>
-              <option value="PENDING_MODERATION">En attente de modération</option>
-              <option value="CLOSED">Clôturée</option>
+              {statusOptions(initialStatut).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </div>
 

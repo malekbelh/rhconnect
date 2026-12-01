@@ -1,3 +1,4 @@
+import { API_BASE } from './api-base';
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -58,7 +59,7 @@ export function isTokenExpired(token: string | null): boolean {
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly apiBase = 'http://localhost:8080/api';
+  private readonly apiBase = API_BASE;
 
   private refreshInProgress = false;
   private resolveRefresh: ((t: AuthTokens | null) => void) | null = null;
@@ -168,6 +169,11 @@ export class AuthService {
       })
       .pipe(
         tap((resp) => {
+          // Le refresh token est toujours celui de l'administrateur : l'impersonation prend fin ici
+          if (this.impersonatedUser()) {
+            localStorage.removeItem(STORAGE_KEYS.IMPERSONATE);
+            this.impersonatedUser.set(null);
+          }
           this.setTokens(resp.accessToken, resp.refreshToken);
         }),
         switchMap((resp) => {

@@ -1494,11 +1494,6 @@ export class ApplicationsComponent implements OnInit {
     });
   }
 
-  candidatePhotoUrl(candidateId?: string): string | null {
-    if (!candidateId) return null;
-    return `http://localhost:8080/api/candidates/${candidateId}/photo`;
-  }
-
   candidateAvatarClass(s: string): string {
     const m: Record<string, string> = {
       ACCEPTE: 'av-accepte',

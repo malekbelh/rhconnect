@@ -1274,12 +1274,6 @@ export class UsersComponent implements OnInit {
     });
   }
 
-  candidatePhotoUrl(u: AdminUser | null): string | null {
-    const candidatePhotoId = u?.candidateProfile?.['photoFileId'] as string | undefined;
-    if (!u || !candidatePhotoId) return null;
-    return `http://localhost:8080/api/candidates/${u.id}/photo`;
-  }
-
   userAvatarGradient(u: AdminUser | null): string {
     if (!u) return 'linear-gradient(135deg, #0F766E, #14B8A6)';
     if (!u.enabled) return 'linear-gradient(135deg, #64748B, #94A3B8)';

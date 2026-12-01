@@ -12,6 +12,7 @@ import com.rhconnect.model.CompanyProfile;
 import com.rhconnect.model.Offer;
 import com.rhconnect.model.User;
 import com.rhconnect.model.enums.ApplicationStatus;
+import com.rhconnect.model.enums.OfferStatus;
 import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CandidateProfileRepository;
@@ -69,6 +70,14 @@ public class ApplicationService {
         Offer offer = offerRepository.findById(request.getOfferId())
                 .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
 
+        if (offer.getStatut() != OfferStatus.ACTIVE) {
+            throw new BusinessException("Cette offre n'est pas ouverte aux candidatures", "OFFER_NOT_ACTIVE");
+        }
+
+        if (!offer.isOpen()) {
+            throw new BusinessException("Cette offre a expiré et n'accepte plus de candidatures", "OFFER_EXPIRED");
+        }
+
         int score = matchingService.calculate(candidate, offer);
         if (score < 50) {
             throw new BusinessException("Matching score " + score + " < 50", "MATCHING_REQUIREMENTS_NOT_MET");
@@ -120,7 +129,7 @@ public class ApplicationService {
             String candidateName = (candidate.getFirstName() != null ? candidate.getFirstName() : "Candidat") + 
                                   " " + (candidate.getLastName() != null ? candidate.getLastName() : "");
             
-            User companyUser = userRepository.findById(offer.getCompanyId()).orElse(null);
+            User companyUser = findCompanyUser(offer.getCompanyId());
             if (companyUser != null) {
                 emailNotificationService.sendNewApplicationNotificationAsync(
                     companyUser.getEmail(), 
@@ -150,7 +159,7 @@ public class ApplicationService {
         try {
             String candidateName = (candidate.getFirstName() != null ? candidate.getFirstName() : "Candidat") + 
                                   " " + (candidate.getLastName() != null ? candidate.getLastName() : "");
-            User companyUser = userRepository.findById(offer.getCompanyId()).orElse(null);
+            User companyUser = findCompanyUser(offer.getCompanyId());
             if (companyUser != null) {
                 userNotificationService.createCompanyNotification(
                         companyUser.getId(),
@@ -165,6 +174,16 @@ public class ApplicationService {
         }
 
         return toResponse(saved, new HashMap<>(), new HashMap<>());
+    }
+
+    /** offer.companyId référence le profil entreprise (parfois, historiquement, le compte utilisateur). */
+    private User findCompanyUser(String companyId) {
+        if (companyId == null) return null;
+        return companyProfileRepository.findById(companyId)
+                .map(CompanyProfile::getUserId)
+                .flatMap(userRepository::findById)
+                .or(() -> userRepository.findById(companyId))
+                .orElse(null);
     }
 
     public ApplicationResponse getApplicationById(String id) {
@@ -220,10 +239,9 @@ public class ApplicationService {
 
         if (hasRole(Role.COMPANY) && !hasRole(Role.ADMIN) && !hasRole(Role.RECRUITER)) {
             String currentUserId = CurrentUserService.getCurrentUserId();
-            CompanyProfile cp = companyProfileRepository.findByUserId(currentUserId).orElse(null);
-            if (cp != null) {
-                apps = apps.stream().filter(a -> a.getCompanyId().equals(cp.getId())).toList();
-            }
+            CompanyProfile cp = companyProfileRepository.findByUserId(currentUserId)
+                    .orElseThrow(() -> new BusinessException("Profil entreprise introuvable", "COMPANY_PROFILE_NOT_FOUND"));
+            apps = apps.stream().filter(a -> cp.getId().equals(a.getCompanyId())).toList();
             apps = apps.stream()
                     .filter(a -> a.getStatut().ordinal() >= ApplicationStatus.VERIFIE.ordinal())
                     .toList();
@@ -239,7 +257,7 @@ public class ApplicationService {
 
         if (hasRole(Role.ADMIN) || hasRole(Role.RECRUITER)) {
             // Admin/Recruiter: retourner TOUTES les candidatures avec agrégation
-            return applicationRepository.findAllWithDetails();
+            return toResponses(applicationRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt")));
         }
 
         if (hasRole(Role.COMPANY)) {
@@ -247,23 +265,30 @@ public class ApplicationService {
             CompanyProfile cp = companyProfileRepository.findByUserId(currentUserId)
                     .orElseThrow(() -> new BusinessException("Profil entreprise introuvable", "PROFILE_NOT_FOUND"));
 
-            // Utiliser aggregation pour fetch applications avec offer titles en 1 query
-            List<ApplicationResponse> apps = applicationRepository.findByCompanyIdWithDetails(cp.getId());
-            
             // Filtrer par statut (>= VERIFIE)
-            return apps.stream()
-                    .filter(a -> a.getStatut().ordinal() >= ApplicationStatus.VERIFIE.ordinal())
-                    .toList();
+            return toResponses(applicationRepository.findByCompanyId(cp.getId()).stream()
+                    .filter(a -> a.getStatut() != null && a.getStatut().ordinal() >= ApplicationStatus.VERIFIE.ordinal())
+                    .toList());
         }
 
         throw new BusinessException("Accès refusé", "FORBIDDEN");
+    }
+
+    private List<ApplicationResponse> toResponses(List<Application> apps) {
+        Map<String, String> offerTitles = new HashMap<>();
+        Map<String, String> companyNames = new HashMap<>();
+        return apps.stream().map(a -> toResponse(a, offerTitles, companyNames)).toList();
     }
 
     public ApplicationResponse updateApplicationStatus(String id, UpdateApplicationStatusRequest request) {
         Application app = applicationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
 
-        if (hasRole(Role.COMPANY) && !hasRole(Role.ADMIN) && !hasRole(Role.RECRUITER)) {
+        boolean isStaff = hasRole(Role.ADMIN) || hasRole(Role.RECRUITER);
+        if (!isStaff && !hasRole(Role.COMPANY)) {
+            throw new BusinessException("Accès refusé", "FORBIDDEN");
+        }
+        if (!isStaff) {
             String currentUserId = CurrentUserService.getCurrentUserId();
             CompanyProfile cp = companyProfileRepository.findByUserId(currentUserId)
                     .orElseThrow(() -> new BusinessException("Profil entreprise introuvable", "COMPANY_PROFILE_NOT_FOUND"));
@@ -674,6 +699,9 @@ public class ApplicationService {
             }
         }
 
+        // Les notes internes d'administration ne sortent jamais vers candidats et entreprises
+        boolean isStaff = hasRole(Role.ADMIN) || hasRole(Role.RECRUITER);
+
         return ApplicationResponse.builder()
                 .id(a.getId())
                 .candidateId(a.getCandidateId())
@@ -688,7 +716,7 @@ public class ApplicationService {
                 .candidateEmail(candidateEmail)
                 .offerTitle(offerTitle)
                 .companyName(companyName)
-                .adminNotes(a.getAdminNotes() != null ? a.getAdminNotes() : new ArrayList<>())
+                .adminNotes(isStaff && a.getAdminNotes() != null ? a.getAdminNotes() : new ArrayList<>())
                 .disputeOpen(Boolean.TRUE.equals(a.getDisputeOpen()))
                 .disputeMotif(a.getDisputeMotif())
                 .disputeOpenedAt(a.getDisputeOpenedAt())

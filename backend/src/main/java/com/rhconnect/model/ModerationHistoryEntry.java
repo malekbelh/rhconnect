@@ -14,6 +14,7 @@ import java.time.Instant;
 public class ModerationHistoryEntry {
 
     public enum ModerationAction {
+        SUBMIT,
         APPROVE,
         REJECT,
         REQUEST_EDIT

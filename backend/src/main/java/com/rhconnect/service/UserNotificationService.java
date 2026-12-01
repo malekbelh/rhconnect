@@ -191,6 +191,7 @@ public class UserNotificationService {
      */
     public void markNotificationAsRead(String notificationId) {
         userNotificationRepository.findById(notificationId)
+                .filter(notification -> notification.getUserId().equals(CurrentUserService.getCurrentUserId()))
                 .ifPresent(notification -> {
                     notification.setRead(true);
                     userNotificationRepository.save(notification);

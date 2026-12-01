@@ -98,14 +98,14 @@ public class ApplicationController {
     }
 
     @PutMapping("/api/applications/{id}")
-    @PreAuthorize("hasAnyRole('COMPANY','ADMIN','RECRUITER','CANDIDATE')")
+    @PreAuthorize("hasAnyRole('COMPANY','ADMIN','RECRUITER')")
     @Operation(summary = "Mettre à jour candidature", description = "Mettre à jour le statut ou autres champs selon les permissions.")
     public ResponseEntity<ApplicationResponse> updateApplication(
             @PathVariable String id,
             @RequestBody Map<String, Object> updates
     ) {
         if (updates.containsKey("status") || updates.containsKey("statut")) {
-            String statusStr = (String) updates.getOrDefault("status", updates.get("statut"));
+            String statusStr = String.valueOf(updates.getOrDefault("status", updates.get("statut")));
             ApplicationStatus newStatus = ApplicationStatus.valueOf(statusStr);
             UpdateApplicationStatusRequest request = new UpdateApplicationStatusRequest();
             request.setStatut(newStatus);
@@ -134,7 +134,7 @@ public class ApplicationController {
     ) {
         String statutStr = body.get("statut");
         String motif = body.getOrDefault("motif", "");
-        ApplicationStatus newStatut = ApplicationStatus.valueOf(statutStr);
+        ApplicationStatus newStatut = ApplicationStatus.valueOf(String.valueOf(statutStr));
         return ResponseEntity.ok(applicationService.forceStatus(id, newStatut, motif));
     }
 
