@@ -1,0 +1,1277 @@
+% ============================================================
+%  Contrat de qualité --- RHConnect
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+%  Norme : ISO/IEC 25010:2023
+%  Version corrigée : 2026-12-04 (état de référence : main, commit ee56a20)
+% ============================================================
+
+\documentclass[a4paper,11pt,french]{article}
+
+% ---- Encodage & langue ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ---- Mise en page ----
+\usepackage[top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{pdflscape}
+
+% ---- Typographie ----
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pifont}
+
+% ---- Couleurs & boîtes ----
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{rhblue}{RGB}{29,78,216}
+\definecolor{rhorange}{RGB}{234,88,12}
+\definecolor{rhgray}{RGB}{30,41,59}
+\definecolor{rhlight}{RGB}{239,246,255}
+\definecolor{rhwarn}{RGB}{254,243,199}
+\definecolor{rhgreen}{RGB}{209,250,229}
+\definecolor{rhred}{RGB}{254,226,226}
+\definecolor{tabhead}{RGB}{29,78,216}
+
+% ---- Tableaux ----
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{makecell}
+\renewcommand\theadfont{\bfseries\small}
+\renewcommand\theadgape{\Gape[4pt]}
+\setlength{\tabcolsep}{4pt}
+
+% ---- Listes ----
+\usepackage{enumitem}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+
+% ---- Liens ----
+\usepackage[hidelinks,
+  pdftitle={Contrat de qualité RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={ISO/IEC 25010:2023 --- Phase Define DMAIC}
+]{hyperref}
+
+% ---- En-têtes / pieds de page ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{rhblue}{\textbf{RHConnect}} --- Contrat de qualité}
+\fancyhead[R]{\small ISO/IEC 25010:2023}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Sections colorées ----
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{rhblue}}{\thesection}{1em}{}[\color{rhblue}\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\color{rhgray}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{rhorange}}{\thesubsubsection}{1em}{}
+
+% ---- Boîtes ----
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{alertbox}[1][Avertissement]{
+  colback=rhwarn, colframe=rhorange,
+  fonttitle=\bfseries, title=#1,
+  breakable, enhanced
+}
+\newtcolorbox{infobox}[1][Information]{
+  colback=rhlight, colframe=rhblue,
+  fonttitle=\bfseries, title=#1,
+  breakable, enhanced
+}
+\newtcolorbox{rulebox}[1][Règle]{
+  colback=rhgreen, colframe=Green,
+  fonttitle=\bfseries, title=#1,
+  breakable, enhanced
+}
+
+% ---- Macros utilitaires ----
+\newcommand{\fleche}{\ensuremath{\rightarrow}}
+\newcommand{\provisoire}{\textcolor{rhorange}{\textbf{\small PROVISOIRE}}}
+\newcommand{\ferme}{\textcolor{Green}{\textbf{\small FERME}}}
+\newcommand{\toconfirm}{\textcolor{rhorange}{\small(à confirmer après la mesure de référence)}}
+\newcommand{\toconfirmcollect}{\textcolor{rhorange}{\small(à confirmer après collecte)}}
+\newcommand{\nonverifie}{\textcolor{rhorange}{\small(NON VÉRIFIÉ : à confirmer en phase~2)}}
+\newcommand{\acompleter}{\textit{\textcolor{gray}{À COMPLÉTER APRÈS COLLECTE}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\yes}{\textcolor{Green}{\textbf{\ding{51} Retenu(e)}}}
+\newcommand{\no}{\textcolor{BrickRed}{\textbf{\ding{55} Écarté(e)}}}
+
+% ============================================================
+\begin{document}
+
+% ---- Page de titre ----
+\begin{titlepage}
+  \pagecolor{rhblue}
+  \color{white}
+  \vspace*{3cm}
+  \begin{center}
+    {\Huge\bfseries Contrat de qualité}\\[0.5em]
+    {\LARGE RHConnect}\\[2em]
+    \rule{10cm}{0.5pt}\\[1.5em]
+    {\large DevOps \& Qualité du Logiciel}\\[0.3em]
+    {\large ISAMM --- 3\up{ème} année INLOG --- 2026-2027}\\[2em]
+    \rule{10cm}{0.5pt}\\[1.5em]
+    \begin{tabular}{rl}
+      \textbf{Norme de référence :} & ISO/IEC 25010:2023 \\[4pt]
+      \textbf{Date de création :}   & 1\up{er} décembre 2026 \\[4pt]
+      \textbf{Dernière révision :}  & 4 décembre 2026 \\[4pt]
+      \textbf{Mesures sur :}        & état actuel de \code{main} (commit \code{ee56a20}) \\[4pt]
+      \textbf{Équipe :}             & Malek Belhouchet, Yosr Ben Abroug \\
+                                    & Chaima Hizaoui, Ghaya Ammari \\[4pt]
+      \textbf{Chef de projet :}     & Yosr Ben Abroug \\
+    \end{tabular}
+  \end{center}
+  \vfill
+  \begin{center}
+    {\small Phase Define --- DMAIC}
+  \end{center}
+\end{titlepage}
+\pagecolor{white}\color{black}
+
+% ---- Règle de versionnement ----
+\begin{rulebox}[Règle de versionnement des seuils]
+Toute modification de seuil doit apparaître dans l'historique Git avec sa justification
+en message de commit, sous la forme :\\[4pt]
+\code{docs(qualite): [seuil] [ancienne valeur] \fleche{} [nouvelle valeur] - [motif]}\\[4pt]
+Ce fichier est la référence ; aucun seuil n'est valide s'il n'y figure pas.
+Un seuil de type \ferme{} (politique) ne peut être que resserré, jamais assoupli. Un seuil de type
+\provisoire{} (calibré) est révisable après la mesure de référence, avec la même règle de commit.
+\end{rulebox}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section*{Avertissements préalables}
+\addcontentsline{toc}{section}{Avertissements préalables}
+% ============================================================
+
+\begin{alertbox}[Référence de mesure]
+Toutes les mesures de référence du contrat portent sur l'état \textbf{actuel de
+\code{main}} (commit \code{ee56a20}), qui constitue la \textbf{version~0 (v0)} du
+projet. C'est ce commit qui sert de référence reproductible dans les rapports
+\code{docs/mesures/v0/}. Un tag \code{v0} posé sur ce commit rendra la référence
+explicite pour la reproductibilité des mesures.
+
+Le \code{main} actuel inclut déjà les correctifs de sécurité du commit
+\code{9c53b5c} (« Fixversion0 ») : ces défauts ne comptent donc pas comme défauts de
+l'état de référence. Les défauts encore présents à \code{ee56a20} (section Sécurité)
+constituent, eux, la base de mesure v0 ; le rapport DMAIC doit le déclarer.
+\end{alertbox}
+
+\begin{infobox}[Alignement avec la fiche de cadrage]
+La fiche de cadrage (\code{fiche-de-cadrage.tex}) et ce contrat retiennent exactement
+\textbf{deux} caractéristiques produit : \textbf{Sécurité} et \textbf{Maintenabilité}.
+La Fiabilité est mesurée indirectement par la couverture de tests rattachée à
+Maintenabilité/Testabilité et par les bugs SonarQube. Elle réapparaît comme objectif
+opérationnel de test lors de la phase~4.
+\end{infobox}
+
+% ============================================================
+\section{Modèle de qualité du produit (tâche~1.2)}
+% ============================================================
+
+\subsection{Choix des deux caractéristiques}
+
+\textbf{Caractéristiques retenues :} Sécurité (\S~\ref{sec:securite}) et
+Maintenabilité (\S~\ref{sec:maintainability}).
+
+\subsubsection*{Justification du choix}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.2cm} p{2.5cm} X}
+  \rowcolor{tabhead}\color{white}\theadfont Caractéristique &
+  \color{white}\theadfont Statut &
+  \color{white}\theadfont Raison \\
+  \hline
+  Sécurité   & \yes{} (C1) &
+    La plateforme manipule des CV, des pièces justificatives et des jetons JWT. État actuel :
+    valeurs par défaut du mot de passe de démonstration dans le code et la configuration
+    versionnés, mots de passe littéraux dans un script de test, un seul test d'autorisation
+    (niveau service), couverture \code{@Audit} partielle. Des failles plus graves de l'import
+    initial ont déjà été corrigées : il faut maintenant les verrouiller. \\
+  Maintenabilité & \yes{} (C2) &
+    Services volumineux (\code{ApplicationService} 829~l., \code{OfferService} 809~l.,
+    \code{AuthService} 672~l., \code{VerificationService} 649~l.). La fiche signale un
+    couplage fort (CBO~43 sur \code{AuthService}) et 29~bugs : chiffres à re-mesurer en
+    phase~2. Une base peu maintenable est une cause probable de défauts futurs. \\
+  Fiabilité  & \no{} &
+    Approchée par la couverture de code (Testabilité) et les bugs SonarQube. Une troisième
+    caractéristique aurait dispersé l'effort sur des seuils difficiles à tenir en quelques
+    semaines. \\
+\end{tabularx}
+\end{center}
+
+% ----------------------------------------------------------
+\subsection{Caractéristique 1 : Sécurité}
+\label{sec:securite}
+% ----------------------------------------------------------
+
+\subsubsection*{Justification du choix de la caractéristique et des sous-caractéristiques}
+
+La plateforme manipule des CV, des pièces justificatives et des jetons JWT, et le
+questionnaire (tâche~1.1) place la sécurité au cœur des attentes (critères~6
+intégrité, 7 confidentialité, 8 authenticité). Quatre preuves sur le \code{main}
+(référence v0, \code{ee56a20}) fondent les sous-caractéristiques.
+
+\textbf{a) Secrets versionnés (fonde Confidentialité).} Le mot de passe de
+démonstration \code{RhConnect2026!} est codé en dur dans
+\code{seeder/DatabaseSeeder.java} l.~42 et \code{application.properties} l.~63,
+et figure en clair dans \code{.env.example}, \code{QUICK\_START.txt},
+\code{test-api.ps1} l.~85 et \code{test-automation/} (mots de passe des comptes
+de test). Ce sont des comptes de démonstration, mais les commiter installe un
+réflexe dangereux : à remplacer par des variables d'environnement sans valeur
+par défaut.
+
+\textbf{b) Contrôle d'accès non verrouillé (fonde Intégrité).} À l'import
+initial, \code{PUT /api/applications/\{id\}} acceptait le rôle \code{CANDIDATE}.
+Corrigé depuis : \code{PATCH /status} et \code{PUT /\{id\}} sont restreints à
+\code{COMPANY}/\code{ADMIN}/\code{RECRUITER} et délèguent à
+\code{updateApplicationStatus} (l.~287--303), qui vérifie propriétaire et
+transition. Mais un seul test négatif existe (Mockito, niveau service), aucun
+test HTTP : la correction n'est pas verrouillée contre la régression.
+
+\textbf{c) Journalisation incomplète (fonde Responsabilité, mesure M1).} 13~endpoints
+modifiants sur 64 portent \code{@Audit} (20~\%) ; les plus sensibles ---
+\code{PATCH /status} et \code{PUT /\{id\}} --- n'en portent aucun : un changement
+de statut peut avoir lieu sans trace de son auteur. Les 9~\code{@Audit} de la
+couche service (\code{AuthService}) sont exclus du ratio, dont trois sur des
+lectures.
+
+\textbf{d) Impersonation non attribuée (fonde Responsabilité, mesure M2b).}
+\code{POST /api/auth/admin/users/\{id\}/impersonate} (\code{AuthController}
+l.~193, \code{AuthService.impersonateUser} l.~417) permet à un \code{ADMIN}
+d'obtenir un jeton au nom d'un autre utilisateur. Le \code{@Audit} de service
+journalise l'action d'impersonation, mais le jeton émis porte uniquement
+l'identité de la cible (l.~436 : \code{generateAccessToken(target...)}) : toute
+action menée ensuite pendant la session d'impersonation est attribuée à
+l'utilisateur incarné, pas à l'administrateur réel. État initial : échec de
+l'attribution.
+
+\textbf{e) Dépendances (renforce Sécurité).} Une \textbf{CVE}
+(\textit{Common Vulnerabilities and Exposures}, catalogue MITRE des failles
+connues ; sévérité CVSS~$\geq$~9 = critique) est exploitable par un attaquant
+sans rien découvrir. La fiche signale des CVE critiques dans les dépendances
+Maven, mais aucun rapport ne le prouve : Dependency-Check et Trivy les
+produiront en phase~2 sur v0, rapports dans \code{docs/mesures/v0/}.
+
+\textbf{Sous-caractéristiques retenues :} Confidentialité (a), Intégrité (b),
+Responsabilité (c + d) ; la preuve e) motive la mesure des dépendances en
+phase~2.
+
+\begin{infobox}[Terminologie ISO/IEC 25010:2023]
+L'édition 2023 de la norme remplace la sous-caractéristique « Non-répudiation »
+de l'édition 2011 par \textbf{Responsabilité} (\textit{Accountability}) : degré
+auquel les actions d'une entité peuvent être attribuées uniquement à cette
+entité. Les mesures M1 (piste d'audit) et M2b (attribution réelle en
+impersonation) opérationnalisent cette définition.
+\end{infobox}
+
+\subsubsection*{Tableau des métriques --- Sécurité}
+
+\begin{infobox}[Lecture du tableau]
+Deux types de seuils. \ferme{} : seuil de politique (indépendant de l'état de départ), jamais
+assoupli. \provisoire{} : seuil calibré, révisable après la mesure de référence par un commit
+qui justifie le changement. Les ancrages cités sont des conventions réelles ; quand il n'en
+existe pas, le seuil est dit « d'équipe » et justifié par l'effort.
+
+Les seuils retenus ne sont pas présentés comme des valeurs universelles imposées par les
+normes. Lorsqu'une source fournit une recommandation explicite, elle sert de base au choix.
+Lorsqu'une norme ne fournit pas de chiffre (cas d'ISO/IEC~25023), le seuil repose sur une
+exigence propre à RHConnect ou sur une analogie assumée avec un référentiel sectoriel.
+\end{infobox}
+
+\begin{landscape}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{>{\raggedright}p{2.8cm}
+                  >{\raggedright}p{7.6cm}
+                  >{\raggedright}p{6.2cm}
+                  >{\raggedright\arraybackslash}p{6.0cm}}
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Sous-caract. &
+  \color{white}\theadfont Mesure(s) &
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Seuil visé \\
+  \endfirsthead
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Sous-caract. &
+  \color{white}\theadfont Mesure(s) &
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Seuil visé \\
+  \endhead
+
+  % ---- Confidentialité --------------------------------
+  \hline
+  \textbf{Confidentialité} \newline
+  \textit{Les données sensibles ne sont accessibles qu'aux personnes autorisées.} &
+  Nombre de secrets (mots de passe, tokens, clés) présents dans les fichiers versionnés
+  ou ajoutés après le commit de référence &
+  \textbf{Gitleaks} \code{ghcr.io/gitleaks/gitleaks} --- scan du dépôt. Findings
+  existants au commit de référence déclarés dans \code{.gitleaksignore}. &
+  0 nouveau secret après le commit de référence \newline \ferme{} \\
+
+  % ---- Intégrité --------------------------------
+  \hline
+  \textbf{Intégrité} \newline
+  \textit{Personne ne peut modifier les données d'un autre sans autorisation.} &
+  Taux d'endpoints de changement de statut couverts par un test d'autorisation négatif
+  (appel avec rôle non autorisé $\to$ le service doit refuser) &
+  \textbf{JUnit~5 + Mockito} --- même pattern que
+  \code{candidate\_cannot\_change\_an\_application\_status} dans
+  \code{ApplicationServiceTest.java} &
+  100\,\% des 3~endpoints de statut \newline \ferme{} \\
+
+  % ---- Responsabilité : M1 --------------------------------
+  \hline
+  \textbf{Responsabilité} \newline
+  \textit{Toute modification importante est enregistrée avec son auteur.} \newline
+  \textit{M1 : couverture de la piste d'audit} &
+  Ratio d'endpoints modifiants (POST/PUT/PATCH/DELETE) des contrôleurs annotés
+  \code{@Audit} sur le total des endpoints modifiants des contrôleurs (état actuel,
+  vérifié sur \code{main} : 13~annotés sur 64 modifiants, soit 20~\% ; les
+  annotations de la couche service, par exemple les 9~\code{@Audit} de
+  \code{AuthService}, ne comptent pas dans ce ratio) &
+  Script de comptage : \code{@Audit(} dans \code{controller/} croisé avec les mappings
+  modifiants (POST/PUT/PATCH/DELETE) uniquement. Module \code{audit/} existant
+  (\code{AuditAspect.java}, \code{AuditLog.java}, \code{AuditService.java}) &
+  100\,\% des endpoints sensibles \newline \provisoire{} \toconfirm{} \\
+
+  % ---- Responsabilité : M2b --------------------------------
+  \hline
+  \textbf{Responsabilité} \newline
+  \textit{M2b : attribution de l'administrateur réel en impersonation} &
+  Toute action sensible menée pendant une session d'impersonation doit être
+  attribuée à l'administrateur réel (le jeton et le log doivent porter son
+  identité, pas seulement celle de l'utilisateur incarné) &
+  \textbf{Test d'intégration JUnit} : impersonation $\to$ action sensible
+  $\to$ vérification de l'auteur dans le log de la trace &
+  100\,\% des actions en impersonation attribuées à l'administrateur réel
+  \newline \ferme{} \\
+  \hline
+
+\end{longtable}
+\endgroup
+\end{landscape}
+
+\subsubsection*{Justification des seuils --- Sécurité}
+
+\textbf{Confidentialité --- 0 nouveau secret (\ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010:2023 ne fixe pas de valeur. CWE-798/259
+    (reprises par OWASP~A07:2021) qualifient un credential en dur de violation
+    directe : le seuil 0 est binaire, pas de demi-mesure.
+  \item \textit{Interprétation :} aucun \emph{nouveau} secret après le commit de
+    référence ; les findings existants (preuve~a) sont déclarés dans
+    \code{.gitleaksignore} et révoqués.
+  \item \textit{Limite :} ne prouve pas que l'historique entier est vierge.
+\end{itemize}
+
+\textbf{Intégrité --- 100\,\% des 3 endpoints de statut (\ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010:2023 sans valeur-seuil ; par analogie
+    PCI~DSS~v4.0.1 (exigence~10.2.1.2 : 100~\% des actions à privilège) et
+    OWASP~A01:2021, Broken Access Control classé n\up{o}1 (94~\% des
+    applications).
+  \item \textit{Décision et chemin :} tolérance zéro, une régression expose les
+    données d'autrui (preuve~b). 9~tests Mockito (3~endpoints $\times$ 3~cas :
+    rôle interdit, propriétaire incorrect, transition invalide),
+    \code{spring-security-test} déjà présent.
+  \item \textit{Limite :} porte sur les 3~endpoints de statut, pas sur toute
+    l'application.
+\end{itemize}
+
+\textbf{Responsabilité, M1 --- 100\,\% des endpoints sensibles \code{@Audit} (\provisoire{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25023:2016, \textit{User audit trail
+    completeness} ($X = A/B$, sans valeur-seuil) ; par analogie PCI~DSS~10.2.1.2
+    (100~\% des actions administratives) ; NIST~SP~800-53~AU-2 et OWASP Logging
+    Cheat Sheet (champs « qui, quoi, quand, où »).
+  \item \textit{Décision :} 100~\% des endpoints modifiants sensibles ; les
+    \code{GET} restent hors périmètre. État initial : 20~\% (preuve~c),
+    \code{PATCH /status} et \code{PUT /\{id\}} sans annotation.
+  \item \textit{Limite :} la mesure prouve la présence de l'annotation, pas
+    l'intégrité du log.
+\end{itemize}
+
+\textbf{Responsabilité, M2b --- 100\,\% des actions en impersonation attribuées
+à l'administrateur réel (\ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010:2023 exige un traçage \emph{unique} à
+    l'entité qui a agi : une action attribuable à deux identités possibles
+    (l'utilisateur ou l'administrateur qui l'incarne) ne satisfait pas la
+    définition de la Responsabilité. OWASP liste l'identité de l'utilisateur
+    comme attribut obligatoire de tout événement journalisé ; PCI~DSS~10.2.1.2
+    impose 100~\% des actions via un accès administratif, impersonation incluse ;
+    NIST~SP~800-53~AU-2 audite explicitement l'exécution d'actions privilégiées
+    depuis un autre compte.
+  \item \textit{État initial :} échec --- le jeton émis pendant l'impersonation
+    ne porte aucune trace de l'administrateur (preuve~d).
+  \item \textit{Limite :} prouve l'attribution, pas la non-répudiation complète
+    (les logs ne sont pas infalsifiables).
+\end{itemize}
+
+% ----------------------------------------------------------
+\subsection{Caractéristique 2 : Maintenabilité}
+\label{sec:maintainability}
+% ----------------------------------------------------------
+
+\subsubsection*{Justification du choix de la caractéristique et des sous-caractéristiques}
+
+\begin{enumerate}
+  \item \textbf{Services volumineux} (état actuel, \code{wc -l}) : \code{ApplicationService.java}
+    829~l., \code{OfferService.java} 809~l., \code{AuthService.java} 672~l.,
+    \code{VerificationService.java} 649~l. La fiche signale WMC~180 sur \code{ApplicationService}
+    et CBO~43 sur \code{AuthService} : valeurs à re-mesurer sur le commit de référence.
+
+  \item \textbf{Peu de tests} : \code{backend/src/test/} contient actuellement
+    \code{OllamaAIProviderPromptTest}, \code{XssSanitizerTest} et
+    \code{ApplicationServiceTest}. Aucun plugin JaCoCo n'est documenté dans cette phase ;
+    la couverture doit donc être mesurée et publiée avant toute conclusion quantitative.
+
+  \item \textbf{Frontend React} (\code{frontend-public}) : 52~fichiers TSX, 17~335 lignes de
+    TypeScript (comptage \code{find ... | wc -l}), sans test apparent. L'échec de build signalé
+    par la fiche est à revérifier.
+\end{enumerate}
+
+Le questionnaire utilisateurs (tâche~1.1) alimente cette caractéristique par les blocages
+signalés et les suggestions d'amélioration.
+
+\textbf{Sous-caractéristiques retenues :} Modifiabilité, Modularité, Testabilité,
+Analysabilité (cette dernière mesurée côté frontend par Lighthouse~CI, pour couvrir le
+périmètre web en plus du backend Java).
+
+\subsubsection*{Tableau des métriques --- Maintenabilité}
+
+\begin{landscape}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{>{\raggedright}p{2.8cm}
+                  >{\raggedright}p{7.4cm}
+                  >{\raggedright}p{6.4cm}
+                  >{\raggedright\arraybackslash}p{6.0cm}}
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Sous-caract. &
+  \color{white}\theadfont Mesure(s) &
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Seuil visé \\
+  \endfirsthead
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Sous-caract. &
+  \color{white}\theadfont Mesure(s) &
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Seuil visé \\
+  \endhead
+
+  \hline
+  \textbf{Modifiabilité} \newline
+  \textit{On peut modifier le code sans provoquer de défauts ailleurs.} &
+  WMC moyen (Weighted Methods per Class) : nombre de méthodes d'une classe pondéré par leur
+  complexité &
+  \textbf{CKJM Extended}, sur les \code{.class} produits par \code{mvn compile}, image Docker
+  avec JDK 17 &
+  WMC moyen $\leq$ 20 par classe \newline \provisoire{} \toconfirm{} \\
+
+  \hline
+  \textbf{Testabilité} \newline
+  \textit{On peut écrire des tests automatisés qui vérifient le comportement.} &
+  Couverture de lignes Java par JaCoCo &
+  \textbf{JaCoCo} (plugin Maven à ajouter au \code{pom.xml}), commande \code{mvn verify} &
+  Couverture globale $\geq$ 60\,\% ; nouveau code $\geq$ 80\,\%
+  (seuil Quality Gate « Sonar way ») \newline \provisoire{} \toconfirm{} \\
+
+  \hline
+  \textbf{Modularité} \newline
+  \textit{Le système est composé de composants discrets et peu couplés.} &
+  CBO (Coupling Between Objects) par classe &
+  \textbf{CKJM / CKJM Extended}, sur les \code{.class} produits par
+  \code{mvn compile} &
+  CBO $\leq$ 9 par classe \newline \provisoire{} \toconfirm{} \\
+
+  \hline
+  \textbf{Modularité} \newline
+  \textit{Cycles de dépendances entre packages} &
+  Présence de cycles dans le graphe orienté des dépendances inter-packages &
+  \textbf{ArchUnit} (\code{slices().should().beFreeOfCycles()}) ou
+  \textbf{JDepend} &
+  0 cycle \newline \ferme{} \\
+
+  \hline
+  \textbf{Analysabilité} \newline
+  \textit{On peut diagnostiquer les défauts et évaluer l'impact d'une modification.} &
+  Scores Lighthouse (Performance, Accessibilité, Bonnes pratiques) du frontend React &
+  \textbf{Lighthouse CI} (image Docker \code{lhci}), exécuté sur l'URL de staging &
+  Perf. $\geq$ 90 ; Accessib. WCAG~2.1~AA (vérification manuelle sur échantillon)
+  ; Bonnes pratiques $\geq$ 80 \newline \provisoire{}
+  \toconfirm{} \\
+  \hline
+
+\end{longtable}
+\endgroup
+\end{landscape}
+
+\subsubsection*{Justification des seuils --- Maintenabilité}
+
+\textbf{Modifiabilité --- WMC moyen $\leq$ 20 (\provisoire{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010 ne fixe pas de valeur. Seuil d'équipe :
+    20 correspond à une classe aux responsabilités testables unitairement,
+    atteignable en extrayant des sous-services.
+  \item \textit{État initial :} WMC~180 sur \code{ApplicationService} (fiche),
+    à re-mesurer sur v0 avec CKJM Extended.
+  \item \textit{Limite :} indicateur de risque, pas une preuve d'absence de défauts.
+\end{itemize}
+
+\textbf{Testabilité --- couverture globale $\geq$ 60\,\%, nouveau code $\geq$ 80\,\%
+(\provisoire{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} Google Testing Blog (\textit{Code Coverage Best
+    Practices}) fournit des repères explicites : 60~\% acceptable, 75~\%
+    \textit{commendable}, 90~\% \textit{exemplary}. La couverture reste un
+    indicateur indirect et ne doit pas être utilisée seule (Martin Fowler,
+    \textit{Test Coverage}). Le Quality Gate « Sonar way » recommande
+    $\geq$~80~\% sur le nouveau code ; à ne pas lire comme une exigence de 80~\%
+    sur l'ensemble du projet.
+  \item \textit{Décision :} seuil plancher global 60~\% (repère « acceptable »),
+    cible 75~\%, niveau exemplaire 90~\% ; nouveau code $\geq$~80~\% pour
+    verrouiller les ajouts. L'ancien plancher de 30~\% est abandonné après
+    consultation de la source Google.
+  \item \textit{Limite :} la couverture mesure l'exécution, pas l'assertion.
+\end{itemize}
+
+\textbf{Modularité --- CBO $\leq$ 9 par classe, 0 cycle inter-packages
+(CBO \provisoire{}, cycles \ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage CBO :} ISO/IEC~25023 mesure la Modularité par le
+    couplage des composants, sans valeur-seuil. Shatnawi (2010, \textit{IEEE
+    TSE}) a dérivé par régression logistique, sur des projets Eclipse réels, un
+    seuil de CBO~$=$~9 au-delà duquel le risque de défaut augmente ; d'autres
+    travaux donnent 5 (Rosenberg), 13 (Shatnawi et~al.) ou 30 (Embold) : pas de
+    consensus, mais 9 est la valeur la plus citée issue d'une étude à comité de
+    lecture.
+  \item \textit{Ancrage cycles :} Acyclic Dependencies Principle (Robert~C.~Martin),
+    repris par les standards de code Java du SEI (Carnegie Mellon). Principe
+    binaire, pas une valeur à calibrer : 0 cycle.
+  \item \textit{État initial :} CBO~43 sur \code{AuthService} (fiche), à
+    re-mesurer sur v0 avec CKJM ; les services Spring injectent souvent beaucoup
+    de dépendances et pourraient dépasser le seuil largement --- d'où le statut
+    \provisoire{} avec cible intermédiaire possible, documentée.
+  \item \textit{Limite :} un CBO sous le seuil ne prouve pas une classe bien
+    conçue, ni que 9 est une valeur universelle ; 0 cycle n'exclut pas un couplage
+    fort au sein d'un même package.
+\end{itemize}
+
+\textbf{Analysabilité --- Lighthouse : Perf $\geq$ 90, Accessibilité WCAG 2.1 AA,
+Bonnes pratiques $\geq$ 80 (\provisoire{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} Lighthouse classe 90--100 comme « Good » et
+    recommande de viser cette zone (100 est considéré comme irréaliste). Le
+    seuil provisoire de 70 antérieur est donc abandonné. Le score
+    d'accessibilité Lighthouse n'est \emph{pas} un niveau WCAG : la cible est
+    WCAG~2.1 niveau AA, vérifiée par un contrôle manuel sur échantillon,
+    Lighthouse restant un indicateur automatique complémentaire.
+  \item \textit{Limite :} mesurable seulement sur le staging livré en phase~4 ;
+  le score Lighthouse varie selon les conditions d'exécution (à interpréter
+  comme une distribution).
+\end{itemize}
+
+% ----------------------------------------------------------
+\subsection{Choix délibérément écartés}
+% ----------------------------------------------------------
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.5cm} X}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Caractéristique ISO/IEC 25010:2023 &
+  \color{white}\theadfont Raison de l'exclusion \\
+  \hline
+  Fiabilité &
+    Approchée par la couverture de tests (Testabilité) et les bugs SonarQube. Une troisième
+    caractéristique aurait dispersé l'effort. Réapparaît en phase~4 comme objectif de test. \\
+  Efficacité de performance &
+    Pas de mesure de charge possible sans application déployée. Mesurée
+    indirectement par le score Performance Lighthouse ($\geq$~90, zone
+    « Good ») sur le staging en phase~4 ; test de charge en bonus phase~5
+    (k6/Gatling). \\
+  Compatibilité &
+    Un seul backend Spring Boot et deux frontends reliés par CORS : risque faible. \\
+  Portabilité &
+    Adressée par la conteneurisation (phase~4) ; pas de métrique de code source pertinente. \\
+  Capacité d'interaction (produit) &
+    Couverte par la qualité à l'utilisation (tâche~1.3) et par Lighthouse. \\
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{Modèle de qualité à l'utilisation (tâche~1.3)}
+% ============================================================
+
+\subsection{Objet et périmètre}
+
+La qualité à l'utilisation de RHConnect est évaluée par l'\textbf{efficacité},
+l'\textbf{efficience} et la \textbf{satisfaction}, auprès de \textbf{trois
+profils} réalisant \textbf{douze tâches}. Cette phase définit le modèle ; les
+mesures seront réalisées sur l'environnement de staging livré en phase~4.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{2.6cm} X p{2.2cm}}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Profil &
+  \color{white}\theadfont Tâches évaluées &
+  \color{white}\theadfont Étapes \\
+  \hline
+  Candidat &
+    C1 Inscription et profil ; C2 Rechercher une offre et postuler ; C3 Suivi et
+    retrait d'une candidature ; C4 Dépôt d'une pièce (CIN) &
+    16 \\
+  Entreprise &
+    E1 Profil et RNE ; E2 Création d'une offre QA ; E3 Tri des candidatures et
+    entretien ; E4 Édition d'offre et statistiques &
+    16 \\
+  Administrateur &
+    A1 Connexion et indicateurs du tableau de bord ; A2 Gestion d'un
+    utilisateur ; A3 Modération d'une offre ; A4 Vérification d'un dossier &
+    15 \\
+\end{tabularx}
+\end{center}
+
+Un \emph{passage} correspond à une tâche réalisée par un participant :
+$24 \times 4 = 96$~passages au total.
+
+\subsection{Caractéristiques retenues}
+
+Trois caractéristiques sont retenues, selon la définition de la qualité à
+l'utilisation de l'ISO~9241-11:2018.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{2.2cm} p{4.2cm} X}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Caractéristique &
+  \color{white}\theadfont Question posée &
+  \color{white}\theadfont Justification pour RHConnect \\
+  \hline
+  Efficacité &
+    L'utilisateur atteint-il son objectif ? &
+    Postuler, publier une offre ou modérer doit aboutir sans blocage. \\
+  Efficience &
+    Avec quel effort, ici quel temps ? &
+    Les parcours sont répétitifs, surtout pour l'entreprise et
+    l'administrateur. \\
+  Satisfaction &
+    Comment l'utilisateur perçoit-il l'usage ? &
+    L'adoption de la plateforme dépend de l'expérience ressentie. \\
+\end{tabularx}
+\end{center}
+
+\begin{infobox}[Rattachement normatif]
+Pour la normalisation, le modèle de qualité à l'utilisation de la famille SQuaRE
+figure désormais dans l'ISO/IEC~25019:2023, et non dans l'ISO/IEC~25010:2023,
+consacrée à la qualité produit. La maîtrise des risques et la couverture du
+contexte d'utilisation ne sont pas mesurées dans cette évaluation.
+\end{infobox}
+
+\subsubsection*{Pourquoi ces conventions et pas d'autres}
+
+Le projet retient des références reconnues, applicables avec 24~participants
+et sans outil payant. D'autres choix restent valables.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.4cm} p{3.6cm} X}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Choix retenu &
+  \color{white}\theadfont Autres possibilités &
+  \color{white}\theadfont Raison du choix \\
+  \hline
+  ISO 9241-11 (efficacité, efficience, satisfaction) &
+    Modèle complet de l'ISO/IEC 25019 ; ancienne ISO/IEC 9126 &
+    Trois caractéristiques observables en test utilisateur. Le modèle 25019
+    est plus large ; la norme 9126 est remplacée. \\
+  Tests utilisateurs sur des tâches &
+    Évaluation heuristique, analyse des journaux, A/B testing &
+    Ils mesurent directement la réussite et le temps. L'heuristique n'observe
+    pas d'utilisateurs ; les journaux et l'A/B testing demandent un trafic
+    réel. \\
+  Questionnaire SUS &
+    UMUX-Lite, UEQ, SUMI, QUIS &
+    Court (10 questions), libre d'usage et doté de repères publiés. SUMI et
+    QUIS sont sous licence. \\
+  Intervalle de Wilson &
+    Intervalle de Wald, Clopper-Pearson &
+    Plus fiable que Wald sur un petit échantillon, moins conservateur que
+    Clopper-Pearson. \\
+  Médiane des durées &
+    Moyenne arithmétique &
+    Moins sensible à une durée exceptionnellement longue. \\
+  Intervalle de Student &
+    Intervalle selon la loi normale &
+    Adapté à une moyenne dont l'écart-type est estimé sur 24 scores. \\
+  Échelle de gravité de Nielsen &
+    Classement libre par l'équipe &
+    Critères communs pour prioriser les problèmes. \\
+\end{tabularx}
+\end{center}
+
+% ----------------------------------------------------------
+\subsection{Mesures et seuils}
+% ----------------------------------------------------------
+
+Six mesures couvrent les trois caractéristiques, chacune avec un seuil
+d'acceptation fixé \textbf{avant} la collecte.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{>{\raggedright}p{2.1cm}
+                  >{\raggedright}p{3.6cm}
+                  >{\raggedright}p{3.4cm}
+                  >{\raggedright}p{2.2cm}
+                  >{\raggedright}p{2.4cm}
+                  >{\raggedright\arraybackslash}p{2.4cm}}
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Caract. &
+  \color{white}\theadfont Mesure &
+  \color{white}\theadfont Calcul &
+  \color{white}\theadfont Seuil &
+  \color{white}\theadfont Restitution &
+  \color{white}\theadfont Outil \\
+  \endfirsthead
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Caract. &
+  \color{white}\theadfont Mesure &
+  \color{white}\theadfont Calcul &
+  \color{white}\theadfont Seuil &
+  \color{white}\theadfont Restitution &
+  \color{white}\theadfont Outil \\
+  \endhead
+
+  \hline
+  Efficacité & Taux de réussite par tâche & Réussites / 8 participants &
+    $\geq$ 70\,\% (repère 78\,\%) & IC de Wilson à 95\,\% & Fiche participant \\
+
+  \hline
+  Efficacité & Taux de réussite global & Passages réussis / 96 &
+    $\geq$ 60\,\% & IC de Wilson à 95\,\% & Fiche participant \\
+
+  \hline
+  Efficacité & Taux de blocage & Passages bloqués / 96 &
+    $\leq$ 20\,\% & IC de Wilson à 95\,\% & Fiche participant \\
+
+  \hline
+  Efficience & Durée médiane par étape &
+    Médiane des temps, pour chacune des 47 étapes &
+    $\leq$ 5 min & Minimum et maximum & Chronométrage par étape \\
+
+  \hline
+  Satisfaction & Score SUS moyen (0--100) & Moyenne des 24 scores individuels &
+    $\geq$ 68 (repère 75) & IC de Student à 95\,\% & Questionnaire SUS \\
+
+  \hline
+  Satisfaction & Écart attente / constat &
+    Note constatée $-$ note attendue (échelle 1--7), sur 96 passages &
+    $\geq$ 0 & Moyenne $\pm$ écart-type & Échelle 1--7 avant/après \\
+  \hline
+
+\end{longtable}
+\endgroup
+
+Score SUS d'un participant, sur 10 questions notées de 1 à 5 :
+\[
+\mathrm{SUS} = 2{,}5 \times
+\left[
+\sum_{i \in \{1,3,5,7,9\}} (q_i - 1)
++
+\sum_{i \in \{2,4,6,8,10\}} (5 - q_i)
+\right]
+\]
+
+\subsubsection*{Justification des seuils}
+
+Les seuils de réussite et de SUS s'appuient sur des repères publiés ; les
+autres sont des choix du projet, fixés avant la collecte.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.6cm} X p{3.0cm}}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Seuil &
+  \color{white}\theadfont Justification &
+  \color{white}\theadfont Origine \\
+  \hline
+  Réussite par tâche $\geq$ 70\,\% &
+    Exigence minimale pour une première version, sous la moyenne publiée de
+    78\,\%. Avec 8 participants, il faut au moins 6 réussites. &
+    Choix du projet, situé par rapport à [1] \\
+  Repère de réussite 78\,\% &
+    Moyenne observée sur près de 1\,200 tâches. Avec 8 participants, il faut
+    au moins 7 réussites. &
+    [1] \\
+  Réussite globale $\geq$ 60\,\% &
+    Plancher d'alerte sur l'ensemble de la plateforme, soit au moins 58
+    passages sur 96. Il ne remplace pas le seuil par tâche. &
+    Choix du projet \\
+  Blocage $\leq$ 20\,\% &
+    Un blocage empêche de terminer la tâche : au plus 1 passage sur 5 est
+    toléré, soit 19 sur 96. &
+    Choix du projet \\
+  Durée médiane $\leq$ 5 min par étape &
+    Borne haute qui signale une étape anormalement longue. La médiane limite
+    l'effet des valeurs extrêmes. &
+    Choix du projet \\
+  SUS $\geq$ 68 &
+    Score moyen de référence : la plateforme ne doit pas être sous la moyenne. &
+    [2] \\
+  Repère SUS 75 &
+    Environ 73\up{e} percentile, soit une utilisabilité nettement au-dessus de
+    la moyenne. &
+    [2] \\
+  Écart attente / constat $\geq$ 0 &
+    L'expérience vécue est au moins aussi bonne que l'expérience attendue. &
+    Choix du projet ; mesure des attentes d'après [3] \\
+\end{tabularx}
+\end{center}
+
+\begin{alertbox}[Largeur des intervalles]
+Avec 8 participants par tâche, les intervalles de confiance sont larges :
+6 réussites sur 8 donnent environ 41\,\% à 93\,\%. Le verdict porte donc sur
+la valeur observée, toujours publiée avec son intervalle.
+\end{alertbox}
+
+% ----------------------------------------------------------
+\subsection{Outils et protocole de collecte}
+% ----------------------------------------------------------
+
+Les données sont collectées lors de tests utilisateurs avec 24~participants,
+soit 8 par profil, chacun réalisant les 4 tâches de son profil.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{6.2cm} X}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Usage \\
+  \hline
+  Scénarios de tâches (12 tâches, 47 étapes) &
+    Donner à tous les participants les mêmes objectifs \\
+  Fiche participant &
+    Noter réussite, blocage et observations \\
+  Chronométrage par étape &
+    Mesurer l'efficience \\
+  Échelle 1--7 avant et après chaque tâche &
+    Mesurer l'écart attente / constat \\
+  Questionnaire SUS en fin de session &
+    Mesurer la satisfaction \\
+  Console et onglet réseau du navigateur &
+    Documenter les erreurs techniques observées \\
+  Échelle de gravité de Nielsen (1--4) &
+    Prioriser les problèmes d'utilisabilité \\
+  Classeur tableur (CSV, XLSX) &
+    Calculer les taux, médianes et intervalles de confiance \\
+\end{tabularx}
+\end{center}
+
+Les participants sont identifiés par des codes : P01-C à P08-C (candidats),
+P09-E à P16-E (entreprises), P17-A à P24-A (administrateurs).
+
+\begin{infobox}[Protocole]
+Un binôme anime chaque session : un facilitateur donne les consignes sans
+aider, un observateur note réussite, blocage, durées et observations. Consigne
+standard : « prenez le temps qu'il faut ». Les participants ne voient pas les
+scénarios des autres profils.
+\end{infobox}
+
+% ----------------------------------------------------------
+\subsection{Environnement de mesure}
+% ----------------------------------------------------------
+
+L'efficacité, l'efficience et la satisfaction ne se mesurent que sur une
+application en fonctionnement, dans un environnement stable : la chaîne DevOps
+est donc indispensable. \textbf{Le staging livré en phase~4 sera le terrain de
+ces mesures} ; le calendrier des deux passages (référence puis final) reste à
+valider avec les enseignants.
+
+\subsubsection*{Conditions à remplir avant les sessions}
+
+\begin{itemize}
+  \item Déployer une version figée et identifiée de l'application, identique
+    pour les 24 participants.
+  \item Rendre disponibles l'interface candidat et entreprise (React),
+    l'interface d'administration (Angular), l'API (Spring Boot) et la base de
+    données (MongoDB).
+  \item Préparer les comptes de test des trois profils.
+  \item Préparer un jeu de données permettant de réaliser chaque tâche :
+    \begin{itemize}
+      \item \textbf{Offre} : au moins une offre au statut \code{ACTIVE}
+        (publiée après modération), dont les compétences requises donnent un
+        matching $\geq$ 50\,\% avec le profil du candidat type. Sous ce seuil,
+        l'API refuse la candidature (erreur~422,
+        \code{MATCHING\_REQUIREMENTS\_NOT\_MET}) et les tâches C2 et C3
+        deviennent impossibles.
+      \item \textbf{Profil candidat} : dossier complet (prénom, nom, téléphone
+        et au moins une compétence) ; le CV est facultatif.
+      \item \textbf{Candidature pour la tâche E3} : au moins une candidature
+        au statut \code{VERIFIE} ou \code{TRANSMIS}, et non déjà au statut
+        \code{ENTRETIEN}. Une candidature au statut \code{POSTULE} ou
+        \code{RECU} n'est pas visible par l'entreprise et ne permettrait pas
+        de réaliser la tâche.
+      \item \textbf{Entreprise} : dossier RNE au statut \code{VALIDE}, faute
+        de quoi la création d'une offre est refusée.
+      \item \textbf{Tâche A4} : au moins un dossier de vérification au statut
+        \code{EN\_ATTENTE}, avec une pièce déjà téléversée.
+    \end{itemize}
+  \item Réinitialiser ces données entre les sessions.
+\end{itemize}
+
+\subsubsection*{Ordre des sessions}
+
+Certaines tâches dépendent du résultat d'un autre profil : la création d'une
+offre par l'entreprise (E2) suppose que l'administrateur ait validé son dossier
+(A4), et la candidature (C2) suppose que l'offre ait été approuvée par la
+modération (A3). Le jeu de données doit donc contenir ces états de départ,
+ou les sessions doivent suivre un ordre défini : \textbf{administrateur,
+puis entreprise, puis candidat}.
+
+% ----------------------------------------------------------
+\subsection{Biais à déclarer}
+% ----------------------------------------------------------
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.3cm} X >{\raggedright\arraybackslash}p{4.2cm}}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Biais &
+  \color{white}\theadfont Description &
+  \color{white}\theadfont Atténuation \\
+  \hline
+  Testeurs étudiants &
+    Probablement des étudiants de l'ISAMM, pas des recruteurs ou candidats
+    réels. &
+    Résultats présentés comme indicatifs, non généralisables. \\
+  Effet de l'observation &
+    La présence de l'observateur influence la vitesse et le comportement. &
+    Consigne standard : « prenez le temps qu'il faut » ; observateur passif
+    pendant la tâche. \\
+  Résultats d'apprentissage &
+    Un participant s'améliore d'une tâche à la suivante au cours de sa
+    session. &
+    Ordre des tâches fixé par scénario, identique pour tous les participants
+    d'un même profil. \\
+  Données préparées &
+    Le jeu de données pré-rempli peut faciliter certaines tâches par rapport
+    à un usage réel. &
+    Limite déclarée dans le rapport ; conditions identiques pour les 24
+    participants. \\
+  Absence de mesure mainteneurs &
+    La maintenabilité est évaluée uniquement par des mesures d'outils, sans
+    avis de développeurs. &
+    Limite déclarée ; les mesures d'outils sont reproductibles. \\
+\end{tabularx}
+\end{center}
+
+\subsection*{Références}
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item J.~Sauro, \textit{What is a good task-completion rate?}, MeasuringU.
+    \url{https://measuringu.com/?p=62}
+  \item J.~Sauro, MeasuringU, interprétation des scores SUS.
+    \url{https://measuringu.com/?p=495}
+  \item W.~Albert et E.~Dixon, \textit{Is this what you expected? The use of
+    expectation measures in usability testing}, Usability Professionals
+    Association Conference, 2003.
+\end{enumerate}
+
+% ============================================================
+\section{Historique des seuils}
+% ============================================================
+
+Toute modification d'un seuil est enregistrée ici, avec un commit au format :\\[4pt]
+\code{docs(qualite): [seuil] [ancienne valeur] \fleche{} [nouvelle valeur] - [motif]}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2cm}
+                             >{\raggedright}p{3cm}
+                             >{\raggedright}p{2.3cm}
+                             >{\raggedright}p{2.3cm}
+                             >{\raggedright}X
+                             >{\raggedright\arraybackslash}p{1.8cm}}
+  \rowcolor{tabhead}
+  \color{white}\theadfont Date &
+  \color{white}\theadfont Seuil modifié &
+  \color{white}\theadfont Ancienne valeur &
+  \color{white}\theadfont Nouvelle valeur &
+  \color{white}\theadfont Justification &
+  \color{white}\theadfont Commit \\
+  \hline
+  2026-12-04 & Sous-caract. Sécurité & Non-répudiation & Responsabilité &
+    Alignement sur la terminologie ISO/IEC 25010:2023 (Accountability) &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Sécurité & --- & Ajout mesure M2b (impersonation, 100\,\%,
+    FERME) & Traçage unique exigé par la norme ; état initial en échec &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Testabilité, couverture globale & $\geq$ 30\,\% &
+    $\geq$ 60\,\% (cible 75\,\%, exemplaire 90\,\%) &
+    Repères explicites Google Testing Blog ; 30\,\% abandonné &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Testabilité, nouveau code & --- & $\geq$ 80\,\% &
+    Quality Gate « Sonar way » recommandé &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Modularité & --- & Ajout CBO $\leq$ 9 (par classe) et
+    0 cycle inter-packages & Shatnawi 2010 (IEEE TSE) ; ADP (R.~C.~Martin) &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Lighthouse Performance & $\geq$ 70 & $\geq$ 90 &
+    Lighthouse recommande la zone « Good » (90--100) &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Accessibilité & $\geq$ 75 (score) & WCAG 2.1 AA (échantillon
+    manuel) & Un score Lighthouse n'est pas un niveau WCAG &
+    \acompleter{} \\
+  \hline
+  2026-12-04 & Qualité à l'utilisation & 2 caractéristiques, 5 testeurs &
+    3 caractéristiques, 24 participants (96 passages) &
+    Modèle ISO 9241-11 complet : efficacité, efficience, satisfaction &
+    \acompleter{} \\
+  \hline
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{Traçabilité mesure $\to$ décision}
+% ============================================================
+
+Ce tableau relie chaque mesure à la décision de phase~4 ou~5 qu'elle commande.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{>{\raggedright}p{3.6cm}
+                  >{\raggedright}p{2.4cm}
+                  >{\raggedright}p{4.0cm}
+                  >{\raggedright}p{3.5cm}
+                  >{\raggedright\arraybackslash}p{1.9cm}}
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Mesure &
+  \color{white}\theadfont Valeur visée à v1 &
+  \color{white}\theadfont Décision si seuil non atteint &
+  \color{white}\theadfont Élément de pipeline &
+  \color{white}\theadfont Phase \\
+  \endfirsthead
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Mesure &
+  \color{white}\theadfont Valeur visée à v1 &
+  \color{white}\theadfont Décision si seuil non atteint &
+  \color{white}\theadfont Élément de pipeline &
+  \color{white}\theadfont Phase \\
+  \endhead
+
+  \hline
+  Identifiants en dur, Java (S2068) &
+  0 \ferme{} &
+  Pipeline rouge ; retrait de la valeur et passage en variable d'environnement &
+  \code{security-s2068} &
+  4 --- Improve \\
+
+  \hline
+  Secrets détectés (Gitleaks) &
+  0 \ferme{} &
+  Blocage immédiat du pipeline sur toute branche ; rotation du secret &
+  \code{security-secrets} &
+  4 --- Improve \\
+
+  \hline
+  CVE CRITICAL des dépendances (Dependency-Check, Trivy fs) &
+  0 \ferme{} &
+  Pipeline rouge (échec à partir de CVSS 9,0) ; montée de version des dépendances &
+  \code{security-deps} &
+  5 --- Control \\
+
+  \hline
+  CVE HIGH corrigeables &
+  0 \provisoire{} &
+  Montée de version ; exception justifiée avec date de revue si aucun correctif &
+  \code{security-deps} &
+  4 --- Improve \\
+
+  \hline
+  Image Docker (Trivy image) &
+  CRITICAL = 0, HIGH corrigeable = 0 &
+  Reconstruction avec une image de base à jour. Mesure possible dès qu'un Dockerfile existe
+  (phase~4), hors comparaison avant/après &
+  \code{security-image} &
+  5 --- Control \\
+
+  \hline
+  Tests d'autorisation négatifs, niveau~1 (3 endpoints de statut) &
+  100\,\% \ferme{} &
+  Pipeline rouge ; écriture des tests manquants avant fusion &
+  \code{test-authz} &
+  4 --- Improve \\
+
+  \hline
+  Tests d'autorisation négatifs, niveau~2 &
+  $\geq$ 50\,\% \provisoire{} &
+  Ajout de tests sur les endpoints sensibles restants &
+  \code{test-authz} &
+  4 --- Improve \\
+
+  \hline
+  Vulnérabilités SonarQube BLOCKER/CRITICAL &
+  0 \provisoire{} &
+  Correction ciblée des fichiers incriminés ; Quality Gate bloquant &
+  Quality Gate SonarQube &
+  5 --- Control \\
+
+  \hline
+  Endpoints sensibles annotés \code{@Audit} (M1) &
+  100\,\% \provisoire{} &
+  Ajout des annotations manquantes &
+  \code{audit-coverage-check} &
+  4 --- Improve \\
+
+  \hline
+  Attribution de l'administrateur réel en impersonation (M2b) &
+  100\,\% \ferme{} &
+  Ajout de la revendication d'origine dans le jeton d'impersonation et du
+  champ auteur réel dans la trace ; test d'intégration à écrire &
+  \code{test-impersonation} &
+  4 --- Improve \\
+
+  \hline
+  Ratio de dette technique SonarQube &
+  $\leq$ 15\,\% \provisoire{} &
+  Refactoring des services volumineux (\code{OfferService}, \code{ApplicationService}) &
+  Quality Gate SonarQube &
+  5 --- Control \\
+
+  \hline
+  WMC moyen (CKJM) &
+  $\leq$ 20 \provisoire{} &
+  Extraction de méthodes et de sous-services &
+  \code{ckjm-metrics} (mesure, non bloquant) &
+  4 --- Improve \\
+
+  \hline
+  CBO par classe (CKJM) &
+  $\leq$ 9 \provisoire{} &
+  Réduction des dépendances par classe ; cible intermédiaire justifiée si
+  dépassé après la mesure de référence &
+  \code{ckjm-metrics} (mesure, non bloquant) &
+  4 --- Improve \\
+
+  \hline
+  Cycles de dépendances inter-packages (ArchUnit/JDepend) &
+  0 \ferme{} &
+  Restructuration des packages pour un graphe acyclique (ADP) &
+  \code{archunit-cycles} (bloquant) &
+  5 --- Control \\
+
+  \hline
+  Complexité cyclomatique moyenne (SonarQube) &
+  $\leq$ 10 par méthode \provisoire{} &
+  Refactoring des méthodes complexes &
+  Quality Gate SonarQube &
+  5 --- Control \\
+
+  \hline
+  Couverture JaCoCo globale &
+  $\geq$ 60\,\% (cible 75\,\%) \provisoire{} &
+  Tests supplémentaires sur les points chauds &
+  \code{test-coverage}, bloquant &
+  5 --- Control \\
+
+  \hline
+  Couverture du nouveau code (SonarQube) &
+  $\geq$ 80\,\% \provisoire{} &
+  Tests exigés pour toute fusion sur le nouveau code &
+  Quality Gate « Sonar way » &
+  5 --- Control \\
+
+  \hline
+  Lighthouse : Performance &
+  $\geq$ 90 \provisoire{} &
+  Optimisation du bundle (chargement différé, compression) &
+  \code{lighthouse-ci} (staging) &
+  4 --- Improve \\
+
+  \hline
+  Accessibilité &
+  WCAG 2.1 AA \provisoire{} &
+  Correction des points non conformes relevés sur l'échantillon manuel ;
+  attributs \code{aria-*}, contrastes &
+  \code{lighthouse-ci} + audit manuel &
+  4 --- Improve \\
+
+  \hline
+  Taux de réussite par tâche (usage) &
+  $\geq$ 70\,\% \provisoire{} &
+  Correction des parcours en échec relevés en session ; repère 78\,\% visé &
+  Résultats des tests utilisateurs $\to$ backlog phase~4 &
+  4 --- Improve \\
+
+  \hline
+  Taux de réussite global (usage) &
+  $\geq$ 60\,\% \provisoire{} &
+  Correction des parcours bloquants relevés en session &
+  Résultats des tests utilisateurs $\to$ backlog phase~4 &
+  4 --- Improve \\
+
+  \hline
+  Taux de blocage (usage) &
+  $\leq$ 20\,\% \provisoire{} &
+  Correction des blocages signalés (échelle de gravité Nielsen) &
+  Résultats des tests utilisateurs $\to$ backlog phase~4 &
+  4 --- Improve \\
+
+  \hline
+  Score SUS &
+  $\geq$ 68 \provisoire{} &
+  Actions UX ciblées sur les étapes à faible score &
+  Résultats des tests utilisateurs $\to$ backlog phase~4 &
+  4 --- Improve \\
+
+  \hline
+  Écart attente / constat (usage) &
+  $\geq$ 0 \provisoire{} &
+  Priorisation des critères les plus décevants dans le plan d'action &
+  Résultats des tests utilisateurs $\to$ backlog phase~4 &
+  4 --- Improve \\
+  \hline
+
+\end{longtable}
+\endgroup
+
+\end{document}

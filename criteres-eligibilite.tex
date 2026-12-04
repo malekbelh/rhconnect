@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{array,tabularx,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
+\usepackage{titlesec}
+
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{gris}{HTML}{EEF3F8}
+
+\newcommand{\ok}{\textcolor{vert}{\ding{51}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\titleformat{\section}{\normalsize\bfseries\color{bleu}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{3pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+% \critere{numéro}{titre}{exigence}{constat}{preuves}
+\newcommand{\critere}[5]{%
+  \section*{Critère #1 : #2 \hfill \ok}
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries}p{1.9cm} Y@{}}
+  \toprule
+  Exigence & #3 \\
+  Constat & #4 \\
+  Preuves & #5 \\
+  \bottomrule
+  \end{tabularx}\par
+}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\Large\bfseries\color{bleu} Critères d'éligibilité : RHConnect}\\[2pt]
+  DevOps \& Qualité du Logiciel \textbullet{} ISAMM, 3\ieme{} INLOG \textbullet{} 2026--2027\\
+  \textit{Annexe à la fiche de cadrage. État analysé : tag} \code{v0-baseline} (\code{2106a26})
+\end{center}
+\vspace{-4pt}{\color{bleu}\hrule height 0.8pt}
+
+\section*{Synthèse : application \textcolor{vert}{éligible}}
+\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{5.2cm} c Y@{}}
+\toprule
+\rowcolor{gris}\textbf{N\textsuperscript{o}} & \textbf{Critère} & \textbf{Verdict} & \textbf{Justification courte} \\
+\midrule
+1 & Être la nôtre & \ok & Binôme Malek Belhouchet et Yosr Ben Abroug \\
+2 & Taille mesurable & \ok & 105 classes et 10\,067 lignes Java \\
+3 & Persistance et présentation & \ok & MongoDB, API REST, deux applications web \\
+4 & Constructible par un outil standard & \ok & Maven et npm \\
+5 & Non déjà industrialisée & \ok & Ni CI, ni Dockerfile, ni suite de tests réelle \\
+6 & Partageable & \ok & Droit de réutilisation confirmé par l'équipe \\
+\bottomrule
+\end{tabularx}
+
+\critere{1}{être la nôtre}
+{L'application doit avoir été écrite par des membres de l'équipe.}
+{Développée par Malek Belhouchet et Yosr Ben Abroug pendant un stage d'été d'un mois, réalisé en binôme. Les deux auteurs font partie de l'équipe projet.}
+{Déclaration de l'équipe.}
+
+\critere{2}{taille mesurable}
+{Au moins 15 classes, ou au moins 1\,500 lignes de code métier.}
+{Les deux seuils sont dépassés : 105 classes Java (128 types avec interfaces, énumérations et annotations) et 10\,067 lignes Java, hors lignes vides et commentaires. S'y ajoutent 24\,764 lignes TypeScript/TSX.}
+{Comptage sur l'arborescence du tag (\code{git archive}, \code{find}, \code{grep}, script de comptage). Recoupement : SonarQube~10.7 mesure 39\,177 lignes, 222 fichiers et 154 classes sur l'ensemble du projet.}
+
+\critere{3}{persistance et présentation}
+{L'application doit avoir une base de données et une interface web ou une API.}
+{Persistance : MongoDB, 14 entités \code{@Document} et 14 repositories. API : 16 contrôleurs REST et 125 routes. Présentation : une application publique React et un back-office Angular.}
+{\code{spring.data.mongodb.uri} dans \code{application.properties} ; dossiers \code{model}, \code{repository} et \code{controller} du backend ; \code{frontend-public/src/App.tsx} ; \code{backoffice-admin/src/app/app.routes.ts}.}
+
+\critere{4}{constructible par un outil standard}
+{L'application doit se construire avec Maven, Gradle, npm, pip, Composer ou dotnet.}
+{Backend : \code{mvn clean verify} réussit (tests ignorés par la configuration). Back-office : \code{npm run build} réussit. Application publique : npm reconnaît la commande, mais le build échoue à cause de 2 imports inutilisés ; ce défaut est à corriger après la baseline.}
+{\code{backend/pom.xml} ; script \code{build} des deux \code{package.json} ; erreurs TS6133 dans \code{CreateOfferPage.tsx}, ligne 3.}
+
+\critere{5}{non déjà industrialisée}
+{Il doit manquer la CI, le Dockerfile et une suite de tests réelle.}
+{Aucun fichier de CI, aucun Dockerfile ni fichier compose. Un seul test unitaire, ignoré par Maven et en échec. Couverture : 0~\%. Les scripts E2E de \code{test-automation} se lancent à la main.}
+{\code{git ls-tree -r} sur le tag, filtré sur Dockerfile, compose, workflows, Jenkinsfile et tests ; \code{<skip>true</skip>} à la ligne 166 de \code{backend/pom.xml} ; \code{OllamaAIProviderPromptTest.java}.}
+
+\critere{6}{partageable}
+{L'équipe doit avoir le droit de partager le code.}
+{Application réalisée pendant un stage dans une entreprise, dont le nom est confidentiel. Le droit de réutilisation est confirmé par l'équipe. À faire après la baseline : ajouter un fichier LICENSE et corriger les mentions \og Propriétaire \fg{} et \og Tous droits réservés \fg{}.}
+{Déclaration de l'équipe ; absence de LICENSE dans l'arborescence ; \code{OpenApiConfig.java}, ligne 28 ; \code{Footer.tsx}, ligne 86.}
+
+\end{document}

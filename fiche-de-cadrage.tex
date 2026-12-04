@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{array,tabularx,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{gris}{HTML}{EEF3F8}
+
+\newcommand{\ok}{\textcolor{vert}{\ding{51}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\titleformat{\section}{\normalsize\bfseries\color{bleu}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt plus 1pt}{2pt}
+\setlist[description]{nosep,leftmargin=0pt,labelsep=0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{empty}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\Large\bfseries\color{bleu} Fiche de cadrage : RHConnect}\\[2pt]
+  DevOps \& Qualité du Logiciel \textbullet{} ISAMM, 3\ieme{} INLOG \textbullet{} 2026--2027\\
+  \textit{Mesures réalisées sur le tag} \code{v0-baseline} (\code{2106a26})
+\end{center}
+\vspace{-4pt}{\color{bleu}\hrule height 0.8pt}
+
+\section{Application}
+\begin{description}
+  \item[Nom :] RHConnect, plateforme de recrutement (candidats, entreprises, administration).
+  \item[Origine :] stage d'été d'un mois, réalisé en binôme dans une entreprise (nom confidentiel).
+  \item[Auteurs initiaux :] Malek Belhouchet et Yosr Ben Abroug (binôme).
+  \item[Stack :] Java~17, Spring Boot~3.2.5, MongoDB (GridFS), JWT, Maven ; React~19, TypeScript~6, Vite~8 ; Angular~17 ; IA locale Ollama.
+\end{description}
+
+\section{Taille}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l Y@{}}
+\toprule
+Classes & 105 classes Java (128 types), 13 composants Angular, 52 fichiers TSX \\
+Fichiers source & 247, dont 223 applicatifs \\
+Lignes\textsuperscript{*} & Java : 10\,067 ; TypeScript/TSX : 24\,764 ; HTML/CSS : 3\,124 ; tests unitaires : 33 \\
+Couches backend & 16 contrôleurs (125 routes), 21 services, 24 modèles, 14 repositories, 25 DTO (fichiers) \\
+\bottomrule
+\end{tabularx}
+{\footnotesize \textsuperscript{*}Hors lignes vides et commentaires.}
+
+\section{État DevOps initial}
+\begin{description}
+  \item[Versions :] Git, dépôt GitHub, état initial figé par le tag \code{v0-baseline}.
+  \item[Tests :] un test unitaire, ignoré par Maven (\code{skip=true}) et en échec ; couverture 0~\% ; scripts E2E manuels.
+  \item[Conteneurisation :] aucune.
+  \item[CI/CD :] aucune.
+  \item[Documentation :] un README par module et \code{docs/architecture.md} ; pas de README racine, et le guide renvoie à 4 fichiers absents.
+\end{description}
+
+\section{Caractéristiques ISO/IEC 25010:2023 retenues}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} Y >{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\rowcolor{gris}\textbf{Caractéristique} & \textbf{Pourquoi} & \textbf{Métrique et outil} \\
+\midrule
+\textbf{Sécurité}\newline (confidentialité, intégrité) &
+Risque de secret de seed mal configuré ; contrôle d'accès aux changements de statut ; vulnérabilités et CVE à mesurer sur le tag baseline. &
+Vulnérabilités : SonarQube ; dépendances et image : Trivy ; secrets : Gitleaks \\
+\addlinespace
+\textbf{Maintenabilité}\newline (testabilité, modifiabilité) &
+Classes complexes et couplées ; fichiers jusqu'à 1\,714 lignes ; 152 violations critiques, malgré une note Sonar~A. &
+WMC (180, \code{ApplicationService}) et CBO (43, \code{AuthService}) : CK ; complexité cognitive (3\,450) : SonarQube \\
+\bottomrule
+\end{tabularx}}
+
+\section{Équipe}
+\begin{description}
+  \item[Chef de projet :] Yosr Ben Abroug
+  \item[Membres :] Malek Belhouchet, Yosr Ben Abroug, Chaima Hizaoui, Ghaya Ammari
+\end{description}
+
+\section{Verdict d'éligibilité : \textcolor{vert}{éligible}}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{4.4cm} c Y@{}}
+\toprule
+\rowcolor{gris}\textbf{N\textsuperscript{o}} & \textbf{Critère} & \textbf{Verdict} & \textbf{Preuve} \\
+\midrule
+1 & Être la nôtre & \ok & Développée par le binôme Malek Belhouchet et Yosr Ben Abroug (stage d'été) \\
+2 & Taille mesurable & \ok & 105 classes et 10\,067 lignes Java (seuils : 15 classes ou 1\,500 lignes) \\
+3 & Persistance et présentation & \ok & MongoDB, API REST, deux applications web \\
+4 & Constructible (outil standard) & \ok & Maven et npm ; build React à corriger (2 erreurs TypeScript) \\
+5 & Non déjà industrialisée & \ok & Ni CI, ni Dockerfile, ni suite de tests réelle \\
+6 & Partageable & \ok & Droit de réutilisation confirmé par l'équipe ; LICENSE à ajouter et mention \og Propriétaire \fg{} (\code{OpenApiConfig:28}) à corriger après la baseline \\
+\bottomrule
+\end{tabularx}}
+
+\end{document}

@@ -1,0 +1,333 @@
+% ============================================================
+%  Contrat de qualité --- RHConnect --- Partie Sécurité
+%  Caractéristique 1 : Sécurité (ISO/IEC 25010:2023)
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+%  État de référence : main, commit ee56a20
+% ============================================================
+
+\documentclass[a4paper,11pt,french]{article}
+
+% ---- Encodage & langue ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ---- Mise en page ----
+\usepackage[top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{pdflscape}
+
+% ---- Typographie ----
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pifont}
+
+% ---- Couleurs & boîtes ----
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{rhblue}{RGB}{29,78,216}
+\definecolor{rhorange}{RGB}{234,88,12}
+\definecolor{rhgray}{RGB}{30,41,59}
+\definecolor{rhlight}{RGB}{239,246,255}
+\definecolor{rhwarn}{RGB}{254,243,199}
+\definecolor{rhgreen}{RGB}{209,250,229}
+\definecolor{rhred}{RGB}{254,226,226}
+\definecolor{tabhead}{RGB}{29,78,216}
+
+% ---- Tableaux ----
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{makecell}
+\renewcommand\theadfont{\bfseries\small}
+\renewcommand\theadgape{\Gape[4pt]}
+\setlength{\tabcolsep}{4pt}
+
+% ---- Listes ----
+\usepackage{enumitem}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+
+% ---- Liens ----
+\usepackage[hidelinks,
+  pdftitle={Sécurité --- Contrat de qualité RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={ISO/IEC 25010:2023 --- Phase Define DMAIC}
+]{hyperref}
+
+% ---- En-têtes / pieds de page ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{rhblue}{\textbf{RHConnect}} --- Sécurité (tâche~1.2)}
+\fancyhead[R]{\small ISO/IEC 25010:2023}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---- Sections colorées ----
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{rhblue}}{\thesection}{1em}{}[\color{rhblue}\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\color{rhgray}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{rhorange}}{\thesubsubsection}{1em}{}
+
+% ---- Boîtes ----
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{alertbox}[1][Avertissement]{
+  colback=rhwarn, colframe=rhorange,
+  fonttitle=\bfseries, title=#1,
+  breakable, enhanced
+}
+\newtcolorbox{infobox}[1][Information]{
+  colback=rhlight, colframe=rhblue,
+  fonttitle=\bfseries, title=#1,
+  breakable, enhanced
+}
+\newtcolorbox{rulebox}[1][Règle]{
+  colback=rhgreen, colframe=Green,
+  fonttitle=\bfseries, title=#1,
+  breakable, enhanced
+}
+
+% ---- Macros utilitaires ----
+\newcommand{\fleche}{\ensuremath{\rightarrow}}
+\newcommand{\provisoire}{\textcolor{rhorange}{\textbf{\small PROVISOIRE}}}
+\newcommand{\ferme}{\textcolor{Green}{\textbf{\small FERME}}}
+\newcommand{\toconfirm}{\textcolor{rhorange}{\small(à confirmer après la mesure de référence)}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\yes}{\textcolor{Green}{\textbf{\ding{51} Retenu(e)}}}
+\newcommand{\no}{\textcolor{BrickRed}{\textbf{\ding{55} Écarté(e)}}}
+
+% ============================================================
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Caractéristique 1 : Sécurité}\\[0.5em]
+  {\large Modèle de qualité du produit --- tâche~1.2}\\[0.3em]
+  {\small ISO/IEC 25010:2023 --- Phase Define DMAIC --- RHConnect}\\[0.3em]
+  {\small État de référence : \code{main}, commit \code{ee56a20} (v0)}
+\end{center}
+\vspace{0.5em}
+
+% ----------------------------------------------------------
+\section{Caractéristique 1 : Sécurité}
+\label{sec:securite}
+% ----------------------------------------------------------
+
+\subsection{Justification du choix de la caractéristique et des sous-caractéristiques}
+
+La plateforme manipule des CV, des pièces justificatives et des jetons JWT, et le
+questionnaire (tâche~1.1) place la sécurité au cœur des attentes (critères~6
+intégrité, 7 confidentialité, 8 authenticité). Quatre preuves sur le \code{main}
+(référence v0, \code{ee56a20}) fondent les sous-caractéristiques.
+
+\textbf{a) Secrets versionnés (fonde Confidentialité).} Le mot de passe de
+démonstration \code{RhConnect2026!} est codé en dur dans
+\code{seeder/DatabaseSeeder.java} l.~42 et \code{application.properties} l.~63,
+et figure en clair dans \code{.env.example}, \code{QUICK\_START.txt},
+\code{test-api.ps1} l.~85 et \code{test-automation/} (mots de passe des comptes
+de test). Ce sont des comptes de démonstration, mais les commiter installe un
+réflexe dangereux : à remplacer par des variables d'environnement sans valeur
+par défaut.
+
+\textbf{b) Contrôle d'accès non verrouillé (fonde Intégrité).} À l'import
+initial, \code{PUT /api/applications/\{id\}} acceptait le rôle \code{CANDIDATE}.
+Corrigé depuis : \code{PATCH /status} et \code{PUT /\{id\}} sont restreints à
+\code{COMPANY}/\code{ADMIN}/\code{RECRUITER} et délèguent à
+\code{updateApplicationStatus} (l.~287--303), qui vérifie propriétaire et
+transition. Mais un seul test négatif existe (Mockito, niveau service), aucun
+test HTTP : la correction n'est pas verrouillée contre la régression.
+
+\textbf{c) Journalisation incomplète (fonde Responsabilité, mesure M1).} 13~endpoints
+modifiants sur 64 portent \code{@Audit} (20~\%) ; les plus sensibles ---
+\code{PATCH /status} et \code{PUT /\{id\}} --- n'en portent aucun : un changement
+de statut peut avoir lieu sans trace de son auteur. Les 9~\code{@Audit} de la
+couche service (\code{AuthService}) sont exclus du ratio, dont trois sur des
+lectures.
+
+\textbf{d) Impersonation non attribuée (fonde Responsabilité, mesure M2b).}
+\code{POST /api/auth/admin/users/\{id\}/impersonate} (\code{AuthController}
+l.~193, \code{AuthService.impersonateUser} l.~417) permet à un \code{ADMIN}
+d'obtenir un jeton au nom d'un autre utilisateur. Le \code{@Audit} de service
+journalise l'action d'impersonation, mais le jeton émis porte uniquement
+l'identité de la cible (l.~436 : \code{generateAccessToken(target...)}) : toute
+action menée ensuite pendant la session d'impersonation est attribuée à
+l'utilisateur incarné, pas à l'administrateur réel. État initial : échec de
+l'attribution.
+
+\textbf{e) Dépendances (renforce Sécurité).} Une \textbf{CVE}
+(\textit{Common Vulnerabilities and Exposures}, catalogue MITRE des failles
+connues ; sévérité CVSS~$\geq$~9 = critique) est exploitable par un attaquant
+sans rien découvrir. La fiche signale des CVE critiques dans les dépendances
+Maven, mais aucun rapport ne le prouve : Dependency-Check et Trivy les
+produiront en phase~2 sur v0, rapports dans \code{docs/mesures/v0/}.
+
+\textbf{Sous-caractéristiques retenues :} Confidentialité (a), Intégrité (b),
+Responsabilité (c + d) ; la preuve e) motive la mesure des dépendances en phase~2.
+
+\begin{infobox}[Terminologie ISO/IEC 25010:2023]
+L'édition 2023 de la norme remplace la sous-caractéristique « Non-répudiation »
+de l'édition 2011 par \textbf{Responsabilité} (\textit{Accountability}) : degré
+auquel les actions d'une entité peuvent être attribuées uniquement à cette
+entité. Les mesures M1 (piste d'audit) et M2b (attribution réelle en
+impersonation) opérationnalisent cette définition.
+\end{infobox}
+
+\subsection{Tableau des métriques --- Sécurité}
+
+\begin{infobox}[Lecture du tableau]
+Deux types de seuils. \ferme{} : seuil de politique (indépendant de l'état de départ), jamais
+assoupli. \provisoire{} : seuil calibré, révisable après la mesure de référence par un commit
+qui justifie le changement. Les ancrages cités sont des conventions réelles ; quand il n'en
+existe pas, le seuil est dit « d'équipe » et justifié par l'effort.
+
+Les seuils retenus ne sont pas présentés comme des valeurs universelles imposées par les
+normes. Lorsqu'une source fournit une recommandation explicite, elle sert de base au choix.
+Lorsqu'une norme ne fournit pas de chiffre (cas d'ISO/IEC~25023), le seuil repose sur une
+exigence propre à RHConnect ou sur une analogie assumée avec un référentiel sectoriel.
+\end{infobox}
+
+\begin{landscape}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{>{\raggedright}p{2.8cm}
+                  >{\raggedright}p{7.6cm}
+                  >{\raggedright}p{6.2cm}
+                  >{\raggedright\arraybackslash}p{6.0cm}}
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Sous-caract. &
+  \color{white}\theadfont Mesure(s) &
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Seuil visé \\
+  \endfirsthead
+
+  \rowcolor{tabhead}
+  \color{white}\theadfont Sous-caract. &
+  \color{white}\theadfont Mesure(s) &
+  \color{white}\theadfont Outil &
+  \color{white}\theadfont Seuil visé \\
+  \endhead
+
+  % ---- Confidentialité --------------------------------
+  \hline
+  \textbf{Confidentialité} \newline
+  \textit{Les données sensibles ne sont accessibles qu'aux personnes autorisées.} &
+  Nombre de secrets (mots de passe, tokens, clés) présents dans les fichiers versionnés
+  ou ajoutés après le commit de référence &
+  \textbf{Gitleaks} \code{ghcr.io/gitleaks/gitleaks} --- scan du dépôt. Findings
+  existants au commit de référence déclarés dans \code{.gitleaksignore}. &
+  0 nouveau secret après le commit de référence \newline \ferme{} \\
+
+  % ---- Intégrité --------------------------------
+  \hline
+  \textbf{Intégrité} \newline
+  \textit{Personne ne peut modifier les données d'un autre sans autorisation.} &
+  Taux d'endpoints de changement de statut couverts par un test d'autorisation négatif
+  (appel avec rôle non autorisé $\to$ le service doit refuser) &
+  \textbf{JUnit~5 + Mockito} --- même pattern que
+  \code{candidate\_cannot\_change\_an\_application\_status} dans
+  \code{ApplicationServiceTest.java} &
+  100\,\% des 3~endpoints de statut \newline \ferme{} \\
+
+  % ---- Responsabilité : M1 --------------------------------
+  \hline
+  \textbf{Responsabilité} \newline
+  \textit{Toute modification importante est enregistrée avec son auteur.} \newline
+  \textit{M1 : couverture de la piste d'audit} &
+  Ratio d'endpoints modifiants (POST/PUT/PATCH/DELETE) des contrôleurs annotés
+  \code{@Audit} sur le total des endpoints modifiants des contrôleurs (état actuel,
+  vérifié sur \code{main} : 13~annotés sur 64 modifiants, soit 20~\% ; les
+  annotations de la couche service, par exemple les 9~\code{@Audit} de
+  \code{AuthService}, ne comptent pas dans ce ratio) &
+  Script de comptage : \code{@Audit(} dans \code{controller/} croisé avec les mappings
+  modifiants (POST/PUT/PATCH/DELETE) uniquement. Module \code{audit/} existant
+  (\code{AuditAspect.java}, \code{AuditLog.java}, \code{AuditService.java}) &
+  100\,\% des endpoints sensibles \newline \provisoire{} \toconfirm{} \\
+
+  % ---- Responsabilité : M2b --------------------------------
+  \hline
+  \textbf{Responsabilité} \newline
+  \textit{M2b : attribution de l'administrateur réel en impersonation} &
+  Toute action sensible menée pendant une session d'impersonation doit être
+  attribuée à l'administrateur réel (le jeton et le log doivent porter son
+  identité, pas seulement celle de l'utilisateur incarné) &
+  \textbf{Test d'intégration JUnit} : impersonation $\to$ action sensible
+  $\to$ vérification de l'auteur dans le log de la trace &
+  100\,\% des actions en impersonation attribuées à l'administrateur réel
+  \newline \ferme{} \\
+  \hline
+
+\end{longtable}
+\endgroup
+\end{landscape}
+
+\subsection{Justification des seuils --- Sécurité}
+
+\textbf{Confidentialité --- 0 nouveau secret (\ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010:2023 ne fixe pas de valeur. CWE-798/259
+    (reprises par OWASP~A07:2021) qualifient un credential en dur de violation
+    directe : le seuil 0 est binaire, pas de demi-mesure.
+  \item \textit{Interprétation :} aucun \emph{nouveau} secret après le commit de
+    référence ; les findings existants (preuve~a) sont déclarés dans
+    \code{.gitleaksignore} et révoqués.
+  \item \textit{Limite :} ne prouve pas que l'historique entier est vierge.
+\end{itemize}
+
+\textbf{Intégrité --- 100\,\% des 3 endpoints de statut (\ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010:2023 sans valeur-seuil ; par analogie
+    PCI~DSS~v4.0.1 (exigence~10.2.1.2 : 100~\% des actions à privilège) et
+    OWASP~A01:2021, Broken Access Control classé n\up{o}1 (94~\% des
+    applications).
+  \item \textit{Décision et chemin :} tolérance zéro, une régression expose les
+    données d'autrui (preuve~b). 9~tests Mockito (3~endpoints $\times$ 3~cas :
+    rôle interdit, propriétaire incorrect, transition invalide),
+    \code{spring-security-test} déjà présent.
+  \item \textit{Limite :} porte sur les 3~endpoints de statut, pas sur toute
+    l'application.
+\end{itemize}
+
+\textbf{Responsabilité, M1 --- 100\,\% des endpoints sensibles \code{@Audit} (\provisoire{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25023:2016, \textit{User audit trail
+    completeness} ($X = A/B$, sans valeur-seuil) ; par analogie PCI~DSS~10.2.1.2
+    (100~\% des actions administratives) ; NIST~SP~800-53~AU-2 et OWASP Logging
+    Cheat Sheet (champs « qui, quoi, quand, où »).
+  \item \textit{Décision :} 100~\% des endpoints modifiants sensibles ; les
+    \code{GET} restent hors périmètre. État initial : 20~\% (preuve~c),
+    \code{PATCH /status} et \code{PUT /\{id\}} sans annotation.
+  \item \textit{Limite :} la mesure prouve la présence de l'annotation, pas
+    l'intégrité du log.
+\end{itemize}
+
+\textbf{Responsabilité, M2b --- 100\,\% des actions en impersonation attribuées
+à l'administrateur réel (\ferme{}).}
+\begin{itemize}
+  \item \textit{Ancrage :} ISO/IEC~25010:2023 exige un traçage \emph{unique} à
+    l'entité qui a agi : une action attribuable à deux identités possibles
+    (l'utilisateur ou l'administrateur qui l'incarne) ne satisfait pas la
+    définition de la Responsabilité. OWASP liste l'identité de l'utilisateur
+    comme attribut obligatoire de tout événement journalisé ; PCI~DSS~10.2.1.2
+    impose 100~\% des actions via un accès administratif, impersonation incluse ;
+    NIST~SP~800-53~AU-2 audite explicitement l'exécution d'actions privilégiées
+    depuis un autre compte.
+  \item \textit{État initial :} échec --- le jeton émis pendant l'impersonation
+    ne porte aucune trace de l'administrateur (preuve~d).
+  \item \textit{Limite :} prouve l'attribution, pas la non-répudiation complète
+    (les logs ne sont pas infalsifiables).
+\end{itemize}
+
+\end{document}
