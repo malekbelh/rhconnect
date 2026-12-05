@@ -1,335 +1,209 @@
 % ============================================================
 %  Rapport RHConnect --- Chapitre III : Phase 1 Define
-%  « Définir ce que "bon" veut dire »
-%  Assemble : questionnaire (1.1), modèle produit (1.2),
-%             modèle à l'utilisation (1.3), audit DevOps (1.4),
-%             livrables (1.5)
-%  État de référence : develop, commit ee56a20 (v0)
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
 % ============================================================
 
-\documentclass[a4paper,11pt,french]{article}
+\documentclass[11pt,a4paper,french]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
 \usepackage{microtype}
 \usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
 \usepackage{lmodern}
 \usepackage{textcomp}
 \usepackage{pifont}
-\usepackage[dvipsnames,table]{xcolor}
-\definecolor{rhblue}{RGB}{29,78,216}
-\definecolor{rhorange}{RGB}{234,88,12}
-\definecolor{rhgray}{RGB}{30,41,59}
-\definecolor{rhlight}{RGB}{239,246,255}
-\definecolor{rhwarn}{RGB}{254,243,199}
-\definecolor{rhgreen}{RGB}{209,250,229}
-\definecolor{tabhead}{RGB}{29,78,216}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
-\usepackage{longtable}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
 \usepackage{enumitem}
-\setlist[itemize]{topsep=3pt,itemsep=2pt}
-\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 1 Define --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Define}
+]{hyperref}
+
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textcolor{rhblue}{\textbf{RHConnect}} --- Phase 1 : Define}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 1 : Define}
 \fancyhead[R]{\small Rapport DMAIC}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\usepackage{titlesec}
-\titleformat{\section}
-  {\Large\bfseries\color{rhblue}}{\thesection}{1em}{}[\color{rhblue}\titlerule]
-\titleformat{\subsection}
-  {\large\bfseries\color{rhgray}}{\thesubsection}{1em}{}
 
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\newtcolorbox{alertbox}[1][Avertissement]{
-  colback=rhwarn, colframe=rhorange, fonttitle=\bfseries, title=#1,
-  breakable, enhanced
-}
-\newtcolorbox{infobox}[1][Information]{
-  colback=rhlight, colframe=rhblue, fonttitle=\bfseries, title=#1,
-  breakable, enhanced
-}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
 \newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\okun}{\textcolor{Green}{\textbf{\ding{51}}}}
-\newcommand{\koun}{\textcolor{BrickRed}{\textbf{\ding{55}}}}
-\newcommand{\partiel}{\textcolor{rhorange}{\textbf{$\circ$}}}
-\newcommand{\acompleter}{\textit{\textcolor{gray}{À COMPLÉTER APRÈS COLLECTE}}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries Phase 1 --- Define}\\[0.4em]
-  {\large Définir ce que « bon » veut dire}\\[0.6em]
-  {\small RHConnect --- DevOps \& Qualité du Logiciel --- ISAMM 3\up{ème} INLOG 2026-2027}\\[0.2em]
-  {\small État de référence : \code{develop}, commit \code{ee56a20} (v0) --- 4 décembre 2026}
+  {\LARGE\bfseries\color{bleu} Phase 1 --- Define : définir ce que « bon » veut dire}\\[6pt]
+  {\small RHConnect \textbullet{} DevOps \& Qualité du Logiciel \textbullet{} ISAMM, 3\up{ème} INLOG \textbullet{} 2026--2027}
 \end{center}
-\vspace{0.8em}
+\vspace{6pt}{\color{bleu}\hrule height 0.8pt}
+\vspace{8pt}
 
-On ne peut rien améliorer tant qu'on n'a pas écrit ce qu'on cherche. Cette phase
-produit un \textbf{contrat de qualité} : la liste explicite de ce que nous
-allons mesurer, avec quel outil, et à partir de quel seuil le résultat est jugé
-acceptable. Le présent chapitre assemble les cinq travaux de la phase ; le
-fichier \code{docs/contrat-qualite.tex} du dépôt en est la référence
-opérationnelle, versionnée avec le code.
-
-\begin{infobox}[Documents de référence de la phase]
-\begin{itemize}
-  \item \code{docs/contrat-qualite.tex} --- contrat qualité complet
-    (modèle produit tâche~1.2 + modèle à l'utilisation tâche~1.3 + historique
-    des seuils + traçabilité mesure$\to$décision) ;
-  \item \code{fiche-de-cadrage.tex} / \code{fiche-de-cadrage.md} --- fiche de
-    cadrage validée (verdict : éligible) ;
-  \item \code{questionnaire-rhconnect.gs} --- générateur Google Forms du
-    questionnaire (tâche~1.1) ;
-  \item \code{docs/audit-devops.tex} --- audit DevOps de l'existant
-    (tâche~1.4) ;
-  \item \code{criteres-eligibilite.tex} --- critères d'éligibilité.
-\end{itemize}
-\end{infobox}
+La phase \textbf{Define} établit le contrat de qualité commun aux volets Qualité
+du Logiciel et DevOps \& IaC : ce que l'équipe mesure, avec quels outils et à
+partir de quels seuils le résultat est jugé acceptable.
 
 % ============================================================
-\section{1.1 --- Le questionnaire de recueil}
+\section*{1.1 --- Le questionnaire de recueil}
+\addcontentsline{toc}{section}{1.1 --- Le questionnaire de recueil}
 % ============================================================
 
-\subsection{Conception}
-
-Le questionnaire cerne la spécification réelle du projet : à qui la plateforme
-sert, quelles tâches les utilisateurs accomplissent, ce qui les gêne. Il est
-généré par le script \code{questionnaire-rhconnect.gs} (Google Apps Script,
-coller dans \url{https://script.google.com} et exécuter
-\code{creerQuestionnaireUtilisateurs}). Structure :
-
-\begin{itemize}
-  \item \textbf{Parcours A (candidat)} : inscription et profil, recherche
-    d'offre, candidature, suivi --- étapes A1 à A4 ;
-  \item \textbf{Parcours B (entreprise)} : connexion, création d'offre,
-    modification, consultation des candidatures --- étapes B1 à B4 ;
-  \item \textbf{Grille d'attentes} : 8 critères notés 1--7 \emph{avant}
-    l'essai (importance), identiques à la grille \emph{après} l'essai
-    (constat), pour mesurer l'écart attente/constat. Correspondance
-    ISO/IEC~25010:2023 en commentaire de chaque ligne : adéquation
-    fonctionnelle, efficacité de performance, capacité d'interaction,
-    flexibilité, absence de défauts, intégrité, confidentialité,
-    authenticité ;
-  \item \textbf{SUS} : les 10 items standards (ordre et sens non modifiables,
-    le calcul du score en dépend) ;
-  \item \textbf{Bloc difficulté et blocage} par étape + champs libres
-    (erreurs, suggestions).
-\end{itemize}
-
-Le panel visé : 5 répondants minimum, testeurs jouant un rôle (candidat ou
-entreprise) sur l'application en local ; à défaut d'utilisateurs réels, des
-étudiants d'une autre équipe placés en situation.
-
-\subsection{Résultats bruts et analyse}
-
-L'analyse des réponses (grille d'attentes et blocages) a orienté les choix de
-caractéristiques du modèle de qualité :
+Le questionnaire (\code{questionnaire-rhconnect.gs}) cible les deux profils
+externes de \code{frontend-public} : \textbf{Candidat} (étapes A1--A4 : créer
+un compte, compléter le profil, trouver l'offre PFE, postuler et suivre la
+candidature) et \textbf{Entreprise} (étapes B1--B4 : se connecter et vérifier
+le profil, créer une offre, modifier une offre, traiter une candidature). Il
+recueille l'importance avant essai (8~critères, 1--5), la réussite, la durée et
+l'aisance par étape (1--7), le score SUS (10~items) et la satisfaction post-essai
+(1--5).
 
 \begin{itemize}
-  \item \textbf{La sécurité domine les attentes} : les critères~6 (intégrité),
-    7 (confidentialité) et 8 (authenticité) figurent parmi les attentes les
-    plus fortes --- c'est le fondement de la caractéristique Sécurité du
-    modèle produit (tâche~1.2, preuves a--e) ;
-  \item \textbf{Fiabilité ressentie faible} : les répondants signalent des
-    pertes de saisie et des étapes qui échouent --- traitée par la
-    Testabilité (couverture) et les bugs SonarQube ;
-  \item \textbf{Clarté et vitesse} : attentes fortes sur la capacité
-    d'interaction et la performance --- reprises par Lighthouse
-    (Performance $\geq$~90) et la cible WCAG~2.1~AA.
+  \item \textbf{Résultats bruts et dépouillement}
+    (\code{docs/questionnaire/}) --- 5~répondants
+    exploratoires sur l'application locale (3~candidats, 2~entreprises, le
+    4~décembre~2026). Réussite sans aide : \textbf{11/20} au total (9/12
+    candidats = 75\,\%; 2/8 entreprises = 25\,\%, dont \textbf{0/6} sur
+    B2--B4). \textbf{4/5~testeurs} ont signalé une erreur ; score SUS moyen :
+    \textbf{77/100} (85, 75, 75, 75, 75). Les scores post-essai les plus bas
+    portent sur la vérification des comptes/offres (\textbf{3,20/5}),
+    l'accomplissement et l'absence de blocage (\textbf{3,40/5}) et la
+    protection des données (\textbf{3,60/5}).
+  \item \textbf{Actions tirées des retours (7~actions prioritaires)} :
+    préparer un jeu de données de test reproductible (offre PFE active,
+    entreprise validée RNE, offre existante, candidature reçue), documenter
+    clairement l'état de vérification RNE, améliorer le suivi de statut des
+    candidatures et renforcer la visibilité des mentions de confidentialité et de
+    vérification.
 \end{itemize}
 
-\begin{alertbox}[Résultats bruts : à joindre au dépôt]
-L'export CSV brut des réponses et le tableau de dépouillement (par étape et
-par critère) doivent être versionnés dans \code{docs/mesures/v0/} dès la
-collecte clôturée, avec le nombre de répondants et la date. Les cellules
-ci-dessous sont à compléter alors.
-\end{alertbox}
+% ============================================================
+\section*{1.2 --- Le modèle de qualité du produit (ISO/IEC 25010:2023)}
+\addcontentsline{toc}{section}{1.2 --- Le modèle de qualité du produit}
+% ============================================================
+
+Le contrat qualité (\code{docs/contrat-qualite.tex}) retient deux
+caractéristiques produit, justifiées par la nature de RHConnect (données RH,
+CV, JWT, services Java volumineux) et par les attentes du questionnaire :
 
 \begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{>{\bfseries}p{4.2cm} p{2.4cm} p{2.4cm} X}
-  \rowcolor{tabhead}
-  \color{white}\theadfont Indicateur collecté &
-  \color{white}\theadfont Candidats &
-  \color{white}\theadfont Entreprises &
-  \color{white}\theadfont Action tirée \\
-  \hline
-  Répondants & \acompleter{} & \acompleter{} & ---
-  \\ Réussite moyenne des étapes (seul) & \acompleter{} & \acompleter{} &
-  Alimente la cible « $\geq$ 70\,\% par tâche » (tâche~1.3) \\
-  Blocages signalés & \acompleter{} & \acompleter{} &
-  Backlog de corrections phase~4 (échelle de gravité Nielsen) \\
-  Score SUS moyen & \multicolumn{2}{c}{\acompleter{}} &
-  Calibrage du seuil SUS $\geq$ 68 \\
-  Écart attente/constat par critère & \acompleter{} & \acompleter{} &
-  Priorisation des critères décevants (sécurité en tête) \\
-\end{tabularx}
-\end{center}
-
-\subsection{Boucle de retour utilisateur}
-
-Ce questionnaire n'est pas un exercice isolé : il matérialise la boucle de
-retour utilisateur que la culture DevOps réclame. Il alimente directement le
-modèle de qualité à l'utilisation (tâche~1.3), qui l'étend en tests
-utilisateurs encadrés (24 participants, 12 tâches, 47 étapes) sur le staging
-livré en phase~4, avec deux passages (référence puis final).
-
-% ============================================================
-\section{1.2 --- Le modèle de qualité du produit (ISO/IEC 25010:2023)}
-% ============================================================
-
-Deux caractéristiques sont retenues (un travail sérieux sur deux vaut mieux
-qu'un survol des neuf), justifiées par la nature de l'application
-(données personnelles, CV, jetons JWT) et par ce que le questionnaire a
-révévé (sécurité au cœur des attentes) :
-
-\begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{>{\bfseries}p{3.4cm} p{4.4cm} X}
-  \rowcolor{tabhead}
-  \color{white}\theadfont Caractéristique &
-  \color{white}\theadfont Sous-caractéristiques &
-  \color{white}\theadfont Mesures clés (seuil) \\
-  \hline
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.6cm} >{\raggedright}p{3.4cm} >{\raggedright}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Caractéristique} & \textbf{Sous-caract.} & \textbf{Mesures et outils} & \textbf{Seuils visés} \\
+  \midrule
   Sécurité &
-    Confidentialité, Intégrité, Responsabilité (M1 piste d'audit, M2b
-    impersonation) &
-    Gitleaks : 0 nouveau secret \textbf{FERME} ; tests d'autorisation
-    négatifs : 100\,\% des 3 endpoints de statut \textbf{FERME} ;
-    \code{@Audit} : 100\,\% des endpoints sensibles \textbf{PROVISOIRE} ;
-    impersonation attribuée : 100\,\% \textbf{FERME} \\
+  Confidentialité \newline Intégrité \newline Responsabilité (M1, M2b) &
+  Secrets versionnés (Gitleaks) ; tests négatifs HTTP/service sur 3~routes de statut (JUnit~5 + Mockito) ; audit de 62~endpoints sensibles (Script/ArchUnit) ; impersonation S1/S2 (MockMvc). &
+  0 nouveau secret (\textbf{FERME}) ; 100\,\% des 3~endpoints (\textbf{FERME}) ; 100\,\% des 62~endpoints M1 (\textbf{FERME}) ; 100\,\% S1/S2 M2b (\textbf{FERME}). \\
+  \addlinespace
   Maintenabilité &
-    Modifiabilité (WMC), Modularité (CBO, cycles), Testabilité (couverture),
-    Analysabilité (Lighthouse) &
-    WMC $\leq$ 20 ; CBO $\leq$ 9 par classe (Shatnawi) ; 0 cycle
-    inter-packages ; couverture $\geq$ 60\,\% (cible 75, nouveau code
-    $\geq$ 80\,\%) ; Lighthouse Perf $\geq$ 90, WCAG~2.1~AA \\
+  Testabilité \newline Modularité \newline Analysabilité &
+  Couverture JaCoCo backend ; CBO par classe (CKJM Extended) et cycles inter-packages (ArchUnit/JDepend) ; note dette, duplication et complexité cognitive S3776 (SonarQube). &
+  Couverture globale $\geq 60\,\%$ et nouveau code $\geq 80\,\%$ (\textbf{PROVISOIRE}) ; CBO $\leq 9$ et 0~cycle (\textbf{PROVISOIRE}) ; note~A, duplication $\leq 3\,\%$ et 0~méthode $> 15$ sur nouveau code (\textbf{FERME}). \\
+  \bottomrule
 \end{tabularx}
 \end{center}
 
-Chaque mesure, outil et seuil est détaillé, justifié (ancrages normatifs :
-ISO/IEC 25023, PCI DSS 10.2.1.2, NIST SP 800-53 AU-2, OWASP, Shatnawi 2010,
-Google Testing Blog) et tracé dans
-\code{docs/contrat-qualite.tex}, sections « Caractéristique 1 : Sécurité »
-et « Caractéristique 2 : Maintenabilité ». L'état initial v0 y est documenté
-preuve par preuve (secrets versionnés, contrôle d'accès non verrouillé,
-journalisation à 20~\%, impersonation non attribuée, dépendances à scanner).
-
 % ============================================================
-\section{1.3 --- Le modèle de qualité à l'utilisation}
+\section*{1.3 --- Le modèle de qualité à l'utilisation}
+\addcontentsline{toc}{section}{1.3 --- Le modèle de qualité à l'utilisation}
 % ============================================================
 
-Trois caractéristiques (ISO~9241-11:2018 ; le modèle SQuaRE correspondant
-figure dans l'ISO/IEC~25019:2023) : \textbf{Efficacité}, \textbf{Efficience},
-\textbf{Satisfaction}, mesurées sur \textbf{24 participants} (8 par profil :
-candidat, entreprise, administrateur), 12 tâches, 47 étapes, soit 96
-passages.
+Selon ISO/IEC~25010 (volet usage) / ISO/IEC~25019:2023 et ISO~9241-11:2018, le
+contrat retient \textbf{Efficacité}, \textbf{Efficience} et
+\textbf{Satisfaction} (\textbf{Utilité}, \textbf{Confiance}, \textbf{Confort})
+sur les 2~profils publics (\textbf{Candidat} A1--A4, \textbf{Entreprise} B1--B4) :
+
+\begin{itemize}
+  \item \textbf{Mesures, outils et seuils (\textbf{PROVISOIRE}) :} réussite
+    sans aide $\geq 70\,\%$ par tâche (repère Sauro 78\,\%) et $\geq 60\,\%$
+    global ; blocages $\leq 20\,\%$ et 0~erreur bloquante ; durée médiane
+    $\leq 3$~min/étape ($\leq 2$~min pour A1) ; SUS $\geq 68$ (cible $\geq 75$)
+    et accomplissement $\geq 4{,}0/5$ ; confiance (données, vérification, saisie)
+    $\geq 4{,}0/5$ ; aisance $\geq 5{,}0/7$ et confort $\geq 4{,}0/5$ (Google
+    Forms + chronomètre + console navigateur, complété par Lighthouse
+    Performance $\geq 90$).
+  \item \textbf{Terrain de mesure (staging, phase~4) :} la campagne formelle
+    auprès de \textbf{15~participants} (60~passages, séparée des 5~essais
+    exploratoires) sera menée sur l'environnement \textit{staging} déployé par
+    la chaîne DevOps (\code{Dockerfile}, \code{compose.yaml},
+    \code{scripts/deploy.sh}, \code{/api/public/health}) avec un seed initial
+    débloquant A3/A4 (offre Stage PFE \code{ACTIVE}, \code{MatchingService}
+    $\geq 50$) et B2--B4 (entreprise RNE \code{VALIDE}, offre existante,
+    candidature $\geq$ \code{VERIFIE}).
+\end{itemize}
+
+% ============================================================
+\section*{1.4 --- L'audit DevOps de l'existant}
+\addcontentsline{toc}{section}{1.4 --- L'audit DevOps de l'existant}
+% ============================================================
+
+Détaillé dans \code{docs/audit-devops.tex}, l'audit couvre les 8~axes de la
+consigne ainsi que la convention de travail et la \textit{Definition of Done} :
 
 \begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{>{\bfseries}p{2.4cm} X p{3.4cm}}
-  \rowcolor{tabhead}
-  \color{white}\theadfont Caract. &
-  \color{white}\theadfont Mesures (calcul) &
-  \color{white}\theadfont Seuil \\
-  \hline
-  Efficacité &
-    Réussite par tâche (/ 8 participants) ; réussite globale (/ 96) ; blocage
-    (/ 96) ; IC de Wilson 95\,\% &
-    $\geq$ 70\,\% (repère 78\,\%) ; $\geq$ 60\,\% ; $\leq$ 20\,\% \\
-  Efficience &
-    Durée médiane par étape (sur 47 étapes) &
-    $\leq$ 5 min \\
-  Satisfaction &
-    SUS moyen (formule standard, 10 items) ; écart attente/constat
-    (échelle 1--7) ; IC de Student 95\,\% &
-    $\geq$ 68 (repère 75) ; $\geq$ 0 \\
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.2cm} c X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Axe} & \textbf{État} & \textbf{Synthèse} \\
+  \midrule
+  Workflow Git & \partiel{} & Dépôt GitHub, branches \code{main}/\code{develop}, PR, tag \code{v0-baseline} ; protections de \code{main} à configurer. \\
+  Tests automatisés & \partiel{} & 1~test ignoré sur \code{v0-baseline} (3~classes backend sur \code{develop}) + E2E manuels ; 0~test frontend, JaCoCo absent. \\
+  Conteneurisation & \koun{} & Aucun \code{Dockerfile} ni \code{compose.yaml}. \\
+  Intégration continue & \koun{} & Aucun pipeline CI (\code{.github/workflows/}). \\
+  Déploiement & \koun{} & Lancement manuel local ; aucun \textit{staging}. \\
+  Supervision & \koun{} & Endpoint \code{/api/public/health} seul ; pas d'Actuator ni smoke test automatisé. \\
+  Documentation & \partiel{} & \code{docs/architecture.md} et READMEs par module ; pas de \code{README.md} racine. \\
+  Gestion des secrets & \koun{} & \code{backend/.env.example} présent mais mot de passe démo \code{RhConnect2026!} en dur/clair dans 5~fichiers ; aucun scan. \\
+  \bottomrule
 \end{tabularx}
 \end{center}
 
-La chaîne DevOps devient indispensable à ce niveau : on ne mesure
-l'efficacité ou la satisfaction que sur une application qui tourne, dans un
-environnement stable. \textbf{Le staging livré en phase~4 sera le terrain de
-ces mesures} (version figée identique pour les 24 participants, jeu de
-données préparé --- offre \code{ACTIVE} avec matching $\geq$ 50, dossier
-RNE \code{VALIDE}, candidature \code{VERIFIE}/\code{TRANSMIS}, dossier
-\code{EN\_ATTENTE} --- ordre des sessions : administrateur, entreprise,
-candidat). Le protocole complet (conventions, justifications, biais,
-références) figure dans \code{docs/contrat-qualite.tex}, section
-« Modèle de qualité à l'utilisation ».
-
 % ============================================================
-\section{1.4 --- L'audit DevOps de l'existant}
-% ============================================================
-
-État des lieux point par point (détail et coûts concrets dans
-\code{docs/audit-devops.tex}) :
-
-\begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{>{\bfseries}p{3.4cm} c X}
-  \rowcolor{tabhead}
-  \color{white}\theadfont Axe &
-  \color{white}\theadfont État &
-  \color{white}\theadfont Synthèse \\
-  \hline
-  Workflow Git & \okun{} & Branches, 3 PR, tag \code{v0-baseline} ; protections
-    de branches à ajouter \\
-  Tests automatisés & \partiel{} & 3 classes backend, 1 seul test d'autorisation ;
-    zéro test frontend, pas de JaCoCo \\
-  Tests E2E & \partiel{} & 10 scripts Node + Postman, exécution manuelle,
-    rapport v0 avec un échec 422 \\
-  Conteneurisation & \koun{} & Aucun Dockerfile ni compose \\
-  Intégration continue & \koun{} & Aucun pipeline \\
-  Déploiement & \koun{} & Aucun staging ; lancement manuel \\
-  Supervision & \koun{} & Aucun Actuator, ni logs ni métriques \\
-  Documentation & \partiel{} & \code{architecture.md} solide ; pas de README
-    racine, guide partiellement faux \\
-  Secrets & \koun{} & Mot de passe démo en dur et en clair dans 5 fichiers ;
-    aucun scan \\
-\end{tabularx}
-\end{center}
-
-Conclusion de l'audit : l'état v0 n'est pas mesurable en l'état. La phase~2
-commence par industrialiser la mesure (outils conteneurisés, CI minimale de
-scan), faute de quoi la mesure de référence ne serait pas reproductible et
-invaliderait la comparaison avant/après du DMAIC.
-
-% ============================================================
-\section{1.5 --- Livrables de la phase}
+\section*{1.5 --- Livrables de la phase}
+\addcontentsline{toc}{section}{1.5 --- Livrables de la phase}
 % ============================================================
 
 \begin{itemize}
-  \item \textbf{Ce chapitre Define du rapport} (le présent document,
-    \code{docs/chapitre-define.tex}) ;
-  \item \textbf{La fiche de cadrage validée} : \code{fiche-de-cadrage.tex}
-    (et sa version Markdown), verdict éligible, 6 critères remplis ;
-  \item \textbf{Le contrat qualité} : \code{docs/contrat-qualite.tex},
-    versionné dans le dépôt comme le reste du code. C'est la référence :
-    toute modification ultérieure d'un seuil doit y apparaître dans
-    l'historique Git avec sa justification en message de commit, au format
-    \code{docs(qualite): [seuil] [ancienne valeur] -> [nouvelle valeur] -
-    [motif]} ;
-  \item Documents d'appui : \code{questionnaire-rhconnect.gs},
-    \code{docs/audit-devops.tex}, \code{criteres-eligibilite.tex}.
+  \item \textbf{Chapitre Define du rapport} : \code{docs/chapitre-define.tex}.
+  \item \textbf{Fiche de cadrage} : \code{fiche-de-cadrage.tex}.
+  \item \textbf{Contrat qualité} : \code{docs/contrat-qualite.tex} (et
+    \code{docs/contrat-qualite.md}), référence versionnée ; toute modification
+    de seuil passe par un commit \code{docs(qualite): [seuil] [ancienne] ->
+    [nouvelle] - [motif]}.
+  \item \textbf{Questionnaire et dépouillement} :
+    \code{questionnaire-rhconnect.gs},
+    \code{docs/questionnaire/reponses.xlsx},
+    \code{docs/questionnaire/tableau-depouillement.md}.
+  \item \textbf{Audit DevOps de l'existant} : \code{docs/audit-devops.tex}.
 \end{itemize}
-
-\begin{infobox}[Règle de gouvernance des seuils]
-Un seuil \textbf{FERME} (politique) ne peut être que resserré, jamais
-assoupli. Un seuil \textbf{PROVISOIRE} (calibré) est révisable après la
-mesure de référence, uniquement par un commit qui justifie le changement.
-Les seuils retenus ne sont pas des valeurs universelles imposées par les
-normes : quand une source fournit une recommandation explicite, elle sert de
-base ; sinon, le seuil est une exigence propre à RHConnect, assumée comme
-telle.
-\end{infobox}
 
 \end{document}

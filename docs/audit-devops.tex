@@ -1,238 +1,192 @@
 % ============================================================
 %  Audit DevOps de l'existant --- RHConnect
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
 %  Phase 1 Define, tâche 1.4
-%  État de référence : main / develop, commit ee56a20 (v0)
 % ============================================================
 
-\documentclass[a4paper,11pt,french]{article}
+\documentclass[11pt,a4paper,french]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
 \usepackage{microtype}
 \usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
 \usepackage{lmodern}
 \usepackage{textcomp}
-\usepackage{amsmath}
 \usepackage{pifont}
-\usepackage[dvipsnames,table]{xcolor}
-\definecolor{rhblue}{RGB}{29,78,216}
-\definecolor{rhorange}{RGB}{234,88,12}
-\definecolor{rhgray}{RGB}{30,41,59}
-\definecolor{rhlight}{RGB}{239,246,255}
-\definecolor{rhwarn}{RGB}{254,243,199}
-\definecolor{rhgreen}{RGB}{209,250,229}
-\definecolor{rhred}{RGB}{254,226,226}
-\definecolor{tabhead}{RGB}{29,78,216}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{longtable}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
 \usepackage{enumitem}
-\setlist[itemize]{topsep=3pt,itemsep=2pt}
-\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Audit DevOps de l'existant --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Phase 1 Define --- Tâche 1.4}
+]{hyperref}
+
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textcolor{rhblue}{\textbf{RHConnect}} --- Audit DevOps (tâche~1.4)}
-\fancyhead[R]{\small Phase 1 Define --- DMAIC}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Audit DevOps de l'existant (1.4)}
+\fancyhead[R]{\small Phase 1 : Define}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\usepackage{titlesec}
-\titleformat{\section}
-  {\Large\bfseries\color{rhblue}}{\thesection}{1em}{}[\color{rhblue}\titlerule]
-\titleformat{\subsection}
-  {\large\bfseries\color{rhgray}}{\thesubsection}{1em}{}
 
-\usepackage{tcolorbox}
-\tcbuselibrary{skins,breakable}
-\newtcolorbox{alertbox}[1][Avertissement]{
-  colback=rhwarn, colframe=rhorange, fonttitle=\bfseries, title=#1,
-  breakable, enhanced
-}
-\newtcolorbox{infobox}[1][Information]{
-  colback=rhlight, colframe=rhblue, fonttitle=\bfseries, title=#1,
-  breakable, enhanced
-}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection.}{0.5em}{}[\color{bleu}\titlerule]
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+
 \newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\okun}{\textcolor{Green}{\textbf{\ding{51}}}}
-\newcommand{\koun}{\textcolor{BrickRed}{\textbf{\ding{55}}}}
-\newcommand{\partiel}{\textcolor{rhorange}{\textbf{$\circ$}}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries Phase 1 --- Audit DevOps de l'existant}\\[0.5em]
-  {\large Tâche 1.4 --- RHConnect}\\[0.3em]
-  {\small État de référence : \code{develop}, commit \code{ee56a20} ; tag \code{v0-baseline}
-  (\code{2106a26}) sur l'import initial}\\[0.3em]
-  {\small 4 décembre 2026}
+  {\LARGE\bfseries\color{bleu} Audit DevOps de l'existant : RHConnect}\\[6pt]
+  {\small Phase 1 (Define) --- Tâche 1.4 \textbullet{} ISAMM, 3\up{ème} INLOG \textbullet{} 2026--2027}
 \end{center}
-\vspace{0.8em}
+\vspace{6pt}{\color{bleu}\hrule height 0.8pt}
+\vspace{8pt}
 
-\begin{infobox}[Méthode]
-Chaque axe est audité sur le dépôt à l'état de référence : fichiers présents,
-configuration Maven/npm, historique Git, exécution des scripts. Le verdict
-\okun{} existe, \partiel{} partiel, \koun{} absent. La colonne « coût concret »
-décrit ce que l'absence (ou la faiblesse) fait perdre à l'équipe aujourd'hui,
-pas une recommandation abstraite.
-\end{infobox}
+Chaque axe est audité directement sur le dépôt (fichiers de configuration,
+\code{backend/pom.xml}, historique Git et scripts). Verdict : \okun{} en place,
+\partiel{} partiel, \koun{} absent.
 
 % ============================================================
-\section{Tableau de synthèse}
+\section{État des lieux point par point}
 % ============================================================
 
 \begingroup
 \small
-\renewcommand{\arraystretch}{1.4}
-\begin{longtable}{>{\raggedright}p{3.0cm}
-                  >{\raggedright}p{5.2cm}
-                  >{\raggedright}p{3.4cm}
-                  >{\raggedright\arraybackslash}p{4.6cm}}
-
-  \rowcolor{tabhead}
-  \color{white}\bfseries Axe &
-  \color{white}\bfseries Ce qui existe &
-  \color{white}\bfseries Ce qui manque &
-  \color{white}\bfseries Coût concret pour l'équipe \\
+\begin{longtable}{@{}>{\raggedright}p{2.9cm}
+                  >{\raggedright}p{4.8cm}
+                  >{\raggedright}p{4.2cm}
+                  >{\raggedright\arraybackslash}p{4.5cm}@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Axe} & \textbf{Ce qui existe} & \textbf{Ce qui manque} & \textbf{Coût concret pour l'équipe} \\
+  \midrule
   \endfirsthead
-
-  \rowcolor{tabhead}
-  \color{white}\bfseries Axe &
-  \color{white}\bfseries Ce qui existe &
-  \color{white}\bfseries Ce qui manque &
-  \color{white}\bfseries Coût concret \\
+  \toprule
+  \rowcolor{gris}\textbf{Axe} & \textbf{Ce qui existe} & \textbf{Ce qui manque} & \textbf{Coût concret} \\
+  \midrule
   \endhead
 
-  \hline
-  \textbf{Workflow Git} \okun &
-  Dépôt GitHub ; branches \code{main}/\code{develop} + branches
-  \code{fix/*}, \code{feature/*} ; 3 PR fusionnées ; tag \code{v0-baseline}
-  figeant l'import initial ; historique lisible (messages conventionnels). &
-  Protection de branche non configurée ; revue de code sans règle imposée. &
-  Une fusion directe sur \code{main} reste possible : le verrouillage des
-  seuils du contrat qualité (phase~5) suppose des protections à ajouter. \\
+  \textbf{Workflow Git} \partiel &
+  Dépôt GitHub ; branches \code{main}, \code{develop}, \code{fix/*} et
+  \code{feature/*} ; PR fusionnées (\#2, \#3) ; tag \code{v0-baseline}
+  (\code{2106a26}) ; messages conventionnels. &
+  Protection de \code{main} non configurée ; revue de code obligatoire et
+  checks bloquants absents. &
+  Un push direct ou une fusion sans vérification reste possible sur \code{main},
+  empêchant le verrouillage qualité de la phase~5. \\
+  \midrule
 
-  \hline
   \textbf{Tests automatisés} \partiel &
-  3 classes de test backend : \code{ApplicationServiceTest}
-  (1 test d'autorisation négatif), \code{XssSanitizerTest},
-  \code{OllamaAIProviderPromptTest} ; exécution par \code{mvn test}
-  (surefire actif). &
-  Aucun test frontend (React/Angular) ; pas de plugin JaCoCo (couverture non
-  mesurable) ; les 9 tests d'autorisation prévus au contrat ne sont pas
-  écrits. &
-  Chaque correction de sécurité (ex. contrôle d'accès candidatures) repose
-  sur un unique test Mockito : une régression peut passer inaperçue jusqu'en
-  production. \\
+  Sur \code{v0-baseline} : 1~classe (\code{OllamaAIProviderPromptTest}) avec
+  \code{<skip>true</skip>} dans \code{pom.xml}. Sur \code{develop} : 3~classes
+  backend + scripts E2E manuels (\code{test-automation/}, Postman). &
+  Aucun test frontend (React/Angular) ; JaCoCo absent (couverture non
+  mesurée) ; tests négatifs d'autorisation (Intégrité) et scénarios M2b à
+  compléter. &
+  Toute modification de logique métier ou de contrôle d'accès reste exposée aux
+  régressions sans filet de sécurité automatique. \\
+  \midrule
 
-  \hline
-  \textbf{Tests E2E} \partiel &
-  \code{test-automation/} : une dizaine de scripts Node
-  (\code{e2e-candidature-flux.js}, \code{e2e-full-execution.js}, CRUD
-  offres\dots) + collection Postman ; rapports JSON versionnés
-  (\code{e2e-flow-report.json}). &
-  Exécution 100\,\% manuelle, hors CI ; le rapport de référence montre un
-  échec de candidature (422, matching 20 $<$ 50) ; pas de données stables
-  garantissant la reproductibilité. &
-  Les échecs ne sont détectés que si quelqu'un lance le script ; les rapports
-  se périment et ne prouvent rien au moment d'une fusion. \\
-
-  \hline
   \textbf{Conteneurisation} \koun &
-  Rien. &
-  Aucun \code{Dockerfile}, aucun \code{docker-compose.yml} (backend, deux
+  Aucune. &
+  Aucun \code{Dockerfile} multi-stage ni \code{compose.yaml} (backend,
   frontends, MongoDB, Redis). &
-  Impossible de reconstruire l'environnement à l'identique : chaque poste
-  installe ses dépendances à la main ; le staging exigé par les mesures
-  d'utilisation (tâche~1.3) n'existe pas. \\
+  Installation manuelle de Java~17, Maven, Node.js, MongoDB et Redis sur chaque
+  poste ; impossible de rejouer l'environnement à l'identique. \\
+  \midrule
 
-  \hline
   \textbf{Intégration continue} \koun &
-  Rien. &
-  Aucun pipeline (pas de \code{.github/workflows/}, aucun autre CI). &
-  Rien ne vérifie un push : build cassé, tests rouges ou secrets versionnés
-  ne sont vus qu'après coup, par une personne, manuellement. \\
+  Aucune. &
+  Aucun workflow \code{.github/workflows/} (build, tests, analyse statique
+  ISO~5055, scans DevSecOps, artefacts). &
+  Un build cassé (ex. erreurs \code{TS6133} constatées sur \code{v0-baseline}),
+  un test rouge ou un secret commité ne sont détectés qu'à la main. \\
+  \midrule
 
-  \hline
   \textbf{Déploiement} \koun &
-  Rien (lancement manuel : \code{mvn spring-boot:run}, \code{npm run dev},
-  MongoDB/Redis locaux). &
-  Aucun environnement de staging, aucun déploiement automatisé. &
-  Les mesures de qualité à l'utilisation (phase~4) ne peuvent pas encore
-  avoir lieu ; chaque démonstration exige un réglage manuel de 10--15~min. \\
+  Lancement manuel local (\code{mvn spring-boot:run}, \code{npm run dev}). &
+  Aucun script \code{scripts/deploy.sh}, aucun registre d'images ni
+  environnement de \textit{staging}. &
+  La campagne formelle de qualité à l'utilisation (tâche~1.3, 15~participants)
+  ne peut pas être menée sur un environnement stable avant la phase~4. \\
+  \midrule
 
-  \hline
   \textbf{Supervision} \koun &
-  Rien. &
-  Pas d'Actuator/Spring Boot Admin, pas de logs centralisés, pas de
-  métriques, pas d'alerting. &
-  Un incident en démo ne peut pas être diagnostiqué : ni le statut du
-  service, ni l'erreur précise, ni l'historique. \\
+  Endpoint applicatif \code{/api/public/health} et logs console standard
+  (\code{INFO}). &
+  Spring Boot Actuator absent, aucun smoke test post-déploiement, aucune
+  journalisation structurée ni métriques. &
+  Aucun contrôle automatique de disponibilité après livraison et diagnostic
+  manuel des erreurs en console. \\
+  \midrule
 
-  \hline
   \textbf{Documentation} \partiel &
-  \code{backend/README.md} ; \code{docs/architecture.md} (détaillé :
-  routes, statuts, modèle de données) ; \code{QUICK\_START.txt}. &
-  Pas de README racine ; le guide de démarrage renvoie à des fichiers
-  absents ; pas de documentation d'installation conteneurisée. &
-  Un nouvel arrivant met plusieurs heures à démarrer ; la
-  \code{QUICK\_START} est en partie fausse. \\
+  \code{docs/architecture.md}, READMEs par module (\code{backend/},
+  \code{frontend-public/}, \code{backoffice-admin/}) et \code{QUICK\_START.txt}. &
+  Aucun \code{README.md} racine (lancement Docker, pipeline, seuils Quality Gate,
+  contribution) ; guide de démarrage purement local. &
+  Un tiers ou nouvel arrivant doit assembler manuellement la procédure
+  d'exécution de chaque module. \\
+  \midrule
 
-  \hline
   \textbf{Gestion des secrets} \koun &
-  Rien de formel. &
-  Mot de passe de démonstration \code{RhConnect2026!} codé en dur
-  (\code{DatabaseSeeder} l.~42, \code{application.properties} l.~63) et en
-  clair dans \code{.env.example}, \code{QUICK\_START.txt},
-  \code{test-api.ps1}, \code{test-automation/} ; aucun gestionnaire de
-  secrets ; pas de \code{.gitleaksignore} ni de scan. &
-  Le premier scan Gitleaks v0 fera des findings ; surtout, l'équipe a pris
-  l'habitude de commiter des credentials, y compris pour des comptes
-  administrateur de démonstration. \\
-
-  \hline
-  \textbf{Mesure de qualité} \koun &
-  Le présent contrat qualité et la fiche de cadrage (phase~1) ;
-  \code{feature/mesure-v0} ouverte pour la phase~2. &
-  Aucun outil installé : pas de JaCoCo, SonarQube, Gitleaks,
-  Dependency-Check, Trivy, CKJM, Lighthouse CI. &
-  Aucun chiffre de référence (couverture, CVE, CBO) n'est disponible pour
-  piloter la phase Improve : la baseline v0 reste à produire. \\
-  \hline
-
+  \code{application.properties} lit des variables d'environnement
+  (\code{JWT\_SECRET}, \code{MONGO\_URI}) ; fichier \code{backend/.env.example}
+  présent. &
+  Pas de \code{.env.example} racine ; mot de passe démo \code{RhConnect2026!}
+  présent dans \code{DatabaseSeeder.java}, \code{application.properties},
+  \code{backend/.env.example}, \code{QUICK\_START.txt} et \code{test-api.ps1} ;
+  aucun scan Gitleaks. &
+  Risque de réutilisation d'identifiants de démonstration et absence de blocage
+  automatique en cas de fuite de secret dans un commit. \\
+  \bottomrule
 \end{longtable}
 \endgroup
 
 % ============================================================
-\section{Ce que cela coûte globalement, et ce qui change en phase 2}
+\section{Convention de travail et \textit{Definition of Done}}
 % ============================================================
 
-\begin{itemize}
-  \item \textbf{Rien ne s'exécute tout seul.} L'absence conjointe de CI, de
-    conteneurisation et de déploiement signifie que chaque vérification
-    (build, tests, scan) est un geste humain, donc oublieux et non
-    reproductible. La phase~2 (Measure) doit d'abord rendre les quatre
-    mesures du contrat exécutables sans intervention
-    (\code{docker compose run analyse}).
-  \item \textbf{La sécurité repose sur la discipline.} Secrets en dur et
-    absence de scan : la boucle de retour exige Gitleaks en amont de toute
-    fusion, sinon le seuil « 0 nouveau secret » n'est pas vérifiable.
-  \item \textbf{Le terrain de mesure n'existe pas.} Sans staging, les 96
-    passages de la tâche~1.3 et les scores Lighthouse (Perf $\geq$ 90,
-    WCAG~2.1~AA) ne sont pas mesurables : la chaîne DevOps de la phase~4
-    est donc une dépendance dure du plan de mesure, pas un bonus.
-  \item \textbf{Le workflow Git est le seul point réellement sain} :
-    branches, PR et tag de référence sont en place ; les protections de
-    branche et les Quality Gates (phase~5) s'y appuieront.
-\end{itemize}
+Pour verrouiller les règles d'équipe dès la phase~1 :
 
-\begin{alertbox}[Dépendance à déclarer dans le rapport]
-L'audit établit que l'état v0 n'est pas mesurable en l'état : la phase~2
-commence par industrialiser la mesure (conteneurisation des outils, CI
-minimale de scan), faute de quoi la « mesure de référence » ne serait pas
-reproductible et invaliderait la comparaison avant/après exigée par le DMAIC.
-\end{alertbox}
+\begin{itemize}
+  \item \textbf{Convention de branches et commits :} \code{main} (stable),
+    \code{develop} (intégration), branches de travail \code{feature/*},
+    \code{fix/*}, \code{refactor/*} et \code{docs/*}. Messages normalisés :
+    \code{feat:}, \code{fix:}, \code{refactor:}, \code{test:}, \code{ci:},
+    \code{docs:}, \code{chore:} ; toute révision de seuil utilise
+    \code{docs(qualite): [seuil] [ancienne] -> [nouvelle] - [motif]}.
+  \item \textbf{Revue de code :} toute fusion vers \code{develop} ou
+    \code{main} passe par une Pull Request relue par un autre membre de
+    l'équipe.
+  \item \textbf{\textit{Definition of Done} (DoD) :} code compilable sans
+    erreur (\code{mvn} / \code{npm run build}), tests associés passants, aucun
+    nouveau secret détecté, revue par un pair validée et documentation
+    (\code{README.md} / \code{docs/IA.md}) tenue à jour le cas échéant.
+\end{itemize}
 
 \end{document}
