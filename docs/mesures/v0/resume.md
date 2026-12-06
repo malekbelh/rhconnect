@@ -118,4 +118,14 @@ Pour Lighthouse, le front a été construit avec `vite build` seul (sans vérifi
 
 ## Interprétation
 
-_À compléter par l'équipe : lecture de chaque métrique et conséquences pour le plan d'action._
+### Sécurité : Confidentialité & Intégrité (Malek Belhouchet)
+- **Confidentialité (Gitleaks = `0`, mais identifiants en dur présents) :** Gitleaks `8.21.2` avec ses règles génériques ne détecte pas les mots de passe littéraux de démonstration. Un contrôle ciblé sur `v0-baseline` révèle `RhConnect2026!` codé en dur dans `DatabaseSeeder.java` (l. 65, l. 667), `seed-test-accounts.js`, `QUICK_START.txt`, `ProfilePage.tsx` (l. 410), `test-api.ps1` et `test-automation/`, ainsi que l'absence de `.env.example` racine (et l'absence de `SEED_PASSWORD` dans `backend/.env.example`). Conséquence : externaliser tous les secrets, révoquer les mots de passe démo et bloquer toute fuite future avec Gitleaks en CI (`0` nouveau secret).
+- **Intégrité (`0 / 3` routes de statut testées, faille critique sur `PUT /api/applications/{id}`) :** sur `v0-baseline`, `ApplicationController.java` (l. 100–118) autorise le rôle `CANDIDATE` sur `PUT /api/applications/{id}`, et `ApplicationService.updateApplicationStatus` (l. 262–274) ne contrôle la propriété et les transitions que pour `COMPANY`. Comme `backend/pom.xml` contient `<skip>true</skip>` (l. 166) et aucune classe de test sur les candidatures, le taux de couverture par test négatif est de `0 / 3` (0 %). Conséquence : verrouiller le rôle sur `PUT /api/applications/{id}` et couvrir les 3 routes par des tests négatifs HTTP + service (seuil FERME `100 %`).
+- **Dépendances (Trivy & npm audit) :** `13` CVE CRITICAL et `76` HIGH dans le backend (`pom.xml`) et `4` CRITICAL / `24` HIGH dans `backoffice-admin` justifient le branchement de Trivy / `npm audit` en CI (Phase 4).
+
+*(Détail complet, commandes et lignes exactes dans `docs/mesures/v0/securite/mesure-confidentialite-integrite-v0.md`.)*
+
+### À compléter par le reste de l'équipe
+- **Responsabilité (M1, M2b) & Modularité OO (Ghaya) :** _à compléter._
+- **Testabilité (JaCoCo), Analysabilité (ISO 5055) & DORA (Yosr) :** _à compléter._
+- **Applications web (Lighthouse) & Qualité à l'utilisation (Chaima) :** _à compléter._
