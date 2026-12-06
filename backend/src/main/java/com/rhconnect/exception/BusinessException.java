@@ -16,7 +16,13 @@ public class BusinessException extends RuntimeException {
     public BusinessException(String message, String code) {
         super(message);
         this.code = code;
-        this.httpStatus = 422;
+        this.httpStatus = defaultStatus(code);
+    }
+
+    private static int defaultStatus(String code) {
+        if ("FORBIDDEN".equals(code)) return 403;
+        if (code != null && code.endsWith("_NOT_FOUND")) return 404;
+        return 422;
     }
 
     public BusinessException(String message) {

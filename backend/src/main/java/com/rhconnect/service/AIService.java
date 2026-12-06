@@ -7,8 +7,10 @@ import com.rhconnect.exception.BusinessException;
 import com.rhconnect.model.Application;
 import com.rhconnect.model.CandidateProfile;
 import com.rhconnect.model.Offer;
+import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CandidateProfileRepository;
+import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.service.util.CurrentUserService;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +30,7 @@ public class AIService {
     private final OfferRepository offerRepository;
     private final CandidateProfileRepository candidateProfileRepository;
     private final ApplicationRepository applicationRepository;
+    private final CompanyProfileRepository companyProfileRepository;
     private final FallbackAIProvider fallbackProvider = new FallbackAIProvider();
 
     public AIRResponse analyzeCv(MultipartFile file) throws IOException {
@@ -107,6 +110,7 @@ public class AIService {
         try {
             Offer offer = offerRepository.findById(offerId)
                     .orElseThrow(() -> new BusinessException("Offre non trouvée", "OFFER_NOT_FOUND", 404));
+            checkOfferOwnership(offer);
 
             List<Application> apps = applicationRepository.findByOfferId(offerId);
             List<String> candidateIds = apps.stream().map(Application::getCandidateId).collect(Collectors.toList());
@@ -176,6 +180,7 @@ public class AIService {
         try {
             Offer offer = offerRepository.findById(offerId)
                     .orElseThrow(() -> new BusinessException("Offre non trouvée", "OFFER_NOT_FOUND", 404));
+            checkOfferOwnership(offer);
 
             List<Application> apps = applicationRepository.findByOfferId(offerId);
             double avgScore = apps.stream()
@@ -207,6 +212,16 @@ public class AIService {
             throw be;
         } catch (Exception e) {
             return degradedResponse();
+        }
+    }
+
+    private void checkOfferOwnership(Offer offer) {
+        if (CurrentUserService.hasRole(Role.ADMIN) || CurrentUserService.hasRole(Role.RECRUITER)) return;
+        boolean owner = companyProfileRepository.findByUserId(CurrentUserService.getCurrentUserId())
+                .map(cp -> cp.getId().equals(offer.getCompanyId()))
+                .orElse(false);
+        if (!owner) {
+            throw new BusinessException("Accès refusé : vous n'êtes pas propriétaire de cette offre", "FORBIDDEN");
         }
     }
 

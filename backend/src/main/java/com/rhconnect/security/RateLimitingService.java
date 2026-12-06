@@ -5,6 +5,7 @@ import io.github.bucket4j.Bucket;
 import io.github.bucket4j.Bucket4j;
 import io.github.bucket4j.Refill;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -27,12 +28,8 @@ public class RateLimitingService {
     private static final Map<String, RateLimitConfig> RATE_LIMIT_CONFIGS = new ConcurrentHashMap<>();
 
     static {
-        // Login: 100 tentatives par 15 minutes (adapté pour dev / tests)
-        RATE_LIMIT_CONFIGS.put("login", new RateLimitConfig(100, Duration.ofMinutes(15)));
-        
-        // Register: 3 inscriptions par heure par IP
-        RATE_LIMIT_CONFIGS.put("register", new RateLimitConfig(3, Duration.ofHours(1)));
-        
+        // login / register : configurables, voir le constructeur
+
         // File upload: 20 uploads par heure
         RATE_LIMIT_CONFIGS.put("upload", new RateLimitConfig(20, Duration.ofHours(1)));
         
@@ -45,8 +42,16 @@ public class RateLimitingService {
         // AI endpoints: 30 requêtes par heure
         RATE_LIMIT_CONFIGS.put("ai", new RateLimitConfig(30, Duration.ofHours(1)));
         
-        // Password reset: 3 tentatives par 24 heures
-        RATE_LIMIT_CONFIGS.put("password_reset", new RateLimitConfig(3, Duration.ofHours(24)));
+        // Demande de réinitialisation: 5 par heure ; confirmation: 10 par heure
+        RATE_LIMIT_CONFIGS.put("password_reset", new RateLimitConfig(5, Duration.ofHours(1)));
+        RATE_LIMIT_CONFIGS.put("password_reset_confirm", new RateLimitConfig(10, Duration.ofHours(1)));
+    }
+
+    public RateLimitingService(
+            @Value("${rhconnect.ratelimit.login-per-15min:30}") long loginLimit,
+            @Value("${rhconnect.ratelimit.register-per-hour:10}") long registerLimit) {
+        RATE_LIMIT_CONFIGS.put("login", new RateLimitConfig(loginLimit, Duration.ofMinutes(15)));
+        RATE_LIMIT_CONFIGS.put("register", new RateLimitConfig(registerLimit, Duration.ofHours(1)));
     }
 
     /**

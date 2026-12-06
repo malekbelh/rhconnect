@@ -32,7 +32,7 @@ public class OfferController {
     private final OfferService offerService;
 
     @GetMapping
-    @Operation(summary = "Rechercher des offres", description = "Liste paginÃ©e des offres actives avec filtres. Si candidat, ajoute le matchingScore.")
+    @Operation(summary = "Rechercher des offres", description = "Liste paginée des offres actives avec filtres. Si candidat, ajoute le matchingScore.")
     public ResponseEntity<Page<OfferResponse>> searchOffers(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String competence,
@@ -47,14 +47,14 @@ public class OfferController {
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "DÃ©tail d'une offre", description = "Retourne une offre par son ID. Si candidat, ajoute le matchingScore.")
+    @Operation(summary = "Détail d'une offre", description = "Retourne une offre par son ID. Si candidat, ajoute le matchingScore.")
     public ResponseEntity<OfferResponse> getOfferById(@PathVariable String id) {
         return ResponseEntity.ok(offerService.getOfferById(id));
     }
 
     @PostMapping
     @PreAuthorize("hasAnyRole('COMPANY','ADMIN')")
-    @Operation(summary = "CrÃ©er une offre", description = "CrÃ©e une nouvelle offre. Entreprise -> son profil; Admin -> companyId requis.")
+    @Operation(summary = "Créer une offre", description = "Crée une nouvelle offre. Entreprise -> son profil; Admin -> companyId requis.")
     public ResponseEntity<OfferResponse> createOffer(
             @Valid @RequestBody CreateOfferRequest request,
             @RequestParam(required = false) String companyId
@@ -64,31 +64,31 @@ public class OfferController {
 
     @GetMapping("/my")
     @PreAuthorize("hasRole('COMPANY')")
-    @Operation(summary = "Mes offres", description = "Liste des offres publiÃ©es par l'entreprise connectÃ©e.")
+    @Operation(summary = "Mes offres", description = "Liste des offres publiées par l'entreprise connectée.")
     public ResponseEntity<List<OfferResponse>> getMyOffers() {
         return ResponseEntity.ok(offerService.getMyOffers());
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('COMPANY','ADMIN')")
-    @Operation(summary = "Modifier une offre", description = "Modifie une offre. VÃ©rification de la propriÃ©tÃ© si COMPANY.")
+    @Operation(summary = "Modifier une offre", description = "Modifie une offre. Vérification de la propriété si COMPANY.")
     public ResponseEntity<OfferResponse> updateOffer(@PathVariable String id, @Valid @RequestBody UpdateOfferRequest request) {
         return ResponseEntity.ok(offerService.updateOffer(id, request));
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('COMPANY','ADMIN')")
-    @Operation(summary = "Supprimer une offre", description = "Supprime une offre. VÃ©rification de la propriÃ©tÃ© si COMPANY.")
+    @Operation(summary = "Supprimer une offre", description = "Supprime une offre. Vérification de la propriété si COMPANY.")
     public ResponseEntity<Void> deleteOffer(@PathVariable String id) {
         offerService.deleteOffer(id);
         return ResponseEntity.noContent().build();
     }
 
-    // â”€â”€â”€ Endpoints Admin â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ─── Endpoints Admin ──────────────────────────────────────────────────────
 
     @GetMapping("/admin/all")
     @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
-    @Operation(summary = "Toutes les offres pour admin", description = "ADMIN/RECRUITER: liste complÃ¨te de toutes les offres avec stats (vues, candidatures, infos modÃ©ration).")
+    @Operation(summary = "Toutes les offres pour admin", description = "ADMIN/RECRUITER: liste complète de toutes les offres avec stats (vues, candidatures, infos modération).")
     public ResponseEntity<List<OfferResponse>> getAllOffersForAdmin() {
         return ResponseEntity.ok(offerService.getAllOffersForAdmin());
     }
@@ -103,7 +103,7 @@ public class OfferController {
     @PatchMapping("/admin/{id}/moderate")
     @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Audit(action = "OFFER_MODERATED", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    @Operation(summary = "ModÃ©rer une offre", description = "ADMIN/RECRUITER: APPROVE â†’ ACTIVE, REJECT â†’ REJECTED, REQUEST_EDIT â†’ DRAFT. Historique de modÃ©ration conservÃ©.")
+    @Operation(summary = "Modérer une offre", description = "ADMIN/RECRUITER: APPROVE → ACTIVE, REJECT → REJECTED, REQUEST_EDIT → DRAFT. Historique de modération conservé.")
     public ResponseEntity<OfferResponse> moderateOffer(
             @PathVariable String id,
             @RequestBody Map<String, String> body
@@ -116,7 +116,7 @@ public class OfferController {
     @PatchMapping("/admin/{id}")
     @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Audit(action = "OFFER_ADMIN_UPDATE", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    @Operation(summary = "Mise Ã  jour admin d'une offre", description = "ADMIN/RECRUITER: modifier statut, titre, description, note modÃ©ration.")
+    @Operation(summary = "Mise à jour admin d'une offre", description = "ADMIN/RECRUITER: modifier statut, titre, description, note modération.")
     public ResponseEntity<OfferResponse> updateOfferAdmin(
             @PathVariable String id,
             @RequestBody Map<String, Object> body
@@ -127,7 +127,7 @@ public class OfferController {
     @PostMapping("/admin/{id}/duplicate")
     @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
     @Audit(action = "OFFER_DUPLICATED", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    @Operation(summary = "Dupliquer une offre", description = "ADMIN/RECRUITER: clone une offre en DRAFT avec le prÃ©fixe [Copie].")
+    @Operation(summary = "Dupliquer une offre", description = "ADMIN/RECRUITER: clone une offre en DRAFT avec le préfixe [Copie].")
     public ResponseEntity<OfferResponse> duplicateOffer(@PathVariable String id) {
         return ResponseEntity.status(HttpStatus.CREATED).body(offerService.duplicateOffer(id));
     }

@@ -1,3 +1,4 @@
+import { API_BASE } from './api-base';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -204,7 +205,7 @@ export interface ImpersonateResponse {
 @Injectable({ providedIn: 'root' })
 export class AdminApiService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl = API_BASE;
 
   getDashboardStats(): Observable<DashboardStats> {
     return this.http.get<DashboardStats>(`${this.baseUrl}/admin/stats/dashboard`);
@@ -358,10 +359,6 @@ export class AdminApiService {
     return this.http.get<AdminVerification[]>(`${this.baseUrl}/verifications/pending`);
   }
 
-  getPendingCompanyVerifications(): Observable<AdminCompanyVerification[]> {
-    return this.http.get<AdminCompanyVerification[]>(`${this.baseUrl}/verifications/pending/companies`);
-  }
-
   getVerification(id: string): Observable<AdminVerification> {
     return this.http.get<AdminVerification>(`${this.baseUrl}/verifications/${id}`);
   }
@@ -372,17 +369,6 @@ export class AdminApiService {
       { 
         statut, 
         commentaire: commentaire || (statut === 'VALIDE' ? 'Dossier validé par admin' : 'Rejeté'),
-        assignedToEmail: assignedToEmail || null
-      }
-    );
-  }
-
-  validateCompanyVerification(id: string, statut: 'VALIDE' | 'REJETE', commentaire?: string, assignedToEmail?: string): Observable<AdminCompanyVerification> {
-    return this.http.patch<AdminCompanyVerification>(
-      `${this.baseUrl}/verifications/companies/${id}/validate`,
-      { 
-        statut, 
-        commentaire: commentaire || (statut === 'VALIDE' ? 'Vérification validée' : 'Rejetée'),
         assignedToEmail: assignedToEmail || null
       }
     );
@@ -406,10 +392,6 @@ export class AdminApiService {
 
   downloadVerificationPiece(verificationId: string, pieceId: string): Observable<Blob> {
     return this.http.get(`${this.baseUrl}/verifications/${verificationId}/download/${pieceId}`, { responseType: 'blob' });
-  }
-
-  downloadCompanyVerificationPiece(verificationId: string, pieceId: string): Observable<Blob> {
-    return this.http.get(`${this.baseUrl}/verifications/companies/${verificationId}/download/${pieceId}`, { responseType: 'blob' });
   }
 
   // ── System Settings ──────────────────────────────────────────────────────────

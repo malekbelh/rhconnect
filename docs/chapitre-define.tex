@@ -1,0 +1,209 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre III : Phase 1 Define
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 1 Define --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Define}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 1 : Define}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{bleu} Phase 1 --- Define : définir ce que « bon » veut dire}\\[6pt]
+  {\small RHConnect \textbullet{} DevOps \& Qualité du Logiciel \textbullet{} ISAMM, 3\up{ème} INLOG \textbullet{} 2026--2027}
+\end{center}
+\vspace{6pt}{\color{bleu}\hrule height 0.8pt}
+\vspace{8pt}
+
+La phase \textbf{Define} établit le contrat de qualité commun aux volets Qualité
+du Logiciel et DevOps \& IaC : ce que l'équipe mesure, avec quels outils et à
+partir de quels seuils le résultat est jugé acceptable.
+
+% ============================================================
+\section*{1.1 --- Le questionnaire de recueil}
+\addcontentsline{toc}{section}{1.1 --- Le questionnaire de recueil}
+% ============================================================
+
+Le questionnaire (\code{questionnaire-rhconnect.gs}) cible les deux profils
+externes de \code{frontend-public} : \textbf{Candidat} (étapes A1--A4 : créer
+un compte, compléter le profil, trouver l'offre PFE, postuler et suivre la
+candidature) et \textbf{Entreprise} (étapes B1--B4 : se connecter et vérifier
+le profil, créer une offre, modifier une offre, traiter une candidature). Il
+recueille l'importance avant essai (8~critères, 1--5), la réussite, la durée et
+l'aisance par étape (1--7), le score SUS (10~items) et la satisfaction post-essai
+(1--5).
+
+\begin{itemize}
+  \item \textbf{Résultats bruts et dépouillement}
+    (\code{docs/questionnaire/}) --- 5~répondants
+    exploratoires sur l'application locale (3~candidats, 2~entreprises, le
+    4~décembre~2026). Réussite sans aide : \textbf{11/20} au total (9/12
+    candidats = 75\,\%; 2/8 entreprises = 25\,\%, dont \textbf{0/6} sur
+    B2--B4). \textbf{4/5~testeurs} ont signalé une erreur ; score SUS moyen :
+    \textbf{77/100} (85, 75, 75, 75, 75). Les scores post-essai les plus bas
+    portent sur la vérification des comptes/offres (\textbf{3,20/5}),
+    l'accomplissement et l'absence de blocage (\textbf{3,40/5}) et la
+    protection des données (\textbf{3,60/5}).
+  \item \textbf{Actions tirées des retours (7~actions prioritaires)} :
+    préparer un jeu de données de test reproductible (offre PFE active,
+    entreprise validée RNE, offre existante, candidature reçue), documenter
+    clairement l'état de vérification RNE, améliorer le suivi de statut des
+    candidatures et renforcer la visibilité des mentions de confidentialité et de
+    vérification.
+\end{itemize}
+
+% ============================================================
+\section*{1.2 --- Le modèle de qualité du produit (ISO/IEC 25010:2023)}
+\addcontentsline{toc}{section}{1.2 --- Le modèle de qualité du produit}
+% ============================================================
+
+Le contrat qualité (\code{docs/contrat-qualite.tex}) retient deux
+caractéristiques produit, justifiées par la nature de RHConnect (données RH,
+CV, JWT, services Java volumineux) et par les attentes du questionnaire :
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.6cm} >{\raggedright}p{3.4cm} >{\raggedright}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Caractéristique} & \textbf{Sous-caract.} & \textbf{Mesures et outils} & \textbf{Seuils visés} \\
+  \midrule
+  Sécurité &
+  Confidentialité \newline Intégrité \newline Responsabilité (M1, M2b) &
+  Secrets versionnés (Gitleaks) ; tests négatifs HTTP/service sur 3~routes de statut (JUnit~5 + Mockito) ; audit de 62~endpoints sensibles (Script/ArchUnit) ; impersonation S1/S2 (MockMvc). &
+  0 nouveau secret (\textbf{FERME}) ; 100\,\% des 3~endpoints (\textbf{FERME}) ; 100\,\% des 62~endpoints M1 (\textbf{FERME}) ; 100\,\% S1/S2 M2b (\textbf{FERME}). \\
+  \addlinespace
+  Maintenabilité &
+  Testabilité \newline Modularité \newline Analysabilité &
+  Couverture JaCoCo backend ; CBO par classe (CKJM Extended) et cycles inter-packages (ArchUnit/JDepend) ; note dette, duplication et complexité cognitive S3776 (SonarQube). &
+  Couverture globale $\geq 60\,\%$ et nouveau code $\geq 80\,\%$ (\textbf{PROVISOIRE}) ; CBO $\leq 9$ et 0~cycle (\textbf{PROVISOIRE}) ; note~A, duplication $\leq 3\,\%$ et 0~méthode $> 15$ sur nouveau code (\textbf{FERME}). \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section*{1.3 --- Le modèle de qualité à l'utilisation}
+\addcontentsline{toc}{section}{1.3 --- Le modèle de qualité à l'utilisation}
+% ============================================================
+
+Selon ISO/IEC~25010 (volet usage) / ISO/IEC~25019:2023 et ISO~9241-11:2018, le
+contrat retient \textbf{Efficacité}, \textbf{Efficience} et
+\textbf{Satisfaction} (\textbf{Utilité}, \textbf{Confiance}, \textbf{Confort})
+sur les 2~profils publics (\textbf{Candidat} A1--A4, \textbf{Entreprise} B1--B4) :
+
+\begin{itemize}
+  \item \textbf{Mesures, outils et seuils (\textbf{PROVISOIRE}) :} réussite
+    sans aide $\geq 70\,\%$ par tâche (repère Sauro 78\,\%) et $\geq 60\,\%$
+    global ; blocages $\leq 20\,\%$ et 0~erreur bloquante ; durée médiane
+    $\leq 3$~min/étape ($\leq 2$~min pour A1) ; SUS $\geq 68$ (cible $\geq 75$)
+    et accomplissement $\geq 4{,}0/5$ ; confiance (données, vérification, saisie)
+    $\geq 4{,}0/5$ ; aisance $\geq 5{,}0/7$ et confort $\geq 4{,}0/5$ (Google
+    Forms + chronomètre + console navigateur, complété par Lighthouse
+    Performance $\geq 90$).
+  \item \textbf{Terrain de mesure (staging, phase~4) :} la campagne formelle
+    auprès de \textbf{15~participants} (60~passages, séparée des 5~essais
+    exploratoires) sera menée sur l'environnement \textit{staging} déployé par
+    la chaîne DevOps (\code{Dockerfile}, \code{compose.yaml},
+    \code{scripts/deploy.sh}, \code{/api/public/health}) avec un seed initial
+    débloquant A3/A4 (offre Stage PFE \code{ACTIVE}, \code{MatchingService}
+    $\geq 50$) et B2--B4 (entreprise RNE \code{VALIDE}, offre existante,
+    candidature $\geq$ \code{VERIFIE}).
+\end{itemize}
+
+% ============================================================
+\section*{1.4 --- L'audit DevOps de l'existant}
+\addcontentsline{toc}{section}{1.4 --- L'audit DevOps de l'existant}
+% ============================================================
+
+Détaillé dans \code{docs/audit-devops.tex}, l'audit couvre les 8~axes de la
+consigne ainsi que la convention de travail et la \textit{Definition of Done} :
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.2cm} c X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Axe} & \textbf{État} & \textbf{Synthèse} \\
+  \midrule
+  Workflow Git & \partiel{} & Dépôt GitHub, branches \code{main}/\code{develop}, PR, tag \code{v0-baseline} ; protections de \code{main} à configurer. \\
+  Tests automatisés & \partiel{} & 1~test ignoré sur \code{v0-baseline} (3~classes backend sur \code{develop}) + E2E manuels ; 0~test frontend, JaCoCo absent. \\
+  Conteneurisation & \koun{} & Aucun \code{Dockerfile} ni \code{compose.yaml}. \\
+  Intégration continue & \koun{} & Aucun pipeline CI (\code{.github/workflows/}). \\
+  Déploiement & \koun{} & Lancement manuel local ; aucun \textit{staging}. \\
+  Supervision & \koun{} & Endpoint \code{/api/public/health} seul ; pas d'Actuator ni smoke test automatisé. \\
+  Documentation & \partiel{} & \code{docs/architecture.md} et READMEs par module ; pas de \code{README.md} racine. \\
+  Gestion des secrets & \koun{} & \code{backend/.env.example} présent mais mot de passe démo \code{RhConnect2026!} en dur/clair dans 5~fichiers ; aucun scan. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section*{1.5 --- Livrables de la phase}
+\addcontentsline{toc}{section}{1.5 --- Livrables de la phase}
+% ============================================================
+
+\begin{itemize}
+  \item \textbf{Chapitre Define du rapport} : \code{docs/chapitre-define.tex}.
+  \item \textbf{Fiche de cadrage} : \code{fiche-de-cadrage.tex}.
+  \item \textbf{Contrat qualité} : \code{docs/contrat-qualite.tex} (et
+    \code{docs/contrat-qualite.md}), référence versionnée ; toute modification
+    de seuil passe par un commit \code{docs(qualite): [seuil] [ancienne] ->
+    [nouvelle] - [motif]}.
+  \item \textbf{Questionnaire et dépouillement} :
+    \code{questionnaire-rhconnect.gs},
+    \code{docs/questionnaire/reponses.xlsx},
+    \code{docs/questionnaire/tableau-depouillement.md}.
+  \item \textbf{Audit DevOps de l'existant} : \code{docs/audit-devops.tex}.
+\end{itemize}
+
+\end{document}

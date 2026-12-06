@@ -1648,6 +1648,8 @@ export class OffersComponent implements OnInit {
         return 'Validation / Approbation';
       case 'REJECT':
         return 'Rejet de l\'offre';
+      case 'SUBMIT':
+        return 'Soumission à modération';
       case 'REQUEST_EDIT':
         return 'Demande de modification';
       case 'CREATE':
