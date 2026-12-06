@@ -1,0 +1,19 @@
+{
+  "name": "chaima-measure-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mesures Lighthouse et axe-core pour RHConnect (Phase 2 Measure - etat zero v0-baseline)",
+  "type": "module",
+  "scripts": {
+    "measure": "node measure-web.mjs all",
+    "measure:public": "node measure-web.mjs public",
+    "measure:candidat": "node measure-web.mjs candidat",
+    "measure:entreprise": "node measure-web.mjs entreprise",
+    "measure:admin": "node measure-web.mjs admin"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.2",
+    "lighthouse": "12.2.1",
+    "puppeteer": "^24.4.0"
+  }
+}
