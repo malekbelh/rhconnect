@@ -1,0 +1,192 @@
+% ============================================================
+%  Audit DevOps de l'existant --- RHConnect
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+%  Phase 1 Define, tâche 1.4
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Audit DevOps de l'existant --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Phase 1 Define --- Tâche 1.4}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Audit DevOps de l'existant (1.4)}
+\fancyhead[R]{\small Phase 1 : Define}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection.}{0.5em}{}[\color{bleu}\titlerule]
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{bleu} Audit DevOps de l'existant : RHConnect}\\[6pt]
+  {\small Phase 1 (Define) --- Tâche 1.4 \textbullet{} ISAMM, 3\up{ème} INLOG \textbullet{} 2026--2027}
+\end{center}
+\vspace{6pt}{\color{bleu}\hrule height 0.8pt}
+\vspace{8pt}
+
+Chaque axe est audité directement sur le dépôt (fichiers de configuration,
+\code{backend/pom.xml}, historique Git et scripts). Verdict : \okun{} en place,
+\partiel{} partiel, \koun{} absent.
+
+% ============================================================
+\section{État des lieux point par point}
+% ============================================================
+
+\begingroup
+\small
+\begin{longtable}{@{}>{\raggedright}p{2.9cm}
+                  >{\raggedright}p{4.8cm}
+                  >{\raggedright}p{4.2cm}
+                  >{\raggedright\arraybackslash}p{4.5cm}@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Axe} & \textbf{Ce qui existe} & \textbf{Ce qui manque} & \textbf{Coût concret pour l'équipe} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \rowcolor{gris}\textbf{Axe} & \textbf{Ce qui existe} & \textbf{Ce qui manque} & \textbf{Coût concret} \\
+  \midrule
+  \endhead
+
+  \textbf{Workflow Git} \partiel &
+  Dépôt GitHub ; branches \code{main}, \code{develop}, \code{fix/*} et
+  \code{feature/*} ; PR fusionnées (\#2, \#3) ; tag \code{v0-baseline}
+  (\code{2106a26}) ; messages conventionnels. &
+  Protection de \code{main} non configurée ; revue de code obligatoire et
+  checks bloquants absents. &
+  Un push direct ou une fusion sans vérification reste possible sur \code{main},
+  empêchant le verrouillage qualité de la phase~5. \\
+  \midrule
+
+  \textbf{Tests automatisés} \partiel &
+  Sur \code{v0-baseline} : 1~classe (\code{OllamaAIProviderPromptTest}) avec
+  \code{<skip>true</skip>} dans \code{pom.xml}. Sur \code{develop} : 3~classes
+  backend + scripts E2E manuels (\code{test-automation/}, Postman). &
+  Aucun test frontend (React/Angular) ; JaCoCo absent (couverture non
+  mesurée) ; tests négatifs d'autorisation (Intégrité) et scénarios M2b à
+  compléter. &
+  Toute modification de logique métier ou de contrôle d'accès reste exposée aux
+  régressions sans filet de sécurité automatique. \\
+  \midrule
+
+  \textbf{Conteneurisation} \koun &
+  Aucune. &
+  Aucun \code{Dockerfile} multi-stage ni \code{compose.yaml} (backend,
+  frontends, MongoDB, Redis). &
+  Installation manuelle de Java~17, Maven, Node.js, MongoDB et Redis sur chaque
+  poste ; impossible de rejouer l'environnement à l'identique. \\
+  \midrule
+
+  \textbf{Intégration continue} \koun &
+  Aucune. &
+  Aucun workflow \code{.github/workflows/} (build, tests, analyse statique
+  ISO~5055, scans DevSecOps, artefacts). &
+  Un build cassé (ex. erreurs \code{TS6133} constatées sur \code{v0-baseline}),
+  un test rouge ou un secret commité ne sont détectés qu'à la main. \\
+  \midrule
+
+  \textbf{Déploiement} \koun &
+  Lancement manuel local (\code{mvn spring-boot:run}, \code{npm run dev}). &
+  Aucun script \code{scripts/deploy.sh}, aucun registre d'images ni
+  environnement de \textit{staging}. &
+  La campagne formelle de qualité à l'utilisation (tâche~1.3, 15~participants)
+  ne peut pas être menée sur un environnement stable avant la phase~4. \\
+  \midrule
+
+  \textbf{Supervision} \koun &
+  Endpoint applicatif \code{/api/public/health} et logs console standard
+  (\code{INFO}). &
+  Spring Boot Actuator absent, aucun smoke test post-déploiement, aucune
+  journalisation structurée ni métriques. &
+  Aucun contrôle automatique de disponibilité après livraison et diagnostic
+  manuel des erreurs en console. \\
+  \midrule
+
+  \textbf{Documentation} \partiel &
+  \code{docs/architecture.md}, READMEs par module (\code{backend/},
+  \code{frontend-public/}, \code{backoffice-admin/}) et \code{QUICK\_START.txt}. &
+  Aucun \code{README.md} racine (lancement Docker, pipeline, seuils Quality Gate,
+  contribution) ; guide de démarrage purement local. &
+  Un tiers ou nouvel arrivant doit assembler manuellement la procédure
+  d'exécution de chaque module. \\
+  \midrule
+
+  \textbf{Gestion des secrets} \koun &
+  \code{application.properties} lit des variables d'environnement
+  (\code{JWT\_SECRET}, \code{MONGO\_URI}) ; fichier \code{backend/.env.example}
+  présent. &
+  Pas de \code{.env.example} racine ; mot de passe démo \code{RhConnect2026!}
+  présent dans \code{DatabaseSeeder.java}, \code{application.properties},
+  \code{backend/.env.example}, \code{QUICK\_START.txt} et \code{test-api.ps1} ;
+  aucun scan Gitleaks. &
+  Risque de réutilisation d'identifiants de démonstration et absence de blocage
+  automatique en cas de fuite de secret dans un commit. \\
+  \bottomrule
+\end{longtable}
+\endgroup
+
+% ============================================================
+\section{Convention de travail et \textit{Definition of Done}}
+% ============================================================
+
+Pour verrouiller les règles d'équipe dès la phase~1 :
+
+\begin{itemize}
+  \item \textbf{Convention de branches et commits :} \code{main} (stable),
+    \code{develop} (intégration), branches de travail \code{feature/*},
+    \code{fix/*}, \code{refactor/*} et \code{docs/*}. Messages normalisés :
+    \code{feat:}, \code{fix:}, \code{refactor:}, \code{test:}, \code{ci:},
+    \code{docs:}, \code{chore:} ; toute révision de seuil utilise
+    \code{docs(qualite): [seuil] [ancienne] -> [nouvelle] - [motif]}.
+  \item \textbf{Revue de code :} toute fusion vers \code{develop} ou
+    \code{main} passe par une Pull Request relue par un autre membre de
+    l'équipe.
+  \item \textbf{\textit{Definition of Done} (DoD) :} code compilable sans
+    erreur (\code{mvn} / \code{npm run build}), tests associés passants, aucun
+    nouveau secret détecté, revue par un pair validée et documentation
+    (\code{README.md} / \code{docs/IA.md}) tenue à jour le cas échéant.
+\end{itemize}
+
+\end{document}
