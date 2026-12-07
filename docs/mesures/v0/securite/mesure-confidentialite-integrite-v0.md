@@ -8,7 +8,8 @@
 
 ## 1. Confidentialité — Secrets et identifiants versionnés
 
-- **Famille / Caractéristique :** Sécurité → Confidentialité (contrat qualité, tâche 1.2)
+- **Famille de métriques (section 2.2) :** Mesure complémentaire de sécurité du dépôt/code source (détection de secrets, hors des 3 familles normalisées : ISO 5055, orientées objet, applications web)
+- **Caractéristique / sous-caractéristique ISO/IEC 25010 :** Sécurité — Confidentialité (contrat qualité, tâche 1.2)
 - **Outil :** Gitleaks `8.21.2` + vérification statique ciblée sur le tag `v0-baseline`
 - **Commandes exactes :**
   ```bash
@@ -42,7 +43,8 @@
 
 ## 2. Intégrité — Contrôle d'accès sur les 3 routes de changement de statut
 
-- **Famille / Caractéristique :** Sécurité → Intégrité (contrat qualité, tâche 1.2)
+- **Famille de métriques (section 2.2) :** Mesure complémentaire de sécurité par tests automatisés (JUnit / MockMvc, hors des 3 familles listées en 2.2 : ISO 5055, orientées objet, applications web)
+- **Caractéristique / sous-caractéristique ISO/IEC 25010 :** Sécurité — Intégrité (contrat qualité, tâche 1.2)
 - **Outil :** JUnit 5 + Mockito + `spring-security-test` (inspection Maven/test sur `v0-baseline`)
 - **Commandes exactes :**
   ```bash
@@ -67,16 +69,17 @@
 
 ---
 
-## 3. Contexte complémentaire sécurité (`Trivy` et `npm audit` sur `v0-baseline`)
+## 3. Contexte complémentaire sécurité (`SonarQube ISO 5055`, `Trivy` et `npm audit` sur `v0-baseline`)
 
-Bien que les CVE ne fassent pas partie des seuils initiaux de la section 1.2, les scans déjà exportés dans `docs/mesures/v0/securite/` préparent les contrôles DevSecOps de la Phase 4 :
+Bien que les CVE ne fassent pas partie des seuils initiaux de la section 1.2, les scans déjà exportés dans `docs/mesures/v0/sonarqube/` et `docs/mesures/v0/securite/` complètent le diagnostic sécurité (et préparent les contrôles DevSecOps de la Phase 4) :
 
-| Outil | Périmètre | Résultat sur `v0-baseline` | Fichier de preuve |
-|---|---|---|---|
-| **Trivy 0.75.0** | Dépendances (`backend/pom.xml`, lockfiles) | **13 CRITICAL**, **76 HIGH**, 79 MEDIUM, 18 LOW | `docs/mesures/v0/securite/trivy-fs.txt` |
-| **npm audit** | `backend` | 0 CRITICAL, 0 HIGH | `docs/mesures/v0/securite/npm-audit-backend.json` |
-| **npm audit** | `frontend-public` | 0 CRITICAL, 4 HIGH, 1 MEDIUM | `docs/mesures/v0/securite/npm-audit-frontend-public.json` |
-| **npm audit** | `backoffice-admin` | **4 CRITICAL**, **24 HIGH**, 36 MEDIUM, 4 LOW | `docs/mesures/v0/securite/npm-audit-backoffice-admin.json` |
+| Outil | Famille (section 2.2) | Périmètre | Résultat sur `v0-baseline` | Fichier de preuve |
+|---|---|---|---|---|
+| **SonarQube 10.7** | **ISO 5055 — qualité du code source** | Code backend + frontends | **5 vulnérabilités** (note **E**), **20 security hotspots** (note **E**) | `docs/mesures/v0/sonarqube/mesures.json` |
+| **Trivy 0.75.0** | Mesure complémentaire (DevSecOps) | Dépendances (`backend/pom.xml`, lockfiles) | **13 CRITICAL**, **76 HIGH**, 79 MEDIUM, 18 LOW | `docs/mesures/v0/securite/trivy-fs.txt` |
+| **npm audit** | Mesure complémentaire (DevSecOps) | `backend` | 0 CRITICAL, 0 HIGH | `docs/mesures/v0/securite/npm-audit-backend.json` |
+| **npm audit** | Mesure complémentaire (DevSecOps) | `frontend-public` | 0 CRITICAL, 4 HIGH, 1 MEDIUM | `docs/mesures/v0/securite/npm-audit-frontend-public.json` |
+| **npm audit** | Mesure complémentaire (DevSecOps) | `backoffice-admin` | **4 CRITICAL**, **24 HIGH**, 36 MEDIUM, 4 LOW | `docs/mesures/v0/securite/npm-audit-backoffice-admin.json` |
 
 ---
 
