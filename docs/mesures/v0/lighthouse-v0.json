@@ -1,13 +1,50 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-06T20:20:42.820Z",
+    "generatedAt": "2026-12-07T13:33:33.634Z",
     "targetRef": "v0-baseline",
     "targetCommit": "2106a26",
     "scope": "all",
-    "runsPerPage": 1,
+    "runsPerPage": "hybrid (3 sur 13 pages representatives, 1 sur 21 pages)",
+    "representative3RunIds": [
+      "public-accueil",
+      "public-connexion",
+      "public-inscription",
+      "candidat-dashboard",
+      "candidat-profil",
+      "candidat-offres",
+      "entreprise-dashboard",
+      "entreprise-offres",
+      "entreprise-nouvelle-offre",
+      "entreprise-modifier-offre",
+      "admin-login",
+      "admin-dashboard",
+      "admin-verifications"
+    ],
     "lighthouseConfig": "desktop (disableStorageReset=true)",
+    "lighthouseSettings": {
+      "formFactor": "desktop",
+      "throttlingMethod": "simulate",
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "cpuSlowdownMultiplier": 1,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      }
+    },
     "environment": {
       "os": "Linux 6.18.58.1-microsoft-standard-WSL2 (x64)",
+      "cpuModel": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+      "cpuCores": 12,
+      "ramTotalGB": 3.68,
       "node": "v22.23.5",
       "chrome": "Chrome/158.0.8127.107",
       "lighthouse": "12.2.1",
@@ -22,25 +59,82 @@
   },
   "summaryByInterface": {
     "frontend-public": {
-      "pagesCount": 24,
-      "performanceAvg": 98.63,
-      "accessibilityAvg": 90.5,
-      "bestPracticesAvg": 98.17,
+      "pagesCount": 25,
+      "performanceAvg": 100,
+      "accessibilityAvg": 89.92,
+      "bestPracticesAvg": 98.08,
       "seoAvg": 82,
-      "fcpAvg_ms": 587.13,
-      "lcpAvg_ms": 653.5,
+      "fcpAvg_ms": 384.44,
+      "lcpAvg_ms": 520.16,
       "tbtAvg_ms": 0,
       "clsAvg": 0
     },
     "backoffice-admin": {
       "pagesCount": 9,
-      "performanceAvg": 99.78,
+      "performanceAvg": 99.56,
       "accessibilityAvg": 91,
       "bestPracticesAvg": 96.44,
       "seoAvg": 82,
-      "fcpAvg_ms": 306.89,
-      "lcpAvg_ms": 503.67,
-      "tbtAvg_ms": 13.89,
+      "fcpAvg_ms": 325.78,
+      "lcpAvg_ms": 568.11,
+      "tbtAvg_ms": 39.56,
+      "clsAvg": 0.02
+    }
+  },
+  "summaryByRole": {
+    "public": {
+      "pagesCount": 4,
+      "performanceAvg": 100,
+      "accessibilityAvg": 93.25,
+      "bestPracticesAvg": 100,
+      "seoAvg": 82,
+      "fcpAvg_ms": 315.25,
+      "lcpAvg_ms": 387,
+      "tbtAvg_ms": 0,
+      "clsAvg": 0
+    },
+    "candidat": {
+      "pagesCount": 9,
+      "performanceAvg": 100,
+      "accessibilityAvg": 91.22,
+      "bestPracticesAvg": 100,
+      "seoAvg": 82,
+      "fcpAvg_ms": 399.67,
+      "lcpAvg_ms": 605.56,
+      "tbtAvg_ms": 0,
+      "clsAvg": 0.01
+    },
+    "entreprise": {
+      "pagesCount": 12,
+      "performanceAvg": 100,
+      "accessibilityAvg": 87.83,
+      "bestPracticesAvg": 96,
+      "seoAvg": 82,
+      "fcpAvg_ms": 396.08,
+      "lcpAvg_ms": 500.5,
+      "tbtAvg_ms": 0,
+      "clsAvg": 0
+    },
+    "admin-public": {
+      "pagesCount": 1,
+      "performanceAvg": 100,
+      "accessibilityAvg": 94,
+      "bestPracticesAvg": 100,
+      "seoAvg": 82,
+      "fcpAvg_ms": 354,
+      "lcpAvg_ms": 412,
+      "tbtAvg_ms": 0,
+      "clsAvg": 0
+    },
+    "admin": {
+      "pagesCount": 8,
+      "performanceAvg": 99.5,
+      "accessibilityAvg": 90.63,
+      "bestPracticesAvg": 96,
+      "seoAvg": 82,
+      "fcpAvg_ms": 322.25,
+      "lcpAvg_ms": 587.63,
+      "tbtAvg_ms": 44.5,
       "clsAvg": 0.02
     }
   },
@@ -53,22 +147,22 @@
       "url": "http://localhost:5173/",
       "finalUrl": "http://localhost:5173/",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/public-accueil.html",
       "scores": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 92,
         "bestPractices": 100,
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 563,
-        "lcp_ms": 866,
+        "fcp_ms": 262,
+        "lcp_ms": 549,
         "tbt_ms": 0,
-        "cls": 0.002,
-        "si_ms": 563,
-        "tti_ms": 866,
-        "totalByteWeight_bytes": 67895,
+        "cls": 0.0032,
+        "si_ms": 449,
+        "tti_ms": 549,
+        "totalByteWeight_bytes": 2203,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 357
@@ -78,13 +172,19 @@
           {
             "id": "first-contentful-paint",
             "title": "First Contentful Paint",
-            "score": 0.99,
-            "displayValue": "0.6 s"
+            "score": 0.93,
+            "displayValue": "0.9 s"
           },
           {
             "id": "largest-contentful-paint",
             "title": "Largest Contentful Paint",
             "score": 0.97,
+            "displayValue": "0.9 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.99,
             "displayValue": "0.9 s"
           }
         ],
@@ -129,18 +229,18 @@
         {
           "finalUrl": "http://localhost:5173/",
           "scores": {
-            "performance": 99,
+            "performance": 98,
             "accessibility": 92,
             "bestPractices": 100,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 563,
-            "lcp_ms": 866,
+            "fcp_ms": 857,
+            "lcp_ms": 857,
             "tbt_ms": 0,
-            "cls": 0.002,
-            "si_ms": 563,
-            "tti_ms": 866,
+            "cls": 0.0032,
+            "si_ms": 857,
+            "tti_ms": 857,
             "totalByteWeight_bytes": 67895,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
@@ -151,16 +251,142 @@
               {
                 "id": "first-contentful-paint",
                 "title": "First Contentful Paint",
-                "score": 0.99,
-                "displayValue": "0.6 s"
+                "score": 0.93,
+                "displayValue": "0.9 s"
               },
               {
                 "id": "largest-contentful-paint",
                 "title": "Largest Contentful Paint",
                 "score": 0.97,
                 "displayValue": "0.9 s"
+              },
+              {
+                "id": "speed-index",
+                "title": "Speed Index",
+                "score": 0.99,
+                "displayValue": "0.9 s"
               }
             ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 262,
+            "lcp_ms": 452,
+            "tbt_ms": 0,
+            "cls": 0.0032,
+            "si_ms": 449,
+            "tti_ms": 452,
+            "totalByteWeight_bytes": 2203,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 357
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 260,
+            "lcp_ms": 549,
+            "tbt_ms": 0,
+            "cls": 0.001,
+            "si_ms": 432,
+            "tti_ms": 549,
+            "totalByteWeight_bytes": 2203,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 357
+          },
+          "failingAudits": {
+            "performance": [],
             "accessibility": [
               {
                 "id": "color-contrast",
@@ -209,7 +435,7 @@
       "url": "http://localhost:5173/auth/login",
       "finalUrl": "http://localhost:5173/auth/login",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/public-connexion.html",
       "scores": {
         "performance": 100,
@@ -218,13 +444,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 457,
-        "lcp_ms": 457,
+        "fcp_ms": 256,
+        "lcp_ms": 256,
         "tbt_ms": 0,
         "cls": 0,
-        "si_ms": 457,
-        "tti_ms": 457,
-        "totalByteWeight_bytes": 1798,
+        "si_ms": 256,
+        "tti_ms": 256,
+        "totalByteWeight_bytes": 843,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 138
@@ -278,13 +504,133 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 457,
-            "lcp_ms": 457,
+            "fcp_ms": 455,
+            "lcp_ms": 455,
+            "tbt_ms": 0,
+            "cls": 0.0015,
+            "si_ms": 455,
+            "tti_ms": 455,
+            "totalByteWeight_bytes": 1798,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 138
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 242,
+            "lcp_ms": 242,
             "tbt_ms": 0,
             "cls": 0,
-            "si_ms": 457,
-            "tti_ms": 457,
-            "totalByteWeight_bytes": 1798,
+            "si_ms": 255,
+            "tti_ms": 242,
+            "totalByteWeight_bytes": 843,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 138
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 256,
+            "lcp_ms": 256,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 256,
+            "tti_ms": 256,
+            "totalByteWeight_bytes": 843,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 138
@@ -339,7 +685,7 @@
       "url": "http://localhost:5173/auth/register",
       "finalUrl": "http://localhost:5173/auth/register",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/public-inscription.html",
       "scores": {
         "performance": 100,
@@ -348,13 +694,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 459,
-        "lcp_ms": 459,
+        "fcp_ms": 260,
+        "lcp_ms": 260,
         "tbt_ms": 0,
         "cls": 0,
-        "si_ms": 459,
-        "tti_ms": 459,
-        "totalByteWeight_bytes": 1798,
+        "si_ms": 273,
+        "tti_ms": 260,
+        "totalByteWeight_bytes": 843,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 155
@@ -408,13 +754,133 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 459,
-            "lcp_ms": 459,
+            "fcp_ms": 455,
+            "lcp_ms": 455,
             "tbt_ms": 0,
             "cls": 0,
-            "si_ms": 459,
-            "tti_ms": 459,
+            "si_ms": 455,
+            "tti_ms": 455,
             "totalByteWeight_bytes": 1798,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 155
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/register",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 260,
+            "lcp_ms": 260,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 273,
+            "tti_ms": 260,
+            "totalByteWeight_bytes": 843,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 155
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/register",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 243,
+            "lcp_ms": 243,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 243,
+            "tti_ms": 243,
+            "totalByteWeight_bytes": 843,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 155
@@ -478,12 +944,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 458,
-        "lcp_ms": 458,
+        "fcp_ms": 483,
+        "lcp_ms": 483,
         "tbt_ms": 0,
         "cls": 0,
-        "si_ms": 458,
-        "tti_ms": 458,
+        "si_ms": 483,
+        "tti_ms": 483,
         "totalByteWeight_bytes": 1798,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
@@ -538,12 +1004,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 458,
-            "lcp_ms": 458,
+            "fcp_ms": 483,
+            "lcp_ms": 483,
             "tbt_ms": 0,
             "cls": 0,
-            "si_ms": 458,
-            "tti_ms": 458,
+            "si_ms": 483,
+            "tti_ms": 483,
             "totalByteWeight_bytes": 1798,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
@@ -599,52 +1065,28 @@
       "url": "http://localhost:5173/candidate/dashboard",
       "finalUrl": "http://localhost:5173/candidate/dashboard",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/candidat-dashboard.html",
       "scores": {
-        "performance": 72,
+        "performance": 100,
         "accessibility": 92,
         "bestPractices": 100,
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 2524,
-        "lcp_ms": 2524,
+        "fcp_ms": 292,
+        "lcp_ms": 612,
         "tbt_ms": 0,
         "cls": 0.0014,
-        "si_ms": 2635,
-        "tti_ms": 2524,
-        "totalByteWeight_bytes": 44794,
+        "si_ms": 588,
+        "tti_ms": 612,
+        "totalByteWeight_bytes": 44230,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 434
       },
       "failingAudits": {
         "performance": [
-          {
-            "id": "first-contentful-paint",
-            "title": "First Contentful Paint",
-            "score": 0.13,
-            "displayValue": "2.5 s"
-          },
-          {
-            "id": "largest-contentful-paint",
-            "title": "Largest Contentful Paint",
-            "score": 0.46,
-            "displayValue": "2.5 s"
-          },
-          {
-            "id": "speed-index",
-            "title": "Speed Index",
-            "score": 0.37,
-            "displayValue": "2.6 s"
-          },
-          {
-            "id": "interactive",
-            "title": "Time to Interactive",
-            "score": 0.89,
-            "displayValue": "2.5 s"
-          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -699,19 +1141,19 @@
         {
           "finalUrl": "http://localhost:5173/candidate/dashboard",
           "scores": {
-            "performance": 72,
+            "performance": 100,
             "accessibility": 92,
             "bestPractices": 100,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 2524,
-            "lcp_ms": 2524,
+            "fcp_ms": 452,
+            "lcp_ms": 546,
             "tbt_ms": 0,
             "cls": 0.0014,
-            "si_ms": 2635,
-            "tti_ms": 2524,
-            "totalByteWeight_bytes": 44794,
+            "si_ms": 452,
+            "tti_ms": 546,
+            "totalByteWeight_bytes": 45185,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 434
@@ -719,28 +1161,180 @@
           "failingAudits": {
             "performance": [
               {
-                "id": "first-contentful-paint",
-                "title": "First Contentful Paint",
-                "score": 0.13,
-                "displayValue": "2.5 s"
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 14 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
               },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 244,
+            "lcp_ms": 612,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 588,
+            "tti_ms": 612,
+            "totalByteWeight_bytes": 44230,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 434
+          },
+          "failingAudits": {
+            "performance": [
               {
                 "id": "largest-contentful-paint",
                 "title": "Largest Contentful Paint",
-                "score": 0.46,
-                "displayValue": "2.5 s"
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 14 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/dashboard",
+          "scores": {
+            "performance": 97,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 292,
+            "lcp_ms": 640,
+            "tbt_ms": 142,
+            "cls": 0.0024,
+            "si_ms": 895,
+            "tti_ms": 680,
+            "totalByteWeight_bytes": 44230,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 434
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.91,
+                "displayValue": "140 ms"
               },
               {
                 "id": "speed-index",
                 "title": "Speed Index",
-                "score": 0.37,
-                "displayValue": "2.6 s"
+                "score": 0.98,
+                "displayValue": "0.9 s"
               },
               {
-                "id": "interactive",
-                "title": "Time to Interactive",
-                "score": 0.89,
-                "displayValue": "2.5 s"
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.91,
+                "displayValue": "120 ms"
               },
               {
                 "id": "uses-text-compression",
@@ -803,7 +1397,7 @@
       "url": "http://localhost:5173/candidate/profile",
       "finalUrl": "http://localhost:5173/candidate/profile",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/candidat-profil.html",
       "scores": {
         "performance": 100,
@@ -812,25 +1406,19 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 459,
-        "lcp_ms": 641,
+        "fcp_ms": 312,
+        "lcp_ms": 592,
         "tbt_ms": 0,
         "cls": 0.0014,
-        "si_ms": 459,
-        "tti_ms": 641,
-        "totalByteWeight_bytes": 28536,
+        "si_ms": 312,
+        "tti_ms": 592,
+        "totalByteWeight_bytes": 27971,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 224
       },
       "failingAudits": {
         "performance": [
-          {
-            "id": "largest-contentful-paint",
-            "title": "Largest Contentful Paint",
-            "score": 0.99,
-            "displayValue": "0.6 s"
-          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -891,13 +1479,165 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 459,
-            "lcp_ms": 641,
+            "fcp_ms": 458,
+            "lcp_ms": 589,
             "tbt_ms": 0,
             "cls": 0.0014,
-            "si_ms": 459,
-            "tti_ms": 641,
-            "totalByteWeight_bytes": 28536,
+            "si_ms": 458,
+            "tti_ms": 589,
+            "totalByteWeight_bytes": 28926,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 224
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 8 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 312,
+            "lcp_ms": 639,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 312,
+            "tti_ms": 639,
+            "totalByteWeight_bytes": 27971,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 224
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 8 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 244,
+            "lcp_ms": 592,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 251,
+            "tti_ms": 592,
+            "totalByteWeight_bytes": 27971,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 224
@@ -971,7 +1711,7 @@
       "url": "http://localhost:5173/candidate/offers",
       "finalUrl": "http://localhost:5173/candidate/offers",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/candidat-offres.html",
       "scores": {
         "performance": 100,
@@ -980,19 +1720,43 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 457,
-        "lcp_ms": 457,
+        "fcp_ms": 259,
+        "lcp_ms": 386,
         "tbt_ms": 0,
         "cls": 0.0014,
-        "si_ms": 457,
-        "tti_ms": 457,
-        "totalByteWeight_bytes": 32771,
+        "si_ms": 489,
+        "tti_ms": 386,
+        "totalByteWeight_bytes": 32148,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 447
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.03,
+            "displayValue": "3.5 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.24,
+            "displayValue": "3.5 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.13,
+            "displayValue": "3.8 s"
+          },
+          {
+            "id": "interactive",
+            "title": "Time to Interactive",
+            "score": 0.71,
+            "displayValue": "3.5 s"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -1053,19 +1817,201 @@
         {
           "finalUrl": "http://localhost:5173/candidate/offers",
           "scores": {
+            "performance": 63,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 3467,
+            "lcp_ms": 3467,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 3766,
+            "tti_ms": 3467,
+            "totalByteWeight_bytes": 33103,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 447
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "first-contentful-paint",
+                "title": "First Contentful Paint",
+                "score": 0.03,
+                "displayValue": "3.5 s"
+              },
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.24,
+                "displayValue": "3.5 s"
+              },
+              {
+                "id": "speed-index",
+                "title": "Speed Index",
+                "score": 0.13,
+                "displayValue": "3.8 s"
+              },
+              {
+                "id": "interactive",
+                "title": "Time to Interactive",
+                "score": 0.71,
+                "displayValue": "3.5 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 14 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers",
+          "scores": {
             "performance": 100,
             "accessibility": 88,
             "bestPractices": 100,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 457,
-            "lcp_ms": 457,
+            "fcp_ms": 243,
+            "lcp_ms": 386,
             "tbt_ms": 0,
             "cls": 0.0014,
-            "si_ms": 457,
-            "tti_ms": 457,
-            "totalByteWeight_bytes": 32771,
+            "si_ms": 489,
+            "tti_ms": 386,
+            "totalByteWeight_bytes": 32148,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 447
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 14 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 259,
+            "lcp_ms": 379,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 268,
+            "tti_ms": 379,
+            "totalByteWeight_bytes": 32148,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 447
@@ -1142,43 +2088,25 @@
       "runsCount": 1,
       "htmlReport": "docs/mesures/v0/lighthouse-html/candidat-candidatures.html",
       "scores": {
-        "performance": 97,
+        "performance": 100,
         "accessibility": 88,
         "bestPractices": 100,
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 1021,
-        "lcp_ms": 1021,
+        "fcp_ms": 455,
+        "lcp_ms": 455,
         "tbt_ms": 0,
         "cls": 0.0014,
-        "si_ms": 1021,
-        "tti_ms": 1021,
-        "totalByteWeight_bytes": 29020,
+        "si_ms": 455,
+        "tti_ms": 455,
+        "totalByteWeight_bytes": 29352,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 225
       },
       "failingAudits": {
         "performance": [
-          {
-            "id": "first-contentful-paint",
-            "title": "First Contentful Paint",
-            "score": 0.85,
-            "displayValue": "1.0 s"
-          },
-          {
-            "id": "largest-contentful-paint",
-            "title": "Largest Contentful Paint",
-            "score": 0.94,
-            "displayValue": "1.0 s"
-          },
-          {
-            "id": "speed-index",
-            "title": "Speed Index",
-            "score": 0.97,
-            "displayValue": "1.0 s"
-          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -1239,43 +2167,25 @@
         {
           "finalUrl": "http://localhost:5173/candidate/applications",
           "scores": {
-            "performance": 97,
+            "performance": 100,
             "accessibility": 88,
             "bestPractices": 100,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 1021,
-            "lcp_ms": 1021,
+            "fcp_ms": 455,
+            "lcp_ms": 455,
             "tbt_ms": 0,
             "cls": 0.0014,
-            "si_ms": 1021,
-            "tti_ms": 1021,
-            "totalByteWeight_bytes": 29020,
+            "si_ms": 455,
+            "tti_ms": 455,
+            "totalByteWeight_bytes": 29352,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 225
           },
           "failingAudits": {
             "performance": [
-              {
-                "id": "first-contentful-paint",
-                "title": "First Contentful Paint",
-                "score": 0.85,
-                "displayValue": "1.0 s"
-              },
-              {
-                "id": "largest-contentful-paint",
-                "title": "Largest Contentful Paint",
-                "score": 0.94,
-                "displayValue": "1.0 s"
-              },
-              {
-                "id": "speed-index",
-                "title": "Speed Index",
-                "score": 0.97,
-                "displayValue": "1.0 s"
-              },
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
@@ -1352,13 +2262,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 459,
-        "lcp_ms": 588,
+        "fcp_ms": 455,
+        "lcp_ms": 586,
         "tbt_ms": 0,
         "cls": 0.0014,
-        "si_ms": 459,
-        "tti_ms": 588,
-        "totalByteWeight_bytes": 26203,
+        "si_ms": 455,
+        "tti_ms": 586,
+        "totalByteWeight_bytes": 26594,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 234
@@ -1425,13 +2335,13 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 459,
-            "lcp_ms": 588,
+            "fcp_ms": 455,
+            "lcp_ms": 586,
             "tbt_ms": 0,
             "cls": 0.0014,
-            "si_ms": 459,
-            "tti_ms": 588,
-            "totalByteWeight_bytes": 26203,
+            "si_ms": 455,
+            "tti_ms": 586,
+            "totalByteWeight_bytes": 26594,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 234
@@ -1508,13 +2418,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 457,
-        "lcp_ms": 673,
+        "fcp_ms": 454,
+        "lcp_ms": 708,
         "tbt_ms": 0,
         "cls": 0.0012,
-        "si_ms": 457,
-        "tti_ms": 673,
-        "totalByteWeight_bytes": 33129,
+        "si_ms": 454,
+        "tti_ms": 708,
+        "totalByteWeight_bytes": 33461,
         "jsTransfer_bytes": 895,
         "imageTransfer_bytes": 0,
         "domElements": 156
@@ -1581,13 +2491,13 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 457,
-            "lcp_ms": 673,
+            "fcp_ms": 454,
+            "lcp_ms": 708,
             "tbt_ms": 0,
             "cls": 0.0012,
-            "si_ms": 457,
-            "tti_ms": 673,
-            "totalByteWeight_bytes": 33129,
+            "si_ms": 454,
+            "tti_ms": 708,
+            "totalByteWeight_bytes": 33461,
             "jsTransfer_bytes": 895,
             "imageTransfer_bytes": 0,
             "domElements": 156
@@ -1664,13 +2574,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 456,
-        "lcp_ms": 595,
+        "fcp_ms": 455,
+        "lcp_ms": 681,
         "tbt_ms": 0,
-        "cls": 0.0069,
-        "si_ms": 456,
-        "tti_ms": 595,
-        "totalByteWeight_bytes": 26033,
+        "cls": 0.0068,
+        "si_ms": 455,
+        "tti_ms": 681,
+        "totalByteWeight_bytes": 26365,
         "jsTransfer_bytes": 1074,
         "imageTransfer_bytes": 0,
         "domElements": 194
@@ -1681,7 +2591,7 @@
             "id": "largest-contentful-paint",
             "title": "Largest Contentful Paint",
             "score": 0.99,
-            "displayValue": "0.6 s"
+            "displayValue": "0.7 s"
           },
           {
             "id": "uses-text-compression",
@@ -1743,13 +2653,13 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 456,
-            "lcp_ms": 595,
+            "fcp_ms": 455,
+            "lcp_ms": 681,
             "tbt_ms": 0,
-            "cls": 0.0069,
-            "si_ms": 456,
-            "tti_ms": 595,
-            "totalByteWeight_bytes": 26033,
+            "cls": 0.0068,
+            "si_ms": 455,
+            "tti_ms": 681,
+            "totalByteWeight_bytes": 26365,
             "jsTransfer_bytes": 1074,
             "imageTransfer_bytes": 0,
             "domElements": 194
@@ -1760,7 +2670,7 @@
                 "id": "largest-contentful-paint",
                 "title": "Largest Contentful Paint",
                 "score": 0.99,
-                "displayValue": "0.6 s"
+                "displayValue": "0.7 s"
               },
               {
                 "id": "uses-text-compression",
@@ -1832,16 +2742,16 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 450,
-        "lcp_ms": 755,
+        "fcp_ms": 458,
+        "lcp_ms": 791,
         "tbt_ms": 0,
-        "cls": 0.0302,
-        "si_ms": 454,
-        "tti_ms": 755,
-        "totalByteWeight_bytes": 102858,
+        "cls": 0.0349,
+        "si_ms": 604,
+        "tti_ms": 791,
+        "totalByteWeight_bytes": 44935,
         "jsTransfer_bytes": 1074,
         "imageTransfer_bytes": 0,
-        "domElements": 280
+        "domElements": 303
       },
       "failingAudits": {
         "performance": [
@@ -1905,16 +2815,16 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 450,
-            "lcp_ms": 755,
+            "fcp_ms": 458,
+            "lcp_ms": 791,
             "tbt_ms": 0,
-            "cls": 0.0302,
-            "si_ms": 454,
-            "tti_ms": 755,
-            "totalByteWeight_bytes": 102858,
+            "cls": 0.0349,
+            "si_ms": 604,
+            "tti_ms": 791,
+            "totalByteWeight_bytes": 44935,
             "jsTransfer_bytes": 1074,
             "imageTransfer_bytes": 0,
-            "domElements": 280
+            "domElements": 303
           },
           "failingAudits": {
             "performance": [
@@ -1988,19 +2898,25 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 474,
-        "lcp_ms": 587,
+        "fcp_ms": 457,
+        "lcp_ms": 639,
         "tbt_ms": 0,
         "cls": 0.0014,
-        "si_ms": 474,
-        "tti_ms": 587,
-        "totalByteWeight_bytes": 33868,
+        "si_ms": 580,
+        "tti_ms": 639,
+        "totalByteWeight_bytes": 34200,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 226
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -2055,19 +2971,25 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 474,
-            "lcp_ms": 587,
+            "fcp_ms": 457,
+            "lcp_ms": 639,
             "tbt_ms": 0,
             "cls": 0.0014,
-            "si_ms": 474,
-            "tti_ms": 587,
-            "totalByteWeight_bytes": 33868,
+            "si_ms": 580,
+            "tti_ms": 639,
+            "totalByteWeight_bytes": 34200,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 226
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
@@ -2123,7 +3045,7 @@
       "url": "http://localhost:5173/company/dashboard",
       "finalUrl": "http://localhost:5173/company/dashboard",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/entreprise-dashboard.html",
       "scores": {
         "performance": 100,
@@ -2132,13 +3054,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 533,
-        "lcp_ms": 596,
+        "fcp_ms": 278,
+        "lcp_ms": 587,
         "tbt_ms": 0,
         "cls": 0.0243,
-        "si_ms": 533,
-        "tti_ms": 596,
-        "totalByteWeight_bytes": 15708,
+        "si_ms": 304,
+        "tti_ms": 587,
+        "totalByteWeight_bytes": 14753,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 342
@@ -2211,12 +3133,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 533,
-            "lcp_ms": 596,
+            "fcp_ms": 455,
+            "lcp_ms": 608,
             "tbt_ms": 0,
             "cls": 0.0243,
-            "si_ms": 533,
-            "tti_ms": 596,
+            "si_ms": 455,
+            "tti_ms": 608,
             "totalByteWeight_bytes": 15708,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
@@ -2280,6 +3202,152 @@
               }
             ]
           }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 245,
+            "lcp_ms": 587,
+            "tbt_ms": 0,
+            "cls": 0.0243,
+            "si_ms": 299,
+            "tti_ms": 587,
+            "totalByteWeight_bytes": 14753,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 342
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 278,
+            "lcp_ms": 582,
+            "tbt_ms": 0,
+            "cls": 0.0243,
+            "si_ms": 304,
+            "tti_ms": 582,
+            "totalByteWeight_bytes": 14753,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 342
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
         }
       ]
     },
@@ -2291,7 +3359,7 @@
       "url": "http://localhost:5173/company/offers",
       "finalUrl": "http://localhost:5173/company/offers",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/entreprise-offres.html",
       "scores": {
         "performance": 100,
@@ -2300,19 +3368,31 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 468,
-        "lcp_ms": 468,
+        "fcp_ms": 262,
+        "lcp_ms": 409,
         "tbt_ms": 0,
-        "cls": 0.0014,
-        "si_ms": 468,
-        "tti_ms": 468,
-        "totalByteWeight_bytes": 10055,
+        "cls": 0,
+        "si_ms": 262,
+        "tti_ms": 409,
+        "totalByteWeight_bytes": 9100,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 311
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.35,
+            "displayValue": "450 ms"
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.2,
+            "displayValue": "380 ms"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -2373,19 +3453,189 @@
         {
           "finalUrl": "http://localhost:5173/company/offers",
           "scores": {
+            "performance": 81,
+            "accessibility": 88,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 454,
+            "lcp_ms": 454,
+            "tbt_ms": 448,
+            "cls": 0,
+            "si_ms": 454,
+            "tti_ms": 1104,
+            "totalByteWeight_bytes": 10055,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 311
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.35,
+                "displayValue": "450 ms"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.2,
+                "displayValue": "380 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/offers",
+          "scores": {
             "performance": 100,
             "accessibility": 88,
             "bestPractices": 96,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 468,
-            "lcp_ms": 468,
+            "fcp_ms": 255,
+            "lcp_ms": 409,
             "tbt_ms": 0,
-            "cls": 0.0014,
-            "si_ms": 468,
-            "tti_ms": 468,
-            "totalByteWeight_bytes": 10055,
+            "cls": 0,
+            "si_ms": 255,
+            "tti_ms": 409,
+            "totalByteWeight_bytes": 9100,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 311
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 262,
+            "lcp_ms": 364,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 262,
+            "tti_ms": 364,
+            "totalByteWeight_bytes": 9100,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 311
@@ -2459,7 +3709,7 @@
       "url": "http://localhost:5173/company/offers/new",
       "finalUrl": "http://localhost:5173/company/offers/new",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/entreprise-nouvelle-offre.html",
       "scores": {
         "performance": 100,
@@ -2468,19 +3718,26 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 459,
-        "lcp_ms": 459,
+        "fcp_ms": 258,
+        "lcp_ms": 417,
         "tbt_ms": 0,
         "cls": 0,
-        "si_ms": 459,
-        "tti_ms": 459,
-        "totalByteWeight_bytes": 6398,
+        "si_ms": 287,
+        "tti_ms": 417,
+        "totalByteWeight_bytes": 5325,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 183
       },
       "failingAudits": {
-        "performance": [],
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          }
+        ],
         "accessibility": [
           {
             "id": "button-name",
@@ -2546,13 +3803,176 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 459,
-            "lcp_ms": 459,
+            "fcp_ms": 446,
+            "lcp_ms": 708,
+            "tbt_ms": 0,
+            "cls": 0.0006,
+            "si_ms": 446,
+            "tti_ms": 708,
+            "totalByteWeight_bytes": 64867,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 183
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/offers/new",
+          "scores": {
+            "performance": 100,
+            "accessibility": 78,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 258,
+            "lcp_ms": 417,
             "tbt_ms": 0,
             "cls": 0,
-            "si_ms": 459,
-            "tti_ms": 459,
-            "totalByteWeight_bytes": 6398,
+            "si_ms": 287,
+            "tti_ms": 417,
+            "totalByteWeight_bytes": 5325,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 183
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/offers/new",
+          "scores": {
+            "performance": 100,
+            "accessibility": 78,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 257,
+            "lcp_ms": 412,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 257,
+            "tti_ms": 412,
+            "totalByteWeight_bytes": 5325,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 183
@@ -2628,38 +4048,25 @@
       "runsCount": 1,
       "htmlReport": "docs/mesures/v0/lighthouse-html/entreprise-profil.html",
       "scores": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 88,
         "bestPractices": 96,
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 707,
-        "lcp_ms": 707,
+        "fcp_ms": 453,
+        "lcp_ms": 466,
         "tbt_ms": 0,
         "cls": 0,
-        "si_ms": 707,
-        "tti_ms": 707,
+        "si_ms": 453,
+        "tti_ms": 466,
         "totalByteWeight_bytes": 8312,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 312
       },
       "failingAudits": {
-        "performance": [
-          {
-            "id": "first-contentful-paint",
-            "title": "First Contentful Paint",
-            "score": 0.97,
-            "displayValue": "0.7 s"
-          },
-          {
-            "id": "largest-contentful-paint",
-            "title": "Largest Contentful Paint",
-            "score": 0.99,
-            "displayValue": "0.7 s"
-          }
-        ],
+        "performance": [],
         "accessibility": [
           {
             "id": "color-contrast",
@@ -2713,38 +4120,25 @@
         {
           "finalUrl": "http://localhost:5173/company/profile",
           "scores": {
-            "performance": 99,
+            "performance": 100,
             "accessibility": 88,
             "bestPractices": 96,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 707,
-            "lcp_ms": 707,
+            "fcp_ms": 453,
+            "lcp_ms": 466,
             "tbt_ms": 0,
             "cls": 0,
-            "si_ms": 707,
-            "tti_ms": 707,
+            "si_ms": 453,
+            "tti_ms": 466,
             "totalByteWeight_bytes": 8312,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 312
           },
           "failingAudits": {
-            "performance": [
-              {
-                "id": "first-contentful-paint",
-                "title": "First Contentful Paint",
-                "score": 0.97,
-                "displayValue": "0.7 s"
-              },
-              {
-                "id": "largest-contentful-paint",
-                "title": "Largest Contentful Paint",
-                "score": 0.99,
-                "displayValue": "0.7 s"
-              }
-            ],
+            "performance": [],
             "accessibility": [
               {
                 "id": "color-contrast",
@@ -2814,13 +4208,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 456,
-        "lcp_ms": 456,
+        "fcp_ms": 454,
+        "lcp_ms": 454,
         "tbt_ms": 0,
         "cls": 0.0001,
-        "si_ms": 456,
-        "tti_ms": 456,
-        "totalByteWeight_bytes": 12710,
+        "si_ms": 454,
+        "tti_ms": 454,
+        "totalByteWeight_bytes": 12592,
         "jsTransfer_bytes": 537,
         "imageTransfer_bytes": 0,
         "domElements": 202
@@ -2893,13 +4287,13 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 456,
-            "lcp_ms": 456,
+            "fcp_ms": 454,
+            "lcp_ms": 454,
             "tbt_ms": 0,
             "cls": 0.0001,
-            "si_ms": 456,
-            "tti_ms": 456,
-            "totalByteWeight_bytes": 12710,
+            "si_ms": 454,
+            "tti_ms": 454,
+            "totalByteWeight_bytes": 12592,
             "jsTransfer_bytes": 537,
             "imageTransfer_bytes": 0,
             "domElements": 202
@@ -2982,12 +4376,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 457,
-        "lcp_ms": 526,
+        "fcp_ms": 454,
+        "lcp_ms": 697,
         "tbt_ms": 0,
         "cls": 0.0007,
-        "si_ms": 457,
-        "tti_ms": 526,
+        "si_ms": 454,
+        "tti_ms": 697,
         "totalByteWeight_bytes": 12771,
         "jsTransfer_bytes": 716,
         "imageTransfer_bytes": 0,
@@ -2995,6 +4389,12 @@
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -3055,12 +4455,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 457,
-            "lcp_ms": 526,
+            "fcp_ms": 454,
+            "lcp_ms": 697,
             "tbt_ms": 0,
             "cls": 0.0007,
-            "si_ms": 457,
-            "tti_ms": 526,
+            "si_ms": 454,
+            "tti_ms": 697,
             "totalByteWeight_bytes": 12771,
             "jsTransfer_bytes": 716,
             "imageTransfer_bytes": 0,
@@ -3068,6 +4468,12 @@
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
@@ -3138,12 +4544,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 482,
-        "lcp_ms": 556,
+        "fcp_ms": 457,
+        "lcp_ms": 578,
         "tbt_ms": 0,
         "cls": 0.0007,
-        "si_ms": 482,
-        "tti_ms": 556,
+        "si_ms": 457,
+        "tti_ms": 578,
         "totalByteWeight_bytes": 12771,
         "jsTransfer_bytes": 716,
         "imageTransfer_bytes": 0,
@@ -3205,12 +4611,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 482,
-            "lcp_ms": 556,
+            "fcp_ms": 457,
+            "lcp_ms": 578,
             "tbt_ms": 0,
             "cls": 0.0007,
-            "si_ms": 482,
-            "tti_ms": 556,
+            "si_ms": 457,
+            "tti_ms": 578,
             "totalByteWeight_bytes": 12771,
             "jsTransfer_bytes": 716,
             "imageTransfer_bytes": 0,
@@ -3282,12 +4688,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 460,
-        "lcp_ms": 460,
+        "fcp_ms": 457,
+        "lcp_ms": 472,
         "tbt_ms": 0,
         "cls": 0.0096,
-        "si_ms": 460,
-        "tti_ms": 460,
+        "si_ms": 457,
+        "tti_ms": 472,
         "totalByteWeight_bytes": 8569,
         "jsTransfer_bytes": 895,
         "imageTransfer_bytes": 0,
@@ -3355,12 +4761,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 460,
-            "lcp_ms": 460,
+            "fcp_ms": 457,
+            "lcp_ms": 472,
             "tbt_ms": 0,
             "cls": 0.0096,
-            "si_ms": 460,
-            "tti_ms": 460,
+            "si_ms": 457,
+            "tti_ms": 472,
             "totalByteWeight_bytes": 8569,
             "jsTransfer_bytes": 895,
             "imageTransfer_bytes": 0,
@@ -3438,12 +4844,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 460,
-        "lcp_ms": 460,
+        "fcp_ms": 511,
+        "lcp_ms": 511,
         "tbt_ms": 0,
         "cls": 0.0007,
-        "si_ms": 460,
-        "tti_ms": 460,
+        "si_ms": 511,
+        "tti_ms": 511,
         "totalByteWeight_bytes": 6358,
         "jsTransfer_bytes": 895,
         "imageTransfer_bytes": 0,
@@ -3504,12 +4910,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 460,
-            "lcp_ms": 460,
+            "fcp_ms": 511,
+            "lcp_ms": 511,
             "tbt_ms": 0,
             "cls": 0.0007,
-            "si_ms": 460,
-            "tti_ms": 460,
+            "si_ms": 511,
+            "tti_ms": 511,
             "totalByteWeight_bytes": 6358,
             "jsTransfer_bytes": 895,
             "imageTransfer_bytes": 0,
@@ -3580,13 +4986,13 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 456,
-        "lcp_ms": 456,
+        "fcp_ms": 452,
+        "lcp_ms": 541,
         "tbt_ms": 0,
         "cls": 0.0007,
-        "si_ms": 466,
-        "tti_ms": 456,
-        "totalByteWeight_bytes": 8491,
+        "si_ms": 495,
+        "tti_ms": 541,
+        "totalByteWeight_bytes": 8608,
         "jsTransfer_bytes": 716,
         "imageTransfer_bytes": 0,
         "domElements": 270
@@ -3652,13 +5058,13 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 456,
-            "lcp_ms": 456,
+            "fcp_ms": 452,
+            "lcp_ms": 541,
             "tbt_ms": 0,
             "cls": 0.0007,
-            "si_ms": 466,
-            "tti_ms": 456,
-            "totalByteWeight_bytes": 8491,
+            "si_ms": 495,
+            "tti_ms": 541,
+            "totalByteWeight_bytes": 8608,
             "jsTransfer_bytes": 716,
             "imageTransfer_bytes": 0,
             "domElements": 270
@@ -3734,12 +5140,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 459,
-        "lcp_ms": 459,
+        "fcp_ms": 458,
+        "lcp_ms": 458,
         "tbt_ms": 0,
         "cls": 0.0041,
-        "si_ms": 459,
-        "tti_ms": 459,
+        "si_ms": 458,
+        "tti_ms": 458,
         "totalByteWeight_bytes": 4973,
         "jsTransfer_bytes": 1074,
         "imageTransfer_bytes": 0,
@@ -3800,12 +5206,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 459,
-            "lcp_ms": 459,
+            "fcp_ms": 458,
+            "lcp_ms": 458,
             "tbt_ms": 0,
             "cls": 0.0041,
-            "si_ms": 459,
-            "tti_ms": 459,
+            "si_ms": 458,
+            "tti_ms": 458,
             "totalByteWeight_bytes": 4973,
             "jsTransfer_bytes": 1074,
             "imageTransfer_bytes": 0,
@@ -3860,6 +5266,352 @@
       ]
     },
     {
+      "id": "entreprise-modifier-offre",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
+      "finalUrl": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "docs/mesures/v0/lighthouse-html/entreprise-modifier-offre.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 76,
+        "bestPractices": 96,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 259,
+        "lcp_ms": 416,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 279,
+        "tti_ms": 416,
+        "totalByteWeight_bytes": 4866,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 207
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [
+          {
+            "id": "button-name",
+            "title": "Buttons do not have an accessible name",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label",
+            "title": "Form elements do not have associated labels",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "16 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
+          "scores": {
+            "performance": 100,
+            "accessibility": 76,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 455,
+            "lcp_ms": 455,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 455,
+            "tti_ms": 455,
+            "totalByteWeight_bytes": 5821,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 207
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
+          "scores": {
+            "performance": 100,
+            "accessibility": 76,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 242,
+            "lcp_ms": 398,
+            "tbt_ms": 0,
+            "cls": 0.0007,
+            "si_ms": 242,
+            "tti_ms": 398,
+            "totalByteWeight_bytes": 4866,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 207
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
+          "scores": {
+            "performance": 100,
+            "accessibility": 76,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 259,
+            "lcp_ms": 416,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 279,
+            "tti_ms": 416,
+            "totalByteWeight_bytes": 4866,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 207
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "16 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "admin-login",
       "interface": "backoffice-admin",
       "role": "admin-public",
@@ -3867,7 +5619,7 @@
       "url": "http://localhost:4200/login",
       "finalUrl": "http://localhost:4200/login",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/admin-login.html",
       "scores": {
         "performance": 100,
@@ -3876,12 +5628,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 320,
-        "lcp_ms": 344,
+        "fcp_ms": 354,
+        "lcp_ms": 412,
         "tbt_ms": 0,
         "cls": 0.0003,
-        "si_ms": 320,
-        "tti_ms": 344,
+        "si_ms": 385,
+        "tti_ms": 412,
         "totalByteWeight_bytes": 1469,
         "jsTransfer_bytes": 1130,
         "imageTransfer_bytes": 0,
@@ -3889,6 +5641,24 @@
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.38,
+            "displayValue": "420 ms"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.95,
+            "displayValue": "1.1 s"
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.06,
+            "displayValue": "530 ms"
+          },
           {
             "id": "uses-long-cache-ttl",
             "title": "Serve static assets with an efficient cache policy",
@@ -3924,18 +5694,144 @@
         {
           "finalUrl": "http://localhost:4200/login",
           "scores": {
+            "performance": 81,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 406,
+            "lcp_ms": 471,
+            "tbt_ms": 423,
+            "cls": 0.0003,
+            "si_ms": 1098,
+            "tti_ms": 999,
+            "totalByteWeight_bytes": 1469,
+            "jsTransfer_bytes": 1130,
+            "imageTransfer_bytes": 0,
+            "domElements": 59
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.38,
+                "displayValue": "420 ms"
+              },
+              {
+                "id": "speed-index",
+                "title": "Speed Index",
+                "score": 0.95,
+                "displayValue": "1.1 s"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.06,
+                "displayValue": "530 ms"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "11 resources found"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "39 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:4200/login",
+          "scores": {
             "performance": 100,
             "accessibility": 94,
             "bestPractices": 100,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 320,
-            "lcp_ms": 344,
+            "fcp_ms": 354,
+            "lcp_ms": 412,
             "tbt_ms": 0,
             "cls": 0.0003,
-            "si_ms": 320,
-            "tti_ms": 344,
+            "si_ms": 385,
+            "tti_ms": 412,
+            "totalByteWeight_bytes": 1469,
+            "jsTransfer_bytes": 1130,
+            "imageTransfer_bytes": 0,
+            "domElements": 59
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "11 resources found"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "39 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:4200/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 342,
+            "lcp_ms": 393,
+            "tbt_ms": 0,
+            "cls": 0.0003,
+            "si_ms": 342,
+            "tti_ms": 393,
             "totalByteWeight_bytes": 1469,
             "jsTransfer_bytes": 1130,
             "imageTransfer_bytes": 0,
@@ -3985,7 +5881,7 @@
       "url": "http://localhost:4200/dashboard",
       "finalUrl": "http://localhost:4200/dashboard",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/admin-dashboard.html",
       "scores": {
         "performance": 100,
@@ -3994,24 +5890,36 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 302,
-        "lcp_ms": 531,
-        "tbt_ms": 22,
-        "cls": 0.0179,
-        "si_ms": 322,
-        "tti_ms": 531,
-        "totalByteWeight_bytes": 10100,
+        "fcp_ms": 320,
+        "lcp_ms": 600,
+        "tbt_ms": 26,
+        "cls": 0.0365,
+        "si_ms": 382,
+        "tti_ms": 600,
+        "totalByteWeight_bytes": 11265,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
-        "domElements": 412
+        "domElements": 422
       },
       "failingAudits": {
         "performance": [
           {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
             "id": "max-potential-fid",
             "title": "Max Potential First Input Delay",
             "score": 0.99,
-            "displayValue": "70 ms"
+            "displayValue": "80 ms"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 2 KiB"
           },
           {
             "id": "uses-long-cache-ttl",
@@ -4073,24 +5981,218 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 302,
-            "lcp_ms": 531,
-            "tbt_ms": 22,
-            "cls": 0.0179,
-            "si_ms": 322,
-            "tti_ms": 531,
-            "totalByteWeight_bytes": 10100,
+            "fcp_ms": 320,
+            "lcp_ms": 600,
+            "tbt_ms": 26,
+            "cls": 0.0365,
+            "si_ms": 378,
+            "tti_ms": 600,
+            "totalByteWeight_bytes": 11265,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
-            "domElements": 412
+            "domElements": 422
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "80 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "aria-allowed-role",
+                "title": "Uses ARIA roles on incompatible elements",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "39 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:4200/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 93,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 314,
+            "lcp_ms": 604,
+            "tbt_ms": 38,
+            "cls": 0.0365,
+            "si_ms": 382,
+            "tti_ms": 660,
+            "totalByteWeight_bytes": 11265,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 422
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.98,
+                "displayValue": "80 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "aria-allowed-role",
+                "title": "Uses ARIA roles on incompatible elements",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "39 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:4200/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 93,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 329,
+            "lcp_ms": 597,
+            "tbt_ms": 22,
+            "cls": 0.0365,
+            "si_ms": 388,
+            "tti_ms": 597,
+            "totalByteWeight_bytes": 11265,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 422
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
               {
                 "id": "max-potential-fid",
                 "title": "Max Potential First Input Delay",
                 "score": 0.99,
                 "displayValue": "70 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 2 KiB"
               },
               {
                 "id": "uses-long-cache-ttl",
@@ -4162,12 +6264,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 298,
-        "lcp_ms": 545,
-        "tbt_ms": 9,
+        "fcp_ms": 318,
+        "lcp_ms": 607,
+        "tbt_ms": 27,
         "cls": 0.014,
-        "si_ms": 298,
-        "tti_ms": 545,
+        "si_ms": 366,
+        "tti_ms": 607,
         "totalByteWeight_bytes": 12081,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
@@ -4175,6 +6277,18 @@
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.99,
+            "displayValue": "80 ms"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -4241,12 +6355,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 298,
-            "lcp_ms": 545,
-            "tbt_ms": 9,
+            "fcp_ms": 318,
+            "lcp_ms": 607,
+            "tbt_ms": 27,
             "cls": 0.014,
-            "si_ms": 298,
-            "tti_ms": 545,
+            "si_ms": 366,
+            "tti_ms": 607,
             "totalByteWeight_bytes": 12081,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
@@ -4254,6 +6368,18 @@
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "80 ms"
+              },
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
@@ -4324,18 +6450,18 @@
       "runsCount": 1,
       "htmlReport": "docs/mesures/v0/lighthouse-html/admin-offers.html",
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 91,
         "bestPractices": 96,
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 299,
-        "lcp_ms": 495,
-        "tbt_ms": 1,
+        "fcp_ms": 345,
+        "lcp_ms": 712,
+        "tbt_ms": 108,
         "cls": 0.0189,
-        "si_ms": 299,
-        "tti_ms": 495,
+        "si_ms": 524,
+        "tti_ms": 712,
         "totalByteWeight_bytes": 12093,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
@@ -4343,6 +6469,24 @@
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.96,
+            "displayValue": "110 ms"
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.81,
+            "displayValue": "160 ms"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -4403,18 +6547,18 @@
         {
           "finalUrl": "http://localhost:4200/offers",
           "scores": {
-            "performance": 100,
+            "performance": 99,
             "accessibility": 91,
             "bestPractices": 96,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 299,
-            "lcp_ms": 495,
-            "tbt_ms": 1,
+            "fcp_ms": 345,
+            "lcp_ms": 712,
+            "tbt_ms": 108,
             "cls": 0.0189,
-            "si_ms": 299,
-            "tti_ms": 495,
+            "si_ms": 524,
+            "tti_ms": 712,
             "totalByteWeight_bytes": 12093,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
@@ -4422,6 +6566,24 @@
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.96,
+                "displayValue": "110 ms"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.81,
+                "displayValue": "160 ms"
+              },
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
@@ -4498,12 +6660,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 301,
-        "lcp_ms": 455,
-        "tbt_ms": 20,
+        "fcp_ms": 319,
+        "lcp_ms": 494,
+        "tbt_ms": 30,
         "cls": 0.013,
-        "si_ms": 325,
-        "tti_ms": 606,
+        "si_ms": 348,
+        "tti_ms": 680,
         "totalByteWeight_bytes": 30082,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
@@ -4511,6 +6673,12 @@
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.99,
+            "displayValue": "70 ms"
+          },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
@@ -4577,12 +6745,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 301,
-            "lcp_ms": 455,
-            "tbt_ms": 20,
+            "fcp_ms": 319,
+            "lcp_ms": 494,
+            "tbt_ms": 30,
             "cls": 0.013,
-            "si_ms": 325,
-            "tti_ms": 606,
+            "si_ms": 348,
+            "tti_ms": 680,
             "totalByteWeight_bytes": 30082,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
@@ -4590,6 +6758,12 @@
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "70 ms"
+              },
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
@@ -4657,7 +6831,7 @@
       "url": "http://localhost:4200/verifications",
       "finalUrl": "http://localhost:4200/verifications",
       "redirectedToLogin": false,
-      "runsCount": 1,
+      "runsCount": 3,
       "htmlReport": "docs/mesures/v0/lighthouse-html/admin-verifications.html",
       "scores": {
         "performance": 100,
@@ -4666,36 +6840,54 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 314,
-        "lcp_ms": 613,
-        "tbt_ms": 38,
+        "fcp_ms": 317,
+        "lcp_ms": 611,
+        "tbt_ms": 16,
         "cls": 0.0001,
-        "si_ms": 344,
-        "tti_ms": 613,
-        "totalByteWeight_bytes": 9319,
+        "si_ms": 378,
+        "tti_ms": 611,
+        "totalByteWeight_bytes": 10434,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
-        "domElements": 352
+        "domElements": 386
       },
       "failingAudits": {
         "performance": [
           {
             "id": "largest-contentful-paint",
             "title": "Largest Contentful Paint",
+            "score": 0.98,
+            "displayValue": "0.8 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.11,
+            "displayValue": "790 ms"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.9,
+            "displayValue": "1.3 s"
+          },
+          {
+            "id": "interactive",
+            "title": "Time to Interactive",
             "score": 0.99,
-            "displayValue": "0.6 s"
+            "displayValue": "1.4 s"
           },
           {
             "id": "max-potential-fid",
             "title": "Max Potential First Input Delay",
-            "score": 0.98,
-            "displayValue": "90 ms"
+            "score": 0,
+            "displayValue": "860 ms"
           },
           {
             "id": "uses-text-compression",
             "title": "Enable text compression",
             "score": 0.5,
-            "displayValue": "Potential savings of 4 KiB"
+            "displayValue": "Potential savings of 5 KiB"
           },
           {
             "id": "uses-long-cache-ttl",
@@ -4751,22 +6943,131 @@
         {
           "finalUrl": "http://localhost:4200/verifications",
           "scores": {
+            "performance": 72,
+            "accessibility": 91,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 363,
+            "lcp_ms": 766,
+            "tbt_ms": 786,
+            "cls": 0.0001,
+            "si_ms": 1292,
+            "tti_ms": 1425,
+            "totalByteWeight_bytes": 10434,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 386
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.98,
+                "displayValue": "0.8 s"
+              },
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.11,
+                "displayValue": "790 ms"
+              },
+              {
+                "id": "speed-index",
+                "title": "Speed Index",
+                "score": 0.9,
+                "displayValue": "1.3 s"
+              },
+              {
+                "id": "interactive",
+                "title": "Time to Interactive",
+                "score": 0.99,
+                "displayValue": "1.4 s"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0,
+                "displayValue": "860 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 5 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "aria-allowed-role",
+                "title": "Uses ARIA roles on incompatible elements",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "39 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:4200/verifications",
+          "scores": {
             "performance": 100,
             "accessibility": 91,
             "bestPractices": 96,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 314,
-            "lcp_ms": 613,
-            "tbt_ms": 38,
+            "fcp_ms": 317,
+            "lcp_ms": 611,
+            "tbt_ms": 16,
             "cls": 0.0001,
-            "si_ms": 344,
-            "tti_ms": 613,
-            "totalByteWeight_bytes": 9319,
+            "si_ms": 378,
+            "tti_ms": 611,
+            "totalByteWeight_bytes": 10434,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
-            "domElements": 352
+            "domElements": 386
           },
           "failingAudits": {
             "performance": [
@@ -4777,16 +7078,89 @@
                 "displayValue": "0.6 s"
               },
               {
-                "id": "max-potential-fid",
-                "title": "Max Potential First Input Delay",
-                "score": 0.98,
-                "displayValue": "90 ms"
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 5 KiB"
               },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "aria-allowed-role",
+                "title": "Uses ARIA roles on incompatible elements",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "39 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:4200/verifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 91,
+            "bestPractices": 96,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 312,
+            "lcp_ms": 587,
+            "tbt_ms": 11,
+            "cls": 0.0001,
+            "si_ms": 324,
+            "tti_ms": 587,
+            "totalByteWeight_bytes": 10434,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 386
+          },
+          "failingAudits": {
+            "performance": [
               {
                 "id": "uses-text-compression",
                 "title": "Enable text compression",
                 "score": 0.5,
-                "displayValue": "Potential savings of 4 KiB"
+                "displayValue": "Potential savings of 5 KiB"
               },
               {
                 "id": "uses-long-cache-ttl",
@@ -4858,12 +7232,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 311,
-        "lcp_ms": 554,
-        "tbt_ms": 17,
+        "fcp_ms": 322,
+        "lcp_ms": 581,
+        "tbt_ms": 36,
         "cls": 0.0002,
-        "si_ms": 330,
-        "tti_ms": 554,
+        "si_ms": 372,
+        "tti_ms": 636,
         "totalByteWeight_bytes": 10049,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
@@ -4875,7 +7249,7 @@
             "id": "max-potential-fid",
             "title": "Max Potential First Input Delay",
             "score": 0.99,
-            "displayValue": "70 ms"
+            "displayValue": "80 ms"
           },
           {
             "id": "uses-long-cache-ttl",
@@ -4943,12 +7317,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 311,
-            "lcp_ms": 554,
-            "tbt_ms": 17,
+            "fcp_ms": 322,
+            "lcp_ms": 581,
+            "tbt_ms": 36,
             "cls": 0.0002,
-            "si_ms": 330,
-            "tti_ms": 554,
+            "si_ms": 372,
+            "tti_ms": 636,
             "totalByteWeight_bytes": 10049,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
@@ -4960,7 +7334,7 @@
                 "id": "max-potential-fid",
                 "title": "Max Potential First Input Delay",
                 "score": 0.99,
-                "displayValue": "70 ms"
+                "displayValue": "80 ms"
               },
               {
                 "id": "uses-long-cache-ttl",
@@ -5038,12 +7412,12 @@
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 302,
-        "lcp_ms": 503,
-        "tbt_ms": 11,
+        "fcp_ms": 319,
+        "lcp_ms": 544,
+        "tbt_ms": 6,
         "cls": 0.0981,
-        "si_ms": 302,
-        "tti_ms": 503,
+        "si_ms": 319,
+        "tti_ms": 544,
         "totalByteWeight_bytes": 4103,
         "jsTransfer_bytes": 1582,
         "imageTransfer_bytes": 0,
@@ -5117,12 +7491,12 @@
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 302,
-            "lcp_ms": 503,
-            "tbt_ms": 11,
+            "fcp_ms": 319,
+            "lcp_ms": 544,
+            "tbt_ms": 6,
             "cls": 0.0981,
-            "si_ms": 302,
-            "tti_ms": 503,
+            "si_ms": 319,
+            "tti_ms": 544,
             "totalByteWeight_bytes": 4103,
             "jsTransfer_bytes": 1582,
             "imageTransfer_bytes": 0,
@@ -5200,18 +7574,18 @@
       "runsCount": 1,
       "htmlReport": "docs/mesures/v0/lighthouse-html/admin-notifications.html",
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 93,
         "bestPractices": 96,
         "seo": 82
       },
       "metrics": {
-        "fcp_ms": 315,
-        "lcp_ms": 493,
-        "tbt_ms": 7,
+        "fcp_ms": 318,
+        "lcp_ms": 552,
+        "tbt_ms": 107,
         "cls": 0.0013,
-        "si_ms": 315,
-        "tti_ms": 546,
+        "si_ms": 333,
+        "tti_ms": 655,
         "totalByteWeight_bytes": 2147,
         "jsTransfer_bytes": 1469,
         "imageTransfer_bytes": 0,
@@ -5219,6 +7593,18 @@
       },
       "failingAudits": {
         "performance": [
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.96,
+            "displayValue": "110 ms"
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.96,
+            "displayValue": "100 ms"
+          },
           {
             "id": "uses-long-cache-ttl",
             "title": "Serve static assets with an efficient cache policy",
@@ -5273,18 +7659,18 @@
         {
           "finalUrl": "http://localhost:4200/notifications",
           "scores": {
-            "performance": 100,
+            "performance": 99,
             "accessibility": 93,
             "bestPractices": 96,
             "seo": 82
           },
           "metrics": {
-            "fcp_ms": 315,
-            "lcp_ms": 493,
-            "tbt_ms": 7,
+            "fcp_ms": 318,
+            "lcp_ms": 552,
+            "tbt_ms": 107,
             "cls": 0.0013,
-            "si_ms": 315,
-            "tti_ms": 546,
+            "si_ms": 333,
+            "tti_ms": 655,
             "totalByteWeight_bytes": 2147,
             "jsTransfer_bytes": 1469,
             "imageTransfer_bytes": 0,
@@ -5292,6 +7678,18 @@
           },
           "failingAudits": {
             "performance": [
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.96,
+                "displayValue": "110 ms"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.96,
+                "displayValue": "100 ms"
+              },
               {
                 "id": "uses-long-cache-ttl",
                 "title": "Serve static assets with an efficient cache policy",
