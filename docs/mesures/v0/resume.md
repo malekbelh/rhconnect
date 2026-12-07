@@ -127,5 +127,5 @@ Pour Lighthouse, le front a été construit avec `vite build` seul (sans vérifi
 
 ### À compléter par le reste de l'équipe
 - **Responsabilité (M1, M2b) & Modularité OO (Ghaya) :** _à compléter._
-- **Testabilité (JaCoCo), Analysabilité (ISO 5055) & DORA (Yosr) :** _à compléter._
+- **Testabilité (JaCoCo), Analysabilité (ISO 5055) & DORA (Yosr) :**  0 % de couverture de lignes du backend Java. SonarQube : 33 méthodes avec une complexité cognitive > 15 (S3776), 3,8 % de duplication et 0,4 % de ratio de dette technique (Maintainability Rating A). DORA : 0 déploiement sur le projet d'origine ; lead time et MTTR non mesurables, change failure rate non applicable.
 - **Applications web (Lighthouse) & Qualité à l'utilisation (Chaima) :** _à compléter._
