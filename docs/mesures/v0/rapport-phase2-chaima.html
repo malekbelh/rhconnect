@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapport Phase 2 (Measure) : Chaima Hizaoui</title>
+  <style>
+    @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.52;
+      font-size: 10.5pt;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      background: #ffffff;
+    }
+    h1 { font-size: 22pt; color: #1e3a8a; border-bottom: 3px solid #2563eb; padding-bottom: 8px; margin-top: 0; }
+    h2 { font-size: 15pt; color: #1e40af; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 26px; page-break-after: avoid; }
+    h3 { font-size: 12pt; color: #0f172a; margin-top: 18px; page-break-after: avoid; }
+    h4 { font-size: 10.5pt; color: #334155; margin-top: 14px; page-break-after: avoid; }
+    .cover-page {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 6px solid #2563eb;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin: 14px 0 24px 0;
+    }
+    .cover-page h2 { border: none; color: #1e3a8a; margin: 8px 0 4px 0; }
+    .cover-page h3 { color: #334155; font-weight: 500; margin: 0 0 14px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 8.6pt;
+      page-break-inside: auto;
+    }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #1e3a8a; color: #ffffff; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 8.5pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 8.2pt;
+      line-height: 1.4;
+      page-break-inside: avoid;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    blockquote {
+      margin: 10px 0;
+      padding: 8px 14px;
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 6px 6px 0;
+      font-size: 9.5pt;
+    }
+    blockquote p { margin: 4px 0; }
+    .chart-box {
+      margin: 16px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    hr { border: none; border-top: 1px solid #cbd5e1; margin: 22px 0; }
+    ul { padding-left: 20px; margin: 6px 0 12px 0; }
+    li { margin-bottom: 4px; }
+    a { color: #2563eb; text-decoration: none; }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .cover-page { page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+<h1 id="rapport-phase-2-measure-chaima-hizaoui">Rapport Phase 2 (Measure) : Chaima Hizaoui</h1>
+<div class="cover-page">
+<p><strong>INSTITUT SUPÉRIEUR DES ARTS MULTIMÉDIA DE LA MANOUBA (ISAMM) — 3e année INLOG 2</strong></p>
+<h2 id="projet-rhconnect-audit-qualité-devops">Projet RHConnect — Audit Qualité &amp; DevOps</h2>
+<h3 id="rapport-individuel-phase-2-measure-applications-web-qualité-à-lutilisation">Rapport individuel — Phase 2 (Measure) : Applications Web &amp; Qualité à l'Utilisation</h3>
+<table><thead><tr><th>Champ</th><th>Valeur</th></tr></thead><tbody>
+<tr><td><strong>Auteure</strong></td><td>Chaima Hizaoui</td></tr>
+<tr><td><strong>Équipe projet</strong></td><td>Yosr Ben Abroug (cheffe de projet), Malek Belhouchet, Ghaya Ammari, Chaima Hizaoui</td></tr>
+<tr><td><strong>Périmètre</strong></td><td><strong>A.</strong> Applications web (Lighthouse / axe-core) — <strong>B.</strong> Qualité à l'utilisation (état initial descriptif)</td></tr>
+<tr><td><strong>Révision mesurée</strong></td><td>Tag <code>v0-baseline</code> — commit <code>2106a26</code> (<code>2106a2643b73131429f26b3bb826d80cd95fee56</code>)</td></tr>
+<tr><td><strong>Dates des mesures</strong></td><td>Lighthouse Jeu 1 : <code>23/11/2026</code> · Questionnaire : <code>04/12/2026</code> · Lighthouse Jeu 2 + axe-core : <code>06/12/2026</code></td></tr>
+<tr><td><strong>Date du rapport</strong></td><td>7 décembre 2026</td></tr>
+</tbody></table>
+</div>
+<hr/>
+<h2 id="table-des-matières">Table des matières</h2>
+<ul>
+<li><a href="#1-introduction">Introduction</a></li>
+<li><a href="#2-méthodologie">Méthodologie</a></li>
+<li><a href="#3-résultats-lighthouse-et-axe-core">Résultats Lighthouse et axe-core</a></li>
+<li>3.1 <a href="#31-tableaux-globaux-par-rôle">Tableaux globaux par rôle</a></li>
+<li>3.2 <a href="#32-tableaux-détaillés-par-page">Tableaux détaillés par page</a></li>
+<li>3.3 <a href="#33-comparaison-des-deux-jeux-sur-les-pages-communes">Comparaison des deux jeux sur les pages communes</a></li>
+<li>3.4 <a href="#34-graphiques-de-synthèse">Graphiques de synthèse</a></li>
+<li>3.5 <a href="#35-audits-les-plus-échoués">Audits les plus échoués</a></li>
+<li>3.6 <a href="#36-interprétation-détaillée">Interprétation détaillée</a></li>
+<li><a href="#4-qualité-à-lutilisation-état-initial-descriptif">Qualité à l'utilisation (état initial descriptif)</a></li>
+<li><a href="#5-synthèse-globale-des-métriques">Synthèse globale des métriques</a></li>
+<li><a href="#6-limites-et-menaces-à-la-validité">Limites et menaces à la validité</a></li>
+<li><a href="#7-annexes">Annexes</a></li>
+</ul>
+<hr/>
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-objectif-de-la-phase-2-measure">1.1 Objectif de la Phase 2 (Measure)</h3>
+<p>La Phase 2 (<em>Measure</em>) de la démarche qualité/DevOps vise à établir l'<strong>état zéro</strong> (<em>baseline</em>) objectif, traçable et reproductible de la plateforme <strong>RHConnect</strong> sur la version figée <strong><code>v0-baseline</code> (commit <code>2106a26</code>)</strong>. Ces mesures constituent le référentiel de comparaison avant toute remédiation en Phase 3 (<em>Analyze</em>), déploiement <em>staging</em> en Phase 4 et vérification finale sur <code>v1-final</code> en Phase 5.</p>
+<h3 id="12-périmètre-couvert">1.2 Périmètre couvert</h3>
+<p>Ce rapport couvre intégralement les deux volets attribués à <strong>Chaima Hizaoui</strong> :</p>
+<ul>
+<li><strong>Volet A — Applications web :</strong> audit automatisé de performance, accessibilité, bonnes pratiques et SEO via <strong>Lighthouse <code>12.2.1</code></strong> (complété par <strong><code>axe-core 4.14.1</code></strong> pour la granularité WCAG 2.0/2.1 A/AA) sur les deux interfaces web de <code>v0-baseline</code>.</li>
+<li><strong>Volet B — Qualité à l'utilisation (état initial descriptif) :</strong> exploitation et vérification arithmétique de la collecte exploratoire menée le 4 décembre 2026 (<code>docs/questionnaire/tableau-depouillement.md</code> et <code>docs/questionnaire/reponses.xlsx</code>, <code>n = 5</code> répondants), strictement distincte de la campagne formelle de 15 participants prévue sur <em>staging</em> en Phase 4.</li>
+</ul>
+<h3 id="13-règle-dor-et-intégrité-des-mesures">1.3 Règle d'or et intégrité des mesures</h3>
+<ul>
+<li><strong>Code applicatif non modifié :</strong> aucune ligne du backend (<code>backend/</code>), ni des deux frontends (<code>frontend-public/</code>, <code>backoffice-admin/</code>) n'a été modifiée. Toute inspection du code ou exécution de mesure cible exclusivement le tag <code>v0-baseline</code> (<code>2106a26</code>) via worktree dédié (<code>../rhconnect-v0</code>) ou <code>git archive</code>.</li>
+<li><strong>Zéro donnée inventée :</strong> chaque chiffre présenté provient directement des fichiers bruts exportés dans <code>docs/mesures/v0/</code> et <code>docs/questionnaire/</code>.</li>
+<li><strong>Séparation des jeux et des campagnes :</strong> les deux jeux Lighthouse (<code>lighthouse/</code> et <code>lighthouse-html/</code>) sont analysés séparément sans moyenne mixte ; l'échantillon exploratoire <code>n = 5</code> n'est ni extrapolé ni fusionné avec la campagne Phase 4.</li>
+<li><strong>Traçabilité complète :</strong> chaque métrique comporte sa famille, sa valeur exacte, son outil (+ version), sa commande/configuration exacte et son interprétation.</li>
+</ul>
+<hr/>
+<h2 id="2-méthodologie">2. Méthodologie</h2>
+<h3 id="21-architecture-réelle-des-frontends-sur-v0-baseline-2106a26">2.1 Architecture réelle des frontends sur <code>v0-baseline</code> (<code>2106a26</code>)</h3>
+<p>L'inspection des manifestes et routeurs dans <code>../rhconnect-v0</code> confirme que les quatre rôles fonctionnels sont portés par <strong>deux applications web distinctes</strong> :</p>
+<ul>
+<li><strong><code>frontend-public</code></strong> (<code>React 19.2.8</code>, <code>react-router-dom 7.18.3</code>, <code>Vite 8.2.2</code>, TypeScript <code>~6.0.2</code>, port <code>5173</code>, routeur <code>frontend-public/src/App.tsx</code>) : regroupe les rôles <strong><code>public</code></strong> (<code>/</code> , <code>/auth/login</code>, <code>/auth/register</code>, <code>/auth/forgot-password</code>, ainsi que les alias <code>/login</code>, <code>/register</code>, <code>/auth/reset-password</code> et fallback <code><em></code>), <strong><code>candidat</code></strong> (9 routes sous <code>/candidate/</em></code>) et <strong><code>entreprise</code></strong> (12 routes sous <code>/company/*</code>).</li>
+<li><strong><code>backoffice-admin</code></strong> (<code>Angular 17.3.0</code>, <code>@angular/router 17.3.0</code>, TypeScript <code>~5.4.5</code>, port <code>4200</code>, routeur <code>backoffice-admin/src/app/app.routes.ts</code>) : regroupe le rôle <strong><code>admin</code></strong> (<code>/login</code> public + 8 routes protégées : <code>/dashboard</code>, <code>/users</code>, <code>/offers</code>, <code>/applications</code>, <code>/verifications</code>, <code>/reporting</code>, <code>/settings</code>, <code>/notifications</code>).</li>
+</ul>
+<blockquote><p><strong>Note de constructibilité sur <code>v0-baseline</code> :</strong> dans <code>frontend-public</code>, <code>npm run build</code> (<code>tsc &amp;&amp; vite build</code>) échoue sur <code>v0-baseline</code> en raison de 2 erreurs TypeScript préexistantes dans <code>CreateOfferPage.tsx</code> (imports inutilisés <code>ShieldAlert</code> et <code>ShieldCheck</code>, consigné dans <code>docs/mesures/v0/frontend-public-build.status = ECHEC</code>). Conformément aux scripts d'analyse, les mesures Lighthouse utilisent <code>npx vite build</code> + <code>npx vite preview</code> sans modifier le code source.</p></blockquote>
+<h3 id="22-outils-environnements-et-écarts-de-configuration-entre-les-deux-jeux">2.2 Outils, environnements et écarts de configuration entre les deux jeux</h3>
+<table><thead><tr><th>Paramètre</th><th>Jeu 1 (<code>docs/mesures/v0/lighthouse/</code>)</th><th>Jeu 2 (<code>docs/mesures/v0/lighthouse-html/</code> + <code>lighthouse-v0.json</code>)</th></tr></thead><tbody>
+<tr><td><strong>Outil principal</strong></td><td><code>lighthouse@12.2.1</code> (CLI)</td><td><code>lighthouse@12.2.1</code> (API Node) + <code>axe-core@4.14.1</code> + <code>puppeteer@24.43.1</code></td></tr>
+<tr><td><strong>Environnement OS</strong></td><td>Conteneur Docker Linux (<code>node:22.14.0-bookworm</code>)</td><td><code>Linux 6.18.58.1-microsoft-standard-WSL2 (x64)</code>, Node <code>v22.23.5</code></td></tr>
+<tr><td><strong>Navigateur</strong></td><td><code>HeadlessChrome/156.0.0.0</code> (Chromium Debian, <code>benchmarkIndex = 3138</code>)</td><td><code>HeadlessChrome/158.0.0.0</code> (<code>Chrome/158.0.8127.107</code>, <code>benchmarkIndex = 2294</code>)</td></tr>
+<tr><td><strong>Date d'exécution (UTC)</strong></td><td><code>2026-11-23T16:58:43Z</code> à <code>17:01:28Z</code></td><td><code>2026-12-06T20:14:02Z</code> à <code>20:20:32Z</code></td></tr>
+<tr><td><strong>Mode &amp; écran</strong></td><td><code>desktop</code> (<code>1350×940</code>, <code>deviceScaleFactor = 1</code>, <code>mobile = false</code>)</td><td><code>desktop</code> (<code>1350×940</code>, <code>deviceScaleFactor = 1</code>, <code>mobile = false</code>)</td></tr>
+<tr><td><strong>Throttling</strong></td><td><code>simulate</code> (<code>rttMs = 40</code>, <code>throughputKbps = 10240</code>, <code>cpuSlowdownMultiplier = 1</code>)</td><td><code>simulate</code> (<code>rttMs = 40</code>, <code>throughputKbps = 10240</code>, <code>cpuSlowdownMultiplier = 1</code>)</td></tr>
+<tr><td><strong><code>disableStorageReset</code></strong></td><td><code>false</code> (stockage réinitialisé à chaque passage)</td><td><code>true</code> (conservation du jeton JWT <code>rhconnect_access_token</code> et du cache navigateur)</td></tr>
+<tr><td><strong><code>onlyCategories</code></strong></td><td><code>null</code> (toutes catégories)</td><td><code>["performance", "accessibility", "best-practices", "seo"]</code></td></tr>
+<tr><td><strong>Couverture &amp; runs</strong></td><td><strong>4 pages</strong> publiques × <strong>3 runs</strong> (<code>24</code> fichiers : <code>12</code> JSON + <code>12</code> HTML)</td><td><strong>33 pages</strong> (publiques + authentifiées) × <strong>1 run</strong> (<code>33</code> HTML + <code>lighthouse-v0.{json,csv}</code> + <code>axe-v0.json</code>)</td></tr>
+<tr><td><strong>Pré-passage sur page</strong></td><td>Aucun (chargement à froid)</td><td>Passage <code>axe-core</code> immédiatement avant Lighthouse sur la même session Chrome</td></tr>
+</tbody></table>
+<h3 id="23-commandes-exactes-et-procédure-de-reproductibilité-brique-iac">2.3 Commandes exactes et procédure de reproductibilité (brique IaC)</h3>
+<ul>
+<li><strong>Commande exacte — Jeu 1 (<code>infra/analyse/run-analysis.sh</code>, exécutée par <code>scripts/analyse.sh</code>) :</strong></li>
+<p>  ```bash</p>
+<p>  lighthouse "$url" --quiet --preset=desktop \</p>
+<p>    --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \</p>
+<p>    --output=json --output=html --output-path="$OUT/lighthouse/${name}-run${run}"</p>
+<p>  ```</p>
+<li><strong>Commande exacte — Jeu 2 (<code>chaima-phase2/scripts/measure-web.mjs</code>) :</strong></li>
+<p>  ```bash</p>
+<p>  cd chaima-phase2/scripts &amp;&amp; node measure-web.mjs all</p>
+<p>  ```</p>
+<li><strong>Dispositif IaC reproductible (<code>scripts/analyse-chaima.sh</code> + <code>scripts/mesures/web/</code>) :</strong></li>
+<p>  Pour éliminer toute dépendance aux installations manuelles du poste hôte et préparer l'intégration avec le conteneur commun de Yosr (<code>docker compose run analyse</code> en Phase 5), un service Docker Compose autonome (<code>mongo:7.0.14</code> + <code>analyse-web</code> sur <code>node:22.14.0-bookworm</code> avec versions figées <code>lighthouse@12.2.1</code>, <code>axe-core@4.14.1</code>, <code>puppeteer@24.43.1</code>, <code>serve@14.2.4</code>) extrait <code>v0-baseline</code> via <code>git archive</code>, démarre les 3 services et rejoue les audits :</p>
+<p>  ```bash</p>
+<p>  scripts/analyse-chaima.sh                          # Jeu 2 sur v0-baseline -&gt; docs/mesures/v0</p>
+<p>  RUN_JEU1=true scripts/analyse-chaima.sh            # Jeu 1 + Jeu 2 sur v0-baseline</p>
+<p>  scripts/analyse-chaima.sh v1-final docs/mesures/v1 # Réutilisation prévue en Phase 5</p>
+<p>  ```</p>
+<p>  <em>État de vérification :</em> la syntaxe JavaScript (<code>node --check</code>), les scripts shell (<code>bash -n</code>, fins de ligne <code>LF</code>) et la configuration Compose (<code>docker compose -f scripts/mesures/web/compose.yaml config</code>) sont validés. L'exécution complète en conteneur n'a pas été lancée sur ce poste car le démon Docker Desktop était arrêté et les exports existants de <code>docs/mesures/v0/</code> ne devaient pas être écrasés.</p>
+</ul>
+<hr/>
+<h2 id="3-résultats-lighthouse-et-axe-core">3. Résultats Lighthouse et axe-core</h2>
+<h3 id="31-tableaux-globaux-par-rôle">3.1 Tableaux globaux par rôle</h3>
+<h4 id="a-jeu-1-docsmesuresv0lighthouse-3-runs-par-page-médiane-minmax">A. Jeu 1 (<code>docs/mesures/v0/lighthouse/</code>, 3 runs par page — médiane [min–max])</h4>
+<table><thead><tr><th>Rôle</th><th>Application</th><th>Pages</th><th>Perf. méd. [min–max]</th><th>A11y méd.</th><th>BP méd.</th><th>SEO méd.</th><th>FCP méd. (ms)</th><th>LCP méd. (ms)</th><th>TBT méd. (ms)</th><th>CLS méd.</th><th>SI méd. (ms)</th></tr></thead><tbody>
+<tr><td><code>public</code></td><td>frontend-public (React 19.2.8 + Vite 8.2.2)</td><td>3</td><td><strong>93</strong> [73–100]</td><td>94</td><td>100</td><td>82</td><td>1236</td><td>1236</td><td>0</td><td>0.0019</td><td>1298</td></tr>
+<tr><td><code>admin</code></td><td>backoffice-admin (Angular 17.3.0)</td><td>1</td><td><strong>100</strong> [100–100]</td><td>94</td><td>100</td><td>82</td><td>421</td><td>517</td><td>0</td><td>0.0078</td><td>421</td></tr>
+</tbody></table>
+<h4 id="b-jeu-2-docsmesuresv0lighthouse-html-1-run-par-page-33-pages">B. Jeu 2 (<code>docs/mesures/v0/lighthouse-html/</code>, 1 run par page — 33 pages)</h4>
+<table><thead><tr><th>Rôle</th><th>Application</th><th>Pages</th><th>Perf. moy. (méd. [min–max])</th><th>A11y moy. (méd. [min–max])</th><th>BP moy. (méd. [min–max])</th><th>SEO moy.</th><th>FCP moy. / méd. (ms)</th><th>LCP moy. / méd. (ms)</th><th>TBT moy. / méd. (ms)</th><th>CLS moy. / méd.</th><th>SI moy. / méd. (ms)</th></tr></thead><tbody>
+<tr><td><code>public</code></td><td>frontend-public (React 19.2.8 + Vite 8.2.2)</td><td>4</td><td>99.75 (100 [99–100])</td><td>93.25 (93.5 [92–94])</td><td>100 (100 [100–100])</td><td>82</td><td>484.25 / 458.5</td><td>560 / 458.5</td><td>0 / 0</td><td>0 / 0</td><td>484.25 / 458.5</td></tr>
+<tr><td><code>candidat</code></td><td>frontend-public (React 19.2.8 + Vite 8.2.2)</td><td>9</td><td>96.56 (100 [72–100])</td><td>91.22 (90 [88–95])</td><td>100 (100 [100–100])</td><td>82</td><td>750.78 / 459</td><td>871.22 / 641</td><td>0 / 0</td><td>0.01 / 0.0014</td><td>763.56 / 459</td></tr>
+<tr><td><code>entreprise</code></td><td>frontend-public (React 19.2.8 + Vite 8.2.2)</td><td>11</td><td>99.91 (100 [99–100])</td><td>88.91 (89 [78–95])</td><td>96 (96 [96–96])</td><td>82</td><td>490.64 / 460</td><td>509.36 / 460</td><td>0 / 0</td><td>0 / 0.0007</td><td>491.55 / 460</td></tr>
+<tr><td><code>admin</code></td><td>backoffice-admin (Angular 17.3.0)</td><td>9</td><td>99.78 (100 [98–100])</td><td>91 (91 [86–94])</td><td>96.44 (96 [96–100])</td><td>82</td><td>306.89 / 302</td><td>503.67 / 503</td><td>13.89 / 11</td><td>0.02 / 0.013</td><td>317.22 / 320</td></tr>
+</tbody></table>
+<h3 id="32-tableaux-détaillés-par-page">3.2 Tableaux détaillés par page</h3>
+<h4 id="a-jeu-1-docsmesuresv0lighthouse-médiane-minmax-sur-3-runs">A. Jeu 1 (<code>docs/mesures/v0/lighthouse/</code>, médiane [min–max] sur 3 runs)</h4>
+<table><thead><tr><th>Rôle</th><th>Page</th><th>URL auditée</th><th>Perf. méd. [min–max]</th><th>A11y</th><th>BP</th><th>SEO</th><th>FCP (ms) [min–max]</th><th>LCP (ms) [min–max]</th><th>TBT (ms)</th><th>CLS [min–max]</th><th>SI (ms) [min–max]</th></tr></thead><tbody>
+<tr><td><code>public</code></td><td><code>public-accueil</code></td><td><code>http://localhost:5173/</code></td><td><strong>83</strong> [73–92]</td><td>92</td><td>100</td><td>82</td><td>1816 [1323–2022]</td><td>1816 [1323–2022]</td><td>0</td><td>0.0024 [0.0024–0.0034]</td><td>1931 [1490–12040]</td></tr>
+<tr><td><code>public</code></td><td><code>public-connexion</code></td><td><code>http://localhost:5173/auth/login</code></td><td><strong>93</strong> [92–95]</td><td>94</td><td>100</td><td>82</td><td>1236 [1124–1244]</td><td>1236 [1124–1244]</td><td>0</td><td>0.0013 [0.0013–0.0013]</td><td>1298 [1211–1637]</td></tr>
+<tr><td><code>public</code></td><td><code>public-inscription</code></td><td><code>http://localhost:5173/auth/register</code></td><td><strong>100</strong> [96–100]</td><td>94</td><td>100</td><td>82</td><td>681 [633–1111]</td><td>681 [633–1111]</td><td>0</td><td>0.0019 [0.0019–0.0019]</td><td>681 [633–1111]</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-connexion</code></td><td><code>http://localhost:4200/login</code></td><td><strong>100</strong> [100–100]</td><td>94</td><td>100</td><td>82</td><td>421 [420–437]</td><td>517 [515–538]</td><td>0</td><td>0.0078 [0.0078–0.0078]</td><td>421 [420–437]</td></tr>
+</tbody></table>
+<h4 id="b-jeu-2-docsmesuresv0lighthouse-html-valeur-unique-par-page-axe-core">B. Jeu 2 (<code>docs/mesures/v0/lighthouse-html/</code>, valeur unique par page + <code>axe-core</code>)</h4>
+<blockquote><p><em>Limite :</em> <code>LH_RUNS = 1</code> par page. Complétude vs routes de <code>v0-baseline</code> : <code>public</code> <code>4/4</code> (+ 3 alias non audités), <code>candidat</code> <code>9/9</code>, <code>entreprise</code> <code>11/12</code> (<strong>manque <code>/company/offers/:id/edit</code></strong>), <code>admin</code> <code>9/9</code>.</p></blockquote>
+<table><thead><tr><th>Rôle</th><th>Page</th><th>URL demandée</th><th>Perf.</th><th>A11y</th><th>BP</th><th>SEO</th><th>FCP (ms)</th><th>LCP (ms)</th><th>TBT (ms)</th><th>CLS</th><th>SI (ms)</th><th>Viol. <code>axe</code> (nœuds)</th></tr></thead><tbody>
+<tr><td><code>public</code></td><td><code>public-accueil</code></td><td><code>http://localhost:5173/</code></td><td>99</td><td>92</td><td>100</td><td>82</td><td>563</td><td>866</td><td>0</td><td>0.002</td><td>563</td><td>2 (9)</td></tr>
+<tr><td><code>public</code></td><td><code>public-connexion</code></td><td><code>http://localhost:5173/auth/login</code></td><td>100</td><td>94</td><td>100</td><td>82</td><td>457</td><td>457</td><td>0</td><td>0</td><td>457</td><td>2 (4)</td></tr>
+<tr><td><code>public</code></td><td><code>public-inscription</code></td><td><code>http://localhost:5173/auth/register</code></td><td>100</td><td>94</td><td>100</td><td>82</td><td>459</td><td>459</td><td>0</td><td>0</td><td>459</td><td>2 (4)</td></tr>
+<tr><td><code>public</code></td><td><code>public-mot-de-passe-oublie</code></td><td><code>http://localhost:5173/auth/forgot-password</code></td><td>100</td><td>93</td><td>100</td><td>82</td><td>458</td><td>458</td><td>0</td><td>0</td><td>458</td><td>2 (4)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-candidatures</code></td><td><code>http://localhost:5173/candidate/applications</code></td><td>97</td><td>88</td><td>100</td><td>82</td><td>1021</td><td>1021</td><td>0</td><td>0.0014</td><td>1021</td><td>4 (15)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-dashboard</code></td><td><code>http://localhost:5173/candidate/dashboard</code></td><td>72</td><td>92</td><td>100</td><td>82</td><td>2524</td><td>2524</td><td>0</td><td>0.0014</td><td>2635</td><td>3 (17)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-ia</code></td><td><code>http://localhost:5173/candidate/ai-assistant</code></td><td>100</td><td>95</td><td>100</td><td>82</td><td>457</td><td>673</td><td>0</td><td>0.0012</td><td>457</td><td>2 (8)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-notifications</code></td><td><code>http://localhost:5173/candidate/notifications</code></td><td>100</td><td>95</td><td>100</td><td>82</td><td>450</td><td>755</td><td>0</td><td>0.0302</td><td>454</td><td>2 (13)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-offre-detail</code></td><td><code>http://localhost:5173/candidate/offers/6b15c0f67b02686e8f25ef5c</code></td><td>100</td><td>95</td><td>100</td><td>82</td><td>474</td><td>587</td><td>0</td><td>0.0014</td><td>474</td><td>2 (10)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-offres</code></td><td><code>http://localhost:5173/candidate/offers</code></td><td>100</td><td>88</td><td>100</td><td>82</td><td>457</td><td>457</td><td>0</td><td>0.0014</td><td>457</td><td>4 (27)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-parametres</code></td><td><code>http://localhost:5173/candidate/settings</code></td><td>100</td><td>89</td><td>100</td><td>82</td><td>456</td><td>595</td><td>0</td><td>0.0069</td><td>456</td><td>4 (11)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-profil</code></td><td><code>http://localhost:5173/candidate/profile</code></td><td>100</td><td>89</td><td>100</td><td>82</td><td>459</td><td>641</td><td>0</td><td>0.0014</td><td>459</td><td>3 (9)</td></tr>
+<tr><td><code>candidat</code></td><td><code>candidat-verification</code></td><td><code>http://localhost:5173/candidate/verification</code></td><td>100</td><td>90</td><td>100</td><td>82</td><td>459</td><td>588</td><td>0</td><td>0.0014</td><td>459</td><td>3 (11)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-candidatures</code></td><td><code>http://localhost:5173/company/applications</code></td><td>100</td><td>88</td><td>96</td><td>82</td><td>456</td><td>456</td><td>0</td><td>0.0001</td><td>456</td><td>3 (13)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-dashboard</code></td><td><code>http://localhost:5173/company/dashboard</code></td><td>100</td><td>92</td><td>96</td><td>82</td><td>533</td><td>596</td><td>0</td><td>0.0243</td><td>533</td><td>3 (11)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-dossiers</code></td><td><code>http://localhost:5173/company/dossiers</code></td><td>100</td><td>90</td><td>96</td><td>82</td><td>457</td><td>526</td><td>0</td><td>0.0007</td><td>457</td><td>2 (8)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-ia</code></td><td><code>http://localhost:5173/company/ai-assistant</code></td><td>100</td><td>90</td><td>96</td><td>82</td><td>460</td><td>460</td><td>0</td><td>0.0096</td><td>460</td><td>2 (7)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-notifications</code></td><td><code>http://localhost:5173/company/notifications</code></td><td>100</td><td>92</td><td>96</td><td>82</td><td>459</td><td>459</td><td>0</td><td>0.0041</td><td>459</td><td>2 (7)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-nouvelle-offre</code></td><td><code>http://localhost:5173/company/offers/new</code></td><td>100</td><td>78</td><td>96</td><td>82</td><td>459</td><td>459</td><td>0</td><td>0</td><td>459</td><td>4 (10)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-offres</code></td><td><code>http://localhost:5173/company/offers</code></td><td>100</td><td>88</td><td>96</td><td>82</td><td>468</td><td>468</td><td>0</td><td>0.0014</td><td>468</td><td>3 (14)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-parametres</code></td><td><code>http://localhost:5173/company/settings</code></td><td>100</td><td>89</td><td>96</td><td>82</td><td>460</td><td>460</td><td>0</td><td>0.0007</td><td>460</td><td>3 (8)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-profil</code></td><td><code>http://localhost:5173/company/profile</code></td><td>99</td><td>88</td><td>96</td><td>82</td><td>707</td><td>707</td><td>0</td><td>0</td><td>707</td><td>3 (11)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-stats</code></td><td><code>http://localhost:5173/company/stats</code></td><td>100</td><td>95</td><td>96</td><td>82</td><td>482</td><td>556</td><td>0</td><td>0.0007</td><td>482</td><td>1 (6)</td></tr>
+<tr><td><code>entreprise</code></td><td><code>entreprise-verification</code> <em>(redirigée)</em></td><td><code>http://localhost:5173/company/verification</code></td><td>100</td><td>88</td><td>96</td><td>82</td><td>456</td><td>456</td><td>0</td><td>0.0007</td><td>466</td><td>3 (9)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-applications</code></td><td><code>http://localhost:4200/applications</code></td><td>100</td><td>92</td><td>96</td><td>82</td><td>301</td><td>455</td><td>20</td><td>0.013</td><td>325</td><td>4 (21)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-dashboard</code></td><td><code>http://localhost:4200/dashboard</code></td><td>100</td><td>93</td><td>96</td><td>82</td><td>302</td><td>531</td><td>22</td><td>0.0179</td><td>322</td><td>3 (12)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-login</code></td><td><code>http://localhost:4200/login</code></td><td>100</td><td>94</td><td>100</td><td>82</td><td>320</td><td>344</td><td>0</td><td>0.0003</td><td>320</td><td>1 (1)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-notifications</code></td><td><code>http://localhost:4200/notifications</code></td><td>100</td><td>93</td><td>96</td><td>82</td><td>315</td><td>493</td><td>7</td><td>0.0013</td><td>315</td><td>3 (5)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-offers</code></td><td><code>http://localhost:4200/offers</code></td><td>100</td><td>91</td><td>96</td><td>82</td><td>299</td><td>495</td><td>1</td><td>0.0189</td><td>299</td><td>3 (13)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-reporting</code></td><td><code>http://localhost:4200/reporting</code></td><td>100</td><td>86</td><td>96</td><td>82</td><td>311</td><td>554</td><td>17</td><td>0.0002</td><td>330</td><td>4 (14)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-settings</code></td><td><code>http://localhost:4200/settings</code></td><td>98</td><td>88</td><td>96</td><td>82</td><td>302</td><td>503</td><td>11</td><td>0.0981</td><td>302</td><td>4 (9)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-users</code></td><td><code>http://localhost:4200/users</code></td><td>100</td><td>91</td><td>96</td><td>82</td><td>298</td><td>545</td><td>9</td><td>0.014</td><td>298</td><td>3 (20)</td></tr>
+<tr><td><code>admin</code></td><td><code>admin-verifications</code></td><td><code>http://localhost:4200/verifications</code></td><td>100</td><td>91</td><td>96</td><td>82</td><td>314</td><td>613</td><td>38</td><td>0.0001</td><td>344</td><td>3 (18)</td></tr>
+</tbody></table>
+<h3 id="33-comparaison-des-deux-jeux-sur-les-pages-communes">3.3 Comparaison des deux jeux sur les pages communes</h3>
+<table><thead><tr><th>Page (Jeu 1 / Jeu 2)</th><th>Perf. J1 (méd. [min–max])</th><th>Perf. J2 (1 run)</th><th>A11y J1 / J2</th><th>BP J1 / J2</th><th>SEO J1 / J2</th><th>FCP J1 / J2 (ms)</th><th>LCP J1 / J2 (ms)</th><th>SI J1 / J2 (ms)</th></tr></thead><tbody>
+<tr><td><code>public-accueil</code> / <code>public-accueil</code></td><td>83 [73–92]</td><td>99</td><td>92 / 92</td><td>100 / 100</td><td>82 / 82</td><td>1816 / 563</td><td>1816 / 866</td><td>1931 / 563</td></tr>
+<tr><td><code>public-connexion</code> / <code>public-connexion</code></td><td>93 [92–95]</td><td>100</td><td>94 / 94</td><td>100 / 100</td><td>82 / 82</td><td>1236 / 457</td><td>1236 / 457</td><td>1298 / 457</td></tr>
+<tr><td><code>public-inscription</code> / <code>public-inscription</code></td><td>100 [96–100]</td><td>100</td><td>94 / 94</td><td>100 / 100</td><td>82 / 82</td><td>681 / 459</td><td>681 / 459</td><td>681 / 459</td></tr>
+<tr><td><code>admin-connexion</code> / <code>admin-login</code></td><td>100 [100–100]</td><td>100</td><td>94 / 94</td><td>100 / 100</td><td>82 / 82</td><td>421 / 320</td><td>517 / 344</td><td>421 / 320</td></tr>
+</tbody></table>
+<p><strong>Explication factuelle des écarts :</strong></p>
+<ul>
+<li><strong>Invariance des critères structurels (<code>A11y</code>, <code>BP</code>, <code>SEO</code>) :</strong> les scores sont identiques au point près entre Jeu 1 et Jeu 2 (<code>92</code> et <code>94</code> en accessibilité, <code>100</code> en bonnes pratiques, <code>82</code> en SEO), démontrant que la structure DOM/HTML de <code>v0-baseline</code> n'a pas varié.</li>
+<li><strong>Divergence en Performance (<code>public-accueil</code> : <code>83</code> vs <code>99</code> ; <code>public-connexion</code> : <code>93</code> vs <code>100</code>) :</strong> dans le Jeu 1 (<code>disableStorageReset = false</code>), chaque passage charge à froid le bundle Vite non découpé (<code>693,36 kB</code> bruts) et les ressources initiales (<code>SI = 12 040 ms</code> au run 1 de <code>public-accueil</code>, médiane <code>1931 ms</code>). Dans le Jeu 2 (<code>disableStorageReset = true</code> juste après <code>axe-core</code>), le cache HTTP chaud réduit FCP/LCP à <code>563 / 866 ms</code> sur <code>public-accueil</code> et <code>457 / 457 ms</code> sur <code>public-connexion</code>.</li>
+<li><strong>Conditions matérielles distinctes :</strong> <code>HeadlessChrome/156</code> (benchmarkIndex <code>3138</code>, Docker Linux) contre <code>HeadlessChrome/158</code> (benchmarkIndex <code>2294</code>, WSL2 Ubuntu).</li>
+</ul>
+<h3 id="34-graphiques-de-synthèse">3.4 Graphiques de synthèse</h3>
+<div class="chart-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 815 941" width="100%" style="max-width:815px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"><text x="16" y="24" font-size="14" font-weight="700" fill="#0f172a">Scores Lighthouse par page et par catégorie — Jeu 2 (33 pages, /100)</text><rect x="16" y="33" width="10" height="10" rx="2" fill="#2563eb"/><text x="30" y="42" font-size="11" fill="#334155">Performance</text><rect x="130" y="33" width="10" height="10" rx="2" fill="#059669"/><text x="144" y="42" font-size="11" fill="#334155">Accessibilité</text><rect x="245" y="33" width="10" height="10" rx="2" fill="#d97706"/><text x="259" y="42" font-size="11" fill="#334155">Bonnes pratiques</text><rect x="390" y="33" width="10" height="10" rx="2" fill="#7c3aed"/><text x="404" y="42" font-size="11" fill="#334155">SEO</text><line x1="205" y1="48" x2="205" y2="919" stroke="#e2e8f0" stroke-dasharray="none"/><text x="205" y="934" text-anchor="middle" font-size="10" fill="#64748b">0</text><line x1="340" y1="48" x2="340" y2="919" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="340" y="934" text-anchor="middle" font-size="10" fill="#64748b">25</text><line x1="475" y1="48" x2="475" y2="919" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="475" y="934" text-anchor="middle" font-size="10" fill="#64748b">50</text><line x1="610" y1="48" x2="610" y2="919" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="610" y="934" text-anchor="middle" font-size="10" fill="#64748b">75</text><line x1="745" y1="48" x2="745" y2="919" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="745" y="934" text-anchor="middle" font-size="10" fill="#64748b">100</text><rect x="4" y="48" width="807" height="26" fill="#f8fafc"/><text x="197" y="64" text-anchor="end" font-size="10.5" fill="#1e293b">public-accueil</text><rect x="205" y="50" width="534.6" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="55.5" width="496.8" height="4.5" rx="1" fill="#059669"/><rect x="205" y="61" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="66.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="64" font-size="9.5" fill="#475569">99/92/100/82</text><text x="197" y="90" text-anchor="end" font-size="10.5" fill="#1e293b">public-connexion</text><rect x="205" y="76" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="81.5" width="507.6" height="4.5" rx="1" fill="#059669"/><rect x="205" y="87" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="92.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="90" font-size="9.5" fill="#475569">100/94/100/82</text><rect x="4" y="100" width="807" height="26" fill="#f8fafc"/><text x="197" y="116" text-anchor="end" font-size="10.5" fill="#1e293b">public-inscription</text><rect x="205" y="102" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="107.5" width="507.6" height="4.5" rx="1" fill="#059669"/><rect x="205" y="113" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="118.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="116" font-size="9.5" fill="#475569">100/94/100/82</text><text x="197" y="142" text-anchor="end" font-size="10.5" fill="#1e293b">public-mot-de-passe-oublie</text><rect x="205" y="128" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="133.5" width="502.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="139" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="144.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="142" font-size="9.5" fill="#475569">100/93/100/82</text><rect x="4" y="152" width="807" height="26" fill="#f8fafc"/><text x="197" y="168" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-candidatures</text><rect x="205" y="154" width="523.8" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="159.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="165" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="170.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="168" font-size="9.5" fill="#475569">97/88/100/82</text><text x="197" y="194" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-dashboard</text><rect x="205" y="180" width="388.8" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="185.5" width="496.8" height="4.5" rx="1" fill="#059669"/><rect x="205" y="191" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="196.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="194" font-size="9.5" fill="#475569">72/92/100/82</text><rect x="4" y="204" width="807" height="26" fill="#f8fafc"/><text x="197" y="220" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-ia</text><rect x="205" y="206" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="211.5" width="513.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="217" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="222.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="220" font-size="9.5" fill="#475569">100/95/100/82</text><text x="197" y="246" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-notifications</text><rect x="205" y="232" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="237.5" width="513.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="243" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="248.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="246" font-size="9.5" fill="#475569">100/95/100/82</text><rect x="4" y="256" width="807" height="26" fill="#f8fafc"/><text x="197" y="272" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-offre-detail</text><rect x="205" y="258" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="263.5" width="513.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="269" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="274.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="272" font-size="9.5" fill="#475569">100/95/100/82</text><text x="197" y="298" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-offres</text><rect x="205" y="284" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="289.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="295" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="300.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="298" font-size="9.5" fill="#475569">100/88/100/82</text><rect x="4" y="308" width="807" height="26" fill="#f8fafc"/><text x="197" y="324" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-parametres</text><rect x="205" y="310" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="315.5" width="480.6" height="4.5" rx="1" fill="#059669"/><rect x="205" y="321" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="326.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="324" font-size="9.5" fill="#475569">100/89/100/82</text><text x="197" y="350" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-profil</text><rect x="205" y="336" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="341.5" width="480.6" height="4.5" rx="1" fill="#059669"/><rect x="205" y="347" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="352.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="350" font-size="9.5" fill="#475569">100/89/100/82</text><rect x="4" y="360" width="807" height="26" fill="#f8fafc"/><text x="197" y="376" text-anchor="end" font-size="10.5" fill="#1e293b">candidat-verification</text><rect x="205" y="362" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="367.5" width="486.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="373" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="378.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="376" font-size="9.5" fill="#475569">100/90/100/82</text><text x="197" y="402" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-candidatures</text><rect x="205" y="388" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="393.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="399" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="404.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="402" font-size="9.5" fill="#475569">100/88/96/82</text><rect x="4" y="412" width="807" height="26" fill="#f8fafc"/><text x="197" y="428" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-dashboard</text><rect x="205" y="414" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="419.5" width="496.8" height="4.5" rx="1" fill="#059669"/><rect x="205" y="425" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="430.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="428" font-size="9.5" fill="#475569">100/92/96/82</text><text x="197" y="454" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-dossiers</text><rect x="205" y="440" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="445.5" width="486.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="451" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="456.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="454" font-size="9.5" fill="#475569">100/90/96/82</text><rect x="4" y="464" width="807" height="26" fill="#f8fafc"/><text x="197" y="480" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-ia</text><rect x="205" y="466" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="471.5" width="486.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="477" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="482.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="480" font-size="9.5" fill="#475569">100/90/96/82</text><text x="197" y="506" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-notifications</text><rect x="205" y="492" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="497.5" width="496.8" height="4.5" rx="1" fill="#059669"/><rect x="205" y="503" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="508.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="506" font-size="9.5" fill="#475569">100/92/96/82</text><rect x="4" y="516" width="807" height="26" fill="#f8fafc"/><text x="197" y="532" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-nouvelle-offre</text><rect x="205" y="518" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="523.5" width="421.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="529" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="534.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="532" font-size="9.5" fill="#475569">100/78/96/82</text><text x="197" y="558" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-offres</text><rect x="205" y="544" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="549.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="555" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="560.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="558" font-size="9.5" fill="#475569">100/88/96/82</text><rect x="4" y="568" width="807" height="26" fill="#f8fafc"/><text x="197" y="584" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-parametres</text><rect x="205" y="570" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="575.5" width="480.6" height="4.5" rx="1" fill="#059669"/><rect x="205" y="581" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="586.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="584" font-size="9.5" fill="#475569">100/89/96/82</text><text x="197" y="610" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-profil</text><rect x="205" y="596" width="534.6" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="601.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="607" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="612.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="610" font-size="9.5" fill="#475569">99/88/96/82</text><rect x="4" y="620" width="807" height="26" fill="#f8fafc"/><text x="197" y="636" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-stats</text><rect x="205" y="622" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="627.5" width="513.0" height="4.5" rx="1" fill="#059669"/><rect x="205" y="633" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="638.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="636" font-size="9.5" fill="#475569">100/95/96/82</text><text x="197" y="662" text-anchor="end" font-size="10.5" fill="#1e293b">entreprise-verification</text><rect x="205" y="648" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="653.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="659" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="664.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="662" font-size="9.5" fill="#475569">100/88/96/82</text><rect x="4" y="672" width="807" height="26" fill="#f8fafc"/><text x="197" y="688" text-anchor="end" font-size="10.5" fill="#1e293b">admin-applications</text><rect x="205" y="674" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="679.5" width="496.8" height="4.5" rx="1" fill="#059669"/><rect x="205" y="685" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="690.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="688" font-size="9.5" fill="#475569">100/92/96/82</text><text x="197" y="714" text-anchor="end" font-size="10.5" fill="#1e293b">admin-dashboard</text><rect x="205" y="700" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="705.5" width="502.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="711" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="716.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="714" font-size="9.5" fill="#475569">100/93/96/82</text><rect x="4" y="724" width="807" height="26" fill="#f8fafc"/><text x="197" y="740" text-anchor="end" font-size="10.5" fill="#1e293b">admin-login</text><rect x="205" y="726" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="731.5" width="507.6" height="4.5" rx="1" fill="#059669"/><rect x="205" y="737" width="540.0" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="742.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="740" font-size="9.5" fill="#475569">100/94/100/82</text><text x="197" y="766" text-anchor="end" font-size="10.5" fill="#1e293b">admin-notifications</text><rect x="205" y="752" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="757.5" width="502.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="763" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="768.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="766" font-size="9.5" fill="#475569">100/93/96/82</text><rect x="4" y="776" width="807" height="26" fill="#f8fafc"/><text x="197" y="792" text-anchor="end" font-size="10.5" fill="#1e293b">admin-offers</text><rect x="205" y="778" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="783.5" width="491.4" height="4.5" rx="1" fill="#059669"/><rect x="205" y="789" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="794.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="792" font-size="9.5" fill="#475569">100/91/96/82</text><text x="197" y="818" text-anchor="end" font-size="10.5" fill="#1e293b">admin-reporting</text><rect x="205" y="804" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="809.5" width="464.4" height="4.5" rx="1" fill="#059669"/><rect x="205" y="815" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="820.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="818" font-size="9.5" fill="#475569">100/86/96/82</text><rect x="4" y="828" width="807" height="26" fill="#f8fafc"/><text x="197" y="844" text-anchor="end" font-size="10.5" fill="#1e293b">admin-settings</text><rect x="205" y="830" width="529.2" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="835.5" width="475.2" height="4.5" rx="1" fill="#059669"/><rect x="205" y="841" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="846.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="844" font-size="9.5" fill="#475569">98/88/96/82</text><text x="197" y="870" text-anchor="end" font-size="10.5" fill="#1e293b">admin-users</text><rect x="205" y="856" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="861.5" width="491.4" height="4.5" rx="1" fill="#059669"/><rect x="205" y="867" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="872.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="870" font-size="9.5" fill="#475569">100/91/96/82</text><rect x="4" y="880" width="807" height="26" fill="#f8fafc"/><text x="197" y="896" text-anchor="end" font-size="10.5" fill="#1e293b">admin-verifications</text><rect x="205" y="882" width="540.0" height="4.5" rx="1" fill="#2563eb"/><rect x="205" y="887.5" width="491.4" height="4.5" rx="1" fill="#059669"/><rect x="205" y="893" width="518.4" height="4.5" rx="1" fill="#d97706"/><rect x="205" y="898.5" width="442.8" height="4.5" rx="1" fill="#7c3aed"/><text x="751" y="896" font-size="9.5" fill="#475569">100/91/96/82</text></svg></div>
+<div class="chart-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 815 310" width="100%" style="max-width:815px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"><text x="16" y="24" font-size="14" font-weight="700" fill="#0f172a">Web Vitals moyens par rôle (Jeu 2, en ms) — FCP, LCP et Speed Index</text><rect x="16" y="33" width="10" height="10" rx="2" fill="#0ea5e9"/><text x="30" y="42" font-size="11" fill="#334155">FCP moy. (ms)</text><rect x="140" y="33" width="10" height="10" rx="2" fill="#2563eb"/><text x="154" y="42" font-size="11" fill="#334155">LCP moy. (ms)</text><rect x="264" y="33" width="10" height="10" rx="2" fill="#6366f1"/><text x="278" y="42" font-size="11" fill="#334155">Speed Index moy. (ms)</text><line x1="140" y1="52" x2="140" y2="252" stroke="#e2e8f0" stroke-dasharray="none"/><text x="140" y="268" text-anchor="middle" font-size="10" fill="#64748b">0 ms</text><line x1="248" y1="52" x2="248" y2="252" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="248" y="268" text-anchor="middle" font-size="10" fill="#64748b">300 ms</text><line x1="356" y1="52" x2="356" y2="252" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="356" y="268" text-anchor="middle" font-size="10" fill="#64748b">600 ms</text><line x1="464" y1="52" x2="464" y2="252" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="464" y="268" text-anchor="middle" font-size="10" fill="#64748b">900 ms</text><line x1="572" y1="52" x2="572" y2="252" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="572" y="268" text-anchor="middle" font-size="10" fill="#64748b">1200 ms</text><line x1="680" y1="52" x2="680" y2="252" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="680" y="268" text-anchor="middle" font-size="10" fill="#64748b">1500 ms</text><text x="130" y="74" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">public (n=4)</text><text x="130" y="88" text-anchor="end" font-size="9.5" fill="#64748b">TBT=0ms | CLS=0</text><rect x="140" y="58" width="174.3" height="10" rx="2" fill="#0ea5e9"/><text x="319.33000000000004" y="66.5" font-size="9.5" fill="#334155">484.25 ms</text><rect x="140" y="71" width="201.6" height="10" rx="2" fill="#2563eb"/><text x="346.6" y="79.5" font-size="9.5" fill="#334155">560 ms</text><rect x="140" y="84" width="174.3" height="10" rx="2" fill="#6366f1"/><text x="319.33000000000004" y="92.5" font-size="9.5" fill="#334155">484.25 ms</text><text x="130" y="124" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">candidat (n=9)</text><text x="130" y="138" text-anchor="end" font-size="9.5" fill="#64748b">TBT=0ms | CLS=0.01</text><rect x="140" y="108" width="270.3" height="10" rx="2" fill="#0ea5e9"/><text x="415.2808" y="116.5" font-size="9.5" fill="#334155">750.78 ms</text><rect x="140" y="121" width="313.6" height="10" rx="2" fill="#2563eb"/><text x="458.6392" y="129.5" font-size="9.5" fill="#334155">871.22 ms</text><rect x="140" y="134" width="274.9" height="10" rx="2" fill="#6366f1"/><text x="419.8816" y="142.5" font-size="9.5" fill="#334155">763.56 ms</text><text x="130" y="174" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">entreprise (n=11)</text><text x="130" y="188" text-anchor="end" font-size="9.5" fill="#64748b">TBT=0ms | CLS=0</text><rect x="140" y="158" width="176.6" height="10" rx="2" fill="#0ea5e9"/><text x="321.6304" y="166.5" font-size="9.5" fill="#334155">490.64 ms</text><rect x="140" y="171" width="183.4" height="10" rx="2" fill="#2563eb"/><text x="328.3696" y="179.5" font-size="9.5" fill="#334155">509.36 ms</text><rect x="140" y="184" width="177.0" height="10" rx="2" fill="#6366f1"/><text x="321.95799999999997" y="192.5" font-size="9.5" fill="#334155">491.55 ms</text><text x="130" y="224" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">admin (n=9)</text><text x="130" y="238" text-anchor="end" font-size="9.5" fill="#64748b">TBT=13.89ms | CLS=0.02</text><rect x="140" y="208" width="110.5" height="10" rx="2" fill="#0ea5e9"/><text x="255.48039999999997" y="216.5" font-size="9.5" fill="#334155">306.89 ms</text><rect x="140" y="221" width="181.3" height="10" rx="2" fill="#2563eb"/><text x="326.3212" y="229.5" font-size="9.5" fill="#334155">503.67 ms</text><rect x="140" y="234" width="114.2" height="10" rx="2" fill="#6366f1"/><text x="259.1992" y="242.5" font-size="9.5" fill="#334155">317.22 ms</text><text x="16" y="298" font-size="10" fill="#64748b">Note : en Jeu 1 (3 runs à froid), la médiane FCP/LCP atteint 1236 ms sur public (1816 ms sur accueil) et 421/517 ms sur admin-connexion.</text></svg></div>
+<h3 id="35-audits-les-plus-échoués">3.5 Audits les plus échoués</h3>
+<h4 id="top-des-audits-lighthouse-échoués-par-rôle-jeu-2-33-pages">Top des audits Lighthouse échoués par rôle (Jeu 2, 33 pages)</h4>
+<p><strong>Rôle <code>public</code> (4 pages) :</strong></p>
+<table><thead><tr><th>Catégorie</th><th>Audit ID</th><th>Intitulé</th><th>Pages concernées</th></tr></thead><tbody>
+<tr><td>Performance</td><td><code>first-contentful-paint</code></td><td>First Contentful Paint</td><td>1/4</td></tr>
+<tr><td>Performance</td><td><code>largest-contentful-paint</code></td><td>Largest Contentful Paint</td><td>1/4</td></tr>
+<tr><td>Accessibilité</td><td><code>color-contrast</code></td><td>Background and foreground colors do not have a sufficient contrast ratio.</td><td>4/4</td></tr>
+<tr><td>Accessibilité</td><td><code>heading-order</code></td><td>Heading elements are not in a sequentially-descending order</td><td>4/4</td></tr>
+<tr><td>Bonnes pratiques</td><td><code>valid-source-maps</code></td><td>Missing source maps for large first-party JavaScript</td><td>4/4</td></tr>
+<tr><td>SEO</td><td><code>meta-description</code></td><td>Document does not have a meta description</td><td>4/4</td></tr>
+<tr><td>SEO</td><td><code>robots-txt</code></td><td>robots.txt is not valid</td><td>4/4</td></tr>
+</tbody></table>
+<p><strong>Rôle <code>candidat</code> (9 pages) :</strong></p>
+<table><thead><tr><th>Catégorie</th><th>Audit ID</th><th>Intitulé</th><th>Pages concernées</th></tr></thead><tbody>
+<tr><td>Performance</td><td><code>uses-text-compression</code></td><td>Enable text compression</td><td>9/9</td></tr>
+<tr><td>Performance</td><td><code>largest-contentful-paint</code></td><td>Largest Contentful Paint</td><td>6/9</td></tr>
+<tr><td>Performance</td><td><code>first-contentful-paint</code></td><td>First Contentful Paint</td><td>2/9</td></tr>
+<tr><td>Performance</td><td><code>speed-index</code></td><td>Speed Index</td><td>2/9</td></tr>
+<tr><td>Performance</td><td><code>interactive</code></td><td>Time to Interactive</td><td>1/9</td></tr>
+<tr><td>Accessibilité</td><td><code>color-contrast</code></td><td>Background and foreground colors do not have a sufficient contrast ratio.</td><td>9/9</td></tr>
+<tr><td>Accessibilité</td><td><code>label-content-name-mismatch</code></td><td>Elements with visible text labels do not have matching accessible names.</td><td>9/9</td></tr>
+<tr><td>Accessibilité</td><td><code>heading-order</code></td><td>Heading elements are not in a sequentially-descending order</td><td>3/9</td></tr>
+<tr><td>Accessibilité</td><td><code>select-name</code></td><td>Select elements do not have associated label elements.</td><td>3/9</td></tr>
+<tr><td>Accessibilité</td><td><code>button-name</code></td><td>Buttons do not have an accessible name</td><td>1/9</td></tr>
+<tr><td>Bonnes pratiques</td><td><code>valid-source-maps</code></td><td>Missing source maps for large first-party JavaScript</td><td>9/9</td></tr>
+<tr><td>SEO</td><td><code>meta-description</code></td><td>Document does not have a meta description</td><td>9/9</td></tr>
+<tr><td>SEO</td><td><code>robots-txt</code></td><td>robots.txt is not valid</td><td>9/9</td></tr>
+</tbody></table>
+<p><strong>Rôle <code>entreprise</code> (11 pages) :</strong></p>
+<table><thead><tr><th>Catégorie</th><th>Audit ID</th><th>Intitulé</th><th>Pages concernées</th></tr></thead><tbody>
+<tr><td>Performance</td><td><code>uses-text-compression</code></td><td>Enable text compression</td><td>6/11</td></tr>
+<tr><td>Performance</td><td><code>largest-contentful-paint</code></td><td>Largest Contentful Paint</td><td>2/11</td></tr>
+<tr><td>Performance</td><td><code>first-contentful-paint</code></td><td>First Contentful Paint</td><td>1/11</td></tr>
+<tr><td>Accessibilité</td><td><code>color-contrast</code></td><td>Background and foreground colors do not have a sufficient contrast ratio.</td><td>11/11</td></tr>
+<tr><td>Accessibilité</td><td><code>select-name</code></td><td>Select elements do not have associated label elements.</td><td>7/11</td></tr>
+<tr><td>Accessibilité</td><td><code>heading-order</code></td><td>Heading elements are not in a sequentially-descending order</td><td>6/11</td></tr>
+<tr><td>Accessibilité</td><td><code>button-name</code></td><td>Buttons do not have an accessible name</td><td>2/11</td></tr>
+<tr><td>Accessibilité</td><td><code>label</code></td><td>Form elements do not have associated labels</td><td>1/11</td></tr>
+<tr><td>Bonnes pratiques</td><td><code>errors-in-console</code></td><td>Browser errors were logged to the console</td><td>11/11</td></tr>
+<tr><td>Bonnes pratiques</td><td><code>valid-source-maps</code></td><td>Missing source maps for large first-party JavaScript</td><td>11/11</td></tr>
+<tr><td>SEO</td><td><code>meta-description</code></td><td>Document does not have a meta description</td><td>11/11</td></tr>
+<tr><td>SEO</td><td><code>robots-txt</code></td><td>robots.txt is not valid</td><td>11/11</td></tr>
+</tbody></table>
+<p><strong>Rôle <code>admin</code> (9 pages) :</strong></p>
+<table><thead><tr><th>Catégorie</th><th>Audit ID</th><th>Intitulé</th><th>Pages concernées</th></tr></thead><tbody>
+<tr><td>Performance</td><td><code>uses-long-cache-ttl</code></td><td>Serve static assets with an efficient cache policy</td><td>9/9</td></tr>
+<tr><td>Performance</td><td><code>uses-text-compression</code></td><td>Enable text compression</td><td>4/9</td></tr>
+<tr><td>Performance</td><td><code>max-potential-fid</code></td><td>Max Potential First Input Delay</td><td>3/9</td></tr>
+<tr><td>Performance</td><td><code>cumulative-layout-shift</code></td><td>Cumulative Layout Shift</td><td>1/9</td></tr>
+<tr><td>Performance</td><td><code>largest-contentful-paint</code></td><td>Largest Contentful Paint</td><td>1/9</td></tr>
+<tr><td>Accessibilité</td><td><code>color-contrast</code></td><td>Background and foreground colors do not have a sufficient contrast ratio.</td><td>9/9</td></tr>
+<tr><td>Accessibilité</td><td><code>aria-allowed-role</code></td><td>Uses ARIA roles on incompatible elements</td><td>8/9</td></tr>
+<tr><td>Accessibilité</td><td><code>select-name</code></td><td>Select elements do not have associated label elements.</td><td>5/9</td></tr>
+<tr><td>Accessibilité</td><td><code>heading-order</code></td><td>Heading elements are not in a sequentially-descending order</td><td>2/9</td></tr>
+<tr><td>Accessibilité</td><td><code>button-name</code></td><td>Buttons do not have an accessible name</td><td>1/9</td></tr>
+<tr><td>Bonnes pratiques</td><td><code>errors-in-console</code></td><td>Browser errors were logged to the console</td><td>8/9</td></tr>
+<tr><td>SEO</td><td><code>meta-description</code></td><td>Document does not have a meta description</td><td>9/9</td></tr>
+<tr><td>SEO</td><td><code>robots-txt</code></td><td>robots.txt is not valid</td><td>9/9</td></tr>
+</tbody></table>
+<h4 id="complément-axe-core-4141-jeu-2-33-pages-92-occurrences-de-violations-359-nuds-impactés">Complément <code>axe-core 4.14.1</code> (Jeu 2, 33 pages : <code>92</code> occurrences de violations, <code>359</code> nœuds impactés)</h4>
+<table><thead><tr><th>Règle <code>axe-core</code></th><th>Impact WCAG</th><th>Pages affectées</th><th>Nœuds impactés</th></tr></thead><tbody>
+<tr><td><code>color-contrast</code></td><td>serious</td><td>33/33</td><td>268</td></tr>
+<tr><td><code>select-name</code></td><td>critical</td><td>15/33</td><td>28</td></tr>
+<tr><td><code>heading-order</code></td><td>moderate</td><td>15/33</td><td>17</td></tr>
+<tr><td><code>label-content-name-mismatch</code></td><td>serious</td><td>9/33</td><td>9</td></tr>
+<tr><td><code>aria-allowed-role</code></td><td>minor</td><td>8/33</td><td>8</td></tr>
+<tr><td><code>button-name</code></td><td>critical</td><td>4/33</td><td>11</td></tr>
+<tr><td><code>label</code></td><td>critical</td><td>3/33</td><td>5</td></tr>
+<tr><td><code>landmark-unique</code></td><td>moderate</td><td>3/33</td><td>3</td></tr>
+<tr><td><code>nested-interactive</code></td><td>serious</td><td>1/33</td><td>9</td></tr>
+<tr><td><code>empty-heading</code></td><td>minor</td><td>1/33</td><td>1</td></tr>
+</tbody></table>
+<h4 id="audits-échoués-sur-le-jeu-1-docsmesuresv0lighthouse-4-pages-3-runs">Audits échoués sur le Jeu 1 (<code>docs/mesures/v0/lighthouse/</code>, 4 pages × 3 runs)</h4>
+<ul>
+<li><strong>Performance :</strong> <code>unused-css-rules</code>, <code>unused-javascript</code> (<code>4/4</code> pages) ; <code>first-contentful-paint</code>, <code>largest-contentful-paint</code>, <code>speed-index</code>, <code>uses-rel-preconnect</code> (<code>3/4</code> pages <code>frontend-public</code>) ; <code>uses-long-cache-ttl</code> (<code>1/4</code> <code>admin-connexion</code>).</li>
+<li><strong>Accessibilité :</strong> <code>color-contrast</code> (<code>4/4</code> pages) ; <code>heading-order</code> (<code>3/4</code> <code>frontend-public</code>).</li>
+<li><strong>Bonnes pratiques :</strong> <code>valid-source-maps</code> (<code>3/4</code> <code>frontend-public</code>, poids <code>0</code> sans pénalité sur le score <code>100</code>).</li>
+<li><strong>SEO :</strong> <code>meta-description</code> et <code>robots-txt</code> (<code>4/4</code> pages, <code>16 errors found</code> dû au fallback HTML du routeur SPA).</li>
+</ul>
+<h3 id="36-interprétation-détaillée">3.6 Interprétation détaillée</h3>
+<ul>
+<li><strong>Performance (Jeu 1 vs Jeu 2) :</strong> Sur <code>backoffice-admin</code> (Angular 17), le découpage en <em>chunks</em> natif assure d'excellents temps de premier affichage (<code>FCP</code> médian <code>302 ms</code> en Jeu 2, <code>421 ms</code> à froid en Jeu 1, score <code>98–100</code>). Sur <code>frontend-public</code> (React 19 + Vite), l'absence de découpage (<em>code splitting</em>) sur le bundle principal (<code>693 kB</code>) pénalise le premier chargement à froid en Jeu 1 (<code>public-accueil</code> médiane <code>83</code>, <code>public-connexion</code> médiane <code>93</code>). En Jeu 2, malgré le cache chaud (<code>99–100</code> sur 22/24 pages React), <strong><code>candidat-dashboard</code> chute à <code>72</code></strong> (<code>FCP = LCP = 2524 ms</code>, <code>SI = 2635 ms</code>) et <code>candidat-candidatures</code> à <code>97</code> (<code>1021 ms</code>), traduisant un blocage ou une attente de rendu initial spécifique aux données du tableau de bord candidat.</li>
+<li><strong>Web Vitals (<code>FCP</code>, <code>LCP</code>, <code>TBT</code>, <code>CLS</code>, <code>SI</code>) :</strong> Le <code>TBT</code> est nul (<code>0 ms</code>) sur l'ensemble de <code>frontend-public</code> et très faible sur <code>backoffice-admin</code> (médiane <code>11 ms</code>, max <code>38 ms</code> sur <code>admin-verifications</code>). La stabilité visuelle (<code>CLS</code>) est bonne sur 32/33 pages (<code>≤ 0,0302</code>), à l'exception d'<strong><code>admin-settings</code></strong> qui atteint <strong><code>0,0981</code></strong>, frôlant le seuil de <code>0,10</code>.</li>
+<li><strong>Accessibilité (<code>78</code> à <code>95</code>, aucune page à <code>100</code>) :</strong> Les échecs sont systématiques sur le contraste des couleurs (<code>color-contrast</code> sur <strong>33/33 pages</strong>, <code>268</code> nœuds <code>axe-core</code>), les sélecteurs sans libellé (<code>select-name</code> sur <code>15/33</code> pages, impact <em>critical</em> dans <code>axe-core</code>), la hiérarchie des titres (<code>heading-order</code> sur <code>15/33</code>), la non-correspondance label/nom accessible sur le parcours candidat (<code>label-content-name-mismatch</code> sur <code>9/9</code> pages <code>candidat</code>) et les attributs ARIA invalides sur le back-office (<code>aria-allowed-role</code> sur <code>8/9</code> pages <code>admin</code>). La page la plus dégradée est <strong><code>entreprise-nouvelle-offre</code> (<code>78/100</code>)</strong>.</li>
+<li><strong>Bonnes pratiques (<code>100</code> public/candidat vs <code>96</code> entreprise/admin) :</strong> L'inspection des rapports JSON montre que la perte systématique de 4 points sur <strong>11/11 pages <code>entreprise</code></strong> et <strong>8/9 pages <code>admin</code></strong> provient de l'audit <code>errors-in-console</code> : côté entreprise, l'appel à <code>/api/company/contacts</code> retourne <strong>HTTP 500</strong> ; côté admin, des erreurs console de récupération des notifications (<code>Erreur lors de la récupération des notifications</code>) sont journalisées à chaque vue authentifiée. <code>valid-source-maps</code> a un poids <code>0</code> et n'abaisse pas le score.</li>
+<li><strong>SEO (<code>82/100</code> uniforme sur 33/33 pages) :</strong> Score strictement identique partout en raison des deux mêmes audits de poids <code>1</code> en échec sur les deux applications : absence de balise <code>&lt;meta name="description"&gt;</code> (<code>meta-description</code>) et absence de fichier <code>robots.txt</code> valide (<code>robots-txt</code> reçoit le document HTML du routeur SPA).</li>
+</ul>
+<hr/>
+<h2 id="4-qualité-à-lutilisation-état-initial-descriptif">4. Qualité à l'utilisation (état initial descriptif)</h2>
+<blockquote><p><strong>Avertissement méthodologique :</strong> L'échantillon exploratoire (<code>n = 5</code> répondants : <code>3</code> candidats, <code>2</code> entreprises, <code>0</code> admin, collecté le 4 décembre 2026 en local) fournit un <strong>état initial descriptif</strong>. Il ne permet aucune inférence statistique et reste <strong>strictement séparé</strong> de la campagne formelle de <strong>15 participants (<code>60</code> passages)</strong> prévue sur <em>staging</em> en Phase 4.</p></blockquote>
+<h3 id="41-recalcul-vérification-et-incohérences-relevées">4.1 Recalcul, vérification et incohérences relevées</h3>
+<p>Le croisement de <a href="../../questionnaire/tableau-depouillement.md"><code>docs/questionnaire/tableau-depouillement.md</code></a> avec les 86 colonnes brutes de <a href="../../questionnaire/reponses.xlsx"><code>docs/questionnaire/reponses.xlsx</code></a> fait apparaître quatre écarts documentés sans correction silencieuse :</p>
+<ul>
+<li><strong>SUS de <code>R1</code> (<code>77,5</code> strict vs <code>85</code> retenu) :</strong> selon la formule de Brooke (1996) — <code>SUS = 2,5 × [ Σ_impairs(q_i − 1) + Σ_pairs(5 − q_i) ]</code> — les répondants <code>R2..R5</code> obtiennent exactement <strong><code>75,0</code></strong> (<code>[4,2,4,2,4,2,4,2,4,2]</code>, somme <code>30</code>). Pour <code>R1</code>, l'item 1 (<code>[BM]</code>) est <strong>vide</strong> dans <code>reponses.xlsx</code> (<code>[null,1,4,1,4,1,4,1,3,1]</code>). Sans imputation, la somme des 9 items présents vaut <code>31</code>, soit <strong><code>77,5</code></strong> et une moyenne globale de <strong><code>75,5 / 100</code></strong> (≠ <code>77</code>). Le score <code>85</code> du dépouillement correspond à une imputation de l'item 1 à <code>4</code>, donnant une moyenne de <strong><code>77,0 / 100</code></strong>.</li>
+<li><strong>Réussite brute vs dépouillement (<code>8/20</code> vs <code>11/20</code>) :</strong> dans <code>reponses.xlsx</code>, <code>R1</code> a des cellules vides pour la réussite de <code>A2</code> (<code>[AI]</code>), <code>A3</code> (<code>[AM]</code>) et <code>A4</code> (<code>[AQ]</code>) (ainsi que pour le rôle <code>[AA]</code> et l'importance <code>[N]</code>, plus des valeurs <code>96</code>, <code>100</code>, <code>104</code>, <code>4.0</code> dans les champs texte). Le fichier brut compte <code>8</code> <code>"Oui, seul(e)"</code>, <code>9</code> <code>"Non"</code> et <code>3</code> vides ; <code>tableau-depouillement.md</code> retient <code>11/20</code> (<code>55 %</code>), cohérent avec les notes d'aisance de <code>R1</code> (<code>7, 7, 6/7</code>) et <code>CE=Non</code>.</li>
+<li><strong>Durée moyenne vs médiane :</strong> <code>tableau-depouillement.md</code> publie des moyennes ; les deux indicateurs (moyenne et médiane) sont présentés ci-après.</li>
+<li><strong>Effectif du critère 1 d'importance :</strong> <code>tableau-depouillement.md</code> annonce <code>5</code> réponses sur tous les critères, alors que le premier critère (<em>« Je peux faire tout ce que je suis venu faire »</em>) repose sur <code>n = 4</code> (<code>R1</code> vide).</li>
+</ul>
+<h3 id="42-résultats-par-tâche-et-comparaison-aux-seuils">4.2 Résultats par tâche et comparaison aux seuils</h3>
+<table><thead><tr><th>Tâche</th><th>Profil (<code>n</code>)</th><th>Réussite (dépouill.)</th><th>Réussite brute (<code>xlsx</code>)</th><th>Blocage (dépouill.)</th><th>Durée moy. / méd. (min)</th><th>Aisance moy. / méd. (1–7)</th><th>Statut vs seuils (≥70%, ≤5 min, ≤20%)</th></tr></thead><tbody>
+<tr><td><strong>A1</strong> — Créer un compte</td><td>Candidat (<code>3</code>)</td><td><code>3/3</code> (<code>100 %</code>)</td><td><code>3/3</code></td><td><code>0 %</code></td><td><code>2,33</code> / <code>2,0</code></td><td><code>6,00</code> / <code>6,0</code></td><td><strong>Conforme</strong></td></tr>
+<tr><td><strong>A2</strong> — Compléter le profil</td><td>Candidat (<code>3</code>)</td><td><code>3/3</code> (<code>100 %</code>)</td><td><code>2/3</code> (<code>1</code> vide)</td><td><code>0 %</code></td><td><code>2,67</code> / <code>3,0</code></td><td><code>5,33</code> / <code>5,0</code></td><td><strong>Conforme</strong> (dépouill.)</td></tr>
+<tr><td><strong>A3</strong> — Trouver l'offre PFE</td><td>Candidat (<code>3</code>)</td><td><code>1/3</code> (<code>33 %</code>)</td><td><code>0/3</code> (<code>1</code> vide, <code>2</code> Non)</td><td><strong>66,7 %</strong></td><td><code>2,00</code> / <code>2,0</code></td><td><code>3,67</code> / <code>2,0</code></td><td><strong>Non conforme</strong> (aucune offre PFE active)</td></tr>
+<tr><td><strong>A4</strong> — Postuler et retrouver</td><td>Candidat (<code>3</code>)</td><td><code>2/3</code> (<code>67 %</code>)</td><td><code>1/3</code> (<code>1</code> vide, <code>1</code> Non)</td><td><strong>33,3 %</strong></td><td><code>3,33</code> / <code>3,0</code></td><td><code>4,33</code> / <code>5,0</code></td><td><strong>Non conforme</strong> (&lt; 70 %, blocage &gt; 20 %)</td></tr>
+<tr><td><strong>B1</strong> — Connexion &amp; vérif. RNE</td><td>Entreprise (<code>2</code>)</td><td><code>2/2</code> (<code>100 %</code>)</td><td><code>2/2</code></td><td><code>0 %</code></td><td><code>2,50</code> / <code>2,5</code></td><td><code>5,50</code> / <code>5,5</code></td><td><strong>Conforme</strong></td></tr>
+<tr><td><strong>B2</strong> — Créer une offre</td><td>Entreprise (<code>2</code>)</td><td><code>0/2</code> (<code>0 %</code>)</td><td><code>0/2</code></td><td><strong>100 %</strong></td><td><code>2,00</code> / <code>2,0</code></td><td><code>2,00</code> / <code>2,0</code></td><td><strong>Non conforme</strong> (verrou RNE)</td></tr>
+<tr><td><strong>B3</strong> — Modifier une offre</td><td>Entreprise (<code>2</code>)</td><td><code>0/2</code> (<code>0 %</code>)</td><td><code>0/2</code></td><td><strong>100 %</strong></td><td><code>1,50</code> / <code>1,5</code></td><td><code>2,00</code> / <code>2,0</code></td><td><strong>Non conforme</strong> (0 offre existante)</td></tr>
+<tr><td><strong>B4</strong> — Traiter une candidature</td><td>Entreprise (<code>2</code>)</td><td><code>0/2</code> (<code>0 %</code>)</td><td><code>0/2</code></td><td><strong>100 %</strong></td><td><code>1,50</code> / <code>1,5</code></td><td><code>2,00</code> / <code>2,0</code></td><td><strong>Non conforme</strong> (0 candidature reçue)</td></tr>
+<tr><td><strong>Global</strong></td><td><strong>5 (<code>20</code> passages)</strong></td><td><strong><code>11/20</code> (<code>55 %</code>)</strong></td><td><code>8/20</code> (<code>40 %</code>)</td><td><strong><code>9/20</code> (<code>45 %</code>)</strong></td><td><code>2,17</code> / <code>2,0</code></td><td><code>3,85</code> / <code>3,5</code></td><td><strong>Non conforme</strong> (seuil global ≥ 60 %, blocage ≤ 20 %)</td></tr>
+</tbody></table>
+<div class="chart-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="100%" style="max-width:760px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff;border:1px solid #e2e8f0;border-radius:8px;"><text x="16" y="24" font-size="14" font-weight="700" fill="#0f172a">Qualité à l'utilisation (n = 5 exploratoire) — Réussite vs Blocage par étape (%)</text><rect x="16" y="33" width="10" height="10" rx="2" fill="#10b981"/><text x="30" y="42" font-size="11" fill="#334155">Réussite sans aide (%)</text><rect x="175" y="33" width="10" height="10" rx="2" fill="#ef4444"/><text x="189" y="42" font-size="11" fill="#334155">Blocage / échec (%)</text><line x1="491" y1="50" x2="491" y2="242" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/><text x="491" y="46" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0f172a">Seuil ≥ 70%</text><text x="155" y="257" text-anchor="middle" font-size="10" fill="#64748b">0%</text><text x="275" y="257" text-anchor="middle" font-size="10" fill="#64748b">25%</text><text x="395" y="257" text-anchor="middle" font-size="10" fill="#64748b">50%</text><text x="515" y="257" text-anchor="middle" font-size="10" fill="#64748b">75%</text><text x="635" y="257" text-anchor="middle" font-size="10" fill="#64748b">100%</text><text x="147" y="65" text-anchor="end" font-size="11" fill="#1e293b">A1 Créer compte</text><rect x="155" y="54" width="480" height="14" fill="#10b981"/><text x="643" y="65" font-size="10" fill="#334155">100% (méd. 2 min)</text><text x="147" y="89" text-anchor="end" font-size="11" fill="#1e293b">A2 Compléter profil</text><rect x="155" y="78" width="480" height="14" fill="#10b981"/><text x="643" y="89" font-size="10" fill="#334155">100% (méd. 3 min)</text><text x="147" y="113" text-anchor="end" font-size="11" fill="#1e293b">A3 Offre PFE</text><rect x="155" y="102" width="159.83999999999997" height="14" fill="#10b981"/><rect x="314.84" y="102" width="320.16" height="14" fill="#ef4444"/><text x="643" y="113" font-size="10" fill="#334155">33.3% (méd. 2 min)</text><text x="147" y="137" text-anchor="end" font-size="11" fill="#1e293b">A4 Postuler/suivre</text><rect x="155" y="126" width="320.16" height="14" fill="#10b981"/><rect x="475.16" y="126" width="159.83999999999997" height="14" fill="#ef4444"/><text x="643" y="137" font-size="10" fill="#334155">66.7% (méd. 3 min)</text><text x="147" y="161" text-anchor="end" font-size="11" fill="#1e293b">B1 Vérif. RNE</text><rect x="155" y="150" width="480" height="14" fill="#10b981"/><text x="643" y="161" font-size="10" fill="#334155">100% (méd. 2.5 min)</text><text x="147" y="185" text-anchor="end" font-size="11" fill="#1e293b">B2 Créer offre</text><rect x="155" y="174" width="480" height="14" fill="#ef4444"/><text x="643" y="185" font-size="10" fill="#334155">0% (méd. 2 min)</text><text x="147" y="209" text-anchor="end" font-size="11" fill="#1e293b">B3 Modifier offre</text><rect x="155" y="198" width="480" height="14" fill="#ef4444"/><text x="643" y="209" font-size="10" fill="#334155">0% (méd. 1.5 min)</text><text x="147" y="233" text-anchor="end" font-size="11" fill="#1e293b">B4 Traiter candid.</text><rect x="155" y="222" width="480" height="14" fill="#ef4444"/><text x="643" y="233" font-size="10" fill="#334155">0% (méd. 1.5 min)</text></svg></div>
+<h3 id="43-sus-satisfaction-post-essai-et-interprétation">4.3 SUS, satisfaction post-essai et interprétation</h3>
+<ul>
+<li><strong>Score SUS (<code>77,0 / 100</code> dépouillement ; <code>75,5 / 100</code> strict) :</strong> dépasse le seuil <code>≥ 68</code> (et même la cible <code>75</code> du contrat qualité). Les répondants jugent l'interface cohérente et facile à prendre en main, mais ce score positif masque un blocage métier sévère sur les parcours complets.</li>
+<li><strong>Satisfaction post-essai (<code>1–5</code>) et écart indicatif vs importance :</strong></li>
+</ul>
+<table><thead><tr><th>Critère</th><th>Importance moy. (1–5)</th><th>Satisfaction moy. (1–5)</th><th>Écart (<code>Sat. − Imp.</code>)</th><th>Seuil (<code>Sat. ≥ 4,0</code>)</th></tr></thead><tbody>
+<tr><td>Je peux faire tout ce que je suis venu faire</td><td><code>5,00</code> (<code>n=4</code>)</td><td><code>3,40</code></td><td><code>-1,60</code></td><td><strong>Non conforme</strong></td></tr>
+<tr><td>Les pages s'affichent vite</td><td><code>5,00</code></td><td><code>4,20</code></td><td><code>-0,80</code></td><td>Conforme (<code>Sat.</code>), écart <code>&lt; 0</code></td></tr>
+<tr><td>Les textes et les boutons sont clairs</td><td><code>4,80</code></td><td><code>4,20</code></td><td><code>-0,60</code></td><td>Conforme (<code>Sat.</code>), écart <code>&lt; 0</code></td></tr>
+<tr><td>L'affichage est lisible sur mon appareil</td><td><code>4,80</code></td><td><code>4,20</code></td><td><code>-0,60</code></td><td>Conforme (<code>Sat.</code>), écart <code>&lt; 0</code></td></tr>
+<tr><td>L'application fonctionne sans erreur ni blocage</td><td><code>5,00</code></td><td><code>3,40</code></td><td><code>-1,60</code></td><td><strong>Non conforme</strong> (<code>4/5</code> en erreur)</td></tr>
+<tr><td>Ce que j'ai saisi ou envoyé est conservé</td><td><code>5,00</code></td><td><code>4,20</code></td><td><code>-0,80</code></td><td>Conforme (<code>Sat.</code>), écart <code>&lt; 0</code></td></tr>
+<tr><td>Mes données personnelles sont protégées</td><td><code>5,00</code></td><td><code>3,60</code></td><td><code>-1,40</code></td><td><strong>Non conforme</strong></td></tr>
+<tr><td>Les comptes et les offres sont vérifiés</td><td><code>5,00</code></td><td><code>3,20</code></td><td><code>-1,80</code></td><td><strong>Non conforme</strong></td></tr>
+</tbody></table>
+<blockquote><p><em>Interprétation :</em> L'ergonomie de surface (vitesse, clarté, lisibilité, conservation à <code>4,20/5</code>) est bien perçue, mais <strong>l'efficacité métier échoue (<code>55 %</code> global, <code>45 %</code> de blocages, <code>80 %</code> d'erreurs signalées)</strong> et la <strong>confiance (<code>3,20/5</code> sur la vérification et <code>3,60/5</code> sur la protection des données)</strong> constitue le principal déficit perçu.</p></blockquote>
+<hr/>
+<h2 id="5-synthèse-globale-des-métriques">5. Synthèse globale des métriques</h2>
+<h3 id="51-tableau-récapitulatif-normé-de-toutes-les-métriques">5.1 Tableau récapitulatif normé de toutes les métriques</h3>
+<table><thead><tr><th>Famille</th><th>Valeur exacte</th><th>Outil (version)</th><th>Commande / config exacte</th><th>Interprétation</th></tr></thead><tbody>
+<tr><td>Applications web — Performance (Jeu 1, 4 pages)</td><td>Méd. : <code>83</code> (<code>public-accueil</code>), <code>93</code> (<code>public-connexion</code>), <code>100</code> (<code>public-inscription</code>, <code>admin-connexion</code>)</td><td>Lighthouse <code>12.2.1</code> (<code>HeadlessChrome/156</code>)</td><td><code>lighthouse "$url" --quiet --preset=desktop --output=json --output=html</code> (<code>disableStorageReset=false</code>, 3 runs)</td><td>Chargement à froid pénalisé sur <code>frontend-public</code> (bundle monolithique <code>693 kB</code>) ; <code>backoffice-admin</code> optimal (<code>100</code>).</td></tr>
+<tr><td>Applications web — Performance (Jeu 2, 33 pages)</td><td>Moy. (méd. [min–max]) : <code>public</code> <code>99,75</code> (<code>100</code> [99–100]), <code>candidat</code> <code>96,56</code> (<code>100</code> [72–100]), <code>entreprise</code> <code>99,91</code> (<code>100</code> [99–100]), <code>admin</code> <code>99,78</code> (<code>100</code> [98–100])</td><td>Lighthouse <code>12.2.1</code> (<code>Chrome/158.0.8127.107</code>)</td><td><code>node measure-web.mjs all</code> (<code>desktopConfig</code>, <code>disableStorageReset=true</code>, <code>LH_RUNS=1</code>, après <code>axe-core</code>)</td><td>Cache chaud favorable sur 31/33 vues, mais point bas critique sur <code>candidat-dashboard</code> (<code>72</code>) et léger ralentissement sur <code>candidat-candidatures</code> (<code>97</code>).</td></tr>
+<tr><td>Applications web — Web Vitals (FCP / LCP / TBT / CLS / SI, Jeu 2)</td><td>Méd. rôle : <code>public</code> <code>458,5 / 458,5 / 0 ms / 0 / 458,5 ms</code> ; <code>candidat</code> <code>459 / 641 / 0 ms / 0,0014 / 459 ms</code> ; <code>entreprise</code> <code>460 / 460 / 0 ms / 0,0007 / 460 ms</code> ; <code>admin</code> <code>302 / 503 / 11 ms / 0,013 / 320 ms</code></td><td>Lighthouse <code>12.2.1</code></td><td>Idem Jeu 2 (<code>simulate</code> rtt=40ms, 10240 kbps)</td><td>Bon comportement global sur cache chaud sauf <code>candidat-dashboard</code> (<code>FCP=LCP=2524 ms</code>, <code>SI=2635 ms</code>) et <code>admin-settings</code> (<code>CLS=0,0981</code> proche de <code>0,1</code>).</td></tr>
+<tr><td>Applications web — Web Vitals (Jeu 1 à froid)</td><td>Méd. FCP/LCP/SI : <code>public-accueil</code> <code>1816/1816/1931 ms</code>, <code>public-connexion</code> <code>1236/1236/1298 ms</code>, <code>public-inscription</code> <code>681/681/681 ms</code>, <code>admin-connexion</code> <code>421/517/421 ms</code> ; <code>TBT=0 ms</code></td><td>Lighthouse <code>12.2.1</code></td><td>Idem Jeu 1 (<code>disableStorageReset=false</code>, 3 runs)</td><td>Met en évidence le coût du chargement initial à froid sur <code>frontend-public</code> (<code>SI</code> jusqu'à <code>12 040 ms</code> au run 1 de l'accueil).</td></tr>
+<tr><td>Applications web — Accessibilité</td><td>Jeu 1 : <code>92</code> (<code>accueil</code>), <code>94</code> (<code>connexion</code>, <code>inscription</code>, <code>admin-connexion</code>) ; Jeu 2 moy. (méd. [min–max]) : <code>public</code> <code>93,25</code> (<code>93,5</code> [92–94]), <code>candidat</code> <code>91,22</code> (<code>90</code> [88–95]), <code>entreprise</code> <code>88,91</code> (<code>89</code> [78–95]), <code>admin</code> <code>91</code> (<code>91</code> [86–94])</td><td>Lighthouse <code>12.2.1</code> + <code>axe-core 4.14.1</code></td><td><code>node measure-web.mjs all</code> (<code>92</code> violations <code>axe</code>, <code>359</code> nœuds sur 33 pages)</td><td>Aucune page à 100. Défauts transversaux : <code>color-contrast</code> (<code>33/33</code>, <code>268</code> nœuds), <code>select-name</code> (<code>15/33</code>), <code>heading-order</code> (<code>15/33</code>), <code>label-content-name-mismatch</code> (<code>9/9</code> candidat), <code>aria-allowed-role</code> (<code>8/9</code> admin). Point bas : <code>entreprise-nouvelle-offre</code> (<code>78</code>).</td></tr>
+<tr><td>Applications web — Bonnes pratiques</td><td>Jeu 1 : <code>100</code> (<code>4/4</code>) ; Jeu 2 : <code>public</code> <code>100</code>, <code>candidat</code> <code>100</code>, <code>entreprise</code> <code>96</code> (<code>11/11</code>), <code>admin</code> <code>96</code> sur <code>8/9</code> (<code>100</code> sur <code>admin-login</code>)</td><td>Lighthouse <code>12.2.1</code></td><td>Jeu 1 &amp; Jeu 2 (<code>desktop</code>)</td><td>Pénalité systématique de 4 points sur <code>entreprise</code> et <code>admin</code> authentifiés due aux <code>errors-in-console</code> (HTTP 500 <code>/api/company/contacts</code> et erreurs notifications admin).</td></tr>
+<tr><td>Applications web — SEO</td><td><strong><code>82 / 100</code></strong> uniforme sur <code>4/4</code> (Jeu 1) et <code>33/33</code> (Jeu 2)</td><td>Lighthouse <code>12.2.1</code></td><td>Jeu 1 &amp; Jeu 2 (<code>desktop</code>)</td><td>Échec identique sur les deux applications : absence de <code>meta-description</code> et de <code>robots.txt</code> valide (<code>robots-txt</code> reçoit du HTML).</td></tr>
+<tr><td>Qualité à l'utilisation — Efficacité (réussite)</td><td>Global <code>11/20</code> (<strong>55 %</strong>) dépouillement (<code>8/20</code> brut <code>xlsx</code>) ; <code>A1</code> <code>100 %</code>, <code>A2</code> <code>100 %</code>, <code>A3</code> <code>33 %</code>, <code>A4</code> <code>67 %</code>, <code>B1</code> <code>100 %</code>, <code>B2–B4</code> <code>0 %</code></td><td>Google Forms + Excel (<code>reponses.xlsx</code>)</td><td>Dépouillement exploratoire (<code>n=5</code>, 04/12/2026) + extraction XML Node <code>v24.21.0</code></td><td>Sous le seuil plancher <code>≥ 60 %</code> global et <code>≥ 70 %</code> sur <code>A3</code>, <code>A4</code>, <code>B2–B4</code>. Échecs expliqués par le manque de données initiales et le blocage RNE.</td></tr>
+<tr><td>Qualité à l'utilisation — Efficacité (blocages &amp; erreurs)</td><td>Blocages : <code>9/20</code> (<strong>45 %</strong>) ; Erreurs perçues : <code>4/5</code> (<strong>80 %</strong>)</td><td>Google Forms (<code>reponses.xlsx</code>)</td><td>Comptage échecs/blocages + colonne <code>[CE]</code></td><td>Dépasse le seuil <code>≤ 20 %</code> de blocages ; forte perception d'anomalie côté testeurs (<code>4/5</code>).</td></tr>
+<tr><td>Qualité à l'utilisation — Efficience (durée)</td><td>Médianes : <code>1,5</code> à <code>3,0 min</code> (global <code>2,0 min</code>) ; Moyennes : <code>1,50</code> à <code>3,33 min</code></td><td>Chronomètre observateur + Google Forms</td><td>Colonnes <code>[AF..BJ]</code> de <code>reponses.xlsx</code></td><td>Sous le plafond <code>≤ 5 min/étape</code>, mais les durées <code>B2–B4</code> (<code>1,5–2,0 min</code>) correspondent à des échecs rapides.</td></tr>
+<tr><td>Qualité à l'utilisation — Satisfaction (SUS)</td><td><strong><code>77,0 / 100</code></strong> (<code>85, 75, 75, 75, 75</code> dépouillement) ; <strong><code>75,5 / 100</code></strong> sans imputation <code>R1</code> item 1</td><td>Grille SUS 10 items (Brooke 1996)</td><td>Colonnes <code>[BM..BV]</code> de <code>reponses.xlsx</code></td><td>Conforme au seuil <code>≥ 68</code> ; reflète une prise en main perçue comme fluide malgré les blocages fonctionnels.</td></tr>
+<tr><td>Qualité à l'utilisation — Satisfaction (Confiance &amp; Confort)</td><td>Satisfaction <code>1–5</code> : <code>4,20</code> (vitesse, clarté, lisibilité, conservation), <code>3,60</code> (données), <code>3,40</code> (accomplissement, sans erreur), <code>3,20</code> (vérification) ; écart brut <code>Sat − Imp</code> : <code>-0,60</code> à <code>-1,80</code></td><td>Google Forms (<code>reponses.xlsx</code>)</td><td>Colonnes <code>[N..U]</code> et <code>[BW..CD]</code></td><td>Confort visuel conforme (<code>4,20 ≥ 4,0</code>), mais déficit marqué sur l'utilité réelle (<code>3,40</code>) et la confiance (<code>3,20–3,60</code>).</td></tr>
+</tbody></table>
+<h3 id="52-points-forts-points-faibles-et-pistes-pour-les-phases-3-et-5">5.2 Points forts, points faibles et pistes pour les Phases 3 et 5</h3>
+<ul>
+<li><strong>Points forts constatés à <code>v0-baseline</code> :</strong></li>
+<li>Réactivité d'exécution de <code>backoffice-admin</code> (<code>FCP</code> médian <code>302 ms</code>, <code>Performance</code> <code>98–100</code>, <code>TBT</code> médian <code>11 ms</code>) et <code>TBT = 0 ms</code> sur <code>frontend-public</code>.</li>
+<li>Scores <code>Bonnes pratiques = 100</code> sur les pages publiques et le parcours candidat.</li>
+<li>Score SUS exploratoire favorable (<code>77/100</code>) et bonne perception de la clarté/lisibilité (<code>4,20/5</code>).</li>
+<li><strong>Points faibles constatés à <code>v0-baseline</code> :</strong></li>
+<li>Chargement à froid sur <code>frontend-public</code> (Jeu 1 <code>public-accueil</code> à <code>83</code>) et goulet d'étranglement spécifique sur <code>candidat-dashboard</code> (<code>72</code>, <code>FCP = LCP = 2524 ms</code>).</li>
+<li>Violations d'accessibilité généralisées (<code>color-contrast</code> sur <code>33/33</code> pages, <code>select-name</code> sur <code>15/33</code>, <code>heading-order</code> sur <code>15/33</code>, <code>entreprise-nouvelle-offre</code> à <code>78</code>).</li>
+<li>Erreurs console et HTTP 500 dégradant les bonnes pratiques (<code>96/100</code>) sur <code>entreprise</code> (<code>11/11</code>) et <code>admin</code> (<code>8/9</code>).</li>
+<li>Plafonnement uniforme du SEO (<code>82/100</code>) sur l'ensemble des 33 pages.</li>
+<li>Échec fonctionnel des scénarios d'usage (<code>55 %</code> de réussite, <code>45 %</code> de blocages) et faible confiance perçue (<code>3,20/5</code> sur la vérification).</li>
+<li><strong>Pistes d'investigation pour la Phase 3 (Analyze) et objectifs de comparaison en Phase 5 (<code>v1-final</code>) :</strong> <em>(sans proposer de correctif de code à ce stade)</em></li>
+<li><em>Phase 3 (Analyze) :</em> rechercher les causes profondes de la latence sur <code>candidat-dashboard</code> et au chargement à froid de <code>frontend-public</code>, analyser l'origine des erreurs HTTP 500 (<code>/api/company/contacts</code>) et console notifications, inventorier les défauts de contraste/libellés/ARIA par composant, et analyser les causes organisationnelles/données des blocages <code>A3</code>, <code>A4</code> et <code>B2–B4</code>.</li>
+<li><em>Phase 4 &amp; Phase 5 (<code>v1-final</code>) :</em> exécuter la campagne formelle de <code>15</code> participants sur un <em>staging</em> doté d'un jeu de données amorcé complet, puis rejouer <code>docker compose run analyse</code> (fusion du dispositif <code>scripts/analyse-chaima.sh</code> avec <code>infra/analyse/</code>) en mode multi-runs (<code>LH_RUNS = 3</code>) sur <code>v1-final</code> pour mesurer les gains sur la même base outillée.</li>
+</ul>
+<hr/>
+<h2 id="6-limites-et-menaces-à-la-validité">6. Limites et menaces à la validité</h2>
+<ul>
+<li><strong>Variabilité intrinsèque de Lighthouse et run unique sur le Jeu 2 :</strong> le Jeu 2 repose sur <code>LH_RUNS = 1</code> ; les indicateurs temporels (<code>FCP</code>, <code>LCP</code>, <code>SI</code>) peuvent fluctuer d'un passage à l'autre (comme illustré par la dispersion <code>73–92</code> sur <code>public-accueil</code> dans le Jeu 1).</li>
+<li><strong>Effet de cache chaud (<code>disableStorageReset = true</code> + pré-passage <code>axe-core</code>) :</strong> nécessaire pour conserver le jeton JWT sur les 28 routes protégées du Jeu 2, ce réglage améliore artificiellement les temps de chargement par rapport à une première visite à froid (Jeu 1).</li>
+<li><strong>Couverture incomplète d'une route dynamique :</strong> <code>/company/offers/:id/edit</code> (<code>EditOfferPage</code>) n'a pas été mesurée dans <code>lighthouse-html/</code> (<code>33/34</code> routes canoniques).</li>
+<li><strong>Échantillon exploratoire restreint (<code>n = 5</code>) et données incomplètes pour <code>R1</code> :</strong> aucune conclusion statistique ne peut être tirée ; <code>R2..R5</code> présentent des notations très uniformes et <code>R1</code> comporte 4 champs structurants vides dans <code>reponses.xlsx</code>.</li>
+<li><strong>Biais du jeu de données local lors des tests utilisateurs :</strong> l'absence d'offre PFE active et le statut RNE non validé ont mécaniquement bloqué <code>A3</code>, <code>A4</code> et <code>B2–B4</code>, empêchant d'évaluer l'ergonomie réelle des écrans de modification d'offre et de traitement de candidature.</li>
+<li><strong>Environnement local hétérogène :</strong> exécution sur conteneur Docker (<code>HeadlessChrome/156</code>) pour le Jeu 1 vs WSL2 (<code>HeadlessChrome/158</code>) pour le Jeu 2, avec <code>vite preview</code> et <code>serve</code> plutôt qu'un serveur de production avec compression et en-têtes de cache configurés.</li>
+</ul>
+<hr/>
+<h2 id="7-annexes">7. Annexes</h2>
+<h3 id="annexe-a-liste-complète-des-fichiers-exportés-dans-docsmesuresv0">Annexe A — Liste complète des fichiers exportés dans <code>docs/mesures/v0/</code></h3>
+<ul>
+<li><strong>Synthèses produites :</strong></li>
+<li><code>docs/mesures/v0/lighthouse-synthese-v0.md</code></li>
+<li><code>docs/mesures/v0/lighthouse-synthese-v0.csv</code></li>
+<li><code>docs/mesures/v0/usage-v0.md</code></li>
+<li><code>docs/mesures/v0/usage-v0.csv</code></li>
+<li><code>docs/mesures/v0/rapport-phase2-chaima.md</code> / <code>.html</code> / <code>.pdf</code></li>
+<li><strong>Exports agrégés Jeu 2 :</strong> <code>docs/mesures/v0/lighthouse-v0.json</code>, <code>docs/mesures/v0/lighthouse-v0.csv</code>, <code>docs/mesures/v0/axe-v0.json</code>, <code>docs/mesures/v0/frontend-public-build.status</code></li>
+<li><strong>Jeu 1 (<code>docs/mesures/v0/lighthouse/</code>, 24 fichiers) :</strong> <code>admin-connexion-run1.report.html</code>, <code>admin-connexion-run1.report.json</code>, <code>admin-connexion-run2.report.html</code>, <code>admin-connexion-run2.report.json</code>, <code>admin-connexion-run3.report.html</code>, <code>admin-connexion-run3.report.json</code>, <code>public-accueil-run1.report.html</code>, <code>public-accueil-run1.report.json</code>, <code>public-accueil-run2.report.html</code>, <code>public-accueil-run2.report.json</code>, <code>public-accueil-run3.report.html</code>, <code>public-accueil-run3.report.json</code>, <code>public-connexion-run1.report.html</code>, <code>public-connexion-run1.report.json</code>, <code>public-connexion-run2.report.html</code>, <code>public-connexion-run2.report.json</code>, <code>public-connexion-run3.report.html</code>, <code>public-connexion-run3.report.json</code>, <code>public-inscription-run1.report.html</code>, <code>public-inscription-run1.report.json</code>, <code>public-inscription-run2.report.html</code>, <code>public-inscription-run2.report.json</code>, <code>public-inscription-run3.report.html</code>, <code>public-inscription-run3.report.json</code></li>
+<li><strong>Jeu 2 (<code>docs/mesures/v0/lighthouse-html/</code>, 33 fichiers) :</strong> <code>admin-applications.html</code>, <code>admin-dashboard.html</code>, <code>admin-login.html</code>, <code>admin-notifications.html</code>, <code>admin-offers.html</code>, <code>admin-reporting.html</code>, <code>admin-settings.html</code>, <code>admin-users.html</code>, <code>admin-verifications.html</code>, <code>candidat-candidatures.html</code>, <code>candidat-dashboard.html</code>, <code>candidat-ia.html</code>, <code>candidat-notifications.html</code>, <code>candidat-offre-detail.html</code>, <code>candidat-offres.html</code>, <code>candidat-parametres.html</code>, <code>candidat-profil.html</code>, <code>candidat-verification.html</code>, <code>entreprise-candidatures.html</code>, <code>entreprise-dashboard.html</code>, <code>entreprise-dossiers.html</code>, <code>entreprise-ia.html</code>, <code>entreprise-notifications.html</code>, <code>entreprise-nouvelle-offre.html</code>, <code>entreprise-offres.html</code>, <code>entreprise-parametres.html</code>, <code>entreprise-profil.html</code>, <code>entreprise-stats.html</code>, <code>entreprise-verification.html</code>, <code>public-accueil.html</code>, <code>public-connexion.html</code>, <code>public-inscription.html</code>, <code>public-mot-de-passe-oublie.html</code></li>
+</ul>
+<h3 id="annexe-b-commandes-et-scripts-de-reproduction">Annexe B — Commandes et scripts de reproduction</h3>
+<p><strong>1. Point d'entrée <code>scripts/analyse-chaima.sh</code> :</strong></p>
+<pre><code class="lang-bash">#!/usr/bin/env bash
+# Lance de façon reproductible les mesures web de Chaima (Lighthouse 12.2.1 + axe-core 4.14.1)
+# dans un conteneur Docker isolé, sans installation manuelle ni modification du code applicatif.
+#
+# Usage :
+#   scripts/analyse-chaima.sh                          # mesure v0-baseline -&gt; docs/mesures/v0 (Jeu 2)
+#   RUN_JEU1=true scripts/analyse-chaima.sh            # rejoue aussi Jeu 1 (4 pages x 3 runs)
+#   scripts/analyse-chaima.sh v1-final docs/mesures/v1 # réutilisation en Phase 5
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+export REF="${1:-v0-baseline}"
+export OUT_DIR="${2:-docs/mesures/v0}"
+export OUT_PREFIX="${OUT_PREFIX:-$(basename "$OUT_DIR")}"
+export SCOPE="${SCOPE:-all}"
+export LH_RUNS="${LH_RUNS:-1}"
+export RUN_JEU1="${RUN_JEU1:-false}"
+
+COMPOSE=(docker compose -f scripts/mesures/web/compose.yaml)
+
+git rev-parse --verify --quiet "${REF}^{commit}" &gt;/dev/null || {
+  echo "Révision Git inconnue : $REF"
+  exit 1
+}
+
+echo "Mesure web reproductible : REF=$REF -&gt; OUT_DIR=$OUT_DIR (SCOPE=$SCOPE, LH_RUNS=$LH_RUNS, RUN_JEU1=$RUN_JEU1)"
+trap '"${COMPOSE[@]}" down --remove-orphans &gt;/dev/null 2&gt;&amp;1' EXIT
+"${COMPOSE[@]}" build analyse-web
+"${COMPOSE[@]}" run --rm analyse-web
+</code></pre>
+<p><strong>2. Service Docker Compose <code>scripts/mesures/web/compose.yaml</code> :</strong></p>
+<pre><code class="lang-yaml"># Service autonome de mesure web (Lighthouse + axe-core) pour RHConnect.
+# Conçu pour être exécuté via scripts/analyse-chaima.sh ou fusionné dans infra/analyse/compose.yaml.
+name: rhconnect-analyse-web
+
+services:
+  mongo:
+    image: mongo:7.0.14
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+
+  analyse-web:
+    build: .
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      REF: ${REF:-v0-baseline}
+      OUT_DIR: ${OUT_DIR:-docs/mesures/v0}
+      OUT_PREFIX: ${OUT_PREFIX:-v0}
+      SCOPE: ${SCOPE:-all}
+      LH_RUNS: ${LH_RUNS:-1}
+      RUN_JEU1: ${RUN_JEU1:-false}
+      MONGO_URI: mongodb://mongo:27017/rhconnect
+    volumes:
+      - ../../..:/repo
+      - m2-cache:/root/.m2
+    shm_size: 1gb
+
+volumes:
+  m2-cache:
+</code></pre>
+<h3 id="annexe-c-checklist-de-fin-de-phase-2">Annexe C — Checklist de fin de Phase 2</h3>
+<ul>
+<li style="list-style:none">☑ Mesures sur <code>v0-baseline</code> (<code>2106a26</code>), code applicatif non modifié</li>
+<li style="list-style:none">☑ Exports bruts inventoriés et intacts dans <code>docs/mesures/v0/</code> (<code>24</code> + <code>33</code> fichiers)</li>
+<li style="list-style:none">☑ Chaque chiffre documenté avec famille, valeur exacte, outil (+ version), commande/config et interprétation</li>
+<li style="list-style:none">☑ Écarts entre les deux jeux Lighthouse et incohérences <code>reponses.xlsx</code> vs <code>tableau-depouillement.md</code> documentés</li>
+<li style="list-style:none">☑ Script reproductible (<code>scripts/analyse-chaima.sh</code> + Docker Compose) documenté et validé syntaxiquement (test complet en conteneur en attente de démarrage Docker Desktop)</li>
+<li style="list-style:none">☑ Limites et menaces à la validité documentées</li>
+<li style="list-style:none">☑ Rapport complet généré (<code>.md</code>, <code>.html</code>, <code>.pdf</code>)</li>
+<li style="list-style:none">☐ Commits et push effectués sur <code>feature/mesure-v0-chaima</code> <em>(étape 5 suivante)</em></li>
+</ul>
+
+</body>
+</html>
