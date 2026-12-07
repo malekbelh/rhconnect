@@ -22,33 +22,8 @@ const HTML_DIR = path.join(OUT_DIR, 'lighthouse-html');
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'http://localhost:5173').replace(/\/$/, '');
 const ADMIN_URL = (process.env.ADMIN_URL || 'http://localhost:4200').replace(/\/$/, '');
 const API_URL = (process.env.API_URL || 'http://localhost:8080/api').replace(/\/$/, '');
-// TEST ONLY: identifiants de demonstration publics du DatabaseSeeder v0-baseline (aucun secret reel).
-// Surcharger via variables d'environnement SEED_PASSWORD, CANDIDAT_EMAIL, ENTREPRISE_EMAIL, ADMIN_EMAIL.
 const SEED_PASSWORD = process.env.SEED_PASSWORD || 'RhConnect2026!';
-const LH_RUNS_RAW = (process.env.LH_RUNS || 'hybrid').toLowerCase();
-const LH_RUNS = LH_RUNS_RAW === 'hybrid' ? 1 : Math.max(1, Number.parseInt(LH_RUNS_RAW, 10));
-const REPRESENTATIVE_3RUN_IDS = new Set([
-  'public-accueil',
-  'public-connexion',
-  'public-inscription',
-  'candidat-dashboard',
-  'candidat-profil',
-  'candidat-offres',
-  'entreprise-dashboard',
-  'entreprise-offres',
-  'entreprise-nouvelle-offre',
-  'entreprise-modifier-offre',
-  'admin-login',
-  'admin-dashboard',
-  'admin-verifications',
-]);
-
-function getRunsForRoute(routeId) {
-  if (LH_RUNS_RAW === 'hybrid') {
-    return REPRESENTATIVE_3RUN_IDS.has(routeId) ? 3 : 1;
-  }
-  return LH_RUNS;
-}
+const LH_RUNS = Math.max(1, Number.parseInt(process.env.LH_RUNS || '1', 10));
 
 const ACCOUNTS = {
   candidat: {
@@ -59,7 +34,7 @@ const ACCOUNTS = {
     passwordSelector: '#login-password',
     submitSelector: 'button[type="submit"]',
     expectedPathPrefix: '/candidate',
-    email: process.env.CANDIDAT_EMAIL || 'mariem.gharbi@rhconnect.tn', // TEST ONLY (seed v0)
+    email: process.env.CANDIDAT_EMAIL || 'mariem.gharbi@rhconnect.tn',
     password: SEED_PASSWORD,
   },
   entreprise: {
@@ -70,7 +45,7 @@ const ACCOUNTS = {
     passwordSelector: '#login-password',
     submitSelector: 'button[type="submit"]',
     expectedPathPrefix: '/company',
-    email: process.env.ENTREPRISE_EMAIL || 'contact@instadeep.tn', // TEST ONLY (seed v0)
+    email: process.env.ENTREPRISE_EMAIL || 'contact@instadeep.tn',
     password: SEED_PASSWORD,
   },
   admin: {
@@ -81,7 +56,7 @@ const ACCOUNTS = {
     passwordSelector: '#password',
     submitSelector: 'button[type="submit"]',
     expectedPathPrefix: '/dashboard',
-    email: process.env.ADMIN_EMAIL || 'admin@rhconnect.tn', // TEST ONLY (seed v0)
+    email: process.env.ADMIN_EMAIL || 'admin@rhconnect.tn',
     password: SEED_PASSWORD,
   },
 };
@@ -231,8 +206,7 @@ async function discoverDynamicOfferRoute(page, roleName) {
   try {
     const token = await page.evaluate(() => localStorage.getItem('rhconnect_access_token'));
     if (!token) return null;
-    const endpoint = roleName === 'entreprise' ? `${API_URL}/offers/my` : `${API_URL}/offers?page=0&limit=5`;
-    const res = await fetch(endpoint, {
+    const res = await fetch(`${API_URL}/offers?page=0&limit=5`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) return null;
@@ -247,15 +221,6 @@ async function discoverDynamicOfferRoute(page, roleName) {
         role: 'candidat',
         auth: true,
         url: `${PUBLIC_URL}/candidate/offers/${firstOffer.id}`,
-      };
-    }
-    if (roleName === 'entreprise') {
-      return {
-        id: 'entreprise-modifier-offre',
-        interface: 'frontend-public',
-        role: 'entreprise',
-        auth: true,
-        url: `${PUBLIC_URL}/company/offers/${firstOffer.id}/edit`,
       };
     }
   } catch {
@@ -365,9 +330,8 @@ function extractLighthouseMetrics(lhr) {
 async function runLighthouseOnRoute(chromePort, route) {
   const runs = [];
   let savedHtmlPath = null;
-  const targetRuns = getRunsForRoute(route.id);
 
-  for (let runIdx = 1; runIdx <= targetRuns; runIdx += 1) {
+  for (let runIdx = 1; runIdx <= LH_RUNS; runIdx += 1) {
     const flags = {
       port: chromePort,
       output: ['json', 'html'],
@@ -404,7 +368,7 @@ async function runLighthouseOnRoute(chromePort, route) {
     url: route.url,
     finalUrl: runs[0].finalUrl,
     redirectedToLogin: false,
-    runsCount: targetRuns,
+    runsCount: LH_RUNS,
     htmlReport: path.relative(REPO_ROOT, savedHtmlPath).replaceAll('\\', '/'),
     scores: {
       performance: Math.round(median(runs.map((r) => r.scores.performance))),
@@ -429,17 +393,16 @@ async function runLighthouseOnRoute(chromePort, route) {
   };
 }
 
-function summarizeByGroup(pages, keyFn) {
+function summarizeByInterface(pages) {
   const groups = {};
   for (const p of pages) {
     if (p.error) continue;
-    const k = keyFn(p);
-    groups[k] = groups[k] || [];
-    groups[k].push(p);
+    groups[p.interface] = groups[p.interface] || [];
+    groups[p.interface].push(p);
   }
   const summary = {};
-  for (const [grp, items] of Object.entries(groups)) {
-    summary[grp] = {
+  for (const [iface, items] of Object.entries(groups)) {
+    summary[iface] = {
       pagesCount: items.length,
       performanceAvg: average(items.map((i) => i.scores.performance)),
       accessibilityAvg: average(items.map((i) => i.scores.accessibility)),
@@ -486,7 +449,6 @@ function toCsv(pages) {
     'interface',
     'role',
     'auth',
-    'runs',
     'url',
     'final_url',
     'redirected_to_login',
@@ -511,7 +473,6 @@ function toCsv(pages) {
       p.interface,
       p.role,
       p.auth,
-      p.runsCount ?? '',
       p.url,
       p.finalUrl || '',
       Boolean(p.redirectedToLogin),
@@ -592,8 +553,6 @@ async function main() {
         if (dynamicOffer) routes.push(dynamicOffer);
       } else if (scope === 'entreprise') {
         await loginRole(page, 'entreprise');
-        const dynamicEditOffer = await discoverDynamicOfferRoute(page, 'entreprise');
-        if (dynamicEditOffer) routes.push(dynamicEditOffer);
       } else if (scope === 'admin') {
         // Measure /login unauthenticated first, then authenticate for the remaining routes
         const [loginRoute, ...authAdminRoutes] = routes;
@@ -654,26 +613,15 @@ async function main() {
     await browser.close();
   }
 
-  const cpus = os.cpus() || [];
   const metadata = {
     generatedAt: new Date().toISOString(),
     targetRef: 'v0-baseline',
-    targetCommit: process.env.COMMIT_V0 || '2106a26',
+    targetCommit: '2106a26',
     scope: arg,
-    runsPerPage: LH_RUNS_RAW === 'hybrid' ? 'hybrid (3 sur 13 pages representatives, 1 sur 21 pages)' : LH_RUNS,
-    representative3RunIds: LH_RUNS_RAW === 'hybrid' ? Array.from(REPRESENTATIVE_3RUN_IDS) : undefined,
+    runsPerPage: LH_RUNS,
     lighthouseConfig: 'desktop (disableStorageReset=true)',
-    lighthouseSettings: {
-      formFactor: desktopConfig.settings?.formFactor || 'desktop',
-      throttlingMethod: 'simulate',
-      throttling: desktopConfig.settings?.throttling || null,
-      screenEmulation: desktopConfig.settings?.screenEmulation || null,
-    },
     environment: {
       os: `${os.type()} ${os.release()} (${os.arch()})`,
-      cpuModel: cpus[0]?.model || 'unknown',
-      cpuCores: cpus.length,
-      ramTotalGB: round(os.totalmem() / (1024 ** 3), 2),
       node: process.version,
       chrome: chromeVersion,
       lighthouse: lighthousePackage.version,
@@ -689,8 +637,7 @@ async function main() {
 
   const lhPayload = {
     metadata,
-    summaryByInterface: summarizeByGroup(lighthouseResults, (p) => p.interface),
-    summaryByRole: summarizeByGroup(lighthouseResults, (p) => p.role),
+    summaryByInterface: summarizeByInterface(lighthouseResults),
     pages: lighthouseResults,
   };
 

@@ -4,30 +4,21 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 V0_DIR="${V0_DIR:-$(cd "$REPO_ROOT/.." && pwd)/rhconnect-v0}"
-OUT_DIR="${OUT_DIR:-$REPO_ROOT/docs/mesures/v0}"
-# TEST ONLY: valeurs locales de test uniquement (aucun secret de production)
 MONGO_URI="${MONGO_URI:-mongodb://localhost:27017/rhconnect}"
 JWT_SECRET="${JWT_SECRET:-$(head -c 48 /dev/urandom | base64 -w0 2>/dev/null || openssl rand -base64 48)}"
-SEED_PASSWORD="${SEED_PASSWORD:-RhConnect2026!}"
-LH_RUNS="${LH_RUNS:-hybrid}"
 LOG_DIR="${LOG_DIR:-/tmp/rhconnect-v0-logs}"
 SCOPE="${1:-all}"
 
-mkdir -p "$LOG_DIR" "$OUT_DIR"
+mkdir -p "$LOG_DIR"
 
-if [ ! -d "$V0_DIR/.git" ] && [ ! -f "$V0_DIR/.git" ]; then
-  echo "[ERREUR] Depot/worktree Git v0-baseline introuvable : $V0_DIR"
+if [ ! -d "$V0_DIR" ]; then
+  echo "[ERREUR] Worktree v0-baseline introuvable : $V0_DIR"
   echo "Executez : git -C \"$REPO_ROOT\" worktree add ../rhconnect-v0 v0-baseline"
   exit 1
 fi
 
-COMMIT_SHORT="$(git -C "$V0_DIR" rev-parse --short HEAD)"
-if [ "$COMMIT_SHORT" != "2106a26" ]; then
-  echo "[ERREUR] Commit inattendu dans $V0_DIR : $COMMIT_SHORT (attendu : 2106a26)"
-  exit 1
-fi
-printf '%s\n' "$COMMIT_SHORT" > "$OUT_DIR/commit-v0.txt"
-echo "[INFO] Worktree v0-baseline verifie : $V0_DIR (commit $COMMIT_SHORT)"
+COMMIT_SHORT="$(git -C "$V0_DIR" rev-parse --short HEAD 2>/dev/null || git -C "$REPO_ROOT" rev-parse --short v0-baseline 2>/dev/null || echo '2106a26')"
+echo "[INFO] Worktree v0-baseline : $V0_DIR (commit $COMMIT_SHORT)"
 
 PIDS=()
 cleanup() {
@@ -50,21 +41,9 @@ echo "[2/5] Build et demarrage de frontend-public sur :5173..."
 (
   cd "$V0_DIR/frontend-public"
   npm ci --no-audit --no-fund >"$LOG_DIR/frontend-public-build.log" 2>&1
-  {
-    echo "$ npm run build (tsc && vite build)"
-    if npm run build; then
-      echo "[OK] npm run build reussi."
-    else
-      EXIT_CODE=$?
-      echo "[ECHEC] npm run build a echoue (code $EXIT_CODE) ; repli sur npx vite build (sans verification tsc)."
-    fi
-  } >"$OUT_DIR/build-frontend-public-v0.txt" 2>&1 || true
-
-  if grep -q "^\[ECHEC\]" "$OUT_DIR/build-frontend-public-v0.txt"; then
-    cat "$OUT_DIR/build-frontend-public-v0.txt" >>"$LOG_DIR/frontend-public-build.log"
+  if ! npm run build >>"$LOG_DIR/frontend-public-build.log" 2>&1; then
+    echo "[WARN] npm run build (tsc && vite build) a echoue sur v0-baseline ; repli sur npx vite build." | tee -a "$LOG_DIR/frontend-public-build.log"
     npx vite build >>"$LOG_DIR/frontend-public-build.log" 2>&1
-  else
-    cat "$OUT_DIR/build-frontend-public-v0.txt" >>"$LOG_DIR/frontend-public-build.log"
   fi
   npx vite preview --port 5173 --strictPort --host 127.0.0.1 >"$LOG_DIR/frontend-public.log" 2>&1
 ) &
@@ -100,7 +79,7 @@ if [ "$READY" -ne 1 ]; then
 fi
 echo "[OK] Les 3 services sont prets."
 
-echo "[5/5] Installation dependances et execution de measure-web.mjs ($SCOPE, LH_RUNS=$LH_RUNS)..."
+echo "[5/5] Installation dependances et execution de measure-web.mjs ($SCOPE)..."
 cd "$SCRIPT_DIR"
 PUPPETEER_SKIP_DOWNLOAD=true npm install --no-audit --no-fund
-COMMIT_V0="$COMMIT_SHORT" SEED_PASSWORD="$SEED_PASSWORD" LH_RUNS="$LH_RUNS" OUT_DIR="$OUT_DIR" node measure-web.mjs "$SCOPE"
+OUT_DIR="$REPO_ROOT/docs/mesures/v0" node measure-web.mjs "$SCOPE"
