@@ -16,7 +16,7 @@ Le projet d'origine n'utilisait pas Git : le code était partagé entre les memb
 
 | Indicateur | Valeur à v0 | Statut |
 |---|---|---|
-| Fréquence de déploiement | 0 déploiement sur [durée du projet d'origine] | Déclaré |
+| Fréquence de déploiement | 0 déploiement sur 2 mois | Déclaré |
 | Délai de mise en production | Non mesurable | Aucun état livrable défini, aucun commit |
 | Taux de déploiements problématiques | Non applicable (0 déploiement : 0 sur 0) | Conséquence de la ligne 1 |
 | Temps de rétablissement | Non mesurable | Aucun incident de production, aucune date de détection ni de correction conservée |
@@ -24,9 +24,9 @@ Le projet d'origine n'utilisait pas Git : le code était partagé entre les memb
 ## 3. Détail par indicateur
 
 ### 3.1 Fréquence de déploiement
-- **Valeur :** 0 déploiement. Formule : nombre de mises en service ÷ durée du projet d'origine ([du jj/mm au jj/mm], soit [N] semaines) = 0 par semaine.
+- **Valeur :** 0 déploiement. Formule : nombre de mises en service ÷ durée du projet d'origine (du 01/08 au 30/09, soit 8 semaines) = 0 par semaine.
 - **Source :** déclaration de l'équipe : l'application n'a jamais été déployée.
-- **Information complémentaire (mesurée) :** au moins 4 échanges de code par zip retrouvés, aux dates 15/09, 23/09, 25/09 et 25/09 (2026). Écart médian entre envois consécutifs : 2 jours. Ces échanges sont de l'intégration entre membres, pas des déploiements ; ils sont donnés à titre indicatif. Preuves : captures des messages dans `docs/mesures/v0/` (informations privées masquées).
+- **Information complémentaire (mesurée) :** au moins 4 échanges de code par zip retrouvés, aux dates 15/09, 23/09, 25/09 et 25/09 (2026). Écart médian entre envois consécutifs : 2 jours. Ces échanges sont de l'intégration entre membres, pas des déploiements ; ils sont donnés à titre indicatif. Preuves : dates relevées dans la messagerie de l'équipe ; captures conservées par Yosr Ben Abroug et Malek Belhouchet, disponibles sur demande (informations privées masquées).
 - **Interprétation :** une fréquence nulle est le niveau le plus bas de l'indicateur. C'est un état zéro honnête : aucune mise en service n'a jamais été tentée, donc aucun mécanisme de livraison n'existe. La phase 4 (déploiement continu vers staging) crée la première valeur non nulle.
 
 ### 3.2 Délai de mise en production
@@ -38,7 +38,6 @@ Le projet d'origine n'utilisait pas Git : le code était partagé entre les memb
 ### 3.3 Taux de déploiements problématiques
 - **Valeur :** non applicable.
 - **Raison :** le taux est le nombre de déploiements ayant exigé un correctif immédiat divisé par le nombre de déploiements. Sans déploiement, le rapport est 0 sur 0 : écrire 0 % laisserait croire à des déploiements sans problème.
-- **À compléter (facultatif) :** [le second envoi du 25/09 corrigeait-il le premier ? Si oui, le noter comme correctif immédiat après échange de code, hors DORA].
 
 ### 3.4 Temps de rétablissement
 - **Valeur :** non mesurable.

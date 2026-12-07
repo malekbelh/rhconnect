@@ -127,7 +127,7 @@ Pour Lighthouse, le front a été construit avec `vite build` seul (sans vérifi
 
 ### À compléter par le reste de l'équipe
 - **Responsabilité (M1, M2b) & Modularité OO (Ghaya) :** _à compléter._
-- **Testabilité (JaCoCo), Analysabilité (ISO 5055) & DORA (Yosr) :** _à compléter._
+- **Testabilité (JaCoCo), Analysabilité (ISO 5055) & DORA (Yosr) :** 0 % de couverture de lignes du backend Java. SonarQube : 33 méthodes avec une complexité cognitive > 15 (S3776), 3,8 % de duplication globale et 0,4 % de ratio de dette technique (Maintainability Rating A). DORA : 0 déploiement sur le projet d'origine ; lead time et MTTR non mesurables, change failure rate non applicable.
 - **Applications web (Lighthouse & axe-core) & Qualité à l'utilisation (Chaima) :**
   - **Lighthouse `12.2.1` (Jeu 1 à froid, 4 pages × 3 runs) :** Performance médiane de `83` (`public-accueil`, `FCP = LCP = 1816 ms`), `93` (`public-connexion`) et `100` (`public-inscription`, `admin-connexion`) ; Accessibilité `92–94`, Bonnes pratiques `100`, SEO `82`.
   - **Lighthouse `12.2.1` + `axe-core 4.14.1` (Jeu 2, 33/34 routes × 1 run, `disableStorageReset=true`) :** Performance moyenne `96,56` (`candidat`, point bas `72` et `LCP = 2524 ms` sur `candidat-dashboard`) à `99,91` (`entreprise`) ; Accessibilité `88,91–93,25` (point bas `78` sur `entreprise-nouvelle-offre`), `92` violations `axe-core` / `359` nœuds (`color-contrast` sur `33/33` pages, `select-name` `15/33`, `heading-order` `15/33`, `label-content-name-mismatch` `9/9` candidat, `aria-allowed-role` `8/9` admin) ; Bonnes pratiques `96` sur `entreprise` (`11/11`, HTTP 500 `/api/company/contacts`) et `admin` auth (`8/9`, erreurs console notifications) ; SEO `82/100` uniforme (`meta-description` et `robots-txt`).
