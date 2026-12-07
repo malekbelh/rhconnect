@@ -1,0 +1,376 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre IV : Phase 2 Measure
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 2 Measure --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Measure}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 2 : Measure}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{bleu} Phase 2 --- Measure : l'état zéro}\\[6pt]
+  {\small RHConnect \textbullet{} DevOps \& Qualité du Logiciel \textbullet{} ISAMM, 3\up{ème} INLOG \textbullet{} 2026--2027}
+\end{center}
+\vspace{6pt}{\color{bleu}\hrule height 0.8pt}
+\vspace{8pt}
+
+La phase \textbf{Measure} établit la référence chiffrée de \textbf{RHConnect}
+avant toute correction du code applicatif. Elle associe dans un même geste les
+familles de métriques du module Qualité du Logiciel (ISO~5055, orientées objet,
+applications web, sécurité du contrat et qualité à l'utilisation) et les briques
+DevOps \& IaC (gel de la référence Git, indicateurs DORA à l'état zéro et
+automatisation reproductible des mesures). Conformément à la répartition du
+sujet, chaque périmètre est porté nommément par un membre de l'équipe.
+
+% ============================================================
+\section*{2.1 --- Référence gelée et dispositif de mesure reproductible (DevOps / IaC)}
+\addcontentsline{toc}{section}{2.1 --- Référence gelée et dispositif reproductible}
+% ============================================================
+
+\begin{itemize}
+  \item \textbf{Gel du code sur \code{v0-baseline} :} l'application d'origine
+    a été importée sans modification dans le dépôt Git et figée par le tag
+    \code{v0-baseline} (commit \code{2106a2643b73131429f26b3bb826d80cd95fee56},
+    arbre \code{8a378e5}). Toutes les mesures de la phase~2 portent exclusivement
+    sur ce commit.
+  \item \textbf{Chaîne d'analyse conteneurisée (\code{infra/analyse/} et
+    \code{scripts/analyse.sh}) :} un environnement Docker Compose (service
+    \code{analyse} sur OpenJDK~\code{17.0.21.1} et Node~\code{22.14.0})
+    extrait le tag dans un répertoire isolé et exécute SonarQube Community
+    \code{10.7.0} (SonarScanner CLI~\code{6.2.1.4610}), CK~\code{0.7.0},
+    Gitleaks~\code{8.21.2}, Trivy~\code{0.75.0}, \code{npm audit}, Lighthouse
+    \code{12.2.1} et la synthèse \code{infra/analyse/summarize.js} dans
+    \code{docs/mesures/v0/}.
+  \item \textbf{Chaîne Web reproductible (\code{scripts/analyse-chaima.sh} et
+    \code{scripts/mesures/web/}) :} un service Compose dédié (\code{mongo:7.0.14}
+    + \code{analyse-web} sur \code{node:22.14.0-bookworm}) rejoue
+    \code{measure-web.mjs} avec versions figées (\code{lighthouse@12.2.1},
+    \code{axe-core@4.14.1}, \code{puppeteer@24.43.1}). La configuration et les
+    scripts sont validés syntaxiquement (\code{node --check}, \code{bash -n},
+    \code{docker compose config}) ; le jeu~2 archivé dans \code{docs/mesures/v0/}
+    a été produit sous WSL2 (\code{HeadlessChrome/158.0.0.0}) en amont de la
+    mise en conteneur finale.
+  \item \textbf{Scripts d'extraction sur tag (\code{scripts/mesures/}) et poste
+    local :} les audits M1 (\code{m1-audit.js}), M2b (\code{m2b-audit.ps1}),
+    CKJM Extended~\code{2.11} (\code{ckjm-audit.ps1}) et ArchUnit~\code{1.4.1}
+    (\code{cycles-audit.ps1}) extraient \code{v0-baseline} via \code{git archive}
+    (\code{prepare-baseline.ps1}) sur poste local (Java~17, Maven~\code{3.10.2}
+    et MongoDB~\code{7.0.14} pour M2b). JaCoCo a été vérifié dans le conteneur
+    (\code{0.8.12}) et en local (\code{0.8.14}, Maven~\code{3.9.12},
+    JDK~\code{21.0.7} cible~17).
+  \item \textbf{Constats de constructibilité sur \code{v0-baseline} :}
+    \code{npm run build} (\code{tsc \&\& vite build}) échoue dans
+    \code{frontend-public} sur 2~erreurs TypeScript préexistantes dans
+    \code{CreateOfferPage.tsx} (imports inutilisés \code{ShieldAlert} et
+    \code{ShieldCheck}, consignés dans
+    \code{docs/mesures/v0/frontend-public-build.status}) ; Lighthouse s'appuie
+    donc sur \code{vite build} sans retoucher le code source.
+\end{itemize}
+
+% ============================================================
+\section*{2.2 --- Sécurité du contrat et vulnérabilités (Malek Belhouchet \& Ghaya Ammari)}
+\addcontentsline{toc}{section}{2.2 --- Sécurité du contrat et vulnérabilités}
+% ============================================================
+
+\subsection*{Confidentialité et Intégrité --- Malek Belhouchet}
+
+Détaillé dans \code{docs/mesures/v0/securite/mesure-confidentialite-integrite-v0.md} :
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.6cm} >{\raggedright}p{3.0cm} >{\raggedright}p{3.3cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Sous-caract.} & \textbf{Famille \& outil} & \textbf{Valeur \code{v0}} & \textbf{Interprétation et seuils} \\
+  \midrule
+  Confidentialité &
+  Mesure complémentaire sécurité ; Gitleaks~\code{8.21.2} + \code{git grep} &
+  \textbf{0} alerte Gitleaks ; \textbf{5~emplacements} avec \code{RhConnect2026!} ; pas de \code{.env.example} racine &
+  Les règles génériques ignorent les mots de passe littéraux (\code{DatabaseSeeder.java} l.~65/667, \code{seed-test-accounts.js}, \code{QUICK\_START.txt}, \code{ProfilePage.tsx} l.~410, \code{test-api.ps1}). Seuil \textbf{FERME} : 0~nouveau secret ; externalisation et révocation requises. \\
+  \addlinespace
+  Intégrité &
+  Mesure complémentaire tests (JUnit~5, Mockito, \code{spring-security-\allowbreak test}) &
+  \textbf{0/3} (\textbf{0\,\%}) routes statut couvertes ; \textbf{faille critique} sur \code{PUT} candidatures &
+  Dans \code{ApplicationController.\allowbreak java} (l.~100--118), \code{PUT /api/\allowbreak applications/\{id\}} autorise \code{CANDIDATE}, et \code{ApplicationService.\allowbreak updateApplicationStatus} ne contrôle propriété/transitions que pour \code{COMPANY} (OWASP~A01:2021) ; \code{pom.xml} l.~166 a \code{<skip>true</skip>}. Cible \textbf{FERME} : 100\,\% (3/3) par tests négatifs HTTP et service. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textit{Preuves et commandes :} \code{gitleaks detect --log-opts="v0-baseline"} (\code{gitleaks-historique.json}, \code{gitleaks-\allowbreak arborescence.json}), \code{git grep -n "RhConnect2026" v0-baseline}, \code{docs/mesures/v0/jacoco/ABSENT.txt}.
+
+\begin{itemize}
+  \item \textbf{Contexte DevSecOps complémentaire (SonarQube, Trivy, \code{npm audit}) :}
+    SonarQube~\code{10.7.0} (ISO~5055) relève \textbf{5~vulnérabilités} (note~\textbf{E})
+    et \textbf{20~security hotspots} (note~\textbf{E}). Trivy~\code{0.75.0}
+    (\code{trivy-fs.txt}) identifie \textbf{13~CVE CRITICAL}, \textbf{76~HIGH},
+    79~MEDIUM et 18~LOW. \code{npm audit} rapporte \textbf{4~CRITICAL / 24~HIGH}
+    sur \code{backoffice-admin}, \textbf{4~HIGH / 1~MEDIUM} sur
+    \code{frontend-public} et 0~sur \code{backend}, justifiant deux contrôles
+    automatisés en CI (phase~4).
+\end{itemize}
+
+\subsection*{Responsabilité (M1 et M2b) --- Ghaya Ammari}
+
+Détaillé dans \code{docs/mesures/v0/responsabilite/} :
+
+\begin{itemize}
+  \item \textbf{M1 --- Couverture d'audit des endpoints sensibles}
+    (\textit{mesure personnalisée sécurité du code source rattachée à ISO~5055},
+    \code{node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js},
+    Node~\code{v24.18.0}) : \textbf{26/62} (\textbf{41,9\,\%}) endpoints
+    portant \code{@Audit} ou \code{auditService.logAsUser(...)} sur 49~écritures
+    et 13~lectures de tiers (\code{Auth} 13/18, \code{Application} 5/14,
+    \code{Offer} 3/6, \code{Candidate} 0/5, \code{Company} 0/2,
+    \code{OfferModeration} 0/3). Il manque \textbf{36~endpoints} pour atteindre
+    le seuil \textbf{FERME} de \textbf{100\,\%}.
+  \item \textbf{M2b --- Attribution sous impersonation}
+    (\textit{mesure complémentaire d'intégration sécurité}, JUnit~5 + Spring Boot
+    Test + MockMvc + MongoDB~\code{7.0.14}, \code{m2b-audit.ps1}) :
+    \textbf{0/2} (\textbf{0,0\,\%}) contre un seuil strict de \textbf{100\,\%}.
+    Les scénarios \code{S1} (\code{APPLICATION\_FORCE\_STATUS}) et \code{S2}
+    (\code{USER\_UPDATE\_ROLE}) enregistrent le compte impersonné dans
+    \code{audit\_logs} au lieu de l'administrateur réel ; seul le garde-fou
+    hors calcul \code{S3} (sans impersonation) réussit.
+\end{itemize}
+
+% ============================================================
+\section*{2.3 --- Maintenabilité : Modularité, Testabilité et Analysabilité (Ghaya Ammari \& Yosr Ben Abroug)}
+\addcontentsline{toc}{section}{2.3 --- Maintenabilité : Modularité, Testabilité et Analysabilité}
+% ============================================================
+
+\subsection*{Modularité OO (CBO et cycles) --- Ghaya Ammari}
+
+Détaillé dans \code{docs/mesures/v0/modularite/} :
+
+\begin{itemize}
+  \item \textbf{Couplage CBO (\textit{Orientées objet})} --- CKJM Extended~\code{2.11}
+    (\code{ckjm-audit.ps1} sur \code{target/classes/\allowbreak com/rhconnect/**}) : sur
+    \textbf{184~classes} (classes internes incluses), \textbf{139~classes}
+    (\textbf{75,5\,\%}) respectent le seuil provisoire $\mathrm{CBO} \leq 9$ et
+    \textbf{45~classes} le dépassent (moyenne \textbf{7,66}, médiane \textbf{5,00},
+    maximum \textbf{53}). En complément, CK~\code{0.7.0} dans le conteneur
+    (133~types) confirme le fort couplage et la taille des services centraux :
+    \code{AuthService} ($\mathrm{CBO}=43$, $\mathrm{WMC}=88$), \code{OfferService}
+    ($\mathrm{CBO}=33$, $\mathrm{WMC}=156$, $\mathrm{LCOM}=219$),
+    \code{ApplicationService} ($\mathrm{CBO}=28$, $\mathrm{WMC}=180$, 473~LOC) et
+    \code{VerificationService} ($\mathrm{CBO}=26$, $\mathrm{WMC}=143$).
+  \item \textbf{Cycles inter-packages (\textit{Orientées objet})} ---
+    ArchUnit~\code{1.4.1} (\code{cycles-audit.ps1}, règle
+    \code{slices().should().beFreeOfCycles()} sur 183~classes et 13~packages
+    directs) : \textbf{1~cycle inter-packages} détecté
+    (\code{Slice audit -> Slice service -> Slice audit}, notamment via
+    \code{CurrentUserService}, \code{AuditService} et \code{AuditQueryService}),
+    au-dessus du seuil provisoire de \textbf{0~cycle}.
+\end{itemize}
+
+\subsection*{Testabilité et Analysabilité (ISO 5055) --- Yosr Ben Abroug}
+
+Détaillé dans \code{docs/mesures/v0/testabilite-analysabilite-v0.md} :
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.9cm} >{\raggedright}p{2.5cm} >{\raggedright}p{2.3cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Métrique (sous-caract.)} & \textbf{Famille \& outil} & \textbf{Valeur \code{v0}} & \textbf{Interprétation et position vs contrat} \\
+  \midrule
+  Couverture de lignes backend (Testabilité) &
+  Indicateur indirect Testabilité ; JaCoCo~\code{0.8.14} (Maven~\code{3.9.12}) &
+  \textbf{0\,\%} (aucune donnée d'exécution) &
+  \code{backend/pom.xml} contient \code{<skip>true</skip>} et 1~seule classe de test (\code{maven-jacoco-v0.txt}). Le 0,0\,\% affiché par SonarQube résulte de l'absence de \code{jacoco.xml}. Cible provisoire : $\geq 60\,\%$ global / $\geq 80\,\%$ nouveau code ; frontends TypeScript hors JaCoCo. \\
+  \addlinespace
+  Complexité cognitive $> 15$ (\code{S3776}, Analysabilité) &
+  ISO~5055 maintenabilité ; SonarQube~\code{10.7.0} &
+  \textbf{33~méthodes} (15~Java, 18~TS) &
+  La moyenne globale ($\approx 1{,}8$ sur 1\,891~fonctions) masque ces 33~fonctions critiques difficiles à lire et diagnostiquer. Seuil provisoire nouveau code : 0~méthode $> 15$ ; cible existant à fixer après \code{v0}. \\
+  \addlinespace
+  Duplication globale (Analysabilité) &
+  ISO~5055 maintenabilité ; SonarQube~\code{10.7.0} &
+  \textbf{3,8\,\%} (1\,688~lignes, 59~blocs) &
+  Baseline supérieure au seuil \textbf{FERME} de $\leq 3\,\%$ fixé sur le nouveau code ; cible globale à définir après \code{v0}. \\
+  \addlinespace
+  Ratio de dette / Rating &
+  ISO~5055 maintenabilité ; SonarQube~\code{10.7.0} &
+  \textbf{0,4\,\%} (4\,652~min $\approx 9{,}7$~j), note~\textbf{A} &
+  Ratio conforme au seuil \textbf{FERME} ($\leq 5\,\%$ sur nouveau code), mais accompagné de \textbf{714~code smells}, \textbf{29~bugs} (note~\textbf{E}) et \textbf{748~violations} sur 82~règles (\textbf{21~règles = 80\,\%}, base Pareto). \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Périmètre SonarQube et candidats points chauds :} sur
+    \textbf{222~fichiers} (\textbf{39\,177~ncloc}) couvrant
+    \code{backend/src/main/java}, \code{frontend-public/src} et
+    \code{backoffice-admin/src} (complexités cyclomatique/cognitive totales
+    \code{5\,374 / 3\,450}), \code{docs/mesures/v0/resume.md} met déjà en avant
+    \code{AppLayout.tsx} (740~min, 143~smells), \code{DatabaseSeeder.java}
+    (276~min), \code{ApplicationService.java} (183~min), \code{OllamaAIProvider.java}
+    (146~min), \code{ProfilePage.tsx} (146~min), \code{AuthService.java} (145~min),
+    \code{StatsService.java} (142~min), \code{VerificationService.java} (136~min)
+    et \code{OfferService.java} (133~min) pour le croisement Git de phase~3.
+\end{itemize}
+
+% ============================================================
+\section*{2.4 --- Applications web et qualité à l'utilisation initiale (Chaima Hizaoui)}
+\addcontentsline{toc}{section}{2.4 --- Applications web et qualité à l'utilisation}
+% ============================================================
+
+Détaillé dans \code{docs/mesures/v0/lighthouse-synthese-v0.md},
+\code{usage-v0.md} et \code{rapport-phase2-chaima.md} :
+
+\begin{itemize}
+  \item \textbf{Famille Applications web --- Jeu~1 à froid (\code{docs/mesures/v0/lighthouse/},
+    \code{infra/analyse}, Lighthouse~\code{12.2.1}, preset desktop, médiane de 3~runs sur 4~pages publiques) :}
+    Performance médiane de \textbf{83} sur \code{public-accueil}
+    ($\mathrm{FCP}=\mathrm{LCP}=1\,816$~ms), \textbf{93} sur \code{public-connexion}
+    (1\,236~ms) et \textbf{100} sur \code{public-inscription} (681~ms) et
+    \code{admin-connexion} (\code{FCP}=421~ms, \code{LCP}=517~ms) ; Accessibilité
+    \textbf{92--94}, Bonnes pratiques \textbf{100}, SEO \textbf{82}, TBT \textbf{0~ms}
+    et CLS $\leq 0{,}0078$.
+  \item \textbf{Famille Applications web --- Jeu~2 étendu (\code{docs/mesures/v0/lighthouse-html/},
+    \code{measure-web.mjs}, Lighthouse~\code{12.2.1} + \code{axe-core 4.14.1},
+    33/34~routes $\times$ 1~run, \code{disableStorageReset=\allowbreak true}) :}
+    conservés séparés du Jeu~1 en raison du cache/JWT chaud et de l'absence de
+    la route d'édition \code{/company/offers/:id/edit} (33/34). La Performance
+    moyenne atteint \textbf{99,75} (\code{public}), \textbf{96,56} (\code{candidat},
+    point bas à \textbf{72} et $\mathrm{LCP}=2\,524$~ms sur \code{candidat-dashboard}),
+    \textbf{99,91} (\code{entreprise}) et \textbf{99,78} (\code{admin}).
+    L'Accessibilité moyenne va de \textbf{88,91} (\code{entreprise}, point bas
+    \textbf{78} sur \code{entreprise-nouvelle-offre}) à \textbf{93,25} (\code{public}),
+    avec \textbf{92~violations \code{axe-core} / 359~nœuds}
+    (\code{color-contrast} sur 33/33~pages, \code{select-name} 15/33,
+    \code{heading-order} 15/33, \code{label-content-name-mismatch} 9/9~candidat,
+    \code{aria-allowed-role} 8/9~admin). Les Bonnes pratiques chutent à \textbf{96}
+    sur \code{entreprise} (11/11, HTTP~500 sur \code{/api/company/contacts}) et
+    8/9~pages \code{admin} (erreurs console notifications) ; le SEO reste à \textbf{82}
+    (\code{meta-description} et \code{robots-txt} absents), et \code{admin-settings}
+    approche le seuil CLS (\code{0,0981}).
+  \item \textbf{Qualité à l'utilisation --- État initial exploratoire ($n=5$,
+    4~décembre~2026, \code{usage-v0.md}) :} mesuré en local avant \textit{staging}
+    (distinct et non agrégé avec la campagne formelle de 15~participants en
+    phase~4). Sur 20~passages, la réussite sans aide est de \textbf{11/20}
+    (\textbf{55\,\%} selon dépouillement ; \textbf{8/20 = 40\,\%} avec 3~cellules
+    vides de \code{R1} dans \code{reponses.xlsx}), sous le seuil plancher de
+    $\geq 60\,\%$, avec \textbf{0/6} sur B2--B4 (verrou RNE, aucune offre ni
+    candidature) et \textbf{33\,\%} sur A3 (aucune offre PFE active). Le taux de
+    blocage est de \textbf{45\,\%} (seuil $\leq 20\,\%$) et \textbf{4/5~répondants}
+    (80\,\%) signalent une erreur. Toutes les durées médianes ($1{,}5$ à
+    $3{,}0$~min ; $\mathrm{A1}=2{,}0$~min) respectent $\leq 3$~min ($\leq 2$~min
+    pour A1, plafond d'alerte 5~min), mais reflètent des abandons rapides sur
+    B2--B4. Le score SUS vaut \textbf{77,0/100} (\textbf{75,5/100} strict sans
+    imputation de l'item~1 manquant de \code{R1}, conforme à $\geq 68$), tandis
+    que la satisfaction post-essai reste sous $4{,}0/5$ sur la vérification
+    (\textbf{3,20}), l'accomplissement (\textbf{3,40}), l'absence d'erreur
+    (\textbf{3,40}) et la protection des données (\textbf{3,60}).
+\end{itemize}
+
+% ============================================================
+\section*{2.5 --- Indicateurs de processus DORA à l'état zéro (Yosr Ben Abroug)}
+\addcontentsline{toc}{section}{2.5 --- Indicateurs DORA à l'état zéro}
+% ============================================================
+
+Détaillé dans \code{docs/mesures/v0/dora-v0.md}. Le projet initial ne reposait
+pas sur Git (partage manuel par archives zip avant l'import du 20/11/2026) ;
+chaque indicateur est donc qualifié selon sa traçabilité :
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.6cm} >{\raggedright}p{3.2cm} >{\raggedright}p{2.1cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Indicateur DORA} & \textbf{Valeur à \code{v0-baseline}} & \textbf{Statut} & \textbf{Justification et repère \code{v1}} \\
+  \midrule
+  Fréquence de déploiement & \textbf{0~déploiement} sur 2~mois (0/sem.) & Déclaré & Aucune mise en service du 01/08 au 30/09 (8~semaines) ; 4~envois zip relevés en messagerie (médiane 2~j) servaient d'intégration interne, non de déploiement. \\
+  Délai de mise en production & \textbf{Non mesurable} & Non mesurable & Absence de commits Git, d'état livrable défini et de pipeline. En \code{v1} : mesuré du commit à la publication d'une image Docker taguée. \\
+  Taux de déploiements problématiques & \textbf{Non applicable} (0/0) & Non applicable & Sans déploiement effectif, le ratio est indéterminé (écrire 0\,\% fausserait la lecture). \\
+  Temps de rétablissement & \textbf{Non mesurable} & Non mesurable & Aucune production ni horodatage d'incident ; un défaut bloquant préexistant (échec \code{tsc} de \code{frontend-public}) a subsisté jusqu'après \code{v0}. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Cause racine processus (pour l'Ishikawa, phase~3) :} absence de
+gestion de versions, de revue de code, de tests automatisés exécutés et de
+chaîne de livraison continue.
+
+% ============================================================
+\section*{2.6 --- Synthèse des écarts, seuils à confirmer et livrables}
+\addcontentsline{toc}{section}{2.6 --- Synthèse des écarts et livrables}
+% ============================================================
+
+\begin{itemize}
+  \item \textbf{Principaux écarts mesurés à traiter en phase~3 :} faille
+    d'intégrité \code{PUT /api/applications/\{id\}} et couverture négative
+    0/3 ; mots de passe démo en dur (\code{RhConnect2026!}) et 89~CVE
+    \code{CRITICAL/HIGH} Trivy ; couverture d'audit M1 à 41,9\,\% et attribution
+    M2b à 0/2 ; 0\,\% de couverture JaCoCo (\code{<skip>true</skip>}) ; 1~cycle
+    ArchUnit (\code{audit <-> service}), 45~classes $\mathrm{CBO} > 9$ et
+    33~fonctions \code{S3776} $> 15$ ; échec \code{tsc} de \code{CreateOfferPage.tsx},
+    92~violations \code{axe-core} et blocages fonctionnels PFE/RNE sur
+    \code{frontend-public} ; absence complète de pipeline CI/CD et de déploiement
+    (DORA nul).
+  \item \textbf{Seuils marqués \code{PROVISOIRE} / à fixer après \code{v0} :}
+    conformément à la règle de \code{docs/contrat-qualite.md}, la révision ou
+    confirmation formelle des cibles provisoires (couverture globale $\geq 60\,\%$
+    / nouveau code $\geq 80\,\%$, $\mathrm{CBO} \leq 9$, 0~cycle, et cibles
+    globales de duplication et \code{S3776} existant) sera actée par un commit
+    \code{docs(qualite): ...} en entrée de la phase~3 pour alimenter la colonne
+    \textit{Cible} du plan d'action.
+  \item \textbf{Livrables de phase~2 présents sur \code{develop} / branche de clôture :}
+    tag \code{v0-baseline} (\code{2106a26}), rapports et preuves dans
+    \code{docs/mesures/v0/} (dont \code{resume.md}, \code{dora-v0.md},
+    \code{outils.md}, rapports individuels et exports JSON/CSV/TXT/HTML/PDF),
+    briques reproductibles (\code{infra/analyse/}, \code{scripts/analyse.sh},
+    \code{scripts/analyse-chaima.sh}, \code{scripts/mesures/}), et le présent
+    chapitre \code{docs/chapitre-measure.tex}.
+\end{itemize}
+
+\end{document}
