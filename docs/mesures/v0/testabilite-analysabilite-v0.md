@@ -1,6 +1,6 @@
 # Mesures v0 — Maintenabilité : Testabilité et Analysabilité
 
-**Référence :** tag `v0-baseline` (commit `2106a26`) · **Modèle :** ISO/IEC 25010:2023, caractéristique Maintenabilité · **Responsable :** [Yosr Ben Abroug]
+**Référence :** tag `v0-baseline` (commit `2106a26`) · **Modèle :** ISO/IEC 25010:2023, caractéristique Maintenabilité · **Responsable :** Yosr Ben Abroug
 
 ## 1. Testabilité
 
@@ -31,12 +31,16 @@ Outil : SonarQube 10.7.0-community, profil « Sonar way », SonarScanner CLI 6.2
 
 ## 3. Conséquences pour le contrat qualité
 
-| Métrique | v0 | Seuil proposé | Remarque |
-|---|---|---|---|
-| Maintainability Rating | A (0,4 %) | Rester à A, ratio ≤ 5 % | Non-régression (le contrat actuel indiquait ≤ 15 %, déjà largement respecté) |
-| Duplication globale | 3,8 % | ≤ 3 % [à confirmer] | Environ 360 lignes dupliquées à supprimer |
-| Méthodes S3776 > 15 | 33 | 0 sur le nouveau code ; [cible] sur l'existant | Cible de réduction à fixer par l'équipe |
-| Nouveau code (Sonar way) | — | Rating A, duplication ≤ 3 %, couverture ≥ 80 % | Verrou du Quality Gate |
+Les mesures réalisées sur la baseline v0 permettent de préciser les objectifs de qualité à maintenir ou à atteindre. Les seuils ci-dessous sont retenus comme critères de suivi pour les prochaines versions du projet.
+
+| Métrique | v0 | Seuil retenu | Remarque |
+|---|---:|---:|---|
+| **Maintainability Rating** | A (ratio de dette technique : 0,4 %) | **Rating A, ratio ≤ 5 %** | Objectif de non-régression de la maintenabilité. La version initiale du contrat indiquait ≤ 15 % ; elle a été remplacée par la cible de **≤ 5 % sur le nouveau code**. |
+| **Duplication globale** | 3,8 % | **≤ 3 %** | Objectif de réduction de la duplication existante. La cible est alignée sur le seuil de 3 % utilisé par le Quality Gate Sonar way. |
+| **Méthodes S3776 > 15** | 33 | **0 sur le nouveau code ; ≤ 16 sur l’existant** | Le nouveau code ne doit introduire aucune méthode dépassant 15 en complexité cognitive. Pour l’existant, l’objectif est de réduire au moins de moitié les 33 méthodes identifiées à v0. |
+| **Nouveau code — Quality Gate Sonar way** | — | **Rating A, duplication ≤ 3 %, couverture ≥ 80 %** | Ces conditions constituent les principaux critères de qualité appliqués au nouveau code. |
+
+Ces seuils constituent les objectifs de référence pour les phases suivantes. Les valeurs mesurées sur v0 servent de baseline afin d'évaluer l'évolution de la qualité entre l'état initial et la version finale.
 
 ## 4. Limites
 - Les mesures Sonar couvrent backend et frontends ; JaCoCo seulement le backend.

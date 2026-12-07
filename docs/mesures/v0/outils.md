@@ -15,4 +15,8 @@ Source : docs/mesures/v0/meta.json (conteneur d'analyse, 23/11/2026) et mesures 
 | Maven | 3.9.12 | build backend, JaCoCo | poste local |
 | Java (poste) | Oracle JDK 21.0.7 (cible 17) | build backend, JaCoCo | poste local |
 | JaCoCo Maven plugin | 0.8.14 | couverture de lignes | poste local |
-| Docker Desktop | 29.9.3| conteneur d'analyse | poste local |
+| Docker Desktop | 29.9.3 | conteneur d'analyse | poste local |
+| CKJM Extended | 2.11 | métriques CBO / métriques orientées objet | conteneur d'analyse |
+| ArchUnit | 1.4.1 | détection des cycles entre packages | conteneur d'analyse |
+| axe-core | 4.14.1 | accessibilité automatisée | environnement Node |
+| MongoDB | 7.0.14 | base de données utilisée par RHConnect | environnement de développement |
