@@ -306,34 +306,34 @@ Le croisement de [`docs/questionnaire/tableau-depouillement.md`](../../questionn
 
 ### 4.2 Résultats par tâche et comparaison aux seuils
 
-| Tâche | Profil (`n`) | Réussite (dépouill.) | Réussite brute (`xlsx`) | Blocage (dépouill.) | Durée moy. / méd. (min) | Aisance moy. / méd. (1–7) | Statut vs seuils (≥70%, ≤5 min, ≤20%) |
+| Tâche | Profil (`n`) | Réussite (dépouill.) | Réussite brute (`xlsx`) | Blocage (dépouill.) | Durée moy. / méd. (min) | Aisance moy. / méd. (1–7) | Statut vs seuils (≥ 70 %, méd. ≤ 3 min [A1 ≤ 2 min ; alerte 5 min], ≤ 20 %) |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **A1** — Créer un compte | Candidat (`3`) | `3/3` (`100 %`) | `3/3` | `0 %` | `2,33` / `2,0` | `6,00` / `6,0` | **Conforme** |
-| **A2** — Compléter le profil | Candidat (`3`) | `3/3` (`100 %`) | `2/3` (`1` vide) | `0 %` | `2,67` / `3,0` | `5,33` / `5,0` | **Conforme** (dépouill.) |
-| **A3** — Trouver l'offre PFE | Candidat (`3`) | `1/3` (`33 %`) | `0/3` (`1` vide, `2` Non) | **66,7 %** | `2,00` / `2,0` | `3,67` / `2,0` | **Non conforme** (aucune offre PFE active) |
-| **A4** — Postuler et retrouver | Candidat (`3`) | `2/3` (`67 %`) | `1/3` (`1` vide, `1` Non) | **33,3 %** | `3,33` / `3,0` | `4,33` / `5,0` | **Non conforme** (< 70 %, blocage > 20 %) |
+| **A1** — Créer un compte | Candidat (`3`) | `3/3` (`100 %`) | `3/3` | `0 %` | `2,33` / `2,0` | `6,00` / `6,0` | **Conforme** (méd. `2,0 min` à la limite `≤ 2 min`) |
+| **A2** — Compléter le profil | Candidat (`3`) | `3/3` (`100 %`) | `2/3` (`1` vide) | `0 %` | `2,67` / `3,0` | `5,33` / `5,0` | **Conforme** (dépouill. ; méd. `3,0 min` à la limite `≤ 3 min`) |
+| **A3** — Trouver l'offre PFE | Candidat (`3`) | `1/3` (`33 %`) | `0/3` (`1` vide, `2` Non) | **66,7 %** | `2,00` / `2,0` | `3,67` / `2,0` | **Non conforme** (aucune offre PFE active ; durée méd. `≤ 3 min`) |
+| **A4** — Postuler et retrouver | Candidat (`3`) | `2/3` (`67 %`) | `1/3` (`1` vide, `1` Non) | **33,3 %** | `3,33` / `3,0` | `4,33` / `5,0` | **Non conforme** (`< 70 %`, blocage `> 20 %` ; durée méd. `3,0 min` ≤ `3 min`, 1 passage au plafond `5 min`) |
 | **B1** — Connexion & vérif. RNE | Entreprise (`2`) | `2/2` (`100 %`) | `2/2` | `0 %` | `2,50` / `2,5` | `5,50` / `5,5` | **Conforme** |
-| **B2** — Créer une offre | Entreprise (`2`) | `0/2` (`0 %`) | `0/2` | **100 %** | `2,00` / `2,0` | `2,00` / `2,0` | **Non conforme** (verrou RNE) |
-| **B3** — Modifier une offre | Entreprise (`2`) | `0/2` (`0 %`) | `0/2` | **100 %** | `1,50` / `1,5` | `2,00` / `2,0` | **Non conforme** (0 offre existante) |
-| **B4** — Traiter une candidature | Entreprise (`2`) | `0/2` (`0 %`) | `0/2` | **100 %** | `1,50` / `1,5` | `2,00` / `2,0` | **Non conforme** (0 candidature reçue) |
-| **Global** | **5 (`20` passages)** | **`11/20` (`55 %`)** | `8/20` (`40 %`) | **`9/20` (`45 %`)** | `2,17` / `2,0` | `3,85` / `3,5` | **Non conforme** (seuil global ≥ 60 %, blocage ≤ 20 %) |
+| **B2** — Créer une offre | Entreprise (`2`) | `0/2` (`0 %`) | `0/2` | **100 %** | `2,00` / `2,0` | `2,00` / `2,0` | **Non conforme** (verrou RNE ; durée méd. `≤ 3 min`) |
+| **B3** — Modifier une offre | Entreprise (`2`) | `0/2` (`0 %`) | `0/2` | **100 %** | `1,50` / `1,5` | `2,00` / `2,0` | **Non conforme** (0 offre existante ; durée méd. `≤ 3 min`) |
+| **B4** — Traiter une candidature | Entreprise (`2`) | `0/2` (`0 %`) | `0/2` | **100 %** | `1,50` / `1,5` | `2,00` / `2,0` | **Non conforme** (0 candidature reçue ; durée méd. `≤ 3 min`) |
+| **Global** | **5 (`20` passages)** | **`11/20` (`55 %`)** | `8/20` (`40 %`) | **`9/20` (`45 %`)** | `2,17` / `2,0` | `3,85` / `3,5` | **Non conforme** (seuil global ≥ 60 %, blocage ≤ 20 % ; durée méd. `≤ 3 min`) |
 
 *Voir le graphique Réussite vs Blocage par étape (A1–B4) par rapport au seuil de 70 % dans la version HTML/PDF ([`rapport-phase2-chaima.html`](./rapport-phase2-chaima.html)).*
 
 ### 4.3 SUS, satisfaction post-essai et interprétation
 - **Score SUS (`77,0 / 100` dépouillement ; `75,5 / 100` strict) :** dépasse le seuil `≥ 68` (et même la cible `75` du contrat qualité). Les répondants jugent l'interface cohérente et facile à prendre en main, mais ce score positif masque un blocage métier sévère sur les parcours complets.
-- **Satisfaction post-essai (`1–5`) et écart indicatif vs importance :**
+- **Importance pré-essai et satisfaction post-essai (`1–5`) :** conformément à `docs/questionnaire/tableau-depouillement.md` et `docs/contrat-qualite.md`, l'importance pré-essai et la satisfaction post-essai ne sont pas soustraites : l'importance sert à prioriser les attentes, et la satisfaction est comparée au seuil cible `≥ 4,0/5`.
 
-| Critère | Importance moy. (1–5) | Satisfaction moy. (1–5) | Écart (`Sat. − Imp.`) | Seuil (`Sat. ≥ 4,0`) |
+| Critère | Importance moy. (1–5) | Satisfaction moy. (1–5) | Seuil (`Sat. ≥ 4,0`) | Statut |
 |---|---:|---:|---:|---|
-| Je peux faire tout ce que je suis venu faire | `5,00` (`n=4`) | `3,40` | `-1,60` | **Non conforme** |
-| Les pages s'affichent vite | `5,00` | `4,20` | `-0,80` | Conforme (`Sat.`), écart `< 0` |
-| Les textes et les boutons sont clairs | `4,80` | `4,20` | `-0,60` | Conforme (`Sat.`), écart `< 0` |
-| L'affichage est lisible sur mon appareil | `4,80` | `4,20` | `-0,60` | Conforme (`Sat.`), écart `< 0` |
-| L'application fonctionne sans erreur ni blocage | `5,00` | `3,40` | `-1,60` | **Non conforme** (`4/5` en erreur) |
-| Ce que j'ai saisi ou envoyé est conservé | `5,00` | `4,20` | `-0,80` | Conforme (`Sat.`), écart `< 0` |
-| Mes données personnelles sont protégées | `5,00` | `3,60` | `-1,40` | **Non conforme** |
-| Les comptes et les offres sont vérifiés | `5,00` | `3,20` | `-1,80` | **Non conforme** |
+| Je peux faire tout ce que je suis venu faire | `5,00` (`n=4`) | `3,40` | ≥ 4,0 | **Non conforme** |
+| Les pages s'affichent vite | `5,00` | `4,20` | ≥ 4,0 | **Conforme** |
+| Les textes et les boutons sont clairs | `4,80` | `4,20` | ≥ 4,0 | **Conforme** |
+| L'affichage est lisible sur mon appareil | `4,80` | `4,20` | ≥ 4,0 | **Conforme** |
+| L'application fonctionne sans erreur ni blocage | `5,00` | `3,40` | ≥ 4,0 | **Non conforme** (`4/5` en erreur) |
+| Ce que j'ai saisi ou envoyé est conservé | `5,00` | `4,20` | ≥ 4,0 | **Conforme** |
+| Mes données personnelles sont protégées | `5,00` | `3,60` | ≥ 4,0 | **Non conforme** |
+| Les comptes et les offres sont vérifiés | `5,00` | `3,20` | ≥ 4,0 | **Non conforme** |
 
 > *Interprétation :* L'ergonomie de surface (vitesse, clarté, lisibilité, conservation à `4,20/5`) est bien perçue, mais **l'efficacité métier échoue (`55 %` global, `45 %` de blocages, `80 %` d'erreurs signalées)** et la **confiance (`3,20/5` sur la vérification et `3,60/5` sur la protection des données)** constitue le principal déficit perçu.
 
@@ -354,9 +354,9 @@ Le croisement de [`docs/questionnaire/tableau-depouillement.md`](../../questionn
 | Applications web — SEO | **`82 / 100`** uniforme sur `4/4` (Jeu 1) et `33/33` (Jeu 2) | Lighthouse `12.2.1` | Jeu 1 & Jeu 2 (`desktop`) | Échec identique sur les deux applications : absence de `meta-description` et de `robots.txt` valide (`robots-txt` reçoit du HTML). |
 | Qualité à l'utilisation — Efficacité (réussite) | Global `11/20` (**55 %**) dépouillement (`8/20` brut `xlsx`) ; `A1` `100 %`, `A2` `100 %`, `A3` `33 %`, `A4` `67 %`, `B1` `100 %`, `B2–B4` `0 %` | Google Forms + Excel (`reponses.xlsx`) | Dépouillement exploratoire (`n=5`, 04/12/2026) + extraction XML Node `v24.21.0` | Sous le seuil plancher `≥ 60 %` global et `≥ 70 %` sur `A3`, `A4`, `B2–B4`. Échecs expliqués par le manque de données initiales et le blocage RNE. |
 | Qualité à l'utilisation — Efficacité (blocages & erreurs) | Blocages : `9/20` (**45 %**) ; Erreurs perçues : `4/5` (**80 %**) | Google Forms (`reponses.xlsx`) | Comptage échecs/blocages + colonne `[CE]` | Dépasse le seuil `≤ 20 %` de blocages ; forte perception d'anomalie côté testeurs (`4/5`). |
-| Qualité à l'utilisation — Efficience (durée) | Médianes : `1,5` à `3,0 min` (global `2,0 min`) ; Moyennes : `1,50` à `3,33 min` | Chronomètre observateur + Google Forms | Colonnes `[AF..BJ]` de `reponses.xlsx` | Sous le plafond `≤ 5 min/étape`, mais les durées `B2–B4` (`1,5–2,0 min`) correspondent à des échecs rapides. |
+| Qualité à l'utilisation — Efficience (durée) | Médianes : `1,5` à `3,0 min` (global `2,0 min` ; `A1 = 2,0 min`) ; Moyennes : `1,50` à `3,33 min` | Chronomètre observateur + Google Forms | Colonnes `[AF..BJ]` de `reponses.xlsx` | Médianes conformes au seuil `≤ 3 min` (`≤ 2 min` pour `A1`), sans dépassement du plafond d'alerte de `5 min` (`A1`, `A2` et `A4` à la borne du seuil) ; les durées `B2–B4` (`1,5–2,0 min`) correspondent à des échecs rapides. |
 | Qualité à l'utilisation — Satisfaction (SUS) | **`77,0 / 100`** (`85, 75, 75, 75, 75` dépouillement) ; **`75,5 / 100`** sans imputation `R1` item 1 | Grille SUS 10 items (Brooke 1996) | Colonnes `[BM..BV]` de `reponses.xlsx` | Conforme au seuil `≥ 68` ; reflète une prise en main perçue comme fluide malgré les blocages fonctionnels. |
-| Qualité à l'utilisation — Satisfaction (Confiance & Confort) | Satisfaction `1–5` : `4,20` (vitesse, clarté, lisibilité, conservation), `3,60` (données), `3,40` (accomplissement, sans erreur), `3,20` (vérification) ; écart brut `Sat − Imp` : `-0,60` à `-1,80` | Google Forms (`reponses.xlsx`) | Colonnes `[N..U]` et `[BW..CD]` | Confort visuel conforme (`4,20 ≥ 4,0`), mais déficit marqué sur l'utilité réelle (`3,40`) et la confiance (`3,20–3,60`). |
+| Qualité à l'utilisation — Satisfaction (Confiance & Confort) | Satisfaction `1–5` : `4,20` (vitesse, clarté, lisibilité, conservation), `3,60` (données), `3,40` (accomplissement, sans erreur), `3,20` (vérification) ; Importance : `4,80–5,00` | Google Forms (`reponses.xlsx`) | Colonnes `[N..U]` et `[BW..CD]` | Confort visuel conforme (`4,20 ≥ 4,0`), mais déficit marqué sur l'utilité réelle (`3,40`) et la confiance (`3,20–3,60`), pourtant jugées indispensables (`5,00/5`). |
 
 ### 5.2 Points forts, points faibles et pistes pour les Phases 3 et 5
 - **Points forts constatés à `v0-baseline` :**
