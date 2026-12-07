@@ -82,7 +82,7 @@
 \noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.4cm} X@{}}
   \toprule
   Équipe & Malek Belhouchet, Yosr Ben Abroug, Chaima Hizaoui, Ghaya Ammari (chef de projet : Yosr Ben Abroug) \\
-  Dates & Création : 1\up{er} décembre 2026 \textbullet{} Révision : 5 décembre 2026 \\
+  Dates & Création : 1\up{er} décembre 2026 \textbullet{} Révisions : 5 décembre 2026 ; 7 décembre 2026 (calibration post-v0) \\
   Règle de seuils & Toute modification de seuil apparaît dans l'historique Git sous la forme :
     \code{docs(qualite): [seuil] [ancienne] \fleche{} [nouvelle] - [motif]}.
     Un seuil \ferme{} ne peut être que resserré ; un seuil \provisoire{} est révisable après la mesure v0 (ou collecte staging). \\
@@ -281,21 +281,21 @@ et améliorations remontés par le questionnaire (tâche~1.1) :
   Couverture de lignes Java du backend (frontends hors périmètre). &
   \textbf{JaCoCo} (plugin Maven), rapports XML/HTML dans
   \code{docs/mesures/v0/}. &
-  Global $\geq 60\,\%$ ; nouveau code $\geq 80\,\%$ \newline \provisoire{} \toconfirm{} \\
+  Global $\geq 30\,\%$ (services critiques/points chauds) ; nouveau code $\geq 80\,\%$ \newline \ferme{} \\
   \midrule
 
   \textbf{Modularité} \newline \textit{Couplage} &
   CBO (\textit{Coupling Between Objects}) par classe de \code{com.rhconnect.*}
   (moyenne, nb $> 9$, max ; hors tests et bibliothèques). &
   \textbf{CKJM Extended} sur le bytecode de \code{target/classes}. &
-  CBO $\leq 9$ par classe \newline \provisoire{} \toconfirm{} \\
+  $\geq 85\,\%$ classes à $\mathrm{CBO} \leq 9$, baisse services critiques, 0 nouvelle $> 9$ \newline \ferme{} \\
   \midrule
 
   \textbf{Modularité} \newline \textit{Cycles} &
   Présence de cycles dans le graphe des dépendances entre packages directs de
   \code{com.rhconnect} (hors tests). &
   \textbf{ArchUnit} (\code{beFreeOfCycles()}) ou \textbf{JDepend}. &
-  0 cycle inter-packages \newline \provisoire{} \toconfirm{} \\
+  0 cycle inter-packages \newline \ferme{} \\
   \midrule
 
   \textbf{Analysabilité} \newline \textit{Dette nouveau code} &
@@ -313,13 +313,13 @@ et améliorations remontés par le questionnaire (tâche~1.1) :
   \textbf{Analysabilité} \newline \textit{Complexité cognitive} &
   Nombre de méthodes dépassant une complexité cognitive de 15 (règle S3776). &
   \textbf{SonarQube} (règle S3776). &
-  0 méthode $> 15$ sur nouveau code ; existant fixé après v0 \provisoire{} \\
+  0 méthode $> 15$ sur nouveau code ; $\leq 16$ sur l'existant \newline \ferme{} \\
   \midrule
 
   \textbf{Analysabilité} \newline \textit{Dette globale} &
   Ratio de dette technique et duplication sur l'ensemble du code. &
   \textbf{SonarQube}. &
-  Cibles fixées après mesure v0 \\
+  Note A (dette $\leq 5\,\%$) ; duplication globale $\leq 3\,\%$ \newline \ferme{} \\
   \bottomrule
 \end{longtable}
 \endgroup
@@ -327,21 +327,32 @@ et améliorations remontés par le questionnaire (tâche~1.1) :
 \subsubsection*{Justification des seuils --- Maintenabilité}
 
 \begin{itemize}
-  \item \textbf{Testabilité ($\geq 60\,\%$ global, $\geq 80\,\%$ nouveau code,
-    \provisoire{}) :} repères Google Testing Blog (60\,\% acceptable, 75\,\%
-    \textit{commendable}, 90\,\% \textit{exemplary}) et « Sonar way »
-    ($\geq 80\,\%$ sur le nouveau code) ; l'ancien plancher de 30\,\% est
-    abandonné. \textit{Limite :} la couverture mesure l'exécution, pas la
-    qualité des assertions (M.~Fowler).
-  \item \textbf{Modularité (CBO $\leq 9$, 0 cycle, \provisoire{}) :} Shatnawi
-    (2010, \textit{IEEE TSE}) identifie CBO~$=$~9 comme seuil de risque sur
-    Eclipse ; le seuil 0 cycle suit l'\textit{Acyclic Dependencies Principle}
-    (R.~C.~Martin / standards Java SEI). \textit{Limite :} un CBO faible ou
-    l'absence de cycle entre packages n'exclut pas un couplage interne fort.
-  \item \textbf{Analysabilité (Note A, duplication $\leq 3\,\%$, S3776 $\leq 15$) :}
-    valeurs du Quality Gate « Sonar way » appliquées au nouveau code post-\code{v0-baseline} ;
-    les cibles globales de dette et de duplication sont calibrées après la
-    mesure v0.
+  \item \textbf{Testabilité ($\geq 30\,\%$ global sur code critique, $\geq 80\,\%$
+    nouveau code, \ferme{}) :} repères Google Testing Blog (60\,\% acceptable) et
+    « Sonar way » ($\geq 80\,\%$ sur le nouveau code). Compte tenu de l'état initial
+    à 0\,\% (\code{<skip>true</skip>} sur 154~classes) et de la règle du sujet
+    (« une couverture faible mais honnête sur du code critique vaut mieux qu'un
+    chiffre gonflé par des tests vides »), le plancher global est calibré après
+    \code{v0} à $\geq 30\,\%$ ciblé sur les services et contrôleurs critiques
+    (\code{ApplicationController}, \code{ApplicationService}, \code{AuthService},
+    \code{OfferService}, \code{VerificationService}). \textit{Limite :} la
+    couverture mesure l'exécution, pas la qualité des assertions (M.~Fowler).
+  \item \textbf{Modularité ($\geq 85\,\%$ classes à $\mathrm{CBO} \leq 9$,
+    0~cycle, \ferme{}) :} Shatnawi (2010, \textit{IEEE TSE}) identifie
+    CBO~$=$~9 comme seuil de risque sur Eclipse ; le seuil 0~cycle suit
+    l'\textit{Acyclic Dependencies Principle} (R.~C.~Martin / standards Java SEI).
+    Sur \code{v0-baseline}, 139/184~classes (75,5\,\%) respectent CBO~$\leq 9$
+    et 1~cycle \code{audit <-> service} existe : la cible $\geq 85\,\%$ (avec
+    réduction des services critiques et 0~nouvelle classe $> 9$) reste exigeante
+    sans réécriture intégrale, et le cycle unique est éliminé. \textit{Limite :}
+    un CBO faible ou l'absence de cycle n'exclut pas un couplage interne fort.
+  \item \textbf{Analysabilité (Note A, duplication $\leq 3\,\%$, S3776 $\leq 16$
+    existant / 0~nouveau, \ferme{}) :} valeurs du Quality Gate « Sonar way »
+    appliquées au nouveau code post-\code{v0-baseline} ; après \code{v0}
+    (3,8\,\% de duplication globale, 33~méthodes S3776 $> 15$, dette 0,4\,\%),
+    les cibles globales sont fixées à $\leq 3\,\%$ de duplication, note~A
+    ($\leq 5\,\%$) et réduction d'au moins 50\,\% des méthodes S3776 existantes
+    ($\leq 16$).
 \end{itemize}
 
 % ----------------------------------------------------------

@@ -43,18 +43,18 @@ Les mesures de référence pour la Sécurité et la Modularité portent sur le t
 
 | Sous-caract. | Mesure(s) | Outil | Seuil visé |
 |---|---|---|---|
-| **Testabilité** | Couverture de lignes Java du backend (frontends hors périmètre) | JaCoCo (plugin Maven), rapports dans `docs/mesures/v0/` | Global ≥ 60 % ; nouveau code ≥ 80 % (**PROVISOIRE**, à confirmer en v0) |
-| **Modularité (Couplage)** | CBO par classe de `com.rhconnect.*` (hors tests/bibliothèques) | CKJM Extended sur `target/classes` | CBO ≤ 9 par classe (**PROVISOIRE**, à confirmer en v0) |
-| **Modularité (Cycles)** | Cycles dans le graphe de dépendances entre packages directs de `com.rhconnect` | ArchUnit (`beFreeOfCycles()`) ou JDepend | 0 cycle inter-packages (**PROVISOIRE**, à confirmer en v0) |
+| **Testabilité** | Couverture de lignes Java du backend (frontends hors périmètre) | JaCoCo (plugin Maven), rapports dans `docs/mesures/v0/` | Global ≥ 30 % (ciblé sur services critiques et points chauds) ; nouveau code ≥ 80 % (**FERME**, calibré après `v0` = 0 %) |
+| **Modularité (Couplage)** | CBO par classe de `com.rhconnect.*` (hors tests/bibliothèques) | CKJM Extended sur `target/classes` | ≥ 85 % des classes avec CBO ≤ 9, réduction des services critiques et 0 nouvelle classe > 9 (**FERME**, calibré après `v0` = 75,5 %) |
+| **Modularité (Cycles)** | Cycles dans le graphe de dépendances entre packages directs de `com.rhconnect` | ArchUnit (`beFreeOfCycles()`) ou JDepend | 0 cycle inter-packages (**FERME**, confirmé après `v0` = 1 cycle) |
 | **Analysabilité (Dette nouveau code)** | Maintainability Rating du nouveau code post-`v0-baseline` | SonarQube (Quality Gate « Sonar way ») | Note A (ratio de dette ≤ 5 %) (**FERME**) |
 | **Analysabilité (Duplication)** | Pourcentage de lignes dupliquées sur le nouveau code | SonarQube (Quality Gate « Sonar way ») | ≤ 3 % sur le nouveau code (**FERME**) |
-| **Analysabilité (Complexité cognitive)** | Nombre de méthodes dépassant 15 (règle S3776) | SonarQube (règle S3776) | 0 méthode > 15 sur nouveau code ; existant fixé après v0 (**PROVISOIRE**) |
-| **Analysabilité (Global)** | Ratio de dette technique et duplication globales | SonarQube | Cibles fixées après mesure v0 |
+| **Analysabilité (Complexité cognitive)** | Nombre de méthodes dépassant 15 (règle S3776) | SonarQube (règle S3776) | 0 méthode > 15 sur nouveau code ; ≤ 16 sur l'existant (**FERME**, −50 % après `v0` = 33) |
+| **Analysabilité (Global)** | Ratio de dette technique et duplication globales | SonarQube | Note A (dette ≤ 5 %) ; duplication globale ≤ 3 % (**FERME**, calibré après `v0` : 0,4 % et 3,8 %) |
 
 **Justification des seuils — Maintenabilité :**
-- *Testabilité :* repères Google Testing Blog (60 % acceptable, 75 % *commendable*, 90 % *exemplary*) et « Sonar way » (≥ 80 % nouveau code) ; l'ancien plancher de 30 % est abandonné. Limite : mesure l'exécution, non la qualité des assertions (M. Fowler).
-- *Modularité :* Shatnawi (2010, *IEEE TSE*, CBO = 9) et *Acyclic Dependencies Principle* (R. C. Martin / SEI).
-- *Analysabilité :* valeurs du Quality Gate « Sonar way » sur le nouveau code ; cibles globales calibrées après v0.
+- *Testabilité :* repères Google Testing Blog (60 % acceptable) et « Sonar way » (≥ 80 % nouveau code) ; compte tenu de l'état initial à 0 % (`<skip>true</skip>`) et du principe du sujet (« une couverture faible mais honnête sur du code critique vaut mieux qu'un chiffre gonflé par des tests vides »), le seuil global est calibré après `v0` à ≥ 30 % ciblé sur les services et contrôleurs critiques (`ApplicationController`, `ApplicationService`, `AuthService`, `OfferService`, `VerificationService`), tout en maintenant ≥ 80 % sur le nouveau code. Limite : mesure l'exécution, non la qualité des assertions (M. Fowler).
+- *Modularité :* Shatnawi (2010, *IEEE TSE*, CBO = 9) et *Acyclic Dependencies Principle* (R. C. Martin / SEI) ; `v0` mesure 139/184 classes conformes (75,5 %, 45 classes > 9) et 1 cycle `audit <-> service` : la cible `≥ 85 %` à CBO ≤ 9 (avec découplage des services critiques et aucune nouvelle classe > 9) reste exigeante sans réécriture intégrale, et le cycle unique est ramené à 0.
+- *Analysabilité :* valeurs du Quality Gate « Sonar way » sur le nouveau code ; après `v0` (3,8 % de duplication globale, 33 méthodes S3776 > 15, dette 0,4 %), les cibles globales sont fixées à ≤ 3 % de duplication, note A (dette ≤ 5 %) et ≤ 16 fonctions S3776 > 15 (réduction d'au moins 50 %).
 
 ### 1.3 Autres caractéristiques écartées du modèle produit
 
