@@ -1,0 +1,32 @@
+# Service autonome de mesure web (Lighthouse + axe-core) pour RHConnect.
+# Conçu pour être exécuté via scripts/analyse-chaima.sh ou fusionné dans infra/analyse/compose.yaml.
+name: rhconnect-analyse-web
+
+services:
+  mongo:
+    image: mongo:7.0.14
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+
+  analyse-web:
+    build: .
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      REF: ${REF:-v0-baseline}
+      OUT_DIR: ${OUT_DIR:-docs/mesures/v0}
+      OUT_PREFIX: ${OUT_PREFIX:-v0}
+      SCOPE: ${SCOPE:-all}
+      LH_RUNS: ${LH_RUNS:-1}
+      RUN_JEU1: ${RUN_JEU1:-false}
+      MONGO_URI: mongodb://mongo:27017/rhconnect
+    volumes:
+      - ../../..:/repo
+      - m2-cache:/root/.m2
+    shm_size: 1gb
+
+volumes:
+  m2-cache:
