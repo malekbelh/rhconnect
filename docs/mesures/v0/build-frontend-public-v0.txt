@@ -1,8 +1,0 @@
-$ npm run build (tsc && vite build)
-
-> frontend-public@0.0.0 build
-> tsc && vite build
-
-src/pages/company/CreateOfferPage.tsx(3,36): error TS6133: 'ShieldAlert' is declared but its value is never read.
-src/pages/company/CreateOfferPage.tsx(3,49): error TS6133: 'ShieldCheck' is declared but its value is never read.
-[ECHEC] npm run build a echoue (code 2) ; repli sur npx vite build (sans verification tsc).

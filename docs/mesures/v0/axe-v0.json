@@ -1,50 +1,13 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-07T13:33:33.634Z",
+    "generatedAt": "2026-12-06T20:20:42.820Z",
     "targetRef": "v0-baseline",
     "targetCommit": "2106a26",
     "scope": "all",
-    "runsPerPage": "hybrid (3 sur 13 pages representatives, 1 sur 21 pages)",
-    "representative3RunIds": [
-      "public-accueil",
-      "public-connexion",
-      "public-inscription",
-      "candidat-dashboard",
-      "candidat-profil",
-      "candidat-offres",
-      "entreprise-dashboard",
-      "entreprise-offres",
-      "entreprise-nouvelle-offre",
-      "entreprise-modifier-offre",
-      "admin-login",
-      "admin-dashboard",
-      "admin-verifications"
-    ],
+    "runsPerPage": 1,
     "lighthouseConfig": "desktop (disableStorageReset=true)",
-    "lighthouseSettings": {
-      "formFactor": "desktop",
-      "throttlingMethod": "simulate",
-      "throttling": {
-        "rttMs": 40,
-        "throughputKbps": 10240,
-        "cpuSlowdownMultiplier": 1,
-        "requestLatencyMs": 0,
-        "downloadThroughputKbps": 0,
-        "uploadThroughputKbps": 0
-      },
-      "screenEmulation": {
-        "mobile": false,
-        "width": 1350,
-        "height": 940,
-        "deviceScaleFactor": 1,
-        "disabled": false
-      }
-    },
     "environment": {
       "os": "Linux 6.18.58.1-microsoft-standard-WSL2 (x64)",
-      "cpuModel": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
-      "cpuCores": 12,
-      "ramTotalGB": 3.68,
       "node": "v22.23.5",
       "chrome": "Chrome/158.0.8127.107",
       "lighthouse": "12.2.1",
@@ -58,10 +21,10 @@
     }
   },
   "summary": {
-    "totalPagesMeasured": 34,
+    "totalPagesMeasured": 33,
     "totalErrors": 0,
-    "totalViolationOccurrences": 97,
-    "totalNodesImpacted": 373,
+    "totalViolationOccurrences": 92,
+    "totalNodesImpacted": 359,
     "topRules": [
       {
         "id": "color-contrast",
@@ -69,8 +32,8 @@
         "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
         "help": "Elements must meet minimum color contrast ratio thresholds",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-        "pagesAffected": 34,
-        "totalNodes": 276,
+        "pagesAffected": 33,
+        "totalNodes": 268,
         "pages": [
           {
             "id": "public-accueil",
@@ -130,7 +93,7 @@
           {
             "id": "candidat-notifications",
             "interface": "frontend-public",
-            "nodeCount": 13
+            "nodeCount": 12
           },
           {
             "id": "candidat-offre-detail",
@@ -193,11 +156,6 @@
             "nodeCount": 6
           },
           {
-            "id": "entreprise-modifier-offre",
-            "interface": "frontend-public",
-            "nodeCount": 6
-          },
-          {
             "id": "admin-login",
             "interface": "backoffice-admin",
             "nodeCount": 1
@@ -225,7 +183,7 @@
           {
             "id": "admin-verifications",
             "interface": "backoffice-admin",
-            "nodeCount": 16
+            "nodeCount": 15
           },
           {
             "id": "admin-reporting",
@@ -250,8 +208,8 @@
         "description": "Ensure select element has an accessible name",
         "help": "Select element must have an accessible name",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=axeAPI",
-        "pagesAffected": 16,
-        "totalNodes": 31,
+        "pagesAffected": 15,
+        "totalNodes": 28,
         "pages": [
           {
             "id": "candidat-offres",
@@ -304,11 +262,6 @@
             "nodeCount": 1
           },
           {
-            "id": "entreprise-modifier-offre",
-            "interface": "frontend-public",
-            "nodeCount": 3
-          },
-          {
             "id": "admin-users",
             "interface": "backoffice-admin",
             "nodeCount": 2
@@ -341,8 +294,8 @@
         "description": "Ensure the order of headings is semantically correct",
         "help": "Heading levels should only increase by one",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
-        "pagesAffected": 16,
-        "totalNodes": 18,
+        "pagesAffected": 15,
+        "totalNodes": 17,
         "pages": [
           {
             "id": "public-accueil",
@@ -406,11 +359,6 @@
           },
           {
             "id": "entreprise-notifications",
-            "interface": "frontend-public",
-            "nodeCount": 1
-          },
-          {
-            "id": "entreprise-modifier-offre",
             "interface": "frontend-public",
             "nodeCount": 1
           },
@@ -539,8 +487,8 @@
         "description": "Ensure buttons have discernible text",
         "help": "Buttons must have discernible text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
-        "pagesAffected": 5,
-        "totalNodes": 12,
+        "pagesAffected": 4,
+        "totalNodes": 11,
         "pages": [
           {
             "id": "candidat-parametres",
@@ -558,11 +506,6 @@
             "nodeCount": 2
           },
           {
-            "id": "entreprise-modifier-offre",
-            "interface": "frontend-public",
-            "nodeCount": 1
-          },
-          {
             "id": "admin-settings",
             "interface": "backoffice-admin",
             "nodeCount": 4
@@ -575,8 +518,8 @@
         "description": "Ensure every form element has a label",
         "help": "Form elements must have labels",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-        "pagesAffected": 4,
-        "totalNodes": 6,
+        "pagesAffected": 3,
+        "totalNodes": 5,
         "pages": [
           {
             "id": "candidat-profil",
@@ -585,11 +528,6 @@
           },
           {
             "id": "entreprise-nouvelle-offre",
-            "interface": "frontend-public",
-            "nodeCount": 1
-          },
-          {
-            "id": "entreprise-modifier-offre",
             "interface": "frontend-public",
             "nodeCount": 1
           },
@@ -1983,7 +1921,7 @@
       "incompleteCount": 1,
       "inapplicableCount": 59,
       "violationsCount": 2,
-      "totalNodesImpacted": 14,
+      "totalNodesImpacted": 13,
       "violations": [
         {
           "id": "color-contrast",
@@ -2003,7 +1941,7 @@
             "RGAAv4",
             "RGAA-3.2.1"
           ],
-          "nodeCount": 13,
+          "nodeCount": 12,
           "nodes": [
             {
               "target": [
@@ -3481,206 +3419,6 @@
       ]
     },
     {
-      "id": "entreprise-modifier-offre",
-      "interface": "frontend-public",
-      "role": "entreprise",
-      "url": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
-      "finalUrl": "http://localhost:5173/company/offers/6b15c0f67b02686e8f25ef57/edit",
-      "redirectedToLogin": false,
-      "passesCount": 30,
-      "incompleteCount": 0,
-      "inapplicableCount": 59,
-      "violationsCount": 5,
-      "totalNodesImpacted": 12,
-      "violations": [
-        {
-          "id": "button-name",
-          "impact": "critical",
-          "description": "Ensure buttons have discernible text",
-          "help": "Buttons must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
-          "tags": [
-            "cat.name-role-value",
-            "wcag2a",
-            "wcag412",
-            "section508",
-            "section508.22.a",
-            "TTv5",
-            "TT6.a",
-            "EN-301-549",
-            "EN-9.4.1.2",
-            "ACT",
-            "RGAAv4",
-            "RGAA-11.9.1"
-          ],
-          "nodeCount": 1,
-          "nodes": [
-            {
-              "target": [
-                ".hover\\:bg-\\[\\#F1F5F9\\]"
-              ],
-              "html": "<button class=\"p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors\">",
-              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-            }
-          ]
-        },
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
-          "tags": [
-            "cat.color",
-            "wcag2aa",
-            "wcag143",
-            "TTv5",
-            "TT13.c",
-            "EN-301-549",
-            "EN-9.1.4.3",
-            "ACT",
-            "RGAAv4",
-            "RGAA-3.2.1"
-          ],
-          "nodeCount": 6,
-          "nodes": [
-            {
-              "target": [
-                ".space-y-1:nth-child(1) > .text-\\[10px\\].tracking-wider.uppercase"
-              ],
-              "html": "<div class=\"px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1\">Vue d'ensemble</div>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #5d6a75, background color: #172a3a, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": [
-                ".space-y-1:nth-child(2) > .text-\\[10px\\].tracking-wider.uppercase"
-              ],
-              "html": "<div class=\"px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1\">Recrutement</div>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #5d6a75, background color: #172a3a, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": [
-                ".space-y-1:nth-child(3) > .text-\\[10px\\].tracking-wider.uppercase"
-              ],
-              "html": "<div class=\"px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1\">Intelligence Artificielle</div>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #5d6a75, background color: #172a3a, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": [
-                ".space-y-1:nth-child(4) > .text-\\[10px\\].tracking-wider.uppercase"
-              ],
-              "html": "<div class=\"px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1\">Système &amp; Équipe</div>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #5d6a75, background color: #172a3a, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
-            },
-            {
-              "target": [
-                ".pr-1"
-              ],
-              "html": "<span class=\"text-[11px] font-medium text-white/30 pr-1 select-none\">RhConnect v1.0</span>",
-              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.64 (foreground color: #5d6a75, background color: #172a3a, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ]
-        },
-        {
-          "id": "heading-order",
-          "impact": "moderate",
-          "description": "Ensure the order of headings is semantically correct",
-          "help": "Heading levels should only increase by one",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
-          "tags": [
-            "cat.semantics",
-            "best-practice"
-          ],
-          "nodeCount": 1,
-          "nodes": [
-            {
-              "target": [
-                "h4"
-              ],
-              "html": "<h4 class=\"text-[#991B1B] text-sm font-bold mb-1\">Erreur</h4>",
-              "failureSummary": "Fix any of the following:\n  Heading order invalid"
-            }
-          ]
-        },
-        {
-          "id": "label",
-          "impact": "critical",
-          "description": "Ensure every form element has a label",
-          "help": "Form elements must have labels",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
-          "tags": [
-            "cat.forms",
-            "wcag2a",
-            "wcag412",
-            "section508",
-            "section508.22.n",
-            "TTv5",
-            "TT5.c",
-            "EN-301-549",
-            "EN-9.4.1.2",
-            "ACT",
-            "RGAAv4",
-            "RGAA-11.1.1"
-          ],
-          "nodeCount": 1,
-          "nodes": [
-            {
-              "target": [
-                "input[type=\"date\"]"
-              ],
-              "html": "<input class=\"w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#172A3A] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]\" type=\"date\" value=\"\" name=\"dateExpiration\">",
-              "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-            }
-          ]
-        },
-        {
-          "id": "select-name",
-          "impact": "critical",
-          "description": "Ensure select element has an accessible name",
-          "help": "Select element must have an accessible name",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=axeAPI",
-          "tags": [
-            "cat.forms",
-            "wcag2a",
-            "wcag412",
-            "section508",
-            "section508.22.n",
-            "TTv5",
-            "TT5.c",
-            "EN-301-549",
-            "EN-9.4.1.2",
-            "ACT",
-            "RGAAv4",
-            "RGAA-11.1.1"
-          ],
-          "nodeCount": 3,
-          "nodes": [
-            {
-              "target": [
-                "select[name=\"typeContrat\"]"
-              ],
-              "html": "<select name=\"typeContrat\" required=\"\" class=\"w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#172A3A] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] bg-white\">",
-              "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-            },
-            {
-              "target": [
-                "select[name=\"niveauExperience\"]"
-              ],
-              "html": "<select name=\"niveauExperience\" required=\"\" class=\"w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#172A3A] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] bg-white\">",
-              "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-            },
-            {
-              "target": [
-                "select[name=\"statut\"]"
-              ],
-              "html": "<select name=\"statut\" required=\"\" class=\"w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-sm text-[#172A3A] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] bg-white\">",
-              "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "admin-login",
       "interface": "backoffice-admin",
       "role": "admin-public",
@@ -3803,7 +3541,7 @@
               "target": [
                 ".text-\\[\\#059669\\].font-extrabold.text-xs"
               ],
-              "html": "<span _ngcontent-ng-c1305357122=\"\" class=\"text-xs font-extrabold text-[#059669]\">85%</span>",
+              "html": "<span _ngcontent-ng-c1305357122=\"\" class=\"text-xs font-extrabold text-[#059669]\">90%</span>",
               "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.76 (foreground color: #059669, background color: #ffffff, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
             },
             {
@@ -4305,7 +4043,7 @@
       "incompleteCount": 0,
       "inapplicableCount": 52,
       "violationsCount": 3,
-      "totalNodesImpacted": 19,
+      "totalNodesImpacted": 18,
       "violations": [
         {
           "id": "aria-allowed-role",
@@ -4346,7 +4084,7 @@
             "RGAAv4",
             "RGAA-3.2.1"
           ],
-          "nodeCount": 16,
+          "nodeCount": 15,
           "nodes": [
             {
               "target": [
@@ -4371,9 +4109,9 @@
             },
             {
               "target": [
-                ".text-slate-500"
+                ".text-slate-500.mb-1.dark\\:text-slate-400"
               ],
-              "html": "<div class=\"text-xs text-slate-500 dark:text-slate-400 mb-1\"> Lundi 7 décembre 2026 </div>",
+              "html": "<div class=\"text-xs text-slate-500 dark:text-slate-400 mb-1\"> Dimanche 6 décembre 2026 </div>",
               "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.38 (foreground color: #64748b, background color: #f3f6f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
             },
             {
@@ -4416,7 +4154,7 @@
             },
             {
               "target": [
-                ".gap-4.flex > select"
+                ".gap-4.flex.items-center > select"
               ],
               "html": "<select class=\"px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none ng-untouched ng-pristine ng-valid\">",
               "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
