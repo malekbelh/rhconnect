@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Ishikawa (sections 3.1 et 3.2)
+## 1. Ishikawa (section 3.2)
 
 ### 1.1 Couverture d'audit insuffisante : M1 = 26/62 (41,9 %), 36 endpoints non audités
 
@@ -76,11 +76,26 @@ Ces cinq points concentrent les plus forts CBO, 23 des 36 endpoints non audités
 |---|---|
 | DTO et entités à CBO ≤ 9 | Déjà conformes ; aucune métrique témoin à améliorer. |
 | `DatabaseSeeder` (CBO 48) | Données de démonstration hors production ; seule la question des secrets est traitée (Malek). |
-| Classes à CBO de 10 à 14 (énumérations, dépôts, filtres, contrôleurs) | Traitées seulement en seconde vague, si l'objectif de 85 % n'est pas atteint après la première (voir ligne « Couplage » du plan). |
+| Classes à CBO de 10 à 14 (énumérations, dépôts, filtres, contrôleurs) | Traitées seulement si l'objectif de 85 % n'est pas atteint après les extractions de services (voir ligne « Couplage excessif » du plan). |
 
 ---
 
-## 3. Plan d'action (lignes du tableau 3.4)
+## 3. Priorisation de mes défauts (contribution à la section 3.1, Pareto global)
+
+Mes défauts sont mesurés par des outils autres que SonarQube (script M1, test M2b, ArchUnit, CKJM). Ils ne figurent donc pas dans `docs/mesures/v0/sonarqube/pareto.csv` et sont classés ici par fréquence et par gravité, pour être intégrés au Pareto global.
+
+| Priorité | Défaut | Fréquence (v0) | Gravité | Justification |
+|---|---|---|---|---|
+| 1 | Impersonation mal attribuée (M2b) | 2 scénarios sur 2 en échec | Critique | Une action d'administrateur est enregistrée au nom d'un autre compte : la preuve d'audit est fausse. |
+| 2 | Endpoints sensibles non audités (M1) | 36 sur 62 (58,1 %) | Élevée | Des écritures sensibles (statut de candidature, mot de passe, paramètres) ne laissent aucune trace. |
+| 3 | Couplage excessif (CBO) | 45 classes sur 184 (24,5 %) | Moyenne | Défaut le plus fréquent, mais impact indirect sur la maintenance et les tests. |
+| 4 | Cycle audit ↔ service (ArchUnit) | 1 cycle | Moyenne | Une seule occurrence, mais elle bloque la modularité du package d'audit. |
+
+Les gravités sont une appréciation de l'auteure, fondée sur l'impact sur la preuve d'audit (priorités 1 et 2) et sur la maintenance (priorités 3 et 4).
+
+---
+
+## 4. Plan d'action (lignes du tableau 3.4)
 
 | Défaut | Métrique témoin (v0) | Cause racine | Action | Cible |
 |---|---|---|---|---|
