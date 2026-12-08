@@ -154,9 +154,10 @@ sous-caractéristiques retenues :
     « Non-répudiation ». L'inventaire recense 62~endpoints sensibles
     (49~écritures, 13~lectures de tiers) pour une couverture initiale estimée à
     26/62 (41,9\,\%) via \code{@Audit} ou \code{auditService.logAsUser(...)}.
+    L'inventaire détaillé est en annexe~\ref{app:endpoints}.
     En impersonation (M2b), le journal doit attribuer l'action à
     l'administrateur réel, la cible et la date (0/2~scénario attendu à l'état
-    initial).
+    initial ; scénarios en annexe~\ref{app:m2b}).
 \end{itemize}
 
 \subsubsection*{Mesures, outils et seuils --- Sécurité}
@@ -194,19 +195,21 @@ sous-caractéristiques retenues :
 
   \textbf{Responsabilité} \newline \textit{M1 : piste d'audit} &
   Ratio des endpoints sensibles audités sur les 62~inventoriés (49~écritures,
-  13~lectures) via \code{@Audit} ou \code{auditService.logAsUser(...)}.
-  Initial estimé : 26/62 (41,9\,\%). &
-  Script de comptage ou règle \textbf{ArchUnit} ; rapport dans
-  \code{docs/mesures/v0/}. &
+  13~lectures) via \code{@Audit} ou \code{auditService.logAsUser(...)}
+  (inventaire en annexe~\ref{app:endpoints}). Initial estimé : 26/62
+  (41,9\,\%). &
+  Runner \code{scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js} ;
+  rapport dans \code{docs/mesures/v0/responsabilite/m1-endpoints-sensibles/}. &
   100\,\% des 62~endpoints sensibles \newline \ferme{} \\
   \midrule
 
   \textbf{Responsabilité} \newline \textit{M2b : impersonation} &
   Taux de réussite des scénarios d'intégration S1 et S2 (journal identifiant
   l'administrateur réel, l'action, la cible, la date ; S3 garde-fou hors
-  calcul). Initial attendu : 0/2. &
-  Tests d'intégration \textbf{JUnit} (\code{@SpringBootTest} + MockMvc)
-  vérifiant \code{audit\_logs}. &
+  calcul ; scénarios en annexe~\ref{app:m2b}). Initial attendu : 0/2. &
+  Runner \code{scripts/mesures/responsabilite/m2b-impersonation/m2b-audit.ps1}
+  et tests \textbf{JUnit} (\code{@SpringBootTest} + MockMvc) vérifiant
+  \code{audit\_logs}. &
   100\,\% des scénarios S1 et S2 \newline \ferme{} \\
   \bottomrule
 \end{longtable}
@@ -286,15 +289,18 @@ et améliorations remontés par le questionnaire (tâche~1.1) :
 
   \textbf{Modularité} \newline \textit{Couplage} &
   CBO (\textit{Coupling Between Objects}) par classe de \code{com.rhconnect.*}
-  (moyenne, nb $> 9$, max ; hors tests et bibliothèques). &
+  (moyenne, nb $> 9$, max ; hors tests et bibliothèques ; périmètre en
+  annexe~\ref{app:perimetre}). &
+  Runner \code{scripts/mesures/modularite/cbo/ckjm-audit.ps1} avec
   \textbf{CKJM Extended} sur le bytecode de \code{target/classes}. &
   $\geq 85\,\%$ classes à $\mathrm{CBO} \leq 9$, baisse services critiques, 0 nouvelle $> 9$ \newline \ferme{} \\
   \midrule
 
   \textbf{Modularité} \newline \textit{Cycles} &
   Présence de cycles dans le graphe des dépendances entre packages directs de
-  \code{com.rhconnect} (hors tests). &
-  \textbf{ArchUnit} (\code{beFreeOfCycles()}) ou \textbf{JDepend}. &
+  \code{com.rhconnect} (hors tests ; périmètre en annexe~\ref{app:perimetre}). &
+  Runner \code{scripts/mesures/modularite/cycles/cycles-audit.ps1} avec
+  \textbf{ArchUnit} (\code{beFreeOfCycles()}). &
   0 cycle inter-packages \newline \ferme{} \\
   \midrule
 
@@ -558,5 +564,212 @@ compatible avec le profil candidat de test (\code{MatchingService} $\geq 50$ et
 existante et une candidature au statut $\geq$ \code{VERIFIE}. Les retours
 exploratoires guident en parallèle les correctifs UX de phase~4 (visibilité du
 statut RNE, suivi des candidatures et mentions de vérification).
+
+\appendix
+
+\section{Les 62 endpoints sensibles (dénominateur de M1)}
+\label{app:endpoints}
+
+Liste figée en phase Define. Les résultats (endpoints audités) sont reportés en
+phase Measure dans
+\code{docs/mesures/v0/responsabilite/m1-endpoints-sensibles/m1-audit-v0.md}.
+Total : 49~écritures et 13~lectures de données de tiers. Le suffixe
+\textit{Controller} est omis dans la colonne « Contrôleur ».
+
+{\footnotesize
+\begin{longtable}{@{}r p{2.9cm} p{1.5cm} p{1.5cm} p{8.6cm}@{}}
+  \toprule
+  \rowcolor{gris}\textbf{N°} & \textbf{Contrôleur} & \textbf{Type} & \textbf{Méthode} & \textbf{Route} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \rowcolor{gris}\textbf{N°} & \textbf{Contrôleur} & \textbf{Type} & \textbf{Méthode} & \textbf{Route} \\
+  \midrule
+  \endhead
+  1 & Auth & Écriture & POST & \code{/api/auth/register} \\
+  2 & Auth & Écriture & POST & \code{/api/auth/login} \\
+  3 & Auth & Écriture & POST & \code{/api/auth/logout} \\
+  4 & Auth & Écriture & PUT & \code{/api/auth/me/email} \\
+  5 & Auth & Écriture & PUT & \code{/api/auth/me/password} \\
+  6 & Auth & Écriture & DELETE & \code{/api/auth/me} \\
+  7 & Auth & Écriture & PATCH & \code{/api/auth/admin/users/\{id\}/toggle-status} \\
+  8 & Auth & Écriture & PATCH & \code{/api/auth/admin/users/\{id\}/toggle-verification} \\
+  9 & Auth & Écriture & PATCH & \code{/api/auth/admin/users/\{id\}/role} \\
+  10 & Auth & Écriture & DELETE & \code{/api/auth/admin/users/\{id\}} \\
+  11 & Auth & Écriture & PATCH & \code{/api/auth/admin/users/\{id\}/reset-password} \\
+  12 & Auth & Écriture & POST & \code{/api/auth/admin/users/\{id\}/impersonate} \\
+  13 & Auth & Écriture & POST & \code{/api/auth/admin/maintenance/cleanup-tokens} \\
+  14 & Auth & Écriture & POST & \code{/api/auth/forgot-password} \\
+  15 & Auth & Écriture & POST & \code{/api/auth/reset-password} \\
+  16 & Auth & Lecture & GET & \code{/api/auth/admin/users} \\
+  17 & Auth & Lecture & GET & \code{/api/auth/admin/users/\{id\}} \\
+  18 & Auth & Lecture & GET & \code{/api/auth/admin/users/\{id\}/sessions} \\
+  19 & Application & Écriture & POST & \code{/api/applications} \\
+  20 & Application & Écriture & PUT & \code{/api/applications/\{id\}} \\
+  21 & Application & Écriture & DELETE & \code{/api/applications/\{id\}} \\
+  22 & Application & Écriture & DELETE & \code{/api/applications/admin/\{id\}} \\
+  23 & Application & Écriture & PATCH & \code{/api/applications/\{id\}/status} \\
+  24 & Application & Écriture & PATCH & \code{/api/applications/admin/\{id\}/force-status} \\
+  25 & Application & Écriture & POST & \code{/api/applications/admin/\{id\}/notes} \\
+  26 & Application & Écriture & POST & \code{/api/applications/admin/\{id\}/dispute} \\
+  27 & Application & Écriture & POST & \code{/api/applications/admin/\{id\}/dispute/resolve} \\
+  28 & Application & Écriture & PATCH & \code{/api/applications/admin/\{id\}/incomplete} \\
+  29 & Application & Lecture & GET & \code{/api/applications/\{id\}} \\
+  30 & Application & Lecture & GET & \code{/api/applications/\{id\}/timeline} \\
+  31 & Application & Lecture & GET & \code{/api/offers/\{offerId\}/applications} \\
+  32 & Application & Lecture & GET & \code{/api/applications/admin/all} \\
+  33 & Candidate & Écriture & PUT & \code{/api/candidates/me} \\
+  34 & Candidate & Écriture & POST & \code{/api/candidates/me/cv} \\
+  35 & Candidate & Écriture & POST & \code{/api/candidates/me/photo} \\
+  36 & Candidate & Lecture & GET & \code{/api/candidates/\{candidateId\}/cv} \\
+  37 & Candidate & Lecture & GET & \code{/api/candidates/\{candidateId\}/photo} \\
+  38 & Company & Écriture & PUT & \code{/api/companies/me} \\
+  39 & Company & Écriture & POST & \code{/api/companies/me/logo} \\
+  40 & Offer & Écriture & POST & \code{/api/offers} \\
+  41 & Offer & Écriture & PUT & \code{/api/offers/\{id\}} \\
+  42 & Offer & Écriture & DELETE & \code{/api/offers/\{id\}} \\
+  43 & Offer & Écriture & PATCH & \code{/api/offers/admin/\{id\}/moderate} \\
+  44 & Offer & Écriture & PATCH & \code{/api/offers/admin/\{id\}} \\
+  45 & Offer & Écriture & POST & \code{/api/offers/admin/\{id\}/duplicate} \\
+  46 & OfferModeration & Écriture & POST & \code{/api/offers/\{id\}/submit-for-moderation} \\
+  47 & OfferModeration & Écriture & POST & \code{/api/offers/\{id\}/approve} \\
+  48 & OfferModeration & Écriture & POST & \code{/api/offers/\{id\}/reject} \\
+  49 & SystemSettings & Écriture & PATCH & \code{/api/admin/settings} \\
+  50 & SystemSettings & Écriture & POST & \code{/api/admin/settings/referentiels/\{referential\}} \\
+  51 & SystemSettings & Écriture & DELETE & \code{/api/admin/settings/referentiels/\{referential\}} \\
+  52 & Verification & Écriture & POST & \code{/api/verifications/upload-piece} \\
+  53 & Verification & Écriture & POST & \code{/api/verifications/company/upload-piece} \\
+  54 & Verification & Écriture & PATCH & \code{/api/verifications/\{id\}/validate} \\
+  55 & Verification & Écriture & POST & \code{/api/verifications/\{id\}/lock} \\
+  56 & Verification & Écriture & POST & \code{/api/verifications/\{id\}/unlock} \\
+  57 & Verification & Écriture & POST & \code{/api/verifications/\{id\}/assign} \\
+  58 & Verification & Écriture & PATCH & \code{/api/verifications/\{id\}/checklist} \\
+  59 & Verification & Lecture & GET & \code{/api/verifications} \\
+  60 & Verification & Lecture & GET & \code{/api/verifications/pending} \\
+  61 & Verification & Lecture & GET & \code{/api/verifications/\{id\}} \\
+  62 & Verification & Lecture & GET & \code{/api/verifications/\{id\}/download/\{pieceId\}} \\
+  \bottomrule
+\end{longtable}
+}
+
+\noindent\textbf{Exclus :} \code{UserNotificationController},
+\code{UserSettingsController}, \code{AIController},
+\code{AiSupervisionController}, \code{StatsController},
+\code{PublicController}, \code{AuditController},
+\code{AuditQueryController} (préférences, appels IA sans persistance,
+statistiques, routes publiques, consultation des logs d'audit eux-mêmes),
+\code{GET /api/offers/admin/all}, \code{POST /api/auth/refresh-token} et
+\code{POST /api/auth/validate-password}.
+
+\section{Scénarios de test de M2b}
+\label{app:m2b}
+
+Chaque scénario est un test d'intégration JUnit. La collection
+\code{audit\_logs} est vidée avant chaque test et tous les comptes de test sont
+activés (sinon l'impersonation est refusée avec \code{TARGET\_DISABLED}).
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.2cm} p{2.4cm} X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Compte} & \textbf{Rôle} & \textbf{Usage} \\
+  \midrule
+  Administrateur réel & \code{ADMIN} & compte dont l'identité doit apparaître dans le journal \\
+  Recruteur impersoné & \code{RECRUITER} & compte impersoné en S1 \\
+  Administrateur impersoné & \code{ADMIN} & compte impersoné en S2 \\
+  Candidat & \code{CANDIDATE} & porteur de la candidature (S1), compte dont le rôle est modifié (S2) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+{\raggedright
+\subsection*{S1 : décision métier sous impersonation}
+\begin{enumerate}
+  \item L'administrateur réel se connecte : \code{POST /api/auth/login}.
+  \item Il impersone le recruteur :
+    \code{POST /api/auth/admin/users/\{id recruteur\}/impersonate}
+    (réponse attendue : 200 avec un jeton d'impersonation).
+  \item Avec ce jeton, il force le statut d'une candidature du candidat :
+    \code{PATCH /api/applications/admin/\{id\}/force-status}, corps
+    \code{\{"statut": "REFUSE", "motif": "test M2b"\}} (réponse attendue : 200).
+  \item On lit dans \code{audit\_logs} le log
+    \code{APPLICATION\_FORCE\_STATUS}.
+  \item Réussi si le log permet d'identifier l'administrateur réel
+    (identifiant), avec l'action, la cible (la candidature) et la date.
+\end{enumerate}
+
+\subsection*{S2 : action sur les droits d'un compte, sous impersonation d'un administrateur}
+\begin{enumerate}
+  \item L'administrateur réel se connecte : \code{POST /api/auth/login}.
+  \item Il impersone l'autre administrateur :
+    \code{POST /api/auth/admin/users/\{id admin\}/impersonate}
+    (réponse attendue : 200).
+  \item Avec ce jeton, il change le rôle du candidat :
+    \code{PATCH /api/auth/admin/users/\{id candidat\}/role}, corps
+    \code{\{"role": "RECRUITER"\}} (réponse attendue : 200).
+  \item On lit dans \code{audit\_logs} le log \code{USER\_UPDATE\_ROLE}.
+  \item Réussi si le log permet d'identifier l'administrateur réel, avec
+    l'action, la cible (le candidat) et la date.
+\end{enumerate}
+
+\subsection*{S3 : contrôle négatif (garde-fou, hors calcul de M2b)}
+\begin{enumerate}
+  \item L'administrateur réel se connecte : \code{POST /api/auth/login}.
+  \item Sans impersonation, il force le statut d'une candidature :
+    \code{PATCH /api/applications/admin/\{id\}/force-status}, corps
+    \code{\{"statut": "REFUSE", "motif": "test M2b"\}} (réponse attendue : 200).
+  \item On lit dans \code{audit\_logs} le log
+    \code{APPLICATION\_FORCE\_STATUS}.
+  \item Réussi si l'auteur est l'administrateur réel et qu'aucun champ
+    d'impersonation n'est renseigné. S3 doit rester réussi avant et après correction.
+\end{enumerate}
+}
+
+\noindent\textbf{Calcul.} M2b = nombre de scénarios réussis parmi S1 et S2,
+divisé par~2. Les preuves sont reportées dans
+\code{docs/mesures/v0/responsabilite/m2b-impersonation/m2b-impersonation-junit-v0.txt}
+et les résultats dans
+\code{docs/mesures/v0/responsabilite/m2b-impersonation/m2b-impersonation-v0.md}.
+
+\section{Périmètre de mesure du CBO et des cycles}
+\label{app:perimetre}
+
+Code source de l'application : 129~fichiers Java (hors tests). Les sous-packages
+sont rattachés à leur package direct.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}p{4.4cm} r X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Package direct de com.rhconnect} & \textbf{Fichiers} & \textbf{Sous-packages inclus} \\
+  \midrule
+  ai & 3 & \code{ai.provider} \\
+  annotation & 1 & \\
+  audit & 5 & \\
+  config & 6 & \\
+  controller & 16 & \\
+  dto & 25 & \code{dto.request}, \code{dto.response} \\
+  exception & 3 & \\
+  model & 24 & \code{model.enums} \\
+  repository & 14 & \\
+  security & 6 & \\
+  seeder & 1 & \\
+  service & 21 & \code{service.util} \\
+  util & 3 & \\
+  racine (\code{RhconnectApplication}) & 1 & \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Cycles.} La règle ArchUnit
+\code{slices().should().beFreeOfCycles()} s'applique aux 13~packages directs ;
+la classe racine est exclue des tranches. La preuve est reportée dans
+\code{docs/mesures/v0/modularite/cycles/cycles-archunit-junit-v0.txt}.
+
+\noindent\textbf{CBO.} CKJM Extended mesure toutes les classes compilées de ces
+packages (\code{target/classes}, filtre \code{com.rhconnect.*}). Sont exclus :
+les classes des bibliothèques externes et les tests. Les résultats sont
+reportés dans \code{docs/mesures/v0/modularite/cbo/cbo-ckjm-v0.md} et les
+valeurs détaillées dans \code{docs/mesures/v0/modularite/cbo/cbo-ckjm-v0.csv}.
 
 \end{document}

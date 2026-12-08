@@ -93,7 +93,10 @@ sujet, chaque périmètre est porté nommément par un membre de l'équipe.
     \code{10.7.0} (SonarScanner CLI~\code{6.2.1.4610}), CK~\code{0.7.0},
     Gitleaks~\code{8.21.2}, Trivy~\code{0.75.0}, \code{npm audit}, Lighthouse
     \code{12.2.1} et la synthèse \code{infra/analyse/summarize.js} dans
-    \code{docs/mesures/v0/}.
+    \code{docs/mesures/v0/}. Pour \code{v0-baseline}, elle exécute aussi M1,
+    M2b, CKJM Extended~\code{2.11} et ArchUnit~\code{1.4.1}; PowerShell
+    \code{7.5.2} est inclus dans l'image et M2b réutilise le service MongoDB
+    de Compose.
   \item \textbf{Chaîne Web reproductible (\code{scripts/analyse-chaima.sh} et
     \code{scripts/mesures/web/}) :} un service Compose dédié (\code{mongo:7.0.14}
     + \code{analyse-web} sur \code{node:22.14.0-bookworm}) rejoue
@@ -103,12 +106,16 @@ sujet, chaque périmètre est porté nommément par un membre de l'équipe.
     \code{docker compose config}) ; le jeu~2 archivé dans \code{docs/mesures/v0/}
     a été produit sous WSL2 (\code{HeadlessChrome/158.0.0.0}) en amont de la
     mise en conteneur finale.
-  \item \textbf{Scripts d'extraction sur tag (\code{scripts/mesures/}) et poste
-    local :} les audits M1 (\code{m1-audit.js}), M2b (\code{m2b-audit.ps1}),
-    CKJM Extended~\code{2.11} (\code{ckjm-audit.ps1}) et ArchUnit~\code{1.4.1}
-    (\code{cycles-audit.ps1}) extraient \code{v0-baseline} via \code{git archive}
-    (\code{prepare-baseline.ps1}) sur poste local (Java~17, Maven~\code{3.10.2}
-    et MongoDB~\code{7.0.14} pour M2b). JaCoCo a été vérifié dans le conteneur
+  \item \textbf{Runners de Ghaya (\code{scripts/mesures/}) :} M1
+    (\code{m1-audit.js}), M2b (\code{m2b-audit.ps1}), CKJM Extended~\code{2.11}
+    (\code{ckjm-audit.ps1}) et ArchUnit~\code{1.4.1}
+    (\code{cycles-audit.ps1}) extraient \code{v0-baseline} via
+    \code{git archive} (\code{prepare-baseline.ps1}) depuis le même conteneur.
+    Une commande produit donc aussi leurs rapports dans
+    \code{docs/mesures/v0/}; le détail des sorties est indexé dans
+    \code{docs/mesures/v0/README.md}. Les runners restent épinglés à
+    \code{v0-baseline}; leur paramétrage pour \code{v1-final} est à réaliser
+    avant leur re-mesure en phase~5. JaCoCo a été vérifié dans le conteneur
     (\code{0.8.12}) et en local (\code{0.8.14}, Maven~\code{3.9.12},
     JDK~\code{21.0.7} cible~17).
   \item \textbf{Constats de constructibilité sur \code{v0-baseline} :}
