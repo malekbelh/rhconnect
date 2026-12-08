@@ -40,6 +40,26 @@ Source : `docs/mesures/v0/sonarqube/pareto.csv` : 748 violations réparties sur 
 
 **Arbitrage.** Nous traitons en priorité (1) les défauts BLOCKER/CRITICAL de sécurité, (2) les règles qui pilotent une métrique du contrat qualité (S3776, duplication `S1192`), et (3) par lot, les règles fréquentes mais bénignes lorsqu'elles se trouvent dans des fichiers déjà refactorés.
 
+### Pareto global multi-outils
+
+`pareto.csv` ne couvre que les violations détectées par SonarQube. Les défauts de responsabilité (script M1, test M2b), de modularité (ArchUnit, CKJM), de sécurité (Trivy, `npm audit`, tests d'autorisation) et d'usage (axe-core, Lighthouse, tests exploratoires) sont mesurés par d'autres outils, avec des unités différentes (violations, endpoints, classes, CVE, parcours). Ils ne peuvent pas être additionnés en un seul pourcentage cumulé : nous les classons par gravité décroissante, puis par fréquence.
+
+| Priorité | Défaut | Outil / source | Mesure v0 | Gravité |
+|---|---|---|---|---|
+| 1 | Faille d'autorisation sur `PUT /api/applications/{id}` (CANDIDATE autorisé) | Revue de code, tests d'autorisation | 1 faille ; tests négatifs 0/3 | Critique |
+| 2 | Mauvaise attribution sous impersonation (M2b) : le journal d'audit enregistre le compte impersonné au lieu de l'administrateur réel | Test M2b (JUnit/MockMvc) | 0/2 : scénarios S1 et S2 en échec (S3, sans impersonation, réussit) | Critique |
+| 3 | Vulnérabilités de dépendances | Trivy (`pom.xml`), `npm audit` (backoffice-admin) | 13 CRITICAL / 76 HIGH ; 4 CRITICAL / 24 HIGH | Critique |
+| 4 | Mots de passe démo en dur (`RhConnect2026!`) | Revue de code | 5 emplacements, pas de `.env.example` racine | Élevée |
+| 5 | Endpoints sensibles non audités (M1) | Script M1 | 36 sur 62 (M1 = 41,9 %), dont `PUT /api/applications/{id}`, `DELETE /api/offers/{id}`, `PUT /api/auth/me/password` | Élevée |
+| 6 | Blocages d'usage et accessibilité | Tests exploratoires, axe-core | 45 % de blocages (11/20 de réussite) ; 92 violations sur 359 nœuds | Élevée |
+| 7 | Échec du build `tsc` sur `v0-baseline` | `tsc` | 2 imports inutilisés dans `CreateOfferPage.tsx` | Élevée |
+| 8 | Vulnérabilités et hotspots SonarQube | SonarQube | 5 vulnérabilités, 20 hotspots (note E) | Élevée |
+| 9 | Couplage excessif (CBO > 9) | CKJM | 45 classes sur 184 ; 75,5 % de classes conformes | Moyenne |
+| 10 | Cycle de dépendances `audit` ↔ `service` | ArchUnit | 1 cycle | Moyenne |
+| 11 | Dette de maintenabilité | SonarQube | 748 violations (21 règles = 80,2 %) ; 33 méthodes S3776 > 15 ; 3,8 % de duplication | Faible à moyenne (unitairement) |
+
+Les défauts de gravité critique ou élevée sont peu nombreux mais prioritaires. La dette de maintenabilité est la plus volumineuse mais la moins grave unitairement : elle est traitée par lots, sur les fichiers retenus en 3.3.
+
 ## 3.2 Ishikawa #1 : Maintenabilité faible et absence de livraison (DORA nul)
 
 **Effet (problème analysé).** Le code est peu testable et difficile à maintenir, et le projet ne peut pas être livré de façon fiable :
@@ -67,6 +87,8 @@ Source : `docs/mesures/v0/sonarqube/pareto.csv` : 748 violations réparties sur 
 **Causes racines retenues** (une cause racine, une fois corrigée, fait disparaître plusieurs symptômes) :
 1. **L'absence de workflow d'ingénierie** (pas de Git, de revue de code ni de CI) : à l'origine de la complexité non maîtrisée, de la duplication non détectée et de l'absence de livraison.
 2. **Les tests désactivés** (`skip=true`, 1 seule classe de test) : cause directe des 0 % de couverture, et obstacle à tout refactoring sans risque.
+
+Ces deux causes racines sont communes aux autres diagrammes d'Ishikawa de l'équipe : l'absence de Git, de revue de code, de tests et de CI explique aussi qu'aucun contrôle n'ait détecté les endpoints non audités (M1), la mauvaise attribution sous impersonation (M2b), le cycle `audit` ↔ `service` ou la faille d'autorisation.
 
 ## 3.3 Points chauds et arbitrages
 
@@ -116,4 +138,3 @@ Chaque ligne indique la manoeuvre obligatoire de la Phase 4 qu'elle couvre (4.1 
 | 6 | 4.5 CD | Sur fusion vers `main` : build, image taguée avec version, publication dans un registre, puis déploiement staging via `scripts/deploy.sh` ; smoke test `/api/public/health` | 0 déploiement ; lead time et MTTR non mesurables (DORA nul) | ≥ 1 déploiement staging automatisé par le pipeline ; DORA mesurable |
 | 7 | 4.6 IaC | Environnement d'exécution et de mesure décrits en code, versionnés (`compose.yaml` paramétré par environnement, script d'approvisionnement documenté) | Environnement non reproductible ; partage par zip | Un tiers reconstruit l'environnement sans question |
 | 8 | 4.3 / 4.5 | Quality Gate bloquant dans le pipeline | Aucun gate ; défauts non bloqués | Pipeline bloqué si les seuils du contrat qualité ne sont pas respectés |
-
