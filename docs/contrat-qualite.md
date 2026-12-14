@@ -28,8 +28,8 @@ Les mesures de référence pour la Sécurité et la Modularité portent sur le t
 |---|---|---|---|
 | **Confidentialité** | Nombre de secrets ajoutés dans les fichiers versionnés après `v0-baseline` | Gitleaks (`gitleaks`), scan de référence puis comparaison sur commits suivants | 0 nouveau secret après `v0-baseline` (**FERME**) |
 | **Intégrité** | Taux des 3 routes de statut couvertes par un test HTTP négatif + tests service (propriété, transitions) | JUnit 5 + Mockito et tests HTTP Spring Security (`ApplicationServiceTest`) | 100 % des 3 endpoints de statut (**FERME**) |
-| **Responsabilité (M1)** | Ratio des 62 endpoints sensibles audités (49 écritures, 13 lectures) ; initial estimé : 26/62 (41,9 %) | Script de comptage ou ArchUnit ; rapport dans `docs/mesures/v0/` | 100 % des 62 endpoints sensibles (**FERME**) |
-| **Responsabilité (M2b)** | Réussite des scénarios S1 et S2 (journal identifiant l'admin réel, l'action, la cible, la date ; S3 hors calcul) ; initial : 0/2 | Tests d'intégration JUnit (`@SpringBootTest` + MockMvc) vérifiant `audit_logs` | 100 % des scénarios S1 et S2 (**FERME**) |
+| **Responsabilité (M1)** | Ratio des 62 endpoints sensibles audités (49 écritures, 13 lectures) ; initial estimé : 26/62 (41,9 %) | [Runner M1](../scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js) ; rapport dans `docs/mesures/v0/responsabilite/m1-endpoints-sensibles/` | 100 % des 62 endpoints sensibles (**FERME**) |
+| **Responsabilité (M2b)** | Réussite des scénarios S1 et S2 (journal identifiant l'admin réel, l'action, la cible, la date ; S3 hors calcul) ; initial : 0/2 | [Runner M2b](../scripts/mesures/responsabilite/m2b-impersonation/m2b-audit.ps1) et tests JUnit (`@SpringBootTest` + MockMvc) vérifiant `audit_logs` | 100 % des scénarios S1 et S2 (**FERME**) |
 
 **Justification des seuils — Sécurité :**
 - *Confidentialité (0, FERME) :* CWE-798/259 (OWASP A07:2021) ; seuil binaire à 0 sur les nouveaux commits (n'efface pas l'historique antérieur).
@@ -43,18 +43,18 @@ Les mesures de référence pour la Sécurité et la Modularité portent sur le t
 
 | Sous-caract. | Mesure(s) | Outil | Seuil visé |
 |---|---|---|---|
-| **Testabilité** | Couverture de lignes Java du backend (frontends hors périmètre) | JaCoCo (plugin Maven), rapports dans `docs/mesures/v0/` | Global ≥ 60 % ; nouveau code ≥ 80 % (**PROVISOIRE**, à confirmer en v0) |
-| **Modularité (Couplage)** | CBO par classe de `com.rhconnect.*` (hors tests/bibliothèques) | CKJM Extended sur `target/classes` | CBO ≤ 9 par classe (**PROVISOIRE**, à confirmer en v0) |
-| **Modularité (Cycles)** | Cycles dans le graphe de dépendances entre packages directs de `com.rhconnect` | ArchUnit (`beFreeOfCycles()`) ou JDepend | 0 cycle inter-packages (**PROVISOIRE**, à confirmer en v0) |
+| **Testabilité** | Couverture de lignes Java du backend (frontends hors périmètre) | JaCoCo (plugin Maven), rapports dans `docs/mesures/v0/` | Global ≥ 30 % (ciblé sur services critiques et points chauds) ; nouveau code ≥ 80 % (**FERME**, calibré après `v0` = 0 %) |
+| **Modularité (Couplage)** | CBO par classe de `com.rhconnect.*` (hors tests/bibliothèques) | [Runner CBO](../scripts/mesures/modularite/cbo/ckjm-audit.ps1) avec CKJM Extended sur `target/classes` | ≥ 85 % des classes avec CBO ≤ 9, réduction des services critiques et 0 nouvelle classe > 9 (**FERME**, calibré après `v0` = 75,5 %) |
+| **Modularité (Cycles)** | Cycles dans le graphe de dépendances entre packages directs de `com.rhconnect` | [Runner cycles](../scripts/mesures/modularite/cycles/cycles-audit.ps1) avec ArchUnit (`beFreeOfCycles()`) | 0 cycle inter-packages (**FERME**, confirmé après `v0` = 1 cycle) |
 | **Analysabilité (Dette nouveau code)** | Maintainability Rating du nouveau code post-`v0-baseline` | SonarQube (Quality Gate « Sonar way ») | Note A (ratio de dette ≤ 5 %) (**FERME**) |
 | **Analysabilité (Duplication)** | Pourcentage de lignes dupliquées sur le nouveau code | SonarQube (Quality Gate « Sonar way ») | ≤ 3 % sur le nouveau code (**FERME**) |
-| **Analysabilité (Complexité cognitive)** | Nombre de méthodes dépassant 15 (règle S3776) | SonarQube (règle S3776) | 0 méthode > 15 sur nouveau code ; existant fixé après v0 (**PROVISOIRE**) |
-| **Analysabilité (Global)** | Ratio de dette technique et duplication globales | SonarQube | Cibles fixées après mesure v0 |
+| **Analysabilité (Complexité cognitive)** | Nombre de méthodes dépassant 15 (règle S3776) | SonarQube (règle S3776) | 0 méthode > 15 sur nouveau code ; ≤ 16 sur l'existant (**FERME**, −50 % après `v0` = 33) |
+| **Analysabilité (Global)** | Ratio de dette technique et duplication globales | SonarQube | Note A (dette ≤ 5 %) ; duplication globale ≤ 3 % (**FERME**, calibré après `v0` : 0,4 % et 3,8 %) |
 
 **Justification des seuils — Maintenabilité :**
-- *Testabilité :* repères Google Testing Blog (60 % acceptable, 75 % *commendable*, 90 % *exemplary*) et « Sonar way » (≥ 80 % nouveau code) ; l'ancien plancher de 30 % est abandonné. Limite : mesure l'exécution, non la qualité des assertions (M. Fowler).
-- *Modularité :* Shatnawi (2010, *IEEE TSE*, CBO = 9) et *Acyclic Dependencies Principle* (R. C. Martin / SEI).
-- *Analysabilité :* valeurs du Quality Gate « Sonar way » sur le nouveau code ; cibles globales calibrées après v0.
+- *Testabilité :* repères Google Testing Blog (60 % acceptable) et « Sonar way » (≥ 80 % nouveau code) ; compte tenu de l'état initial à 0 % (`<skip>true</skip>`) et du principe du sujet (« une couverture faible mais honnête sur du code critique vaut mieux qu'un chiffre gonflé par des tests vides »), le seuil global est calibré après `v0` à ≥ 30 % ciblé sur les services et contrôleurs critiques (`ApplicationController`, `ApplicationService`, `AuthService`, `OfferService`, `VerificationService`), tout en maintenant ≥ 80 % sur le nouveau code. Limite : mesure l'exécution, non la qualité des assertions (M. Fowler).
+- *Modularité :* Shatnawi (2010, *IEEE TSE*, CBO = 9) et *Acyclic Dependencies Principle* (R. C. Martin / SEI) ; `v0` mesure 139/184 classes conformes (75,5 %, 45 classes > 9) et 1 cycle `audit <-> service` : la cible `≥ 85 %` à CBO ≤ 9 (avec découplage des services critiques et aucune nouvelle classe > 9) reste exigeante sans réécriture intégrale, et le cycle unique est ramené à 0.
+- *Analysabilité :* valeurs du Quality Gate « Sonar way » sur le nouveau code ; après `v0` (3,8 % de duplication globale, 33 méthodes S3776 > 15, dette 0,4 %), les cibles globales sont fixées à ≤ 3 % de duplication, note A (dette ≤ 5 %) et ≤ 16 fonctions S3776 > 15 (réduction d'au moins 50 %).
 
 ### 1.3 Autres caractéristiques écartées du modèle produit
 

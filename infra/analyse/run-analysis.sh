@@ -25,7 +25,9 @@ prepare() {
         --arg ck "0.7.0" --arg gitleaks "$(gitleaks version)" \
         --arg trivy "$(trivy --version | head -1)" --arg lighthouse "$(lighthouse --version)" \
         --arg java "$(java -version 2>&1 | head -1)" --arg node "$(node -v)" \
-        '{ref:$ref, commit:$commit, date:$date, outils:{sonarqube:$sonarqube, scanner:$scanner, ck:$ck, gitleaks:$gitleaks, trivy:$trivy, lighthouse:$lighthouse, java:$java, node:$node}}' \
+        --arg maven "$(mvn -version | sed -n '1p')" \
+        --arg powershell "$(pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()')" \
+        '{ref:$ref, commit:$commit, date:$date, outils:{sonarqube:$sonarqube, scanner:$scanner, ck:$ck, gitleaks:$gitleaks, trivy:$trivy, lighthouse:$lighthouse, java:$java, node:$node, maven:$maven, powershell:$powershell}}' \
         > "$OUT/meta.json"
   cat "$OUT/meta.json"
 }
@@ -181,6 +183,25 @@ step "Build backend + tests + JaCoCo" build_backend
 step "SonarQube (ISO 5055)"           sonar
 step "CK (métriques OO)"              ck_metrics
 step "Sécurité (Gitleaks, Trivy, npm audit)" security
+if [ "$REF" = "v0-baseline" ]; then
+  step "M1 (audit statique des endpoints)" \
+    node /repo/scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \
+    --output "$OUT/responsabilite/m1-endpoints-sensibles/m1-audit-v0.md"
+  step "M2b (audit d'impersonation)" \
+    pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/responsabilite/m2b-impersonation/m2b-audit.ps1 \
+    -Output "$OUT/responsabilite/m2b-impersonation/m2b-impersonation-v0.md" \
+    -MongoUri "$MONGO_TEST_URI"
+  step "CBO (CKJM Extended)" \
+    pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/modularite/cbo/ckjm-audit.ps1 \
+    -Output "$OUT/modularite/cbo/cbo-ckjm-v0.md" \
+    -CsvOutput "$OUT/modularite/cbo/cbo-ckjm-v0.csv"
+  step "Cycles inter-packages (ArchUnit)" \
+    pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/modularite/cycles/cycles-audit.ps1 \
+    -Output "$OUT/modularite/cycles/cycles-archunit-v0.md" \
+    -Results "$OUT/modularite/cycles/cycles-archunit-junit-v0.txt"
+else
+  log "Mesures de Ghaya non rejouees pour $REF : leurs runners sont actuellement epingles a v0-baseline."
+fi
 step "Démarrage des applications"     start_apps && step "Lighthouse" lighthouse_runs
 step "Synthèse"                       node /opt/analyse/summarize.js "$OUT"
 

@@ -1,6 +1,7 @@
 ﻿param(
     [string]$Output = 'docs\mesures\v0\responsabilite\m2b-impersonation\m2b-impersonation-v0.md',
-    [int]$MongoPort = 27018
+    [int]$MongoPort = 27018,
+    [string]$MongoUri = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,33 +50,36 @@ try {
     }
     if (Test-Path -LiteralPath $testTarget) { throw "Refusing to overwrite $testTarget" }
     if (Test-Path -LiteralPath $temporaryPom) { throw "Refusing to overwrite $temporaryPom" }
-    if (Test-NetConnection -ComputerName 127.0.0.1 -Port $MongoPort -InformationLevel Quiet -WarningAction SilentlyContinue) {
-        throw "Port $MongoPort is already in use; choose another -MongoPort."
-    }
-
-    & docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop is unavailable.' }
-    & docker run --rm --detach --name $containerName --publish "${MongoPort}:27017" mongo:7.0.14 | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw 'Could not start the temporary MongoDB container.' }
-    $containerStarted = $true
-
-    $mongoReady = $false
-    $previousErrorActionPreference = $ErrorActionPreference
-    try {
-        $ErrorActionPreference = 'Continue'
-        for ($attempt = 0; $attempt -lt 30; $attempt++) {
-            & docker exec $containerName mongosh --quiet --eval "db.runCommand({ ping: 1 }).ok" 2>$null | Out-Null
-            if ($LASTEXITCODE -eq 0) {
-                $mongoReady = $true
-                break
-            }
-            Start-Sleep -Seconds 2
+    if ([string]::IsNullOrWhiteSpace($MongoUri)) {
+        if (Test-NetConnection -ComputerName 127.0.0.1 -Port $MongoPort -InformationLevel Quiet -WarningAction SilentlyContinue) {
+            throw "Port $MongoPort is already in use; choose another -MongoPort."
         }
+
+        & docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop is unavailable.' }
+        & docker run --rm --detach --name $containerName --publish "${MongoPort}:27017" mongo:7.0.14 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Could not start the temporary MongoDB container.' }
+        $containerStarted = $true
+
+        $mongoReady = $false
+        $previousErrorActionPreference = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            for ($attempt = 0; $attempt -lt 30; $attempt++) {
+                & docker exec $containerName mongosh --quiet --eval "db.runCommand({ ping: 1 }).ok" 2>$null | Out-Null
+                if ($LASTEXITCODE -eq 0) {
+                    $mongoReady = $true
+                    break
+                }
+                Start-Sleep -Seconds 2
+            }
+        }
+        finally {
+            $ErrorActionPreference = $previousErrorActionPreference
+        }
+        if (-not $mongoReady) { throw 'Temporary MongoDB did not become ready within 60 seconds.' }
+        $MongoUri = "mongodb://localhost:$MongoPort/rhconnect_m2b_test"
     }
-    finally {
-        $ErrorActionPreference = $previousErrorActionPreference
-    }
-    if (-not $mongoReady) { throw 'Temporary MongoDB did not become ready within 60 seconds.' }
 
     $pomText = Get-Content -LiteralPath $originalPom -Raw
     $skipMarker = '<skip>true</skip>'
@@ -92,7 +96,7 @@ try {
         (New-Object System.Text.UTF8Encoding($false)))
     $pomWritten = $true
 
-    $env:MONGO_URI = "mongodb://localhost:$MongoPort/rhconnect_m2b_test"
+    $env:MONGO_URI = $MongoUri
     Push-Location $backendPath
     $previousErrorActionPreference = $ErrorActionPreference
     try {
@@ -141,6 +145,7 @@ try {
         $failureText = "il manque $failed scenarios a reussir pour atteindre la cible."
     }
 
+    New-Item -ItemType Directory -Force -Path (Split-Path $outputPath -Parent) | Out-Null
     $resultLines | Set-Content -LiteralPath $resultsPath -Encoding UTF8
     $warningNote = ''
     if (Select-String -LiteralPath $temporaryLog -Pattern 'InaccessibleObjectException' -Quiet) {
@@ -153,8 +158,8 @@ try {
         '- **Famille de metriques (section 2.2) :** mesure complementaire par test d''integration de securite, hors des trois familles listees dans le sujet (ISO 5055, orientees objet, applications web).',
         '- **Caracteristique / sous-caracteristique ISO/IEC 25010 :** Securite - Responsabilite (accountability).',
         '- **Outil :** JUnit 5, Spring Boot Test + MockMvc, Maven 3.10.2, Java 17.0.21.1, MongoDB 7.0.14.',
-        '- **Commande :** powershell -ExecutionPolicy Bypass -File scripts\mesures\responsabilite\m2b-impersonation\m2b-audit.ps1 (depuis la racine du depot).',
-        '- **Configuration :** les scenarios jouent les appels HTTP reels et interrogent audit_logs; les donnees sont isolees dans rhconnect_m2b_test. Le tag est extrait dans un dossier temporaire; le script y cree puis supprime un POM et un test temporaires, sans modifier le tag.',
+        '- **Commande :** `pwsh -File scripts/mesures/responsabilite/m2b-impersonation/m2b-audit.ps1 -MongoUri mongodb://mongo:27017/rhconnect_m2b_test` (dans la chaîne conteneurisée).',
+        '- **Configuration :** les scenarios jouent les appels HTTP reels et interrogent audit_logs; les donnees sont isolees dans rhconnect_m2b_test. Le tag est extrait dans un dossier temporaire; le script y cree puis supprime un POM et un test temporaires, sans modifier le tag. Dans Compose, MongoDB est fourni par le service `mongo`.',
         ('- **Valeur exacte :** **{0}/2 = {1} %** (S1 et S2; S3 est un garde-fou hors calcul).' -f $passed, $percentage),
         '- **Seuil :** 100% des scenarios S1/S2 (seuil strict).',
         "- **Interpretation :** seuil non atteint; $failureText",

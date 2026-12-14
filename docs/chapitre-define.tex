@@ -120,13 +120,13 @@ CV, JWT, services Java volumineux) et par les attentes du questionnaire :
   \rowcolor{gris}\textbf{Caractéristique} & \textbf{Sous-caract.} & \textbf{Mesures et outils} & \textbf{Seuils visés} \\
   \midrule
   Sécurité &
-  Confidentialité \newline Intégrité \newline Responsabilité (M1, M2b) &
+  Confidentialité \newline Intégrité \newline Responsabilité (taux d'endpoints audités M1, taux de scénarios d'impersonation M2b) &
   Secrets versionnés (Gitleaks) ; tests négatifs HTTP/service sur 3~routes de statut (JUnit~5 + Mockito) ; audit de 62~endpoints sensibles (Script/ArchUnit) ; impersonation S1/S2 (MockMvc). &
   0 nouveau secret (\textbf{FERME}) ; 100\,\% des 3~endpoints (\textbf{FERME}) ; 100\,\% des 62~endpoints M1 (\textbf{FERME}) ; 100\,\% S1/S2 M2b (\textbf{FERME}). \\
   \addlinespace
   Maintenabilité &
   Testabilité \newline Modularité \newline Analysabilité &
-  Couverture JaCoCo backend ; CBO par classe (CKJM Extended) et cycles inter-packages (ArchUnit/JDepend) ; note dette, duplication et complexité cognitive S3776 (SonarQube). &
+  Couverture JaCoCo backend ; couplage entre classes (CBO, CKJM Extended) et nombre de cycles de dépendances entre packages (ArchUnit/JDepend) ; note dette, duplication et complexité cognitive S3776 (SonarQube). &
   Couverture globale $\geq 60\,\%$ et nouveau code $\geq 80\,\%$ (\textbf{PROVISOIRE}) ; CBO $\leq 9$ et 0~cycle (\textbf{PROVISOIRE}) ; note~A, duplication $\leq 3\,\%$ et 0~méthode $> 15$ sur nouveau code (\textbf{FERME}). \\
   \bottomrule
 \end{tabularx}
