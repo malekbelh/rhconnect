@@ -19,7 +19,7 @@ Database:          mongodb://localhost:27017
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Comptes créés automatiquement au premier démarrage sur une base vide
-(mot de passe : RhConnect2026!, modifiable via SEED_PASSWORD)
+(mot de passe : la valeur de SEED_PASSWORD dans votre fichier .env)
 
   Admin       admin@rhconnect.tn
   Recruteur   recruteur@rhconnect.tn
@@ -39,7 +39,7 @@ STEP 1: Open Frontend
 
 STEP 2: Login as Candidate
   1. Enter: mariem.gharbi@rhconnect.tn
-  2. Password: RhConnect2026!
+  2. Password: valeur de SEED_PASSWORD
   3. Click "Se connecter"
   4. You should see the candidate dashboard
 
@@ -64,7 +64,7 @@ STEP 5: Test Responsive Design
 STEP 6: Login as Company
   1. Click "Déconnexion" or navigate to /auth/login
   2. Enter: contact@instadeep.tn
-  3. Password: RhConnect2026!
+  3. Password: valeur de SEED_PASSWORD
   4. You should see the company dashboard
 
 STEP 7: Explore Company Space

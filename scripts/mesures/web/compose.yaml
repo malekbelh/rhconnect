@@ -23,6 +23,7 @@ services:
       LH_RUNS: ${LH_RUNS:-1}
       RUN_JEU1: ${RUN_JEU1:-false}
       MONGO_URI: mongodb://mongo:27017/rhconnect
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
     volumes:
       - ../../..:/repo
       - m2-cache:/root/.m2
