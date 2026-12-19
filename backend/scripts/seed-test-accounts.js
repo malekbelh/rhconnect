@@ -4,15 +4,21 @@
  * Script pour seed les comptes de test documentés
  * Crée les comptes avec les emails et mots de passe documentés dans TEST_CREDENTIALS.md
  * 
- * Usage: node scripts/seed-test-accounts.js
+ * Usage: SEED_PASSWORD=... node scripts/seed-test-accounts.js
  */
 
 const { MongoClient } = require('mongodb');
+const bcrypt = require('bcrypt');
+
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+  console.error('SEED_PASSWORD est obligatoire (mot de passe des comptes de démonstration).');
+  process.exit(1);
+}
 
 const MONGO_URL = 'mongodb://localhost:27017/rhconnect';
 
-// Hash de "RhConnect2026!" généré avec bcrypt cost 10
-const PASSWORD_HASH = '$2b$10$/OxYakWFj/yfoGfOT9zbL.vQ4o1x2FWdmUWXoxMptMZtX5AbP9OFW';
+const PASSWORD_HASH = bcrypt.hashSync(SEED_PASSWORD, 12);
 
 const testAccounts = {
   ADMIN: {
@@ -178,17 +184,17 @@ async function seedTestAccounts() {
     }
 
     console.log('\n✨ Seeding des comptes de test terminé!\n');
-    console.log('📌 Comptes disponibles:\n');
+    console.log('📌 Comptes disponibles (mot de passe : SEED_PASSWORD):\n');
     console.log('CANDIDATS:');
-    console.log('  • lucas.martin@rhconnect.tn / RhConnect2026! (Vérifié)');
-    console.log('  • marie.dupont@rhconnect.tn / RhConnect2026! (En attente)');
-    console.log('  • jean.bernard@rhconnect.tn / RhConnect2026! (Non vérifié)\n');
+    console.log('  • lucas.martin@rhconnect.tn (Vérifié)');
+    console.log('  • marie.dupont@rhconnect.tn (En attente)');
+    console.log('  • jean.bernard@rhconnect.tn (Non vérifié)\n');
     console.log('ENTREPRISES:');
-    console.log('  • recruiter@techcorp-tn.com / RhConnect2026! (Vérifiée)');
-    console.log('  • hr@innovationlabs.tn / RhConnect2026! (En attente)');
-    console.log('  • admin@startuphub.tn / RhConnect2026! (Non vérifiée)\n');
+    console.log('  • recruiter@techcorp-tn.com (Vérifiée)');
+    console.log('  • hr@innovationlabs.tn (En attente)');
+    console.log('  • admin@startuphub.tn (Non vérifiée)\n');
     console.log('ADMIN:');
-    console.log('  • admin@rhconnect.tn / RhConnect2026!\n');
+    console.log('  • admin@rhconnect.tn\n');
   } catch (error) {
     console.error('❌ Erreur lors du seeding:', error);
     process.exit(1);
