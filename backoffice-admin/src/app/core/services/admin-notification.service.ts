@@ -1,8 +1,9 @@
 import { API_BASE } from '../api-base';
+import { AuthService } from '../auth.service';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, interval } from 'rxjs';
-import { map, switchMap, catchError, tap } from 'rxjs/operators';
+import { filter, map, switchMap, catchError, tap } from 'rxjs/operators';
 import { of } from 'rxjs';
 
 export interface AdminNotification {
@@ -36,7 +37,10 @@ export class AdminNotificationService {
   public notifications$ = this.notificationsSubject.asObservable();
   public unreadCount$ = this.unreadCountSubject.asObservable();
 
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private auth: AuthService
+  ) {
     this.startPolling();
   }
 
@@ -44,8 +48,14 @@ export class AdminNotificationService {
    * Récupère les notifications non lues pour l'admin
    */
   getAdminNotifications(): Observable<AdminNotification[]> {
+    // Évite un appel 401 inutile (et une erreur console) si aucune session valide n'est active.
+    if (!this.auth.isAuthenticated()) {
+      return of([]);
+    }
     return this.http.get<AdminNotification[]>(`${API_BASE}/admin/notifications`)
       .pipe(
+        // Garde défensive : si la réponse n'est pas un tableau JSON valide, évite un TypeError sur .map().
+        map(notifications => Array.isArray(notifications) ? notifications : []),
         // Le backend préfixe ses liens par /admin et peut viser un détail (/admin/applications/{id}) ;
         // le back-office n'a qu'une page par section.
         map(notifications => notifications.map(n => ({ ...n, link: toBackofficeRoute(n.link) }))),
@@ -61,9 +71,13 @@ export class AdminNotificationService {
    * Récupère le nombre de notifications non lues
    */
   getUnreadCount(): Observable<number> {
+    if (!this.auth.isAuthenticated()) {
+      return of(0);
+    }
     return this.http.get<UnreadCountResponse>(`${API_BASE}/admin/notifications/count`)
       .pipe(
-        map(response => response.unreadCount),
+        // Garde défensive : évite une erreur runtime si la réponse JSON ne contient pas unreadCount.
+        map(response => (typeof response?.unreadCount === 'number' ? response.unreadCount : 0)),
         tap(count => this.unreadCountSubject.next(count)),
         catchError(error => {
           console.error('Erreur lors de la récupération du nombre de notifications:', error);
@@ -123,9 +137,10 @@ export class AdminNotificationService {
     // Charge les notifications au démarrage
     this.loadNotifications();
 
-    // Puis poll toutes les 30 secondes
+    // Puis poll toutes les 30 secondes uniquement si l'admin est authentifié
     interval(30000)
       .pipe(
+        filter(() => this.auth.isAuthenticated()),
         switchMap(() => {
           const previous = this.unreadCountSubject.value;
           return this.getUnreadCount().pipe(map(count => ({ count, previous })));
