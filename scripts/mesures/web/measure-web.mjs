@@ -25,7 +25,11 @@ const HTML_DIR = path.join(OUT_DIR, 'lighthouse-html');
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'http://localhost:5173').replace(/\/$/, '');
 const ADMIN_URL = (process.env.ADMIN_URL || 'http://localhost:4200').replace(/\/$/, '');
 const API_URL = (process.env.API_URL || 'http://localhost:8080/api').replace(/\/$/, '');
-const SEED_PASSWORD = process.env.SEED_PASSWORD || 'RhConnect2026!';
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+  console.error('SEED_PASSWORD est obligatoire (fourni par run-web-analysis.sh).');
+  process.exit(1);
+}
 const LH_RUNS = Math.max(1, Number.parseInt(process.env.LH_RUNS || '1', 10));
 
 const ACCOUNTS = {

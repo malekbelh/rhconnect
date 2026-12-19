@@ -82,7 +82,7 @@ if ($candidateLogin.Response.token) {
 Write-Host "`n[2] Testing Company Workflow..."
 $companyLogin = Test-Endpoint -Name "Company Login" -Method "POST" -Endpoint "/auth/login" -Body @{
     email = "recruiter@techcorp-tn.com"
-    password = "RhConnect2026!"
+    password = $env:SEED_PASSWORD
 }
 
 if ($companyLogin.Response.token) {

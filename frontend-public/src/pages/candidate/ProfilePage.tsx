@@ -405,11 +405,6 @@ const ProfilePage: React.FC = () => {
               ? 'Impossible de joindre le serveur. Vérifiez que le backend est bien démarré sur le port 8080.'
               : 'Une erreur inattendue est survenue lors du chargement de votre profil.'}
           </p>
-          {isAuthError && (
-            <p className="text-xs font-semibold text-signal dark:text-cyan-400 mt-2">
-              Identifiants : yassine.trabelsi@rhconnect.tn / RhConnect2026!
-            </p>
-          )}
         </div>
         <div className="flex gap-2">
           {isAuthError ? (
