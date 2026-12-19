@@ -1,0 +1,9 @@
+# CVE critiques acceptées. Chaque exception doit être justifiée.
+# Correctif : Spring Framework 7.0.9, donc passage à Spring Boot 4 (migration majeure, hors périmètre).
+vulnerabilities:
+  - id: CVE-2026-47884
+    statement: "Exige la classe XsltView. Le projet n'a aucune vue : il ne renvoie que du JSON."
+  - id: CVE-2026-47892
+    statement: "Exige des routes WebFlux fonctionnelles. Le projet n'utilise WebFlux que pour WebClient (appel à Ollama)."
+  - id: CVE-2026-47890
+    statement: "Exige l'envoi d'événements SSE avec des vues. Le projet n'envoie aucun flux SSE et n'a aucune vue."
