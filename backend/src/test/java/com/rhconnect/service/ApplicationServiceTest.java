@@ -18,6 +18,9 @@ import com.rhconnect.repository.UserRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -36,6 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -75,6 +79,50 @@ class ApplicationServiceTest {
 
         assertEquals(403, ex.getHttpStatus());
         verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    void company_cannot_change_an_application_to_another_companys_offer() {
+        loginAsCompany("k1");
+        givenApplication("k2", ApplicationStatus.TRANSMIS);
+
+        BusinessException ex = assertThrows(BusinessException.class,
+                () -> service.updateApplicationStatus("a1", statusRequest(ApplicationStatus.ACCEPTE)));
+
+        assertEquals(403, ex.getHttpStatus());
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+            "TRANSMIS, VERIFIE",   // statut réservé à l'administration
+            "ENTRETIEN, TRANSMIS", // retour en arrière
+            "REFUSE, ACCEPTE"      // décision finale
+    })
+    void company_cannot_make_an_invalid_transition(ApplicationStatus from, ApplicationStatus to) {
+        loginAsCompany("k1");
+        givenApplication("k1", from);
+
+        BusinessException ex = assertThrows(BusinessException.class,
+                () -> service.updateApplicationStatus("a1", statusRequest(to)));
+
+        assertEquals("INVALID_STATUS_TRANSITION", ex.getCode());
+        verify(applicationRepository, never()).save(any());
+    }
+
+    @Test
+    void company_moves_its_own_application_forward_and_the_change_is_traced() {
+        loginAsCompany("k1");
+        givenApplication("k1", ApplicationStatus.TRANSMIS);
+        when(applicationRepository.save(any())).thenAnswer(i -> i.getArgument(0));
+
+        service.updateApplicationStatus("a1", statusRequest(ApplicationStatus.ENTRETIEN));
+
+        ArgumentCaptor<Application> saved = ArgumentCaptor.forClass(Application.class);
+        // toResponse() enregistre aussi le score de matching manquant
+        verify(applicationRepository, atLeastOnce()).save(saved.capture());
+        assertEquals(ApplicationStatus.ENTRETIEN, saved.getValue().getStatut());
+        assertEquals("u-company", saved.getValue().getTimeline().get(0).getActeurId());
     }
 
     @Test
@@ -128,6 +176,21 @@ class ApplicationServiceTest {
         service.submitApplication(submit("o1"));
 
         verify(userNotificationService).createCompanyNotification(eq("owner"), any(), any(), any(), any());
+    }
+
+    private void loginAsCompany(String companyId) {
+        loginAs("u-company", "COMPANY");
+        when(companyProfileRepository.findByUserId("u-company"))
+                .thenReturn(Optional.of(CompanyProfile.builder().id(companyId).userId("u-company").build()));
+    }
+
+    private void givenApplication(String companyId, ApplicationStatus statut) {
+        when(applicationRepository.findById("a1")).thenReturn(Optional.of(
+                Application.builder().id("a1").candidateId("c1").offerId("o1").companyId(companyId).statut(statut).build()));
+    }
+
+    private UpdateApplicationStatusRequest statusRequest(ApplicationStatus statut) {
+        return UpdateApplicationStatusRequest.builder().statut(statut).build();
     }
 
     private SubmitApplicationRequest submit(String offerId) {
