@@ -60,6 +60,14 @@ jobs:
       # Un test en échec fait échouer Maven, donc le job, donc le pipeline.
       - name: Lancer les tests unitaires
         run: mvn -B -ntp test
+      # Données de couverture des tests unitaires, fusionnées au job suivant
+      # avec celles des tests d'intégration.
+      - name: Transmettre la couverture des tests unitaires
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-ut
+          path: backend/target/jacoco.exec
+          retention-days: 1
       - name: Garder les rapports en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4
@@ -79,9 +87,29 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: maven
-      # skipUTs saute les *Test déjà passés au job précédent ; Failsafe lance les *IT.
+      - name: Récupérer la couverture des tests unitaires
+        uses: actions/download-artifact@v4
+        with:
+          name: jacoco-ut
+          path: backend/target
+      # skipUTs saute les *Test déjà passés au job précédent ; Failsafe lance les *IT
+      # contre un MongoDB lancé par Testcontainers (Docker est fourni par le runner).
+      # La phase verify fusionne ensuite les deux couvertures (target/site/jacoco-merged).
       - name: Lancer les tests d'integration
         run: mvn -B -ntp verify -DskipUTs=true
+      - name: Publier le rapport de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-jacoco
+          path: backend/target/site/jacoco-merged/
+          retention-days: 30
+      # Pas de seuil bloquant ici (Quality Gate = ligne 8 du plan, Y3) : le taux est affiché.
+      - name: Afficher le taux de couverture
+        run: |
+          awk -F, 'NR>1 { lm+=$8; lc+=$9; bm+=$6; bc+=$7 }
+            END { printf "### Couverture JaCoCo (tests unitaires + intégration)\n\n| Lignes | Branches |\n|---|---|\n| %.1f %% (%d/%d) | %.1f %% |\n",
+                  100*lc/(lm+lc), lc, lm+lc, 100*bc/(bm+bc) }' \
+            target/site/jacoco-merged/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
       - name: Garder les rapports en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4
