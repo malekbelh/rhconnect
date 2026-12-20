@@ -82,7 +82,7 @@ L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
 \rowcolor{gris}\textbf{Ligne} & \textbf{Défaut} & \textbf{Avant (v0)} & \textbf{Après} & \textbf{Cible}\\\midrule
 1 & Changements sans revue & 0~PR relue ; \code{main} sans pipeline obligatoire & 4~PR (\no22 à \no25) fusionnées vers \code{develop} ; \code{main} exige 7~contrôles verts et 1~approbation & \okun\\
 2 & Un candidat peut changer un statut & 0/3 route testée & 3/3 routes testées, plus propriété et transitions ; 12 $\rightarrow$ 27~tests backend & \okun\\
-3 & Mot de passe de démonstration en dur & 5~emplacements dans le code & 0 dans le code ; il reste dans 7~fichiers de \code{docs/} et dans l'historique & \partiel\\
+3 & Mot de passe de démonstration en dur & 5~emplacements dans le code & 0 dans le code ; masqué dans la documentation (PR \no32) ; il reste dans l'historique Git & \partiel\\
 4 & Dépendances vulnérables, secrets non bloqués & 13~CVE critiques ; 4~paquets npm critiques ; 0~contrôle & 3~CVE critiques, toutes justifiées ; 0~paquet critique ; 3~contrôles bloquants & \okun\\
 13 & Environnement non reproductible & 0~image ; installation manuelle & \code{docker compose up} lance les 4~services ; images de 61 à 91\,\% plus légères & \partiel\\\bottomrule
 \end{tabularx}
@@ -136,8 +136,9 @@ réelle documente les variables, à la racine et dans \code{backend/}.
 
 \textbf{Résultat.} 0~occurrence dans le code. \textbf{Cible atteinte en partie} :
 \begin{itemize}
-\item le mot de passe reste écrit dans 7~fichiers de \code{docs/} et dans l'historique Git, qui
-  est public : il doit être considéré comme connu et ne plus jamais servir ;
+\item il était encore écrit dans 7~fichiers de \code{docs/} : il y est masqué (\code{RhC***}) par la
+  PR \no32. Il reste dans l'historique Git, qui est public : il doit être considéré comme connu
+  et ne plus jamais servir ;
 \item les comptes qui l'utilisent encore doivent être changés (relevé par Chaima en revue de
   la PR \no22).
 \end{itemize}
@@ -254,8 +255,7 @@ La protection de \code{main} & GitHub, \emph{Settings}, \emph{Branches} : les 7~
 \addcontentsline{toc}{section}{4.M.8 --- Reste à faire}
 
 \begin{itemize}
-\item retirer l'ancien mot de passe des 7~fichiers de \code{docs/} et changer les comptes qui
-  l'utilisent encore (ligne~3) ;
+\item changer les comptes qui utilisent encore l'ancien mot de passe (ligne~3) ;
 \item recompter les CVE hautes (ligne~4) ;
 \item faire le parcours complet de Docker dans le navigateur, sur un poste où le port 8080
   est libre (ligne~13) ;
