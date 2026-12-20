@@ -49,7 +49,7 @@ Source : `docs/mesures/v0/sonarqube/pareto.csv` : 748 violations réparties sur 
 | 1 | Faille d'autorisation sur `PUT /api/applications/{id}` (CANDIDATE autorisé) | Revue de code, tests d'autorisation | 1 faille ; tests négatifs 0/3 | Critique |
 | 2 | Mauvaise attribution sous impersonation (M2b) : le journal d'audit enregistre le compte impersonné au lieu de l'administrateur réel | Test M2b (JUnit/MockMvc) | 0/2 : scénarios S1 et S2 en échec (S3, sans impersonation, réussit) | Critique |
 | 3 | Vulnérabilités de dépendances | Trivy (`pom.xml`), `npm audit` (backoffice-admin) | 13 CRITICAL / 76 HIGH ; 4 CRITICAL / 24 HIGH | Critique |
-| 4 | Mots de passe démo en dur (`RhConnect2026!`) | Revue de code | 5 emplacements, pas de `.env.example` racine | Élevée |
+| 4 | Mots de passe démo en dur (`RhC***`) | Revue de code | 5 emplacements, pas de `.env.example` racine | Élevée |
 | 5 | Endpoints sensibles non audités (M1) | Script M1 | 36 sur 62 (M1 = 41,9 %), dont `PUT /api/applications/{id}`, `DELETE /api/offers/{id}`, `PUT /api/auth/me/password` | Élevée |
 | 6 | Blocages d'usage et accessibilité | Tests exploratoires, axe-core | 45 % de blocages (11/20 de réussite) ; 92 violations sur 359 nœuds | Élevée |
 | 7 | Échec du build `tsc` sur `v0-baseline` | `tsc` | 2 imports inutilisés dans `CreateOfferPage.tsx` | Élevée |
