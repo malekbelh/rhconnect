@@ -86,9 +86,10 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   aucune route WebFlux fonctionnelle). Elle devient fausse si le code commence
   à utiliser l'une de ces fonctions : relire ce fichier à chaque montée de version.
 - **Ce que l'IA n'a pas fait** :
-  - Elle n'a pas retiré l'ancien mot de passe des 7 fichiers de `docs/` : la
-    réécriture en masse a été refusée par l'outil comme action risquée. Le
-    mot de passe reste aussi dans l'historique Git. Il ne doit plus être utilisé.
+  - Elle n'a pas pu retirer d'elle-même l'ancien mot de passe des 7 fichiers de
+    `docs/` : l'outil a refusé cette réécriture en masse comme action risquée.
+    Elle a été faite ensuite, à la demande explicite de Malek (PR #32). Le mot
+    de passe reste dans l'historique Git : il ne doit plus être utilisé.
   - Le parcours complet de Docker dans le navigateur n'a pas été fait sur le
     port 8080 (occupé sur la machine) : l'API a été testée sur le port 18080.
 
