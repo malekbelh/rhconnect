@@ -1,0 +1,265 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Improve --- partie de Malek Belhouchet
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 4 Improve (Malek) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Improve}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 4 : Improve}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 4 --- Improve}\\[3pt]
+{\large Sécurité, tests d'accès, conteneurisation et contrôles DevSecOps}\\[3pt]
+{\normalsize Malek Belhouchet --- lignes 1, 2, 3, 4 et 13 du plan d'action}
+\end{center}
+
+Cette partie reprend les cinq lignes du plan d'action (chapitre Analyze, section~3.4) dont
+Malek est responsable. Chaque ligne part d'un défaut mesuré en phase~2 et se termine par une
+valeur après correction et par la preuve que l'on peut montrer en soutenance. Ces actions
+alimentent la caractéristique \textbf{Sécurité} du modèle ISO~25010 retenu en phase~1.
+L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
+
+\section*{4.M.1 --- Vue d'ensemble : avant et après}
+\addcontentsline{toc}{section}{4.M.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}c P{3.6cm} P{3.4cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Ligne} & \textbf{Défaut} & \textbf{Avant (v0)} & \textbf{Après} & \textbf{Cible}\\\midrule
+1 & Changements sans revue & 0~PR relue ; \code{main} sans pipeline obligatoire & 4~PR (\no22 à \no25) fusionnées vers \code{develop} ; \code{main} exige 7~contrôles verts et 1~approbation & \okun\\
+2 & Un candidat peut changer un statut & 0/3 route testée & 3/3 routes testées, plus propriété et transitions ; 12 $\rightarrow$ 27~tests backend & \okun\\
+3 & Mot de passe de démonstration en dur & 5~emplacements dans le code & 0 dans le code ; il reste dans 7~fichiers de \code{docs/} et dans l'historique & \partiel\\
+4 & Dépendances vulnérables, secrets non bloqués & 13~CVE critiques ; 4~paquets npm critiques ; 0~contrôle & 3~CVE critiques, toutes justifiées ; 0~paquet critique ; 3~contrôles bloquants & \okun\\
+13 & Environnement non reproductible & 0~image ; installation manuelle & \code{docker compose up} lance les 4~services ; images de 61 à 91\,\% plus légères & \partiel\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~cible atteinte \quad \partiel~atteinte en partie (voir la section de la ligne).}
+
+\section*{4.M.2 --- Ligne 2 : prouver le contrôle d'accès par des tests}
+\addcontentsline{toc}{section}{4.M.2 --- Tests du contrôle d'accès}
+
+\textbf{Défaut.} En phase~2, aucun test négatif ne couvrait les trois routes qui changent le
+statut d'une candidature (0/3). Le rôle \code{CANDIDATE} avait été retiré de la route
+\code{PUT} par le commit \code{Fixversion0}, mais rien n'empêchait qu'il revienne.
+
+\textbf{Action (PR \no23, \code{test:}).} Deux niveaux de tests, sans modifier le code de
+l'application :
+\begin{itemize}
+\item \textbf{Couche HTTP} : \code{ApplicationStatusRoutesSecurityTest} charge la vraie
+  configuration Spring Security (\code{@WebMvcTest} et \code{SecurityConfig}). Sur les trois routes
+  (\code{PATCH /status}, \code{PUT}, \code{PATCH /admin/\{id\}/force-status}) : candidat
+  \textbf{403}, anonyme \textbf{401}, administrateur accepté ; entreprise \textbf{403} sur
+  \code{force-status}.
+\item \textbf{Couche service} : une entreprise ne peut pas modifier la candidature d'une autre
+  entreprise (403, rien n'est enregistré) ; les transitions interdites (statut réservé à
+  l'administration, retour en arrière, changement d'une décision finale) sont refusées avec
+  \code{INVALID\_STATUS\_TRANSITION}.
+\end{itemize}
+
+\textbf{Preuve que les tests servent.} En remettant volontairement le rôle \code{CANDIDATE}
+sur la route \code{PUT}, le test \code{candidate\_is\_forbidden} échoue (403 attendu,
+200 obtenu). Le code a ensuite été restauré.
+
+\textbf{Constat.} \code{forceStatus} ne vérifie aucun rôle dans le service : seule la couche HTTP
+le protège, et c'est elle que ce test verrouille. Un test a aussi montré que
+\code{toResponse()} enregistre en base pendant une simple conversion (score de matching) :
+cet effet de bord est signalé pour le refactoring d'\code{ApplicationService}.
+
+\section*{4.M.3 --- Ligne 3 : retirer le mot de passe de démonstration}
+\addcontentsline{toc}{section}{4.M.3 --- Mot de passe de démonstration}
+
+\textbf{Défaut.} Le même mot de passe littéral se trouvait dans 5~emplacements du code
+(5~alertes SonarQube \code{S6437}), et la variable \code{SEED\_PASSWORD} le reprenait comme
+valeur par défaut.
+
+\textbf{Action (PR \no22, \code{fix:}).} Le mot de passe vient uniquement de
+\code{SEED\_PASSWORD}, sans valeur par défaut. Sans cette variable, le seeder ne crée aucun
+compte et n'efface rien, même avec \code{SEED\_FORCE=true}. Les scripts Node et la mesure web
+lisent la même variable ; l'indice affiché sur \code{ProfilePage.tsx} est supprimé. Quatre tests
+(\code{DatabaseSeederTest}) verrouillent ce comportement. Un \code{.env.example} sans valeur
+réelle documente les variables, à la racine et dans \code{backend/}.
+
+\textbf{Résultat.} 0~occurrence dans le code. \textbf{Cible atteinte en partie} :
+\begin{itemize}
+\item le mot de passe reste écrit dans 7~fichiers de \code{docs/} et dans l'historique Git, qui
+  est public : il doit être considéré comme connu et ne plus jamais servir ;
+\item les comptes qui l'utilisent encore doivent être changés (relevé par Chaima en revue de
+  la PR \no22).
+\end{itemize}
+
+\section*{4.M.4 --- Ligne 4 : dépendances et contrôles DevSecOps (manœuvre 4.7)}
+\addcontentsline{toc}{section}{4.M.4 --- DevSecOps}
+
+\textbf{Dépendances (PR \no25, \code{fix:}).} Spring Boot passe de 3.2.5 à 3.5.16, Tomcat
+(10.1.63) et Netty (4.1.142) au dernier correctif, springdoc à 2.8.17. Côté npm : Vite,
+\code{websocket-driver}, \code{tar} et \code{piscina}. Les tests, le démarrage réel sur MongoDB
+et le build des deux sites ont été vérifiés après la montée de version.
+
+\begin{tabularx}{\textwidth}{@{}L c c@{}}\toprule
+\rowcolor{gris}\textbf{Mesure (même outil qu'en phase 2)} & \textbf{v0} & \textbf{Après}\\\midrule
+CVE critiques du backend (Trivy 0.75.0, \code{backend/pom.xml}) & 13 & 3 justifiées\\
+Paquets critiques, \code{backoffice-admin} (\code{npm audit}) & 4 & 0\\
+Paquets critiques, \code{frontend-public} (\code{npm audit}) & 0 & 0\\\bottomrule
+\end{tabularx}
+
+\smallskip
+Trois nouvelles failles critiques (Vite sur les deux sites, \code{websocket-driver}) ont été
+publiées entre la phase~2 et la phase~4. Elles sont corrigées dans la même PR : sans contrôle
+automatique, elles seraient passées inaperçues.
+
+\textbf{Exceptions acceptées.} Les trois CVE restantes (CVE-2026-47884, -47890, -47892) ne
+sont corrigées que dans Spring Framework~7, donc Spring Boot~4 : une migration majeure hors
+périmètre. Chacune exige une fonction que le projet n'utilise pas (\code{XsltView}, flux SSE
+avec vues, routes WebFlux fonctionnelles). La justification est écrite dans
+\code{.trivyignore.yaml} et doit être revue à chaque montée de version.
+
+\textbf{Contrôles (PR \no25, \code{ci:}).} Le workflow \code{securite.yml} tourne sur chaque
+push et chaque PR vers \code{develop} et \code{main}. Chaque job est bloquant :
+\begin{itemize}
+\item \textbf{Gitleaks} analyse les nouveaux commits. Les règles par défaut ne détectaient pas le
+  mot de passe du projet (0~secret trouvé en phase~2 alors qu'il y en avait un) : deux règles
+  propres au projet ont été ajoutées (\code{.gitleaks.toml}) ;
+\item \textbf{Trivy} refuse toute CVE critique non justifiée du backend ;
+\item \textbf{\code{npm audit}} refuse tout paquet critique dans les deux sites.
+\end{itemize}
+
+\textbf{Preuve que les contrôles bloquent.} Un faux secret dans un commit de test est refusé
+par les deux règles ; l'ancien \code{pom.xml} est refusé par Trivy (13~CVE critiques). Sur
+GitHub, les quatre jobs étaient verts sur la PR \no25.
+
+\textbf{Problème rencontré.} Trivy seul est bloqué par Maven Central (erreur~429). Le workflow
+télécharge donc d'abord les dépendances avec Maven, puis Trivy les lit hors ligne.
+
+\textbf{À compléter.} Les CVE de gravité haute n'ont pas été recomptées après la montée de
+version : ce relevé est à faire en phase~5, avec les mêmes outils.
+
+\section*{4.M.5 --- Ligne 13 : conteneurisation (manœuvre 4.4)}
+\addcontentsline{toc}{section}{4.M.5 --- Conteneurisation}
+
+Cette ligne était prévue pour Yosr ; elle est passée à Malek pour équilibrer la répartition.
+
+\textbf{Action (PR \no24, \code{feat:}).}
+\begin{itemize}
+\item un \code{Dockerfile} multi-étapes par application : compilation (Maven ou Node), puis
+  exécution sur une image minimale (JRE Alpine, Nginx) sans droits root ;
+\item un \code{compose.yaml} à la racine : MongoDB avec un volume, l'API et les deux sites,
+  démarrés dans l'ordre grâce aux contrôles de santé ; la base n'est pas exposée ;
+\item aucun secret dans les fichiers : \code{JWT\_SECRET} est obligatoire (le démarrage
+  s'arrête avec un message clair s'il manque), les valeurs viennent de \code{.env}.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{@{}L c c c@{}}\toprule
+\rowcolor{gris}\textbf{Image} & \textbf{Une étape (avant)} & \textbf{Multi-étapes (après)} & \textbf{Gain}\\\midrule
+backend & 955~Mo & 371~Mo & $-61$\,\%\\
+frontend-public & 500~Mo & 82,7~Mo & $-83$\,\%\\
+backoffice-admin & 912~Mo & 82,6~Mo & $-91$\,\%\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize Mesure du 19/12/2026 avec \code{docker images}. « Avant » = l'étape de
+compilation seule, obtenue avec \code{docker build -{}-target build}.}
+
+\textbf{Vérifié.} Les quatre services démarrent et sont déclarés sains ; le login fonctionne ;
+après \code{docker compose down} puis \code{up}, les comptes sont toujours là (volume).
+
+\textbf{Cible atteinte en partie.} Le parcours complet dans le navigateur n'a pas été refait :
+le port 8080 était occupé sur la machine de test, et l'API a été testée sur le port 18080. Le
+déploiement continu et l'environnement de mesure décrit en code (manœuvres 4.5 et 4.6) sont
+traités par Yosr.
+
+\section*{4.M.6 --- Ligne 1 : revue de code et protection de \code{main} (manœuvre 4.1)}
+\addcontentsline{toc}{section}{4.M.6 --- Revue et protection de main}
+
+\textbf{Revue.} Une branche et une PR par action, avec des préfixes de commit conformes
+(\code{fix:}, \code{test:}, \code{feat:}, \code{ci:}, \code{docs:}). Les PR \no24 et \no25 ont
+été approuvées et commentées par Yosr, la \no22 approuvée par Chaima, la \no23 relue et
+commentée par Ghaya.
+
+\textbf{Protection de \code{main}.} Une fusion vers \code{main} exige maintenant :
+\begin{itemize}
+\item \textbf{7~contrôles verts} : build, tests unitaires, tests d'intégration (pipeline de
+  Yosr), Gitleaks, Trivy et \code{npm audit} sur les deux sites ;
+\item une approbation et la résolution de toutes les discussions (déjà en place).
+\end{itemize}
+La règle s'applique aussi aux administrateurs. Elle n'a pas encore été vue en action, car
+aucune PR vers \code{main} n'a été ouverte depuis.
+
+\section*{4.M.7 --- Démonstration en soutenance}
+\addcontentsline{toc}{section}{4.M.7 --- Démonstration}
+
+\begin{tabularx}{\textwidth}{@{}P{4.5cm} L@{}}\toprule
+\rowcolor{gris}\textbf{Montrer} & \textbf{Comment}\\\midrule
+Les tests d'accès & \code{mvn test -Dtest=ApplicationStatusRoutesSecurityTest} : 10~tests verts\\
+Un contrôle qui bloque & Ouvrir une PR contenant un faux mot de passe : Gitleaks passe au rouge\\
+L'application dans Docker & \code{cp .env.example .env}, remplir \code{JWT\_SECRET}, puis \code{docker compose up -{}-build}\\
+La protection de \code{main} & GitHub, \emph{Settings}, \emph{Branches} : les 7~contrôles obligatoires\\\bottomrule
+\end{tabularx}
+
+\section*{4.M.8 --- Reste à faire}
+\addcontentsline{toc}{section}{4.M.8 --- Reste à faire}
+
+\begin{itemize}
+\item retirer l'ancien mot de passe des 7~fichiers de \code{docs/} et changer les comptes qui
+  l'utilisent encore (ligne~3) ;
+\item recompter les CVE hautes (ligne~4) ;
+\item faire le parcours complet de Docker dans le navigateur, sur un poste où le port 8080
+  est libre (ligne~13) ;
+\item voir la protection de \code{main} bloquer une vraie PR (ligne~1).
+\end{itemize}
+
+\end{document}
