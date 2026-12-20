@@ -1,0 +1,108 @@
+# Pipeline d'intégration continue (manœuvre 4.3, plan d'action ligne 12).
+# Étapes : Build -> Tests unitaires -> Tests d'intégration -> Publication de l'artefact.
+# L'analyse de qualité (scripts/analyse.sh) sera branchée entre les tests et la
+# publication (tâche Y3) ; les contrôles de sécurité sont dans securite.yml.
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+# Un nouveau push sur la même branche annule le pipeline précédent, devenu inutile.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  build:
+    name: Build (compilation et packaging)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Compiler et produire le jar
+        run: mvn -B -ntp package -DskipTests
+      # Le jar n'est publié qu'après les tests (job publication) ; ici il n'est
+      # conservé qu'un jour pour être transmis entre jobs.
+      - name: Conserver le jar pour la publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar-build
+          path: backend/target/rhconnect-backend-*.jar
+          retention-days: 1
+
+  tests-unitaires:
+    name: Tests unitaires (Surefire)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      # Un test en échec fait échouer Maven, donc le job, donc le pipeline.
+      - name: Lancer les tests unitaires
+        run: mvn -B -ntp test
+      - name: Garder les rapports en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests-unitaires
+          path: backend/target/surefire-reports/
+
+  tests-integration:
+    name: Tests d'integration (Failsafe)
+    needs: tests-unitaires
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      # skipUTs saute les *Test déjà passés au job précédent ; Failsafe lance les *IT.
+      - name: Lancer les tests d'integration
+        run: mvn -B -ntp verify -DskipUTs=true
+      - name: Garder les rapports en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests-integration
+          path: backend/target/failsafe-reports/
+
+  publication:
+    name: Publication de l'artefact
+    needs: [build, tests-integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le jar construit
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-jar-build
+          path: dist
+      - name: Publier le jar testé
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhconnect-backend-${{ github.sha }}
+          path: dist/*.jar
+          retention-days: 30
