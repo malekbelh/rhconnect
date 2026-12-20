@@ -113,7 +113,7 @@ public class XssSanitizer {
             return "";
         }
 
-        String sanitized = stripHtmlAndScripts(input);
+        String sanitized = input; // DEMO ROUGE (ne pas fusionner) : nettoyage HTML désactivé
         
         // Tronquer à la longueur maximale
         if (sanitized.length() > maxLength) {
