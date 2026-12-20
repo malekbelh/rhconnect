@@ -24,6 +24,14 @@ git -C /repo archive "$REF" | tar -x -C "$SRC"
 export JWT_SECRET="${JWT_SECRET:-$(head -c 48 /dev/urandom | base64 -w0)}"
 export MONGO_URI
 
+# Mot de passe des comptes de démonstration, jamais versionné.
+# v0-baseline le contient en dur : il est lu dans la révision mesurée pour que la mesure reste rejouable.
+# Les révisions suivantes le lisent dans l'environnement : à défaut, on en génère un.
+SEEDER="$SRC/backend/src/main/java/com/rhconnect/seeder/DatabaseSeeder.java"
+LEGACY_PASSWORD="$(sed -n 's/.*String rawPassword = "\([^"]*\)".*/\1/p' "$SEEDER" | head -1)"
+SEED_PASSWORD="${LEGACY_PASSWORD:-${SEED_PASSWORD:-$(head -c 24 /dev/urandom | base64 | tr -d '/+=')}}"
+export SEED_PASSWORD
+
 PIDS=()
 cleanup() {
   for pid in "${PIDS[@]:-}"; do

@@ -1,0 +1,65 @@
+# Lancement complet de RHConnect :
+#   1. cp .env.example .env   puis renseigner JWT_SECRET et SEED_PASSWORD
+#   2. docker compose up --build
+# Site public : http://localhost:5173   Administration : http://localhost:4200   API : http://localhost:8080
+name: rhconnect
+
+services:
+  mongo:
+    image: mongo:7.0.14
+    restart: unless-stopped
+    # Aucun port publié : la base n'est joignable que par le backend
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    image: rhconnect-backend:${APP_VERSION:-dev}
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017/rhconnect
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET est obligatoire, voir .env.example}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+      APP_BASE_URL: http://localhost:5173
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      # Ollama tourne sur la machine hôte (facultatif : seules les fonctions IA en dépendent)
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:latest}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  frontend:
+    build: ./frontend-public
+    image: rhconnect-frontend:${APP_VERSION:-dev}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:8080"
+
+  backoffice:
+    build: ./backoffice-admin
+    image: rhconnect-backoffice:${APP_VERSION:-dev}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4200:8080"
+
+volumes:
+  mongo-data:
