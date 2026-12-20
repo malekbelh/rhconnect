@@ -1,0 +1,25 @@
+# Règles par défaut de Gitleaks + règles propres au projet.
+# Les règles par défaut ne voient pas un mot de passe « ordinaire » écrit dans le code :
+# c'est pourquoi la mesure de phase 2 donnait 0 secret alors qu'il y en avait un.
+title = "RHConnect"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "rhconnect-valeur-par-defaut"
+description = "Secret donné comme valeur par défaut d'une variable, ex : ${X_PASSWORD:valeur}"
+regex = '''(?i)\$\{[\w.-]*(?:password|passwd|secret|api[_-]?key)\s*:-?\s*([^}\s?][^}\s]{3,})\}'''
+secretGroup = 1
+keywords = ["password", "passwd", "secret", "api"]
+
+[[rules]]
+id = "rhconnect-mot-de-passe-litteral"
+description = "Mot de passe écrit en clair dans le code"
+regex = '''(?i)(?:password|passwd|motdepasse|mot_de_passe)\w*["']?\s*[:=]\s*["'`]([^"'`\s${}<>]{8,})["'`]'''
+secretGroup = 1
+keywords = ["password", "passwd", "motdepasse", "mot_de_passe"]
+
+# Valeurs jetables des tests automatiques, jamais utilisées sur une vraie base
+[[rules.allowlists]]
+paths = ['''src/test/''', '''^test-automation/''']
