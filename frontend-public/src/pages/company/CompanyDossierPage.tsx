@@ -170,6 +170,7 @@ const CompanyDossierPage: React.FC = () => {
             />
           </div>
           <select
+            aria-label="Filtrer les dossiers par offre"
             value={offerFilter}
             onChange={(e) => setOfferFilter(e.target.value)}
             className="px-3 py-2 rounded-xl border border-[#CBD5E1] text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -182,6 +183,7 @@ const CompanyDossierPage: React.FC = () => {
             ))}
           </select>
           <select
+            aria-label="Filtrer les dossiers par statut"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-3 py-2 rounded-xl border border-[#CBD5E1] text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"

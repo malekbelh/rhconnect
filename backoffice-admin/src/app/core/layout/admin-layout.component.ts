@@ -44,7 +44,7 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
 
       <!-- ══ SIDEBAR - EXACT CANDIDATE DESIGN ══ -->
       <aside [class]="'fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-[#172A3A] dark:bg-[#0A1520] border-r border-white/10 transition-all duration-300 ease-in-out ' + (collapsed() ? 'w-[74px]' : 'w-[260px]') + ' lg:ml-0 lg:translate-x-0 -translate-x-full lg:translate-x-0'"
-              role="navigation" aria-label="Navigation principale">
+              aria-label="Navigation principale">
 
         <!-- Brand Header -->
         <div class="flex items-center gap-3 px-4 py-5 border-b border-white/[0.08] h-[66px] overflow-hidden whitespace-nowrap">
@@ -81,7 +81,7 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
         </div>
 
         <!-- Navigation -->
-        <nav class="flex-1 px-3 py-4 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10">
+        <nav aria-label="Navigation latérale" class="flex-1 px-3 py-4 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10">
           
           <!-- Overview Section -->
           <div class="space-y-1">

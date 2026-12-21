@@ -315,7 +315,7 @@ export const AppLayout: React.FC = () => {
         </div>
 
         {/* Nav list */}
-        <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10">
+        <nav aria-label="Navigation latérale" className="flex-1 px-3 py-4 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10">
           {sectionsWithBadge.map((section, idx) => (
             <div key={idx} className="space-y-1">
               {!collapsed && (
@@ -445,7 +445,8 @@ export const AppLayout: React.FC = () => {
             >
               <Bell size={18} />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none">
+                /* Badge masqué aux lecteurs d'écran : le décompte est déjà annoncé par l'aria-label du bouton. */
+                <span aria-hidden="true" className="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none">
                   {unreadCount > 99 ? '99+' : unreadCount}
                 </span>
               )}

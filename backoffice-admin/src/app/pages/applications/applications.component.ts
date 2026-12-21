@@ -136,7 +136,7 @@ type QuickAppFilter = 'ALL' | 'DISPUTES' | 'INCOMPLETE' | 'EN_VERIFICATION' | 'T
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-4-4"/></svg>
           <input type="text" [(ngModel)]="search" (ngModelChange)="onFilterChange()" placeholder="Rechercher par candidat, email, offre, entreprise…" class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]" />
         </div>
-        <select [(ngModel)]="statusFilter" (ngModelChange)="onSelectFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
+        <select aria-label="Filtrer les candidatures par statut" [(ngModel)]="statusFilter" (ngModelChange)="onSelectFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
           <option value="ALL">Statut : Tous</option>
           <option value="POSTULE">Postulé</option>
           <option value="RECU">Reçu</option>
@@ -147,7 +147,7 @@ type QuickAppFilter = 'ALL' | 'DISPUTES' | 'INCOMPLETE' | 'EN_VERIFICATION' | 'T
           <option value="ACCEPTE">Accepté</option>
           <option value="REFUSE">Refusé</option>
         </select>
-        <select [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
+        <select aria-label="Trier les candidatures" [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
           <option value="recent">Tri : Plus récentes</option>
           <option value="score">Tri : Score matching</option>
           <option value="candidat">Tri : Nom candidat A-Z</option>
@@ -190,7 +190,7 @@ type QuickAppFilter = 'ALL' | 'DISPUTES' | 'INCOMPLETE' | 'EN_VERIFICATION' | 'T
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let a of page" class="border-b border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer" (click)="openDrawer(a)" role="button" tabindex="0" (keydown.enter)="openDrawer(a)">
+              <tr *ngFor="let a of page" class="border-b border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer" (click)="openDrawer(a)">
                 <!-- Candidat -->
                 <td class="px-6 py-4">
                   <div class="flex items-center gap-3">

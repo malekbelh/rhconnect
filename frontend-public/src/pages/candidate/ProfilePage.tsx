@@ -631,8 +631,9 @@ const ProfilePage: React.FC = () => {
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white">Prénom</label>
+                  <label htmlFor="candidate-first-name" className="block text-sm font-bold text-slate-900 dark:text-white">Prénom</label>
                   <input
+                    id="candidate-first-name"
                     type="text"
                     value={formData.firstName}
                     onChange={(e) => updateForm({ firstName: e.target.value })}
@@ -640,8 +641,9 @@ const ProfilePage: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white">Nom de famille</label>
+                  <label htmlFor="candidate-last-name" className="block text-sm font-bold text-slate-900 dark:text-white">Nom de famille</label>
                   <input
+                    id="candidate-last-name"
                     type="text"
                     value={formData.lastName}
                     onChange={(e) => updateForm({ lastName: e.target.value })}
@@ -649,8 +651,9 @@ const ProfilePage: React.FC = () => {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white">Numéro de téléphone (+216...)</label>
+                  <label htmlFor="candidate-phone" className="block text-sm font-bold text-slate-900 dark:text-white">Numéro de téléphone (+216...)</label>
                   <input
+                    id="candidate-phone"
                     type="tel"
                     value={formData.phone || ''}
                     onChange={(e) => updateForm({ phone: e.target.value })}

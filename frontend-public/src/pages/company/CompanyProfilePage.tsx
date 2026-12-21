@@ -598,11 +598,12 @@ const CompanyProfilePage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {/* Secteur d'activité */}
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <label htmlFor="company-sector" className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Briefcase className="w-4 h-4 text-signal dark:text-cyan-400" />
                     Secteur d’activité
                   </label>
                   <select
+                    id="company-sector"
                     value={profile.sector || ''}
                     onChange={(e) => setProfile({ ...profile, sector: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-signal/20 focus:border-signal dark:border-cyan-600"
@@ -624,11 +625,12 @@ const CompanyProfilePage: React.FC = () => {
 
                 {/* Taille de l'entreprise */}
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <label htmlFor="company-size" className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-signal dark:text-cyan-400" />
                     Taille de l’entreprise
                   </label>
                   <select
+                    id="company-size"
                     value={profile.size || ''}
                     onChange={(e) => setProfile({ ...profile, size: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-signal/20 focus:border-signal dark:border-cyan-600"
@@ -755,10 +757,11 @@ const CompanyProfilePage: React.FC = () => {
 
                 <div className="grid grid-cols-1 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-900 dark:text-white mb-1.5">
+                    <label htmlFor="company-piece-type" className="block text-xs font-bold text-slate-900 dark:text-white mb-1.5">
                       Type de pièce légale
                     </label>
                     <select
+                      id="company-piece-type"
                       value={pieceType}
                       onChange={(e) => setPieceType(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-900 dark:text-white bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-signal/20 focus:border-signal dark:border-cyan-600"

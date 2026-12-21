@@ -119,8 +119,9 @@ const OfferFilters: React.FC<OfferFiltersProps> = ({ filters, onChange }) => {
 
         {/* Niveau d'expérience */}
         <div className="space-y-2">
-          <label className="block text-xs font-bold text-[#172A3A]">Niveau d'expérience</label>
+          <label htmlFor="offer-filter-niveau" className="block text-xs font-bold text-[#172A3A]">Niveau d'expérience</label>
           <select
+            id="offer-filter-niveau"
             value={filters.niveauExperience || ''}
             onChange={(e) =>
               onChange({

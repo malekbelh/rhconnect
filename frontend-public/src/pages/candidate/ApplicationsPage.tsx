@@ -253,6 +253,7 @@ const ApplicationsPage: React.FC = () => {
         <div className="relative">
           <ArrowDownUp className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <select
+            aria-label="Trier les candidatures"
             value={sortKey}
             onChange={(e) => setSortKey(e.target.value as SortKey)}
             className="pl-8 pr-3 py-2 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] appearance-none cursor-pointer"
@@ -267,6 +268,7 @@ const ApplicationsPage: React.FC = () => {
         <div className="relative">
           <Building2 className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <select
+            aria-label="Filtrer par entreprise"
             value={companyFilter}
             onChange={(e) => setCompanyFilter(e.target.value)}
             className="pl-8 pr-3 py-2 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] appearance-none cursor-pointer"
