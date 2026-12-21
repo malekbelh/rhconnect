@@ -66,7 +66,7 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
             <div class="font-bold text-white text-base tracking-tight leading-tight flex items-center gap-1.5">
               RhConnect
             </div>
-            <div class="text-[11px] text-white/50 truncate font-medium mt-0.5">
+            <div class="text-[11px] text-white/75 truncate font-medium mt-0.5">
               Back-office Admin
             </div>
           </div>
@@ -85,7 +85,7 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
           
           <!-- Overview Section -->
           <div class="space-y-1">
-            <div *ngIf="!collapsed()" class="px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1">
+            <div *ngIf="!collapsed()" class="px-3 text-[10px] font-bold tracking-wider text-white/75 uppercase select-none mb-1">
               Vue d'ensemble
             </div>
             <div *ngIf="collapsed()" class="w-6 h-[1px] bg-white/10 mx-auto my-2"></div>
@@ -175,7 +175,7 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
 
           <!-- Pilotage Section -->
           <div class="space-y-1">
-            <div *ngIf="!collapsed()" class="px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1">
+            <div *ngIf="!collapsed()" class="px-3 text-[10px] font-bold tracking-wider text-white/75 uppercase select-none mb-1">
               Pilotage
             </div>
             <div *ngIf="collapsed()" class="w-6 h-[1px] bg-white/10 mx-auto my-2"></div>
@@ -231,9 +231,9 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
         </nav>
 
         <!-- Footer -->
-        <div class="p-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/40">
+        <div class="p-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/75">
           <button type="button"
-                  class="p-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
+                  class="p-2 text-white/75 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
                   (click)="toggleSidebar()"
                   [attr.aria-label]="collapsed() ? 'Déplier la sidebar' : 'Réduire la sidebar'">
             <svg *ngIf="!collapsed()" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -243,7 +243,7 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
               <polyline points="9 18 15 12 9 6" stroke-linecap="round"/>
             </svg>
           </button>
-          <span class="text-[11px] font-medium text-white/30 pr-1 select-none" *ngIf="!collapsed()">
+          <span class="text-[11px] font-medium text-white/75 pr-1 select-none" *ngIf="!collapsed()">
             v1.0.0
           </span>
         </div>

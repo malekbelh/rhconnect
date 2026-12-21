@@ -82,10 +82,10 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-white/10 mt-6 pt-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/75">
             © {new Date().getFullYear()} RhConnect. Tous droits réservés.
           </p>
-          <div className="flex gap-4 text-xs text-white/45">
+          <div className="flex gap-4 text-xs text-white/75">
             <Link to="/terms" className="hover:text-primary-400 transition-colors">Conditions</Link>
             <Link to="/privacy" className="hover:text-primary-400 transition-colors">Confidentialité</Link>
           </div>

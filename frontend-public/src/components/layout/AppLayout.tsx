@@ -299,7 +299,7 @@ export const AppLayout: React.FC = () => {
               <div className="font-bold text-white text-base tracking-tight leading-tight flex items-center gap-1.5">
                 RhConnect
               </div>
-              <div className="text-[11px] text-white/50 truncate font-medium mt-0.5">
+              <div className="text-[11px] text-white/75 truncate font-medium mt-0.5">
                 {displayRole}
               </div>
             </div>
@@ -319,7 +319,7 @@ export const AppLayout: React.FC = () => {
           {sectionsWithBadge.map((section, idx) => (
             <div key={idx} className="space-y-1">
               {!collapsed && (
-                <div className="px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1">
+                <div className="px-3 text-[10px] font-bold tracking-wider text-white/75 uppercase select-none mb-1">
                   {section.title}
                 </div>
               )}
@@ -374,18 +374,18 @@ export const AppLayout: React.FC = () => {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="p-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/40">
+        <div className="p-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/75">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="p-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
+            className="p-2 text-white/75 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
             title={collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar'}
             aria-label={collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar'}
           >
             {collapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
           </button>
           {!collapsed && (
-            <span className="text-[11px] font-medium text-white/30 pr-1 select-none">
+            <span className="text-[11px] font-medium text-white/75 pr-1 select-none">
               RhConnect v1.0
             </span>
           )}

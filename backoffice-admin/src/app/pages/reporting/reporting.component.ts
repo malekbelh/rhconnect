@@ -263,7 +263,7 @@ import { AdminApiService, DashboardStats, TrendPoint } from '../../core/admin-ap
                 <div *ngFor="let s of funnelSteps; let last = last" class="flex items-center gap-2">
                   <div class="px-4 py-3 rounded-lg text-center min-w-24 font-semibold text-white text-sm" [style.background]="s.bg" [style.color]="s.color">
                     <div class="font-bold text-lg">{{ s.value }}</div>
-                    <div class="text-xs opacity-90">{{ s.label }}</div>
+                    <div class="text-xs font-medium text-[#115E59] dark:text-cyan-200">{{ s.label }}</div>
                   </div>
                   <div *ngIf="!last" class="flex flex-col items-center text-slate-600 dark:text-slate-400 text-xs font-semibold">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M9 18l6-6-6-6"/></svg>

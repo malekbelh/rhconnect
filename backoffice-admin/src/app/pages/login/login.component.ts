@@ -510,7 +510,7 @@ import { AuthService } from '../../core/auth.service';
 
     .aside-footer {
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.74);
     }
 
     /* Responsive */
