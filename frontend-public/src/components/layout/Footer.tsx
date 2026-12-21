@@ -37,7 +37,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm">Explorer</h4>
+            <h2 className="text-white font-semibold mb-3 text-sm">Explorer</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link to="/" className="text-white/65 hover:text-primary-400 transition-colors">Accueil</Link></li>
               <li><a href="#candidats" className="text-white/65 hover:text-primary-400 transition-colors">Pour les candidats</a></li>
@@ -47,7 +47,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm">Compte</h4>
+            <h2 className="text-white font-semibold mb-3 text-sm">Compte</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link to="/auth/register" className="text-white/65 hover:text-primary-400 transition-colors">S'inscrire</Link></li>
               <li><Link to="/auth/login" className="text-white/65 hover:text-primary-400 transition-colors">Se connecter</Link></li>
@@ -57,7 +57,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm">Nous contacter</h4>
+            <h2 className="text-white font-semibold mb-3 text-sm">Nous contacter</h2>
             <ul className="space-y-1.5 text-sm">
               <li>
                 <a

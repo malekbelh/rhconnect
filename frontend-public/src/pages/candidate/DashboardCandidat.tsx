@@ -534,9 +534,9 @@ const DashboardCandidat: React.FC = () => {
                         <Building2 className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
+                        <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
                           {app.offerTitle || "Offre d'emploi"}
-                        </h4>
+                        </h3>
                         <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 truncate">
                           <span className="font-medium text-slate-700 dark:text-slate-300">{app.companyName}</span>
                           <span>•</span>
@@ -603,9 +603,9 @@ const DashboardCandidat: React.FC = () => {
                           <MatchingBadge score={offer.matchingScore} size="sm" />
                         )}
                       </div>
-                      <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
+                      <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
                         {offer.title}
-                      </h4>
+                      </h3>
                       <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-1">{offer.companyName}</p>
                       <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-600 mt-1.5">
                         <MapPin className="w-3 h-3 text-signal dark:text-cyan-400" />
@@ -636,7 +636,7 @@ const DashboardCandidat: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#F1F5F9]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#059669]" />
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">Dossier de confiance</h3>
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">Dossier de confiance</h2>
               </div>
               <StatusBadge
                 status={verification?.statusGlobal || verification?.statut || VerificationStatus.NON_VERIFIE}
@@ -653,9 +653,9 @@ const DashboardCandidat: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-xs text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-xs text-slate-900 dark:text-white">
                     {isVerified ? 'Dossier 100% Certifié' : 'Dossier en attente de pièces'}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-tight">
                     {isVerified
                       ? 'Pièces officielles vérifiées. Candidatures prioritaires.'
@@ -717,7 +717,7 @@ const DashboardCandidat: React.FC = () => {
 
           {/* Accès rapides */}
           <div className="bg-white border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-5 shadow-2xs">
-            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white mb-3">Accès rapides</h3>
+            <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white mb-3">Accès rapides</h2>
             <div className="grid grid-cols-2 gap-2.5">
               {[
                 { to: '/candidate/profile', icon: UserPlus, label: 'Mon Profil', sub: 'CV & Infos', color: 'bg-emerald-100 dark:bg-emerald-500/20 text-signal dark:text-cyan-400' },
@@ -754,7 +754,7 @@ const DashboardCandidat: React.FC = () => {
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h3>
+                  <h2 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h2>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400">
                     Impact potentiel :{' '}
                     <span className="font-bold text-signal dark:text-cyan-400">+{aiConseils.scoreAmelioration}%</span>
