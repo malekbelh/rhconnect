@@ -72,6 +72,33 @@ build_backend() {
 
 # --- 2. SonarQube : métriques ISO 5055 ---------------------------------------
 sonar_api() { curl -fsS -u "$SONAR_TOKEN:" "$SONAR_URL/api/$1"; }
+sonar_post() { local route="$1"; shift; curl -fsS -u "$SONAR_TOKEN:" -X POST "$SONAR_URL/api/$route" "$@" >/dev/null; }
+
+# Quality Gate du projet : seuils de docs/contrat-qualite.md (section 1.2), à la
+# place du gate « Sonar way » par défaut. Il est préparé en phase 4 et ne devient
+# bloquant qu'en phase 5 (QUALITY_GATE_BLOQUANT=true).
+# Le nombre de méthodes S3776 (complexité cognitive > 15) n'est pas une métrique
+# SonarQube : il est compté dans la synthèse (summarize.js).
+QG_NOM="RHConnect - contrat qualite"
+QG_CONDITIONS=(
+  "coverage LT 30"                    # Testabilité : couverture globale >= 30 %
+  "new_coverage LT 80"                # Testabilité : nouveau code >= 80 %
+  "sqale_rating GT 1"                 # Analysabilité : note de maintenabilité A
+  "new_maintainability_rating GT 1"   # Analysabilité : note A sur le nouveau code
+  "duplicated_lines_density GT 3"     # Analysabilité : duplication globale <= 3 %
+  "new_duplicated_lines_density GT 3" # Analysabilité : duplication du nouveau code <= 3 %
+)
+configurer_quality_gate() {
+  sonar_post qualitygates/create --data-urlencode "name=$QG_NOM" || return 1
+  local c metrique op seuil
+  for c in "${QG_CONDITIONS[@]}"; do
+    read -r metrique op seuil <<< "$c"
+    sonar_post qualitygates/create_condition --data-urlencode "gateName=$QG_NOM" \
+      -d "metric=$metrique&op=$op&error=$seuil" || return 1
+  done
+  sonar_post projects/create -d "project=$PROJECT&name=RHConnect" || return 1
+  sonar_post qualitygates/select --data-urlencode "gateName=$QG_NOM" -d "projectKey=$PROJECT"
+}
 
 sonar() {
   # Instance éphémère : mot de passe admin aléatoire, jamais stocké.
@@ -81,6 +108,7 @@ sonar() {
   SONAR_TOKEN=$(curl -fsS -u "admin:$pass" -X POST "$SONAR_URL/api/user_tokens/generate" \
        -d "name=analyse-$(date +%s)" | jq -r .token) || return 1
   export SONAR_TOKEN
+  configurer_quality_gate || { echo "!! Quality Gate du contrat non configuré"; return 1; }
 
   ( cd "$SRC" && sonar-scanner \
       -Dsonar.host.url="$SONAR_URL" -Dsonar.token="$SONAR_TOKEN" \
@@ -95,7 +123,7 @@ sonar() {
       -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts" \
       -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600 \
     ) > "$OUT/sonar-scanner.log" 2>&1
-  # Le Quality Gate par défaut peut échouer à v0 : ce n'est pas une erreur de mesure.
+  # Un Quality Gate en échec n'est pas une erreur de mesure : il est jugé à la fin.
   grep -E "ANALYSIS SUCCESSFUL|QUALITY GATE|EXECUTION" "$OUT/sonar-scanner.log" | tail -3
 
   local d="$OUT/sonarqube"; mkdir -p "$d"
@@ -105,7 +133,7 @@ security_review_rating,code_smells,sqale_index,sqale_debt_ratio,sqale_rating,dup
 duplicated_lines,duplicated_blocks,coverage,line_coverage,tests,violations,blocker_violations,\
 critical_violations,major_violations,minor_violations,info_violations,comment_lines_density"
   sonar_api "measures/component?component=$PROJECT&metricKeys=$metrics" > "$d/mesures.json"
-  sonar_api "qualitygates/project_status?projectKey=$PROJECT" > "$d/quality-gate-defaut.json"
+  sonar_api "qualitygates/project_status?projectKey=$PROJECT" > "$d/quality-gate.json"
   sonar_api "issues/search?componentKeys=$PROJECT&ps=1&facets=rules,severities,types,languages,directories" > "$d/issues-facettes.json"
   sonar_api "hotspots/search?projectKey=$PROJECT&ps=500" > "$d/hotspots.json"
 
@@ -129,6 +157,13 @@ critical_violations,major_violations,minor_violations,info_violations,comment_li
     p=$((p + 1))
   done
   jq length "$d/issues.json" "$d/fichiers.json"
+
+  local statut; statut=$(jq -r '.projectStatus.status // "INCONNU"' "$d/quality-gate.json")
+  echo "Quality Gate « $QG_NOM » : $statut"
+  if [ "${QUALITY_GATE_BLOQUANT:-false}" = "true" ] && [ "$statut" != "OK" ]; then
+    echo "!! Quality Gate bloquant en échec"
+    return 1
+  fi
 }
 
 # --- 3. CK : métriques orientées objet ---------------------------------------
