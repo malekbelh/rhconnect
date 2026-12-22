@@ -90,6 +90,13 @@ QG_CONDITIONS=(
 )
 configurer_quality_gate() {
   sonar_post qualitygates/create --data-urlencode "name=$QG_NOM" || return 1
+  # Un gate créé par SonarQube 10.7 contient déjà les conditions « Clean as You
+  # Code » (dont 0 nouvelle issue et 100 % de hotspots revus, absents du contrat) :
+  # on les retire pour que le gate porte exactement les seuils du contrat.
+  local id
+  for id in $(sonar_api "qualitygates/show?name=$(jq -rn --arg n "$QG_NOM" '$n|@uri')" | jq -r '.conditions[].id'); do
+    sonar_post qualitygates/delete_condition -d "id=$id" || return 1
+  done
   local c metrique op seuil
   for c in "${QG_CONDITIONS[@]}"; do
     read -r metrique op seuil <<< "$c"
