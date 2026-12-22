@@ -9,6 +9,7 @@ const CreateOfferPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [checkingProfile, setCheckingProfile] = useState(true);
   const [isVerified, setIsVerified] = useState(false);
+  const [verifiedStatus, setVerifiedStatus] = useState<'EN_ATTENTE' | 'VALIDE' | 'REJETE' | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
@@ -31,6 +32,7 @@ const CreateOfferPage: React.FC = () => {
         setCheckingProfile(true);
         const profile = await getProfile();
         setIsVerified(Boolean(profile?.verified));
+        setVerifiedStatus(profile?.verifiedStatus);
       } catch (err) {
         console.error('Error checking verification:', err);
       } finally {
@@ -48,7 +50,11 @@ const CreateOfferPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isVerified) {
-      setError("Votre entreprise est en cours de vérification. Vous ne pouvez publier d'offres qu'après validation par un administrateur.");
+      setError(
+        verifiedStatus === 'REJETE'
+          ? "Publication impossible : votre demande de vérification (RNE / Statuts) a été refusée. Déposez un justificatif conforme dans Mon profil > Vérification avant de soumettre une offre."
+          : "Publication impossible : votre compte entreprise n'est pas encore validé. Déposez vos documents (RNE / Statuts) dans Mon profil > Vérification ; un administrateur devra les approuver avant toute publication."
+      );
       return;
     }
     
@@ -133,10 +139,14 @@ const CreateOfferPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-display text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  Publication d'offres réservée aux entreprises vérifiées
+                  {verifiedStatus === 'REJETE'
+                    ? 'Publication bloquée — Justificatif RNE refusé'
+                    : 'Publication d\'offres réservée aux entreprises vérifiées'}
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed max-w-2xl">
-                  Votre entreprise est actuellement en cours de vérification. Pour garantir la qualité et la sécurité de notre plateforme, vous pourrez publier des offres d'emploi dès que vos documents (RNE / Statuts) auront été validés par un administrateur.
+                  {verifiedStatus === 'REJETE'
+                    ? "Votre précédente demande de vérification a été refusée. Pour publier une offre, veuillez mettre à jour et renvoyer un extrait RNE / Statuts valide dans l'onglet Vérification de votre profil."
+                    : "Vous ne pouvez pas encore publier d'offres car votre entreprise n'a pas été validée par un administrateur. Pour débloquer la publication, déposez votre extrait RNE / Statuts dans l'onglet Vérification de votre profil et attendez sa validation (obligatoire pour garantir l'authenticité des offres)."}
                 </p>
               </div>
             </div>

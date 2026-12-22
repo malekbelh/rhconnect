@@ -119,6 +119,7 @@ export interface CompanyProfile {
   logoFileName?: string;
   logoBase64Data?: string;
   verified: boolean;
+  verifiedStatus?: 'EN_ATTENTE' | 'VALIDE' | 'REJETE';
   createdAt: string;
   updatedAt: string;
 }

@@ -158,7 +158,7 @@ public class OfferService {
             }
             if (!isVerified) {
                 throw new BusinessException(
-                    "Votre entreprise est actuellement en cours de vérification. Vous ne pouvez publier d'offres d'emploi qu'une fois votre compte validé par un administrateur.",
+                    "Publication impossible : votre entreprise n'est pas encore validée. Déposez vos documents (RNE / Statuts) dans Mon profil > Vérification afin qu'un administrateur puisse valider votre compte.",
                     "COMPANY_NOT_VERIFIED",
                     403
                 );

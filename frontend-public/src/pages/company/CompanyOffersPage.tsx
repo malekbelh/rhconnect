@@ -169,10 +169,14 @@ const CompanyOffersPage: React.FC = () => {
             </div>
             <div>
               <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                Publication verrouillée — Vérification d'entreprise en cours
+                {profile.verifiedStatus === 'REJETE'
+                  ? 'Publication verrouillée — Justificatif RNE refusé'
+                  : 'Publication verrouillée — Vérification RNE requise'}
               </h4>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                Vous pourrez publier vos offres dès que l'administrateur aura validé vos documents d'entreprise (RNE).
+                {profile.verifiedStatus === 'REJETE'
+                  ? 'Votre justificatif a été refusé. Déposez un extrait RNE / Statuts conforme pour pouvoir publier des offres.'
+                  : 'Déposez vos documents (RNE / Statuts) dans votre profil : un administrateur doit les valider avant toute publication d\'offre.'}
               </p>
             </div>
           </div>
