@@ -34,7 +34,7 @@ jobs:
         run: |
           debut=$(date +%s)
           rc=0
-          scripts/analyse.sh HEAD mesures-ci || rc=$?
+          bash scripts/analyse.sh HEAD mesures-ci || rc=$?
           echo "duree=$(( $(date +%s) - debut ))" >> "$GITHUB_OUTPUT"
           exit $rc
       - name: Afficher la synthèse
