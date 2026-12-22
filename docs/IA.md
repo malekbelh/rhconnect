@@ -13,6 +13,7 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 |--------|-------|-----------------|
 | Yosr | Claude Code (modèle Claude Opus 5.5), dans VS Code | Pipeline CI, configuration Maven |
 | Malek | Claude Code (modèle Claude Opus 5.5), dans VS Code | Sécurité, tests d'accès, Docker, contrôles DevSecOps |
+| Chaima | Antigravity | Qualité frontend/UX, accessibilité, performance, données de staging |
 
 ## Journal
 
@@ -92,6 +93,37 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
     de passe reste dans l'historique Git : il ne doit plus être utilisé.
   - Le parcours complet de Docker dans le navigateur n'a pas été fait sur le
     port 8080 (occupé sur la machine) : l'API a été testée sur le port 18080.
+
+### Chaima : C4, données de staging et messages RNE (plan, ligne 17), branche `feature/donnees-staging`
+
+- **Tâche demandée** : écrire un script versionné et rejouable créant les 4 prérequis
+  de staging (entreprise validée, offre PFE active, offre existante, candidature vérifiée)
+  à partir de `SEED_PASSWORD`, et clarifier le message de blocage RNE existant sans créer
+  de nouvel écran ni de nouveau suivi.
+- **Produit par l'IA** :
+  - `scripts/seed-staging.mjs` (Node natif `fetch`, zéro dépendance npm, idempotent,
+    lit `SEED_PASSWORD` et `API_URL`, s'arrête avec code `1` si `SEED_PASSWORD` est absent).
+  - Mise à jour de `CompanyProfile` (`frontend-public/src/types/index.ts`) pour typer
+    `verifiedStatus`.
+  - Clarification des messages existants dans `CreateOfferPage.tsx`, `CompanyOffersPage.tsx`
+    et `OfferService.java` (`COMPANY_NOT_VERIFIED`).
+- **Gardé** :
+  - Utilisation de l'API HTTP REST au lieu d'une connexion MongoDB directe, car `compose.yaml`
+    n'expose pas le port `27017` sur l'hôte et `backend/scripts/node_modules` n'est pas installé.
+  - Offre PFE configurée en `STAGE` / `DEBUTANT` avec `matchingTags: []` pour garantir
+    un score `MatchingService >= 50` aux nouveaux candidats (A1+A2) sans modifier la règle métier.
+  - Distinction entre compte non validé et justificatif `REJETE` dans les bannières et
+    l'erreur de soumission existantes.
+- **Modifié / rejeté** :
+  - Rejet de l'usage d'un script Node dépendant de `mongodb` et `bcrypt` (dépendances absentes
+    et accès MongoDB direct bloqué en environnement conteneurisé).
+  - Aucun mot de passe en clair, aucun nouvel écran et aucun nouveau workflow de suivi ajoutés.
+- **Vérifications** :
+  - `scripts/seed-staging.mjs` sans `SEED_PASSWORD` → sortie `1` avec message explicite.
+  - Double exécution consécutive sur le backend local (`http://localhost:8081/api`) →
+    les 2 exécutions réussissent (`0`), mêmes identifiants réutilisés, aucun doublon.
+  - Builds `frontend-public` et `backoffice-admin` verts (`tsc --noEmit` + `npm run build`).
+  - Suite `mvn test` backend exécutée localement.
 
 ## Analyse critique
 
