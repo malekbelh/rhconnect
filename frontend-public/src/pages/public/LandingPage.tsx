@@ -251,10 +251,11 @@ const LandingPage: React.FC = () => {
                   <span className="text-xs text-accent-500 font-semibold">En cours</span>
                 </div>
                 <div className="h-px bg-white/10 ml-1" />
-                <div className="flex gap-4 items-center opacity-45">
-                  <span className="w-3 h-3 bg-white/50 rounded-full" />
+                <div className="flex gap-4 items-center">
+                  <span className="w-3 h-3 bg-white/60 rounded-full" />
                   <div className="flex-1">
-                    <p className="font-semibold">Entretien</p>
+                    {/* Sans opacité globale (opacity-45 avant) pour garantir WCAG AA >= 4,5:1 sur #253746. */}
+                    <p className="font-semibold text-white/85">Entretien</p>
                     <p className="text-sm text-white/75">La prochaine étape</p>
                   </div>
                 </div>

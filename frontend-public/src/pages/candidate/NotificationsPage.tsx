@@ -232,7 +232,8 @@ const NotificationsPage: React.FC = () => {
             <button
               type="button"
               onClick={handleDeleteAll}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-all"
+              /* red-700 (#B91C1C) sur red-50 (#FEF2F2) : contraste 5,91:1 (vs 4,41:1 avec red-600). */
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-all"
             >
               <Trash2 className="w-4 h-4" />
               Supprimer tout

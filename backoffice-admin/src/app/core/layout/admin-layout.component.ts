@@ -285,13 +285,15 @@ import { NotificationPanelComponent } from '../components/notification-panel.com
                       class="relative p-2 text-[#64748B] dark:text-white/60 hover:text-[#172A3A] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 rounded-xl transition-colors"
                       (click)="notificationMenuOpen = !notificationMenuOpen"
                       [attr.aria-expanded]="notificationMenuOpen"
-                      title="Notifications" aria-label="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      title="Notifications">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" d="M13.73 21a2 2 0 0 1-3.46 0"/>
                 </svg>
+                <span class="sr-only">Notifications</span>
                 <span class="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none" *ngIf="pendingCount > 0">
                   {{ pendingCount > 99 ? '99+' : pendingCount }}
                 </span>
+                <span class="sr-only" *ngIf="pendingCount > 0"> non lues</span>
               </button>
 
               <!-- Notification Dropdown Panel -->

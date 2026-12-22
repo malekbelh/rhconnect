@@ -441,14 +441,17 @@ export const AppLayout: React.FC = () => {
               onClick={() => navigate(isCandidate ? '/candidate/notifications' : '/company/settings')}
               className="relative p-2 text-[#64748B] dark:text-white/60 hover:text-[#172A3A] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 rounded-xl transition-colors"
               title="Notifications"
-              aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} non lues)` : ''}`}
             >
-              <Bell size={18} />
+              <Bell size={18} aria-hidden="true" />
+              <span className="sr-only">Notifications</span>
               {unreadCount > 0 && (
-                /* Badge masqué aux lecteurs d'écran : le décompte est déjà annoncé par l'aria-label du bouton. */
-                <span aria-hidden="true" className="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none">
-                  {unreadCount > 99 ? '99+' : unreadCount}
-                </span>
+                <>
+                  {/* Nom accessible construit nativement depuis le contenu visible (évite label-content-name-mismatch WCAG 2.5.3). */}
+                  <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                  <span className="sr-only"> non lues</span>
+                </>
               )}
             </button>
 

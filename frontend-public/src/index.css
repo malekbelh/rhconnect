@@ -31,9 +31,15 @@ html:not(.dark) .text-emerald-600 {
   color: var(--rh-success-text) !important;
 }
 
-html:not(.dark) .text-amber-500,
-html:not(.dark) .text-amber-600 {
+html:not(.dark) .text-amber-500:not([class*="bg-[#172A3A]"]),
+html:not(.dark) .text-amber-600:not([class*="bg-[#172A3A]"]) {
   color: var(--rh-warning-text) !important;
+}
+
+/* Avatars texte ambre sur fond bleu nuit (#172A3A) : or clair (#FBBF24 = 8,80:1). */
+html:not(.dark) [class*="bg-[#172A3A]"].text-amber-500,
+html:not(.dark) [class*="bg-[#172A3A]"] .text-amber-500 {
+  color: #FBBF24 !important;
 }
 
 html:not(.dark) [class*="text-[#B94A48]"],
