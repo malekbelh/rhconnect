@@ -33,20 +33,37 @@ prepare() {
 }
 
 # --- 1. Build backend + tests + couverture JaCoCo ---------------------------
-# Commande identique pour v0 et v1 : si les tests sont désactivés dans le pom,
-# ils ne s'exécutent pas et la couverture reste nulle (c'est une mesure).
+# Si les tests sont désactivés dans le pom, ils ne s'exécutent pas et la
+# couverture reste nulle (c'est une mesure).
+# - pom sans JaCoCo (v0-baseline) : on ajoute l'agent JaCoCo en ligne de commande ;
+# - pom avec JaCoCo (depuis Y2) : on garde sa configuration, qui fusionne la
+#   couverture des tests unitaires et d'intégration (target/site/jacoco-merged).
+#   Ajouter un second agent en ligne de commande ferait écrire deux agents dans
+#   le même fichier.
+# Les tests d'intégration (Testcontainers) utilisent le Docker de l'hôte,
+# monté dans le conteneur par compose.yaml.
+JACOCO_XML=backend/target/site/jacoco/jacoco.xml
 build_backend() {
+  local jacoco_cli=()
+  if grep -q "jacoco-maven-plugin" "$SRC/backend/pom.xml"; then
+    JACOCO_XML=backend/target/site/jacoco-merged/jacoco.xml
+  else
+    jacoco_cli=(org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent)
+  fi
+  local jacoco_report=()
+  [ ${#jacoco_cli[@]} -gt 0 ] && jacoco_report=(org.jacoco:jacoco-maven-plugin:0.8.12:report)
   ( cd "$SRC/backend" && mvn -B -ntp \
-      org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent \
+      "${jacoco_cli[@]}" \
       verify \
-      org.jacoco:jacoco-maven-plugin:0.8.12:report \
+      "${jacoco_report[@]}" \
       dependency:copy-dependencies -DincludeScope=compile -DoutputDirectory=target/dependency \
     ) > "$OUT/maven-build.log" 2>&1
   local rc=$?
   grep -E "Tests run:|BUILD|Tests are skipped" "$OUT/maven-build.log" | tail -5
   mkdir -p "$OUT/jacoco"
-  if [ -f "$SRC/backend/target/site/jacoco/jacoco.xml" ]; then
-    cp "$SRC/backend/target/site/jacoco/jacoco.xml" "$SRC/backend/target/site/jacoco/jacoco.csv" "$OUT/jacoco/"
+  local rapport; rapport="$(dirname "$SRC/$JACOCO_XML")"
+  if [ -f "$SRC/$JACOCO_XML" ]; then
+    cp "$rapport/jacoco.xml" "$rapport/jacoco.csv" "$OUT/jacoco/"
   else
     echo "Aucun rapport JaCoCo (aucun test exécuté)" | tee "$OUT/jacoco/ABSENT.txt"
   fi
@@ -74,7 +91,7 @@ sonar() {
       -Dsonar.java.binaries=backend/target/classes \
       -Dsonar.java.test.binaries=backend/target/test-classes \
       -Dsonar.java.libraries="backend/target/dependency/*.jar" \
-      -Dsonar.coverage.jacoco.xmlReportPaths=backend/target/site/jacoco/jacoco.xml \
+      -Dsonar.coverage.jacoco.xmlReportPaths="$JACOCO_XML" \
       -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts" \
       -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600 \
     ) > "$OUT/sonar-scanner.log" 2>&1

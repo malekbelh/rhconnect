@@ -42,6 +42,8 @@ services:
       - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
       - m2-cache:/root/.m2               # cache Maven (accélère les relances)
       - trivy-cache:/root/.cache/trivy   # base de vulnérabilités Trivy
+      # Docker de l'hôte, pour les tests d'intégration (Testcontainers lance MongoDB).
+      - /var/run/docker.sock:/var/run/docker.sock
     shm_size: 1gb                        # Chromium (Lighthouse)
 
 volumes:
