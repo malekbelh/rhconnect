@@ -7,8 +7,7 @@ name: Analyse
 
 on:
   push:
-    # ci/analyse : temporaire, pour mesurer la durée avant d'ouvrir la PR.
-    branches: [develop, ci/analyse]
+    branches: [develop]
   workflow_dispatch:
 
 permissions:

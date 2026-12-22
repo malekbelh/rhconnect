@@ -7,8 +7,7 @@ name: CI
 
 on:
   push:
-    # ci/analyse : temporaire, pour vérifier l'étape Analyse avant d'ouvrir la PR.
-    branches: [develop, main, ci/analyse]
+    branches: [develop, main]
   pull_request:
     branches: [develop, main]
 
@@ -119,7 +118,7 @@ jobs:
           name: rapports-tests-integration
           path: backend/target/failsafe-reports/
 
-  # Version légère de l'analyse complète (~4 min au lieu de ~10) : mêmes outils et
+  # Version légère de l'analyse complète (~5 min au lieu de ~8) : mêmes outils et
   # mêmes versions (infra/analyse/), mais seulement le build et SonarQube.
   # Le Quality Gate est affiché sans bloquer (phase 4) ; il deviendra bloquant en
   # phase 5 avec QUALITY_GATE_BLOQUANT=true.
