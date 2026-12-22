@@ -121,8 +121,11 @@ sonar() {
       -Dsonar.java.libraries="backend/target/dependency/*.jar" \
       -Dsonar.coverage.jacoco.xmlReportPaths="$JACOCO_XML" \
       -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts" \
+      -Dsonar.coverage.exclusions="frontend-public/**,backoffice-admin/**" \
       -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600 \
     ) > "$OUT/sonar-scanner.log" 2>&1
+  # Couverture : Java du backend seulement (contrat qualité, Testabilité) ; sans cette
+  # exclusion, SonarQube compte les fichiers TypeScript des frontends à 0 %.
   # Un Quality Gate en échec n'est pas une erreur de mesure : il est jugé à la fin.
   grep -E "ANALYSIS SUCCESSFUL|QUALITY GATE|EXECUTION" "$OUT/sonar-scanner.log" | tail -3
 
