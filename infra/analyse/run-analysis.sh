@@ -233,12 +233,17 @@ lighthouse_runs() {
 }
 
 # ---------------------------------------------------------------------------
+# ETAPES choisit les étapes (séparées par des virgules) : build, sonar, ck,
+# securite, ghaya, web. Par défaut, toutes. La CI des PR lance « build,sonar ».
+ETAPES="${ETAPES:-tout}"
+veut() { [ "$ETAPES" = "tout" ] || [[ ",$ETAPES," == *",$1,"* ]]; }
+
 step "Préparation de $REF"            prepare
-step "Build backend + tests + JaCoCo" build_backend
-step "SonarQube (ISO 5055)"           sonar
-step "CK (métriques OO)"              ck_metrics
-step "Sécurité (Gitleaks, Trivy, npm audit)" security
-if [ "$REF" = "v0-baseline" ]; then
+veut build    && step "Build backend + tests + JaCoCo" build_backend
+veut sonar    && step "SonarQube (ISO 5055)"           sonar
+veut ck       && step "CK (métriques OO)"              ck_metrics
+veut securite && step "Sécurité (Gitleaks, Trivy, npm audit)" security
+if veut ghaya && [ "$REF" = "v0-baseline" ]; then
   step "M1 (audit statique des endpoints)" \
     node /repo/scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \
     --output "$OUT/responsabilite/m1-endpoints-sensibles/m1-audit-v0.md"
@@ -254,10 +259,10 @@ if [ "$REF" = "v0-baseline" ]; then
     pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/modularite/cycles/cycles-audit.ps1 \
     -Output "$OUT/modularite/cycles/cycles-archunit-v0.md" \
     -Results "$OUT/modularite/cycles/cycles-archunit-junit-v0.txt"
-else
+elif veut ghaya; then
   log "Mesures de Ghaya non rejouees pour $REF : leurs runners sont actuellement epingles a v0-baseline."
 fi
-step "Démarrage des applications"     start_apps && step "Lighthouse" lighthouse_runs
+veut web && { step "Démarrage des applications" start_apps && step "Lighthouse" lighthouse_runs; }
 step "Synthèse"                       node /opt/analyse/summarize.js "$OUT"
 
 log "Rapports dans ${OUT#/repo/}"

@@ -1,12 +1,14 @@
 # Pipeline d'intégration continue (manœuvre 4.3, plan d'action ligne 12).
-# Étapes : Build -> Tests unitaires -> Tests d'intégration -> Publication de l'artefact.
-# L'analyse de qualité (scripts/analyse.sh) sera branchée entre les tests et la
-# publication (tâche Y3) ; les contrôles de sécurité sont dans securite.yml.
+# Étapes : Build -> Tests unitaires -> Tests d'intégration -> Analyse -> Publication.
+# L'étape Analyse (tâche Y3) est la version légère de scripts/analyse.sh :
+# SonarQube et le Quality Gate du contrat qualité. L'analyse complète tourne sur
+# develop (analyse.yml) ; les contrôles de sécurité sont dans securite.yml.
 name: CI
 
 on:
   push:
-    branches: [develop, main]
+    # ci/analyse : temporaire, pour vérifier l'étape Analyse avant d'ouvrir la PR.
+    branches: [develop, main, ci/analyse]
   pull_request:
     branches: [develop, main]
 
@@ -103,7 +105,7 @@ jobs:
           name: couverture-jacoco
           path: backend/target/site/jacoco-merged/
           retention-days: 30
-      # Pas de seuil bloquant ici (Quality Gate = ligne 8 du plan, Y3) : le taux est affiché.
+      # Pas de seuil bloquant ici : le seuil de couverture est jugé par le Quality Gate (étape Analyse).
       - name: Afficher le taux de couverture
         run: |
           awk -F, 'NR>1 { lm+=$8; lc+=$9; bm+=$6; bc+=$7 }
@@ -117,9 +119,39 @@ jobs:
           name: rapports-tests-integration
           path: backend/target/failsafe-reports/
 
+  # Version légère de l'analyse complète (~4 min au lieu de ~10) : mêmes outils et
+  # mêmes versions (infra/analyse/), mais seulement le build et SonarQube.
+  # Le Quality Gate est affiché sans bloquer (phase 4) ; il deviendra bloquant en
+  # phase 5 avec QUALITY_GATE_BLOQUANT=true.
+  analyse:
+    name: Analyse (SonarQube et Quality Gate)
+    needs: tests-integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lancer l'analyse légère
+        env:
+          ETAPES: build,sonar
+          QUALITY_GATE_BLOQUANT: "false"
+        run: bash scripts/analyse.sh HEAD mesures-ci
+      - name: Afficher la synthèse
+        if: always()
+        run: '[ -f mesures-ci/resume.md ] && cat mesures-ci/resume.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Publier les rapports SonarQube
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analyse-sonarqube
+          path: mesures-ci/
+          retention-days: 7
+
   publication:
     name: Publication de l'artefact
-    needs: [build, tests-integration]
+    needs: [build, analyse]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

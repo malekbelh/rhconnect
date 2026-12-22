@@ -40,6 +40,8 @@ services:
       MONGO_TEST_URI: mongodb://mongo:27017/rhconnect_m2b_test
       # Phase 5 : true pour que le Quality Gate du contrat fasse échouer l'analyse.
       QUALITY_GATE_BLOQUANT: ${QUALITY_GATE_BLOQUANT:-false}
+      # Étapes à lancer (voir run-analysis.sh) ; « tout » par défaut.
+      ETAPES: ${ETAPES:-tout}
     volumes:
       - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
       - m2-cache:/root/.m2               # cache Maven (accélère les relances)
