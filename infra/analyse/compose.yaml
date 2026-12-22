@@ -29,6 +29,8 @@ services:
 
   analyse:
     build: .
+    # Nom fixe : la CI construit cette image depuis son cache avant de lancer Compose.
+    image: rhconnect-analyse:local
     depends_on:
       sonarqube: { condition: service_healthy }
       mongo: { condition: service_healthy }
@@ -42,6 +44,8 @@ services:
       QUALITY_GATE_BLOQUANT: ${QUALITY_GATE_BLOQUANT:-false}
       # Étapes à lancer (voir run-analysis.sh) ; « tout » par défaut.
       ETAPES: ${ETAPES:-tout}
+      # Révision de référence du « nouveau code » (ex. v0-baseline) ; vide : non mesuré.
+      NOUVEAU_CODE_DEPUIS: ${NOUVEAU_CODE_DEPUIS:-}
     volumes:
       - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
       - m2-cache:/root/.m2               # cache Maven (accélère les relances)

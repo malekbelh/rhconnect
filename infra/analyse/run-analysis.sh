@@ -17,6 +17,11 @@ step() { local name="$1"; shift; log "$name"; if ! "$@"; then echo "!! Échec : 
 prepare() {
   rm -rf "$SRC" && mkdir -p "$SRC" "$OUT"
   git -C /repo archive "$REF" | tar -x -C "$SRC"
+  # Historique Git pour SonarQube (date de chaque ligne), seulement si le nouveau
+  # code est mesuré : le contenu analysé reste celui de l'archive.
+  if [ -n "${NOUVEAU_CODE_DEPUIS:-}" ]; then
+    cp -r /repo/.git "$SRC/.git" && git -C "$SRC" reset -q "$(git -C /repo rev-parse "$REF^{commit}")"
+  fi
   jq -n --arg ref "$REF" \
         --arg commit "$(git -C /repo rev-parse "$REF^{commit}")" \
         --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -117,22 +122,42 @@ sonar() {
   export SONAR_TOKEN
   configurer_quality_gate || { echo "!! Quality Gate du contrat non configuré"; return 1; }
 
-  ( cd "$SRC" && sonar-scanner \
-      -Dsonar.host.url="$SONAR_URL" -Dsonar.token="$SONAR_TOKEN" \
-      -Dsonar.projectKey=$PROJECT -Dsonar.projectName=RHConnect -Dsonar.projectVersion="$REF" \
-      -Dsonar.sources=backend/src/main/java,frontend-public/src,backoffice-admin/src \
-      -Dsonar.tests=backend/src/test/java \
-      -Dsonar.java.source=17 \
-      -Dsonar.java.binaries=backend/target/classes \
-      -Dsonar.java.test.binaries=backend/target/test-classes \
-      -Dsonar.java.libraries="backend/target/dependency/*.jar" \
-      -Dsonar.coverage.jacoco.xmlReportPaths="$JACOCO_XML" \
-      -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts" \
-      -Dsonar.coverage.exclusions="frontend-public/**,backoffice-admin/**" \
-      -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600 \
-    ) > "$OUT/sonar-scanner.log" 2>&1
   # Couverture : Java du backend seulement (contrat qualité, Testabilité) ; sans cette
   # exclusion, SonarQube compte les fichiers TypeScript des frontends à 0 %.
+  local args=(
+      -Dsonar.host.url="$SONAR_URL" -Dsonar.token="$SONAR_TOKEN"
+      -Dsonar.projectKey=$PROJECT -Dsonar.projectName=RHConnect
+      -Dsonar.sources=backend/src/main/java,frontend-public/src,backoffice-admin/src
+      -Dsonar.tests=backend/src/test/java
+      -Dsonar.java.source=17
+      -Dsonar.java.binaries=backend/target/classes
+      -Dsonar.java.test.binaries=backend/target/test-classes
+      -Dsonar.java.libraries="backend/target/dependency/*.jar"
+      -Dsonar.coverage.jacoco.xmlReportPaths="$JACOCO_XML"
+      -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts"
+      -Dsonar.coverage.exclusions="frontend-public/**,backoffice-admin/**"
+  )
+
+  # Nouveau code depuis NOUVEAU_CODE_DEPUIS (contrat : « post-v0-baseline »).
+  # L'instance est neuve à chaque fois : une première analyse, datée de l'heure
+  # exacte du commit de référence, ouvre la période « nouveau code » ; la seconde
+  # la mesure. SonarQube classe chaque ligne grâce à l'historique Git (copié par
+  # prepare). Sans cette variable, les conditions sur le nouveau code n'ont pas
+  # de valeur et le gate ne juge que le code global.
+  if [ -n "${NOUVEAU_CODE_DEPUIS:-}" ] && [ "$NOUVEAU_CODE_DEPUIS" != "$REF" ]; then
+    local date_ref
+    date_ref=$(git -C /repo log -1 --format=%cd --date=format:%Y-%m-%dT%H:%M:%S%z "$NOUVEAU_CODE_DEPUIS") || return 1
+    echo "Période « nouveau code » : depuis $NOUVEAU_CODE_DEPUIS ($date_ref)"
+    ( cd "$SRC" && sonar-scanner "${args[@]}" \
+        -Dsonar.projectVersion="$NOUVEAU_CODE_DEPUIS" -Dsonar.projectDate="$date_ref" \
+      ) > "$OUT/sonar-scanner-reference.log" 2>&1 || { echo "!! Analyse de référence en échec"; return 1; }
+    sonar_post new_code_periods/set -d "project=$PROJECT&type=PREVIOUS_VERSION" || return 1
+  fi
+
+  ( cd "$SRC" && sonar-scanner "${args[@]}" \
+      -Dsonar.projectVersion="$REF" \
+      -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600 \
+    ) > "$OUT/sonar-scanner.log" 2>&1
   # Un Quality Gate en échec n'est pas une erreur de mesure : il est jugé à la fin.
   grep -E "ANALYSIS SUCCESSFUL|QUALITY GATE|EXECUTION" "$OUT/sonar-scanner.log" | tail -3
 

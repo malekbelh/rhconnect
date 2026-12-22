@@ -29,8 +29,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # Image des outils construite depuis le cache GitHub Actions (~3 min sans cache).
+      - uses: docker/setup-buildx-action@v3
+      - name: Construire l'image d'analyse (cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: infra/analyse
+          load: true
+          tags: rhconnect-analyse:local
+          cache-from: type=gha,scope=analyse
+          cache-to: type=gha,scope=analyse,mode=max
+      # Nouveau code mesuré depuis v0-baseline, comme le définit le contrat qualité.
       - name: Lancer l'analyse
         id: analyse
+        env:
+          ANALYSE_IMAGE_PRETE: "1"
+          NOUVEAU_CODE_DEPUIS: v0-baseline
         run: |
           debut=$(date +%s)
           rc=0

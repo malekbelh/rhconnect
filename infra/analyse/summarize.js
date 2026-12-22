@@ -50,6 +50,9 @@ if (sm) {
     for (const c of qgContrat.projectStatus.conditions || []) {
       md.push(`| \`${c.metricKey}\` | ${op[c.comparator] || c.comparator} ${c.errorThreshold} | ${c.actualValue ?? '— (pas de nouveau code)'} | ${c.status} |`);
     }
+    if (!(qgContrat.projectStatus.conditions || []).some((c) => c.metricKey.startsWith('new_'))) {
+      md.push('', 'Conditions sur le nouveau code non évaluées ici : elles sont mesurées par l\'analyse complète (`develop`, nouveau code depuis `v0-baseline`).');
+    }
     md.push('');
   }
 }

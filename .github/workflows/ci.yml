@@ -133,8 +133,19 @@ jobs:
         working-directory: .
     steps:
       - uses: actions/checkout@v4
+      # Même image et même cache que l'analyse complète (analyse.yml).
+      - uses: docker/setup-buildx-action@v3
+      - name: Construire l'image d'analyse (cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: infra/analyse
+          load: true
+          tags: rhconnect-analyse:local
+          cache-from: type=gha,scope=analyse
+          cache-to: type=gha,scope=analyse,mode=max
       - name: Lancer l'analyse légère
         env:
+          ANALYSE_IMAGE_PRETE: "1"
           ETAPES: build,sonar
           QUALITY_GATE_BLOQUANT: "false"
         run: bash scripts/analyse.sh HEAD mesures-ci
