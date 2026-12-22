@@ -137,6 +137,9 @@ jobs:
       - uses: docker/setup-buildx-action@v3
       - name: Construire l'image d'analyse (cache)
         uses: docker/build-push-action@v6
+        env:
+          # Pas d'artefact « build record » : seuls les rapports d'analyse sont publiés.
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
         with:
           context: infra/analyse
           load: true
