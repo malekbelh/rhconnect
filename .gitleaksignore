@@ -5,3 +5,7 @@
 # (jeton d'une instance SonarQube éphémère, jamais stocké). La ligne a été remplacée par
 # « curl -K » dans un commit suivant ; le commit d'origine reste dans l'historique de la PR.
 7ed8652b81b43936ea3c57ac32840c7c4e0e90f5:infra/analyse/run-analysis.sh:curl-auth-user:75
+# Même ligne, commit de création du conteneur d'analyse (trouvé par la re-mesure de phase 5).
+# Gitleaks 8.21 (conteneur d'analyse) la place à la ligne 55, Gitleaks 8.24 (CI) à la ligne 60.
+ea19243bbf22a101b29626217bafa8f5bb9c2c2f:infra/analyse/run-analysis.sh:curl-auth-user:55
+ea19243bbf22a101b29626217bafa8f5bb9c2c2f:infra/analyse/run-analysis.sh:curl-auth-user:60
