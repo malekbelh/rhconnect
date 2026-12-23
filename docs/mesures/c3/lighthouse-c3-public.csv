@@ -1,0 +1,5 @@
+id,interface,role,auth,url,final_url,redirected_to_login,performance,accessibility,best_practices,seo,fcp_ms,lcp_ms,tbt_ms,cls,si_ms,tti_ms,total_kb,error
+public-accueil,frontend-public,public,false,http://localhost:5173/,http://localhost:5173/,false,100,92,100,82,321,510,2,0.0014,698,510,3.7,
+public-connexion,frontend-public,public,false,http://localhost:5173/auth/login,http://localhost:5173/auth/login,false,100,94,100,82,282,314,0,0.0001,399,314,2.2,
+public-inscription,frontend-public,public,false,http://localhost:5173/auth/register,http://localhost:5173/auth/register,false,100,94,100,82,334,412,0,0.0001,463,412,3.4,
+public-mot-de-passe-oublie,frontend-public,public,false,http://localhost:5173/auth/forgot-password,http://localhost:5173/auth/forgot-password,false,100,93,100,82,304,358,0,0.0001,440,358,2.9,
