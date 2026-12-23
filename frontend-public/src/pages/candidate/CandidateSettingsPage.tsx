@@ -32,7 +32,8 @@ const Toggle: React.FC<{
   checked: boolean;
   onChange: (v: boolean) => void;
   disabled?: boolean;
-}> = ({ checked, onChange, disabled }) => (
+  label: string;
+}> = ({ checked, onChange, disabled, label }) => (
   <button
     type="button"
     onClick={() => !disabled && onChange(!checked)}
@@ -40,6 +41,7 @@ const Toggle: React.FC<{
       checked ? 'bg-signal dark:bg-cyan-600' : 'bg-slate-300 dark:bg-slate-700'
     } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
     aria-checked={checked}
+    aria-label={label}
     role="switch"
   >
     <span
@@ -348,7 +350,7 @@ const CandidateSettingsPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Sidebar nav */}
         <div className="lg:col-span-1">
-          <nav className="space-y-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-3xl shadow-xs">
+          <nav aria-label="Sections des paramètres" className="space-y-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-3xl shadow-xs">
             {sections.map(({ id, label, icon: Icon }) => {
               const active = activeSection === id;
               return (
@@ -417,6 +419,7 @@ const CandidateSettingsPage: React.FC = () => {
                     </div>
                     <Toggle
                       checked={!!settings[key]}
+                      label={label}
                       onChange={(v) => handleToggleChange(key, v)}
                     />
                   </div>
@@ -470,6 +473,7 @@ const CandidateSettingsPage: React.FC = () => {
                     </div>
                     <Toggle
                       checked={!!settings[key]}
+                      label={label}
                       onChange={(v) => updateField(key, v)}
                     />
                   </div>

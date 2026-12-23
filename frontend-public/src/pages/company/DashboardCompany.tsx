@@ -414,9 +414,10 @@ const DashboardCompany: React.FC = () => {
                         <Users className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
-                          {app.candidateFirstName} {app.candidateLastName}
-                        </h4>
+                        <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
+                          {/* Fallback pour éviter un titre vide (axe empty-heading) si prénom/nom absents. */}
+                          {[app.candidateFirstName, app.candidateLastName].filter(Boolean).join(' ') || 'Candidat'}
+                        </h3>
                         <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 truncate">
                           <span className="font-medium text-slate-700 dark:text-slate-300">{app.offerTitle}</span>
                           <span>•</span>
@@ -487,9 +488,9 @@ const DashboardCompany: React.FC = () => {
                           {offer.typeContrat || 'CDI'}
                         </span>
                       </div>
-                      <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
+                      <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
                         {offer.title}
-                      </h4>
+                      </h3>
                       <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-600 mt-1.5">
                         <MapPin className="w-3 h-3 text-signal dark:text-cyan-400" />
                         <span>{offer.localisation || 'Tunis'}</span>
@@ -517,7 +518,7 @@ const DashboardCompany: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#F1F5F9]">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-[#059669]" />
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">{t('company.dashboard.statistics')}</h3>
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">{t('company.dashboard.statistics')}</h2>
               </div>
               <Link
                 to="/company/stats"
@@ -549,10 +550,10 @@ const DashboardCompany: React.FC = () => {
             {notifications.length > 0 && (
               <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xs p-4 mb-4">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Bell className="w-4 h-4 text-amber-500" />
                     Notifications récentes
-                  </h3>
+                  </h2>
                   <Link to="/company/notifications" className="text-xs font-bold text-signal dark:text-cyan-400 hover:underline">
                     Voir tout
                   </Link>
@@ -634,7 +635,7 @@ const DashboardCompany: React.FC = () => {
       </div>
       <div className="min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">Assistant IA</h3>
+          <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">Assistant IA</h2>
          
         </div>
         <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">

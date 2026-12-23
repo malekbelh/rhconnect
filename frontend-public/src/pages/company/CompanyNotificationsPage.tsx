@@ -317,9 +317,9 @@ const CompanyNotificationsPage: React.FC = () => {
       {filtered.length === 0 ? (
         <div className="bg-white border-2 border-dashed border-[#E2E8F0] rounded-2xl p-8 text-center shadow-xs">
           <BellOff className="w-10 h-10 text-[#CBD5E1] mx-auto mb-3" />
-          <h3 className="font-bold text-[#172A3A] text-sm">
+          <h2 className="font-bold text-[#172A3A] text-sm">
             {filter === 'UNREAD' ? 'Tout est à jour !' : 'Aucune notification'}
-          </h3>
+          </h2>
           <p className="text-xs text-[#64748B] mt-1">
             {filter === 'UNREAD'
               ? 'Vous avez lu toutes vos notifications.'

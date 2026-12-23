@@ -12,7 +12,8 @@ const MatchingBadge: React.FC<MatchingBadgeProps> = ({ score, size = 'md' }) => 
   if (roundedScore >= 70) {
     colorClasses = 'bg-success-500 text-white';
   } else if (roundedScore >= 50) {
-    colorClasses = 'bg-warning-500 text-white';
+    /* Texte encre (#172A3A) sur fond doré (#D4A72C) : contraste 6,55:1 (vs 2,24:1 en blanc). */
+    colorClasses = 'bg-warning-500 text-[#172A3A]';
   } else {
     colorClasses = 'bg-danger-500 text-white';
   }

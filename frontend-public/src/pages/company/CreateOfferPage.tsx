@@ -109,6 +109,8 @@ const CreateOfferPage: React.FC = () => {
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <button
+            type="button"
+            aria-label="Retour à la liste des offres"
             onClick={() => navigate('/company/offers')}
             className="p-2 hover:bg-[#F1F5F9] rounded-lg transition-colors cursor-pointer"
           >
@@ -228,10 +230,11 @@ const CreateOfferPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* Type de contrat */}
               <div className="space-y-1.5">
-                <label className="block text-sm font-bold text-[#172A3A] dark:text-white">
+                <label htmlFor="offer-job-type" className="block text-sm font-bold text-[#172A3A] dark:text-white">
                   Type de contrat *
                 </label>
                 <select
+                  id="offer-job-type"
                   name="jobType"
                   value={formData.jobType}
                   onChange={handleChange}
@@ -249,10 +252,11 @@ const CreateOfferPage: React.FC = () => {
 
               {/* Niveau d'expérience */}
               <div className="space-y-1.5">
-                <label className="block text-sm font-bold text-[#172A3A] dark:text-white">
+                <label htmlFor="offer-seniority" className="block text-sm font-bold text-[#172A3A] dark:text-white">
                   Niveau d'expérience *
                 </label>
                 <select
+                  id="offer-seniority"
                   name="seniority"
                   value={formData.seniority}
                   onChange={handleChange}
@@ -309,10 +313,11 @@ const CreateOfferPage: React.FC = () => {
 
               {/* Start Date */}
               <div className="space-y-1.5">
-                <label className="block text-sm font-bold text-[#172A3A] dark:text-white">
+                <label htmlFor="offer-start-date" className="block text-sm font-bold text-[#172A3A] dark:text-white">
                   Date de début souhaitée
                 </label>
                 <input
+                  id="offer-start-date"
                   type="date"
                   name="startDate"
                   value={formData.startDate}

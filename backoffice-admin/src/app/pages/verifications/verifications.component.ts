@@ -439,6 +439,7 @@ type RoleTypeFilter = 'ALL' | 'COMPANY' | 'CANDIDATE';
           <!-- Filtre par rôle & Barre de recherche -->
           <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center w-full md:w-auto">
             <select
+              aria-label="Filtrer les vérifications par type de compte"
               [(ngModel)]="roleTypeFilter"
               (ngModelChange)="applyFilters()"
               class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -590,7 +591,8 @@ type RoleTypeFilter = 'ALL' | 'COMPANY' | 'CANDIDATE';
             </div>
 
             <div class="flex items-center gap-4">
-              <select 
+              <select
+                aria-label="Nombre de dossiers par page"
                 [(ngModel)]="pageSize" 
                 (ngModelChange)="onPageSizeChange()"
                 class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none"
