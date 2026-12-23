@@ -10,7 +10,8 @@
 | Taux de réussite global (étapes réalisées sans aide) | 11/20 (55 %) | **≥ 60 %** |
 | Taux de blocage global | 9/20 (45 %) | **≤ 20 %** |
 | Score SUS moyen | 77,0 / 100 | **≥ 68 / 100** |
-| Durée médiane par étape | 2,0–3,0 min (moy. exploratoire : 1,5–3,33 min) | Mesurée et documentée |
+| Durée médiane par étape | 2,0–3,0 min (moy. exploratoire : 1,5–3,33 min) | **≤ 3 min (180 s) par étape** (A1–A4 et B1–B4) |
+| Effectif minimal pour verdict | n = 5 (exploratoire) | **n = 15 participants distincts** (sinon `échantillon incomplet (n/15)`) |
 | Réponses vides | 3 cellules vides (R1, A2–A4) | **0 réponse vide** |
 
 ## 2. Prérequis avant chaque session

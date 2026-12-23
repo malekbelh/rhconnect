@@ -18,23 +18,24 @@
 | --- | ---: | ---: | ---: | :---: |
 | Taux de réussite global | 11/20 (55 %) | ≥ 60 % | À compléter | ⏳ En attente |
 | Taux de blocage global | 9/20 (45 %) | ≤ 20 % | À compléter | ⏳ En attente |
-| Durée médiane globale par étape | — | Mesurée | À compléter | ⏳ En attente |
+| Durée médiane par étape (A1–A4, B1–B4) | 2,0–3,0 min (moy. : 1,5–3,33 min) | ≤ 3 min (180 s) / étape | À compléter | ⏳ En attente |
 | Score SUS moyen | 77,0 / 100 | ≥ 68 / 100 | À compléter | ⏳ En attente |
 | Score SUS médian | 75,0 / 100 | ≥ 68 / 100 | À compléter | ⏳ En attente |
+| Effectif minimal | 5 (exploratoire) | 15 participants distincts | 0/15 | ⏳ échantillon incomplet (0/15) |
 | Cellules obligatoires vides | 3 (R1, A2–A4) | 0 | À compléter | ⏳ En attente |
 
 ## 3. Détail par étape (A1–A4 et B1–B4)
 
-| Étape | n | Réussite sans aide | Blocages | Durée médiane | Aisance moyenne (1–7) | Blocage principal observé |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **A1** — créer un compte | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **A2** — compléter le profil | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **A3** — trouver l'offre PFE | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **A4** — postuler et retrouver la candidature | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **B1** — se connecter et vérifier l'entreprise | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **B2** — créer une offre | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **B3** — modifier une offre | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
-| **B4** — traiter une candidature | À compléter | À compléter | À compléter | À compléter | À compléter | À compléter |
+| Étape | n | Réussite sans aide | Blocages | Durée médiane | Verdict durée (≤ 3 min) | Aisance moyenne (1–7) | Blocage principal observé |
+| --- | ---: | ---: | ---: | ---: | :---: | ---: | --- |
+| **A1** — créer un compte | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **A2** — compléter le profil | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **A3** — trouver l'offre PFE | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **A4** — postuler et retrouver la candidature | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **B1** — se connecter et vérifier l'entreprise | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **B2** — créer une offre | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **B3** — modifier une offre | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
+| **B4** — traiter une candidature | À compléter | À compléter | À compléter | À compléter | ⏳ En attente | À compléter | À compléter |
 
 ## 4. Scores SUS individuels (P01 à P15)
 

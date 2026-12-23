@@ -56,10 +56,19 @@ const STEPS_BY_ROLE = {
 const VALID_STEPS = new Set(['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4']);
 
 const TARGETS = {
+  minParticipants: 15,
   successRatePct: 60,
   blockRatePct: 20,
   susMean: 68,
+  maxMedianStepSec: 180,
 };
+
+function formatVerdict(sampleComplete, sampleCount, conditionMet) {
+  if (!sampleComplete) {
+    return `échantillon incomplet (${sampleCount}/${TARGETS.minParticipants})`;
+  }
+  return conditionMet ? 'ATTEINTE' : 'NON ATTEINTE';
+}
 
 function parseCsvLine(line) {
   const result = [];
@@ -266,6 +275,8 @@ function main() {
   }
 
   const totalSteps = rows.length;
+  const participantCount = byParticipant.size;
+  const sampleComplete = participantCount >= TARGETS.minParticipants;
   const successCount = rows.filter((r) => r.reussi).length;
   const blockCount = rows.filter((r) => r.bloque).length;
   const allDurationsSec = rows.map((r) => r.dureeSec);
@@ -277,6 +288,7 @@ function main() {
     const sCount = stepRows.filter((r) => r.reussi).length;
     const bCount = stepRows.filter((r) => r.bloque).length;
     const medSec = median(stepRows.map((r) => r.dureeSec));
+    const dureeOk = medSec !== null ? medSec <= TARGETS.maxMedianStepSec : null;
     return {
       etape: step,
       n,
@@ -286,28 +298,40 @@ function main() {
       tauxBlocagePct: n ? round((bCount / n) * 100, 1) : null,
       dureeMedianeSec: medSec !== null ? round(medSec, 1) : null,
       dureeMedianeMin: medSec !== null ? round(medSec / 60, 2) : null,
+      dureeCibleAtteinte: dureeOk,
+      verdictDuree:
+        n === 0
+          ? 'aucune donnée'
+          : formatVerdict(sampleComplete, participantCount, dureeOk),
       aisanceMoyenne: n ? round(mean(stepRows.map((r) => r.aisance)), 2) : null,
     };
   });
 
+  const allStepsDurationMet = byStep.every((s) => s.n > 0 && s.dureeCibleAtteinte === true);
+  const successRatePct = (successCount / totalSteps) * 100;
+  const blockRatePct = (blockCount / totalSteps) * 100;
+  const susMeanVal = mean(allSusScores);
+
   const summary = {
     source: resolvedPath,
-    participants: byParticipant.size,
+    participants: participantCount,
+    echantillonComplet: sampleComplete,
     etapesTotal: totalSteps,
-    tauxReussitePct: round((successCount / totalSteps) * 100, 1),
+    tauxReussitePct: round(successRatePct, 1),
     reussites: `${successCount}/${totalSteps}`,
-    tauxBlocagePct: round((blockCount / totalSteps) * 100, 1),
+    tauxBlocagePct: round(blockRatePct, 1),
     blocages: `${blockCount}/${totalSteps}`,
     dureeMedianeSec: round(median(allDurationsSec), 1),
     dureeMedianeMin: round(median(allDurationsSec) / 60, 2),
-    susMoyen: round(mean(allSusScores), 1),
+    susMoyen: round(susMeanVal, 1),
     susMedian: round(median(allSusScores), 1),
     susParParticipant: susByParticipant,
     parEtape: byStep,
     cibles: {
-      reussiteAtteinte: (successCount / totalSteps) * 100 >= TARGETS.successRatePct,
-      blocageAtteint: (blockCount / totalSteps) * 100 <= TARGETS.blockRatePct,
-      susAtteint: mean(allSusScores) >= TARGETS.susMean,
+      reussite: formatVerdict(sampleComplete, participantCount, successRatePct >= TARGETS.successRatePct),
+      blocage: formatVerdict(sampleComplete, participantCount, blockRatePct <= TARGETS.blockRatePct),
+      sus: formatVerdict(sampleComplete, participantCount, susMeanVal >= TARGETS.susMean),
+      dureeToutesEtapes: formatVerdict(sampleComplete, participantCount, allStepsDurationMet),
     },
   };
 
@@ -318,22 +342,27 @@ function main() {
 
   console.log('=== Synthèse campagne staging (C5) ===');
   console.log(`Source       : ${summary.source}`);
-  console.log(`Participants : ${summary.participants} (${summary.etapesTotal} exécutions d'étapes)`);
+  console.log(`Participants : ${summary.participants}/${TARGETS.minParticipants} (${summary.etapesTotal} exécutions d'étapes)`);
   console.log(
-    `Réussite     : ${summary.reussites} (${summary.tauxReussitePct} %) — cible >= ${TARGETS.successRatePct} % : ${summary.cibles.reussiteAtteinte ? 'ATTEINTE' : 'NON ATTEINTE'}`
+    `Réussite     : ${summary.reussites} (${summary.tauxReussitePct} %) — cible >= ${TARGETS.successRatePct} % : ${summary.cibles.reussite}`
   );
   console.log(
-    `Blocages     : ${summary.blocages} (${summary.tauxBlocagePct} %) — cible <= ${TARGETS.blockRatePct} % : ${summary.cibles.blocageAtteint ? 'ATTEINTE' : 'NON ATTEINTE'}`
+    `Blocages     : ${summary.blocages} (${summary.tauxBlocagePct} %) — cible <= ${TARGETS.blockRatePct} % : ${summary.cibles.blocage}`
   );
-  console.log(`Durée médiane: ${summary.dureeMedianeSec} s (${summary.dureeMedianeMin} min)`);
   console.log(
-    `SUS moyen    : ${summary.susMoyen} / 100 (médiane : ${summary.susMedian}) — cible >= ${TARGETS.susMean} : ${summary.cibles.susAtteint ? 'ATTEINTE' : 'NON ATTEINTE'}`
+    `Durée médiane: ${summary.dureeMedianeSec} s (${summary.dureeMedianeMin} min) — cible <= 3 min (180 s) / étape : ${summary.cibles.dureeToutesEtapes}`
   );
-  console.log('\nPar étape :');
+  console.log(
+    `SUS moyen    : ${summary.susMoyen} / 100 (médiane : ${summary.susMedian}) — cible >= ${TARGETS.susMean} : ${summary.cibles.sus}`
+  );
+  console.log('\nPar étape (cible durée médiane <= 180 s / 3 min) :');
   for (const s of byStep) {
-    if (s.n === 0) continue;
+    if (s.n === 0) {
+      console.log(`  ${s.etape} (n=0) | aucune donnée | verdict durée : ${s.verdictDuree}`);
+      continue;
+    }
     console.log(
-      `  ${s.etape} (n=${s.n}) | réussite ${s.tauxReussitePct}% | blocage ${s.tauxBlocagePct}% | médiane ${s.dureeMedianeSec}s (${s.dureeMedianeMin} min) | aisance ${s.aisanceMoyenne}/7`
+      `  ${s.etape} (n=${s.n}) | réussite ${s.tauxReussitePct}% | blocage ${s.tauxBlocagePct}% | médiane ${s.dureeMedianeSec}s (${s.dureeMedianeMin} min) | verdict durée : ${s.verdictDuree} | aisance ${s.aisanceMoyenne}/7`
     );
   }
 }
