@@ -151,6 +151,12 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
     le nouveau code. Testé en local : il faut une première analyse datée du
     commit `v0-baseline`, à l'heure près (avec la seule date, tout le code
     comptait comme nouveau), et l'historique Git dans le dossier analysé.
+  - Erreur de l'IA rattrapée par le pipeline : Gitleaks (règle `curl-auth-user`)
+    a signalé l'option `-u` de curl avec la variable du jeton, ajoutée pour créer le gate. C'est une
+    variable et non un secret, mais le jeton passe maintenant par `curl -K` (il
+    n'apparaît plus dans la liste des processus). Le commit d'origine reste dans
+    l'historique : ce faux positif précis est déclaré dans `.gitleaksignore`,
+    sans élargir la configuration Gitleaks de Malek ni réécrire l'historique.
 - **Choix humains** : contrôle léger sur les PR plutôt que l'analyse complète ;
   nouveau code mesuré seulement sur `develop` (+2 à 3 min), pas sur chaque PR.
 - **Point à surveiller** : le Quality Gate n'est pas bloquant. En phase 5,

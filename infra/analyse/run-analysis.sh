@@ -76,8 +76,11 @@ build_backend() {
 }
 
 # --- 2. SonarQube : métriques ISO 5055 ---------------------------------------
-sonar_api() { curl -fsS -u "$SONAR_TOKEN:" "$SONAR_URL/api/$1"; }
-sonar_post() { local route="$1"; shift; curl -fsS -u "$SONAR_TOKEN:" -X POST "$SONAR_URL/api/$route" "$@" >/dev/null; }
+# Le jeton est passé à curl par un fichier de configuration lu sur un flux (-K),
+# et non par -u : il n'apparaît pas dans la liste des processus.
+sonar_auth() { printf 'user = "%s:"\n' "$SONAR_TOKEN"; }
+sonar_api() { curl -fsS -K <(sonar_auth) "$SONAR_URL/api/$1"; }
+sonar_post() { local route="$1"; shift; curl -fsS -K <(sonar_auth) -X POST "$SONAR_URL/api/$route" "$@" >/dev/null; }
 
 # Quality Gate du projet : seuils de docs/contrat-qualite.md (section 1.2), à la
 # place du gate « Sonar way » par défaut. Il est préparé en phase 4 et ne devient
