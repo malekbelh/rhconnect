@@ -219,9 +219,10 @@ security() {
   # Historique Git jusqu'à REF
   gitleaks detect --source /repo --log-opts="$REF" --redact \
       --report-format json --report-path "$OUT/securite/gitleaks-historique.json" --exit-code 0
-  # Contenu de l'arborescence à REF
-  gitleaks detect --no-git --source "$SRC" --redact \
-      --report-format json --report-path "$OUT/securite/gitleaks-arborescence.json" --exit-code 0
+  # Contenu de l'arborescence à REF. Lancé depuis $SRC : chemins relatifs (docs/…), sinon les
+  # exceptions de .gitleaks.toml (ancrées sur ^docs/…) ne s'appliquent pas.
+  ( cd "$SRC" && gitleaks detect --no-git --source . --redact \
+      --report-format json --report-path "$OUT/securite/gitleaks-arborescence.json" --exit-code 0 )
   trivy fs --quiet --scanners vuln,secret,misconfig --format json \
       --output "$OUT/securite/trivy-fs.json" "$SRC"
   trivy convert --format table --output "$OUT/securite/trivy-fs.txt" "$OUT/securite/trivy-fs.json"
