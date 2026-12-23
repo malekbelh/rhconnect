@@ -1,0 +1,940 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T10:51:28.367Z",
+    "targetRef": "perf/chargement",
+    "targetCommit": "a3db94a",
+    "scope": "public",
+    "runsPerPage": 3,
+    "lighthouseConfig": "desktop (disableStorageReset=true)",
+    "environment": {
+      "os": "Windows_NT 10.0.26300 (x64)",
+      "node": "v24.21.0",
+      "chrome": "Chrome/159.0.8154.112",
+      "lighthouse": "12.2.1",
+      "axeCore": "4.14.1",
+      "puppeteer": "24.43.1"
+    },
+    "urls": {
+      "publicUrl": "http://localhost:5173",
+      "adminUrl": "http://localhost:4200",
+      "apiUrl": "http://localhost:8081/api"
+    }
+  },
+  "summaryByInterface": {
+    "frontend-public": {
+      "pagesCount": 4,
+      "performanceAvg": 100,
+      "accessibilityAvg": 93.25,
+      "bestPracticesAvg": 100,
+      "seoAvg": 82,
+      "fcpAvg_ms": 310.25,
+      "lcpAvg_ms": 398.5,
+      "tbtAvg_ms": 0.5,
+      "clsAvg": 0
+    }
+  },
+  "pages": [
+    {
+      "id": "public-accueil",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/",
+      "finalUrl": "http://localhost:5173/",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-public/lighthouse-html/public-accueil.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 92,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 321,
+        "lcp_ms": 510,
+        "tbt_ms": 2,
+        "cls": 0.0014,
+        "si_ms": 698,
+        "tti_ms": 510,
+        "totalByteWeight_bytes": 3814,
+        "jsTransfer_bytes": 2148,
+        "imageTransfer_bytes": 0,
+        "domElements": 357
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.96,
+            "displayValue": "0.9 s"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/",
+          "scores": {
+            "performance": 99,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 321,
+            "lcp_ms": 937,
+            "tbt_ms": 2,
+            "cls": 0.0014,
+            "si_ms": 674,
+            "tti_ms": 937,
+            "totalByteWeight_bytes": 69506,
+            "jsTransfer_bytes": 2148,
+            "imageTransfer_bytes": 0,
+            "domElements": 357
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.96,
+                "displayValue": "0.9 s"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 302,
+            "lcp_ms": 376,
+            "tbt_ms": 5,
+            "cls": 0.0011,
+            "si_ms": 698,
+            "tti_ms": 385,
+            "totalByteWeight_bytes": 3814,
+            "jsTransfer_bytes": 2148,
+            "imageTransfer_bytes": 0,
+            "domElements": 357
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 330,
+            "lcp_ms": 510,
+            "tbt_ms": 0,
+            "cls": 0.0016,
+            "si_ms": 709,
+            "tti_ms": 510,
+            "totalByteWeight_bytes": 3814,
+            "jsTransfer_bytes": 2148,
+            "imageTransfer_bytes": 0,
+            "domElements": 357
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-connexion",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/auth/login",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-public/lighthouse-html/public-connexion.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 94,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 282,
+        "lcp_ms": 314,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 399,
+        "tti_ms": 314,
+        "totalByteWeight_bytes": 2275,
+        "jsTransfer_bytes": 1969,
+        "imageTransfer_bytes": 0,
+        "domElements": 138
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/auth/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 433,
+            "lcp_ms": 433,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 457,
+            "tti_ms": 433,
+            "totalByteWeight_bytes": 3230,
+            "jsTransfer_bytes": 1969,
+            "imageTransfer_bytes": 0,
+            "domElements": 138
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 278,
+            "lcp_ms": 309,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 387,
+            "tti_ms": 309,
+            "totalByteWeight_bytes": 2275,
+            "jsTransfer_bytes": 1969,
+            "imageTransfer_bytes": 0,
+            "domElements": 138
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 282,
+            "lcp_ms": 314,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 399,
+            "tti_ms": 314,
+            "totalByteWeight_bytes": 2275,
+            "jsTransfer_bytes": 1969,
+            "imageTransfer_bytes": 0,
+            "domElements": 138
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-inscription",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/auth/register",
+      "finalUrl": "http://localhost:5173/auth/register",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-public/lighthouse-html/public-inscription.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 94,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 334,
+        "lcp_ms": 412,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 463,
+        "tti_ms": 412,
+        "totalByteWeight_bytes": 3528,
+        "jsTransfer_bytes": 3222,
+        "imageTransfer_bytes": 0,
+        "domElements": 155
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/auth/register",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 483,
+            "lcp_ms": 483,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 505,
+            "tti_ms": 483,
+            "totalByteWeight_bytes": 4483,
+            "jsTransfer_bytes": 3222,
+            "imageTransfer_bytes": 0,
+            "domElements": 155
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/register",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 323,
+            "lcp_ms": 395,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 463,
+            "tti_ms": 395,
+            "totalByteWeight_bytes": 3528,
+            "jsTransfer_bytes": 3222,
+            "imageTransfer_bytes": 0,
+            "domElements": 155
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/register",
+          "scores": {
+            "performance": 100,
+            "accessibility": 94,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 334,
+            "lcp_ms": 412,
+            "tbt_ms": 0,
+            "cls": 0.0002,
+            "si_ms": 463,
+            "tti_ms": 412,
+            "totalByteWeight_bytes": 3528,
+            "jsTransfer_bytes": 3222,
+            "imageTransfer_bytes": 0,
+            "domElements": 155
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-mot-de-passe-oublie",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/auth/forgot-password",
+      "finalUrl": "http://localhost:5173/auth/forgot-password",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-public/lighthouse-html/public-mot-de-passe-oublie.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 93,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 304,
+        "lcp_ms": 358,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 440,
+        "tti_ms": 358,
+        "totalByteWeight_bytes": 2991,
+        "jsTransfer_bytes": 2685,
+        "imageTransfer_bytes": 0,
+        "domElements": 133
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/auth/forgot-password",
+          "scores": {
+            "performance": 100,
+            "accessibility": 93,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 435,
+            "lcp_ms": 435,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 463,
+            "tti_ms": 435,
+            "totalByteWeight_bytes": 3946,
+            "jsTransfer_bytes": 2685,
+            "imageTransfer_bytes": 0,
+            "domElements": 133
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/forgot-password",
+          "scores": {
+            "performance": 100,
+            "accessibility": 93,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 304,
+            "lcp_ms": 358,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 440,
+            "tti_ms": 358,
+            "totalByteWeight_bytes": 2991,
+            "jsTransfer_bytes": 2685,
+            "imageTransfer_bytes": 0,
+            "domElements": 133
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/auth/forgot-password",
+          "scores": {
+            "performance": 100,
+            "accessibility": 93,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 295,
+            "lcp_ms": 344,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 409,
+            "tti_ms": 344,
+            "totalByteWeight_bytes": 2991,
+            "jsTransfer_bytes": 2685,
+            "imageTransfer_bytes": 0,
+            "domElements": 133
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

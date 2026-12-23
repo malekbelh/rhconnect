@@ -17,6 +17,11 @@ step() { local name="$1"; shift; log "$name"; if ! "$@"; then echo "!! Échec : 
 prepare() {
   rm -rf "$SRC" && mkdir -p "$SRC" "$OUT"
   git -C /repo archive "$REF" | tar -x -C "$SRC"
+  # Historique Git pour SonarQube (date de chaque ligne), seulement si le nouveau
+  # code est mesuré : le contenu analysé reste celui de l'archive.
+  if [ -n "${NOUVEAU_CODE_DEPUIS:-}" ]; then
+    cp -r /repo/.git "$SRC/.git" && git -C "$SRC" reset -q "$(git -C /repo rev-parse "$REF^{commit}")"
+  fi
   jq -n --arg ref "$REF" \
         --arg commit "$(git -C /repo rev-parse "$REF^{commit}")" \
         --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -33,20 +38,37 @@ prepare() {
 }
 
 # --- 1. Build backend + tests + couverture JaCoCo ---------------------------
-# Commande identique pour v0 et v1 : si les tests sont désactivés dans le pom,
-# ils ne s'exécutent pas et la couverture reste nulle (c'est une mesure).
+# Si les tests sont désactivés dans le pom, ils ne s'exécutent pas et la
+# couverture reste nulle (c'est une mesure).
+# - pom sans JaCoCo (v0-baseline) : on ajoute l'agent JaCoCo en ligne de commande ;
+# - pom avec JaCoCo (depuis Y2) : on garde sa configuration, qui fusionne la
+#   couverture des tests unitaires et d'intégration (target/site/jacoco-merged).
+#   Ajouter un second agent en ligne de commande ferait écrire deux agents dans
+#   le même fichier.
+# Les tests d'intégration (Testcontainers) utilisent le Docker de l'hôte,
+# monté dans le conteneur par compose.yaml.
+JACOCO_XML=backend/target/site/jacoco/jacoco.xml
 build_backend() {
+  local jacoco_cli=()
+  if grep -q "jacoco-maven-plugin" "$SRC/backend/pom.xml"; then
+    JACOCO_XML=backend/target/site/jacoco-merged/jacoco.xml
+  else
+    jacoco_cli=(org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent)
+  fi
+  local jacoco_report=()
+  [ ${#jacoco_cli[@]} -gt 0 ] && jacoco_report=(org.jacoco:jacoco-maven-plugin:0.8.12:report)
   ( cd "$SRC/backend" && mvn -B -ntp \
-      org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent \
+      "${jacoco_cli[@]}" \
       verify \
-      org.jacoco:jacoco-maven-plugin:0.8.12:report \
+      "${jacoco_report[@]}" \
       dependency:copy-dependencies -DincludeScope=compile -DoutputDirectory=target/dependency \
     ) > "$OUT/maven-build.log" 2>&1
   local rc=$?
   grep -E "Tests run:|BUILD|Tests are skipped" "$OUT/maven-build.log" | tail -5
   mkdir -p "$OUT/jacoco"
-  if [ -f "$SRC/backend/target/site/jacoco/jacoco.xml" ]; then
-    cp "$SRC/backend/target/site/jacoco/jacoco.xml" "$SRC/backend/target/site/jacoco/jacoco.csv" "$OUT/jacoco/"
+  local rapport; rapport="$(dirname "$SRC/$JACOCO_XML")"
+  if [ -f "$SRC/$JACOCO_XML" ]; then
+    cp "$rapport/jacoco.xml" "$rapport/jacoco.csv" "$OUT/jacoco/"
   else
     echo "Aucun rapport JaCoCo (aucun test exécuté)" | tee "$OUT/jacoco/ABSENT.txt"
   fi
@@ -54,7 +76,44 @@ build_backend() {
 }
 
 # --- 2. SonarQube : métriques ISO 5055 ---------------------------------------
-sonar_api() { curl -fsS -u "$SONAR_TOKEN:" "$SONAR_URL/api/$1"; }
+# Le jeton est passé à curl par un fichier de configuration lu sur un flux (-K),
+# et non par -u : il n'apparaît pas dans la liste des processus.
+sonar_auth() { printf 'user = "%s:"\n' "$SONAR_TOKEN"; }
+sonar_api() { curl -fsS -K <(sonar_auth) "$SONAR_URL/api/$1"; }
+sonar_post() { local route="$1"; shift; curl -fsS -K <(sonar_auth) -X POST "$SONAR_URL/api/$route" "$@" >/dev/null; }
+
+# Quality Gate du projet : seuils de docs/contrat-qualite.md (section 1.2), à la
+# place du gate « Sonar way » par défaut. Il est préparé en phase 4 et ne devient
+# bloquant qu'en phase 5 (QUALITY_GATE_BLOQUANT=true).
+# Le nombre de méthodes S3776 (complexité cognitive > 15) n'est pas une métrique
+# SonarQube : il est compté dans la synthèse (summarize.js).
+QG_NOM="RHConnect - contrat qualite"
+QG_CONDITIONS=(
+  "coverage LT 30"                    # Testabilité : couverture globale >= 30 %
+  "new_coverage LT 80"                # Testabilité : nouveau code >= 80 %
+  "sqale_rating GT 1"                 # Analysabilité : note de maintenabilité A
+  "new_maintainability_rating GT 1"   # Analysabilité : note A sur le nouveau code
+  "duplicated_lines_density GT 3"     # Analysabilité : duplication globale <= 3 %
+  "new_duplicated_lines_density GT 3" # Analysabilité : duplication du nouveau code <= 3 %
+)
+configurer_quality_gate() {
+  sonar_post qualitygates/create --data-urlencode "name=$QG_NOM" || return 1
+  # Un gate créé par SonarQube 10.7 contient déjà les conditions « Clean as You
+  # Code » (dont 0 nouvelle issue et 100 % de hotspots revus, absents du contrat) :
+  # on les retire pour que le gate porte exactement les seuils du contrat.
+  local id
+  for id in $(sonar_api "qualitygates/show?name=$(jq -rn --arg n "$QG_NOM" '$n|@uri')" | jq -r '.conditions[].id'); do
+    sonar_post qualitygates/delete_condition -d "id=$id" || return 1
+  done
+  local c metrique op seuil
+  for c in "${QG_CONDITIONS[@]}"; do
+    read -r metrique op seuil <<< "$c"
+    sonar_post qualitygates/create_condition --data-urlencode "gateName=$QG_NOM" \
+      -d "metric=$metrique&op=$op&error=$seuil" || return 1
+  done
+  sonar_post projects/create -d "project=$PROJECT&name=RHConnect" || return 1
+  sonar_post qualitygates/select --data-urlencode "gateName=$QG_NOM" -d "projectKey=$PROJECT"
+}
 
 sonar() {
   # Instance éphémère : mot de passe admin aléatoire, jamais stocké.
@@ -64,21 +123,45 @@ sonar() {
   SONAR_TOKEN=$(curl -fsS -u "admin:$pass" -X POST "$SONAR_URL/api/user_tokens/generate" \
        -d "name=analyse-$(date +%s)" | jq -r .token) || return 1
   export SONAR_TOKEN
+  configurer_quality_gate || { echo "!! Quality Gate du contrat non configuré"; return 1; }
 
-  ( cd "$SRC" && sonar-scanner \
-      -Dsonar.host.url="$SONAR_URL" -Dsonar.token="$SONAR_TOKEN" \
-      -Dsonar.projectKey=$PROJECT -Dsonar.projectName=RHConnect -Dsonar.projectVersion="$REF" \
-      -Dsonar.sources=backend/src/main/java,frontend-public/src,backoffice-admin/src \
-      -Dsonar.tests=backend/src/test/java \
-      -Dsonar.java.source=17 \
-      -Dsonar.java.binaries=backend/target/classes \
-      -Dsonar.java.test.binaries=backend/target/test-classes \
-      -Dsonar.java.libraries="backend/target/dependency/*.jar" \
-      -Dsonar.coverage.jacoco.xmlReportPaths=backend/target/site/jacoco/jacoco.xml \
-      -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts" \
+  # Couverture : Java du backend seulement (contrat qualité, Testabilité) ; sans cette
+  # exclusion, SonarQube compte les fichiers TypeScript des frontends à 0 %.
+  local args=(
+      -Dsonar.host.url="$SONAR_URL" -Dsonar.token="$SONAR_TOKEN"
+      -Dsonar.projectKey=$PROJECT -Dsonar.projectName=RHConnect
+      -Dsonar.sources=backend/src/main/java,frontend-public/src,backoffice-admin/src
+      -Dsonar.tests=backend/src/test/java
+      -Dsonar.java.source=17
+      -Dsonar.java.binaries=backend/target/classes
+      -Dsonar.java.test.binaries=backend/target/test-classes
+      -Dsonar.java.libraries="backend/target/dependency/*.jar"
+      -Dsonar.coverage.jacoco.xmlReportPaths="$JACOCO_XML"
+      -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/*.spec.ts"
+      -Dsonar.coverage.exclusions="frontend-public/**,backoffice-admin/**"
+  )
+
+  # Nouveau code depuis NOUVEAU_CODE_DEPUIS (contrat : « post-v0-baseline »).
+  # L'instance est neuve à chaque fois : une première analyse, datée de l'heure
+  # exacte du commit de référence, ouvre la période « nouveau code » ; la seconde
+  # la mesure. SonarQube classe chaque ligne grâce à l'historique Git (copié par
+  # prepare). Sans cette variable, les conditions sur le nouveau code n'ont pas
+  # de valeur et le gate ne juge que le code global.
+  if [ -n "${NOUVEAU_CODE_DEPUIS:-}" ] && [ "$NOUVEAU_CODE_DEPUIS" != "$REF" ]; then
+    local date_ref
+    date_ref=$(git -C /repo log -1 --format=%cd --date=format:%Y-%m-%dT%H:%M:%S%z "$NOUVEAU_CODE_DEPUIS") || return 1
+    echo "Période « nouveau code » : depuis $NOUVEAU_CODE_DEPUIS ($date_ref)"
+    ( cd "$SRC" && sonar-scanner "${args[@]}" \
+        -Dsonar.projectVersion="$NOUVEAU_CODE_DEPUIS" -Dsonar.projectDate="$date_ref" \
+      ) > "$OUT/sonar-scanner-reference.log" 2>&1 || { echo "!! Analyse de référence en échec"; return 1; }
+    sonar_post new_code_periods/set -d "project=$PROJECT&type=PREVIOUS_VERSION" || return 1
+  fi
+
+  ( cd "$SRC" && sonar-scanner "${args[@]}" \
+      -Dsonar.projectVersion="$REF" \
       -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600 \
     ) > "$OUT/sonar-scanner.log" 2>&1
-  # Le Quality Gate par défaut peut échouer à v0 : ce n'est pas une erreur de mesure.
+  # Un Quality Gate en échec n'est pas une erreur de mesure : il est jugé à la fin.
   grep -E "ANALYSIS SUCCESSFUL|QUALITY GATE|EXECUTION" "$OUT/sonar-scanner.log" | tail -3
 
   local d="$OUT/sonarqube"; mkdir -p "$d"
@@ -88,7 +171,7 @@ security_review_rating,code_smells,sqale_index,sqale_debt_ratio,sqale_rating,dup
 duplicated_lines,duplicated_blocks,coverage,line_coverage,tests,violations,blocker_violations,\
 critical_violations,major_violations,minor_violations,info_violations,comment_lines_density"
   sonar_api "measures/component?component=$PROJECT&metricKeys=$metrics" > "$d/mesures.json"
-  sonar_api "qualitygates/project_status?projectKey=$PROJECT" > "$d/quality-gate-defaut.json"
+  sonar_api "qualitygates/project_status?projectKey=$PROJECT" > "$d/quality-gate.json"
   sonar_api "issues/search?componentKeys=$PROJECT&ps=1&facets=rules,severities,types,languages,directories" > "$d/issues-facettes.json"
   sonar_api "hotspots/search?projectKey=$PROJECT&ps=500" > "$d/hotspots.json"
 
@@ -112,6 +195,13 @@ critical_violations,major_violations,minor_violations,info_violations,comment_li
     p=$((p + 1))
   done
   jq length "$d/issues.json" "$d/fichiers.json"
+
+  local statut; statut=$(jq -r '.projectStatus.status // "INCONNU"' "$d/quality-gate.json")
+  echo "Quality Gate « $QG_NOM » : $statut"
+  if [ "${QUALITY_GATE_BLOQUANT:-false}" = "true" ] && [ "$statut" != "OK" ]; then
+    echo "!! Quality Gate bloquant en échec"
+    return 1
+  fi
 }
 
 # --- 3. CK : métriques orientées objet ---------------------------------------
@@ -178,12 +268,17 @@ lighthouse_runs() {
 }
 
 # ---------------------------------------------------------------------------
+# ETAPES choisit les étapes (séparées par des virgules) : build, sonar, ck,
+# securite, ghaya, web. Par défaut, toutes. La CI des PR lance « build,sonar ».
+ETAPES="${ETAPES:-tout}"
+veut() { [ "$ETAPES" = "tout" ] || [[ ",$ETAPES," == *",$1,"* ]]; }
+
 step "Préparation de $REF"            prepare
-step "Build backend + tests + JaCoCo" build_backend
-step "SonarQube (ISO 5055)"           sonar
-step "CK (métriques OO)"              ck_metrics
-step "Sécurité (Gitleaks, Trivy, npm audit)" security
-if [ "$REF" = "v0-baseline" ]; then
+veut build    && step "Build backend + tests + JaCoCo" build_backend
+veut sonar    && step "SonarQube (ISO 5055)"           sonar
+veut ck       && step "CK (métriques OO)"              ck_metrics
+veut securite && step "Sécurité (Gitleaks, Trivy, npm audit)" security
+if veut ghaya && [ "$REF" = "v0-baseline" ]; then
   step "M1 (audit statique des endpoints)" \
     node /repo/scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \
     --output "$OUT/responsabilite/m1-endpoints-sensibles/m1-audit-v0.md"
@@ -199,10 +294,10 @@ if [ "$REF" = "v0-baseline" ]; then
     pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/modularite/cycles/cycles-audit.ps1 \
     -Output "$OUT/modularite/cycles/cycles-archunit-v0.md" \
     -Results "$OUT/modularite/cycles/cycles-archunit-junit-v0.txt"
-else
+elif veut ghaya; then
   log "Mesures de Ghaya non rejouees pour $REF : leurs runners sont actuellement epingles a v0-baseline."
 fi
-step "Démarrage des applications"     start_apps && step "Lighthouse" lighthouse_runs
+veut web && { step "Démarrage des applications" start_apps && step "Lighthouse" lighthouse_runs; }
 step "Synthèse"                       node /opt/analyse/summarize.js "$OUT"
 
 log "Rapports dans ${OUT#/repo/}"

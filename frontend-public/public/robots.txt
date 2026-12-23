@@ -1,0 +1,6 @@
+# Autorise l'indexation des pages publiques (accueil, connexion, inscription)
+# et exclut les espaces authentifiés contenant des données personnelles.
+User-agent: *
+Allow: /
+Disallow: /candidate/
+Disallow: /company/

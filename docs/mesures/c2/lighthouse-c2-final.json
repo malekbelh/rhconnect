@@ -1,0 +1,3483 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T08:33:09.446Z",
+    "targetRef": "fix/accessibilite",
+    "targetCommit": "1c1a820",
+    "scope": "all",
+    "runsPerPage": 1,
+    "lighthouseConfig": "desktop (disableStorageReset=true)",
+    "environment": {
+      "os": "Windows_NT 10.0.26300 (x64)",
+      "node": "v24.21.0",
+      "chrome": "Chrome/159.0.8154.112",
+      "lighthouse": "12.2.1",
+      "axeCore": "4.14.1",
+      "puppeteer": "24.43.1"
+    },
+    "urls": {
+      "publicUrl": "http://localhost:5173",
+      "adminUrl": "http://localhost:4200",
+      "apiUrl": "http://localhost:8081/api"
+    }
+  },
+  "summaryByInterface": {
+    "frontend-public": {
+      "pagesCount": 24,
+      "performanceAvg": 99.96,
+      "accessibilityAvg": 100,
+      "bestPracticesAvg": 100,
+      "seoAvg": 69.17,
+      "fcpAvg_ms": 487.42,
+      "lcpAvg_ms": 535.29,
+      "tbtAvg_ms": 0,
+      "clsAvg": 0
+    },
+    "backoffice-admin": {
+      "pagesCount": 9,
+      "performanceAvg": 99.67,
+      "accessibilityAvg": 100,
+      "bestPracticesAvg": 99.56,
+      "seoAvg": 63,
+      "fcpAvg_ms": 309.67,
+      "lcpAvg_ms": 534.33,
+      "tbtAvg_ms": 29.44,
+      "clsAvg": 0.02
+    }
+  },
+  "pages": [
+    {
+      "id": "public-accueil",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/",
+      "finalUrl": "http://localhost:5173/",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/public-accueil.html",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp_ms": 627,
+        "lcp_ms": 951,
+        "tbt_ms": 0,
+        "cls": 0.0016,
+        "si_ms": 671,
+        "tti_ms": 951,
+        "totalByteWeight_bytes": 67895,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 357
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.95,
+            "displayValue": "1.0 s"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": []
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp_ms": 627,
+            "lcp_ms": 951,
+            "tbt_ms": 0,
+            "cls": 0.0016,
+            "si_ms": 671,
+            "tti_ms": 951,
+            "totalByteWeight_bytes": 67895,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 357
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "first-contentful-paint",
+                "title": "First Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.95,
+                "displayValue": "1.0 s"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-connexion",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/auth/login",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/public-connexion.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp_ms": 496,
+        "lcp_ms": 496,
+        "tbt_ms": 0,
+        "cls": 0.0002,
+        "si_ms": 496,
+        "tti_ms": 496,
+        "totalByteWeight_bytes": 1798,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 138
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": []
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/auth/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp_ms": 496,
+            "lcp_ms": 496,
+            "tbt_ms": 0,
+            "cls": 0.0002,
+            "si_ms": 496,
+            "tti_ms": 496,
+            "totalByteWeight_bytes": 1798,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 138
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-inscription",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/auth/register",
+      "finalUrl": "http://localhost:5173/auth/register",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/public-inscription.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp_ms": 471,
+        "lcp_ms": 471,
+        "tbt_ms": 0,
+        "cls": 0.0002,
+        "si_ms": 471,
+        "tti_ms": 471,
+        "totalByteWeight_bytes": 1798,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 155
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": []
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/auth/register",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp_ms": 471,
+            "lcp_ms": 471,
+            "tbt_ms": 0,
+            "cls": 0.0002,
+            "si_ms": 471,
+            "tti_ms": 471,
+            "totalByteWeight_bytes": 1798,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 155
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-mot-de-passe-oublie",
+      "interface": "frontend-public",
+      "role": "public",
+      "auth": false,
+      "url": "http://localhost:5173/auth/forgot-password",
+      "finalUrl": "http://localhost:5173/auth/forgot-password",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/public-mot-de-passe-oublie.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp_ms": 472,
+        "lcp_ms": 472,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 472,
+        "tti_ms": 472,
+        "totalByteWeight_bytes": 1798,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 133
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": []
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/auth/forgot-password",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "fcp_ms": 472,
+            "lcp_ms": 472,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 472,
+            "tti_ms": 472,
+            "totalByteWeight_bytes": 1798,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 133
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-dashboard",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/dashboard",
+      "finalUrl": "http://localhost:5173/candidate/dashboard",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-dashboard.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 474,
+        "lcp_ms": 538,
+        "tbt_ms": 0,
+        "cls": 0.0014,
+        "si_ms": 474,
+        "tti_ms": 538,
+        "totalByteWeight_bytes": 47676,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 436
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 16 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 474,
+            "lcp_ms": 538,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 474,
+            "tti_ms": 538,
+            "totalByteWeight_bytes": 47676,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 436
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-profil",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/profile",
+      "finalUrl": "http://localhost:5173/candidate/profile",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-profil.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 483,
+        "lcp_ms": 543,
+        "tbt_ms": 0,
+        "cls": 0.0014,
+        "si_ms": 483,
+        "tti_ms": 543,
+        "totalByteWeight_bytes": 29976,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 226
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 483,
+            "lcp_ms": 543,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 483,
+            "tti_ms": 543,
+            "totalByteWeight_bytes": 29976,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 226
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-offres",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/offers",
+      "finalUrl": "http://localhost:5173/candidate/offers",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-offres.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 480,
+        "lcp_ms": 480,
+        "tbt_ms": 0,
+        "cls": 0.0014,
+        "si_ms": 480,
+        "tti_ms": 480,
+        "totalByteWeight_bytes": 35645,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 489
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 16 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 480,
+            "lcp_ms": 480,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 480,
+            "tti_ms": 480,
+            "totalByteWeight_bytes": 35645,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 489
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-candidatures",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/applications",
+      "finalUrl": "http://localhost:5173/candidate/applications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-candidatures.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 473,
+        "lcp_ms": 473,
+        "tbt_ms": 0,
+        "cls": 0.003,
+        "si_ms": 473,
+        "tti_ms": 473,
+        "totalByteWeight_bytes": 30469,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 227
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/applications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 473,
+            "lcp_ms": 473,
+            "tbt_ms": 0,
+            "cls": 0.003,
+            "si_ms": 473,
+            "tti_ms": 473,
+            "totalByteWeight_bytes": 30469,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 227
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-verification",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/verification",
+      "finalUrl": "http://localhost:5173/candidate/verification",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-verification.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 535,
+        "lcp_ms": 564,
+        "tbt_ms": 0,
+        "cls": 0.0015,
+        "si_ms": 535,
+        "tti_ms": 564,
+        "totalByteWeight_bytes": 27644,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 236
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/verification",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 535,
+            "lcp_ms": 564,
+            "tbt_ms": 0,
+            "cls": 0.0015,
+            "si_ms": 535,
+            "tti_ms": 564,
+            "totalByteWeight_bytes": 27644,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 236
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-ia",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/ai-assistant",
+      "finalUrl": "http://localhost:5173/candidate/ai-assistant",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-ia.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 479,
+        "lcp_ms": 598,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 479,
+        "tti_ms": 598,
+        "totalByteWeight_bytes": 36003,
+        "jsTransfer_bytes": 895,
+        "imageTransfer_bytes": 0,
+        "domElements": 158
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 16 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/ai-assistant",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 479,
+            "lcp_ms": 598,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 479,
+            "tti_ms": 598,
+            "totalByteWeight_bytes": 36003,
+            "jsTransfer_bytes": 895,
+            "imageTransfer_bytes": 0,
+            "domElements": 158
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-parametres",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/settings",
+      "finalUrl": "http://localhost:5173/candidate/settings",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-parametres.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 478,
+        "lcp_ms": 595,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 478,
+        "tti_ms": 595,
+        "totalByteWeight_bytes": 27474,
+        "jsTransfer_bytes": 1074,
+        "imageTransfer_bytes": 0,
+        "domElements": 196
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/settings",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 478,
+            "lcp_ms": 595,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 478,
+            "tti_ms": 595,
+            "totalByteWeight_bytes": 27474,
+            "jsTransfer_bytes": 1074,
+            "imageTransfer_bytes": 0,
+            "domElements": 196
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-notifications",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/notifications",
+      "finalUrl": "http://localhost:5173/candidate/notifications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-notifications.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 485,
+        "lcp_ms": 670,
+        "tbt_ms": 0,
+        "cls": 0.0271,
+        "si_ms": 504,
+        "tti_ms": 670,
+        "totalByteWeight_bytes": 47153,
+        "jsTransfer_bytes": 1074,
+        "imageTransfer_bytes": 0,
+        "domElements": 282
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/notifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 485,
+            "lcp_ms": 670,
+            "tbt_ms": 0,
+            "cls": 0.0271,
+            "si_ms": 504,
+            "tti_ms": 670,
+            "totalByteWeight_bytes": 47153,
+            "jsTransfer_bytes": 1074,
+            "imageTransfer_bytes": 0,
+            "domElements": 282
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-offre-detail",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+      "finalUrl": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/candidat-offre-detail.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 479,
+        "lcp_ms": 539,
+        "tbt_ms": 0,
+        "cls": 0.0014,
+        "si_ms": 479,
+        "tti_ms": 539,
+        "totalByteWeight_bytes": 35478,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 225
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 479,
+            "lcp_ms": 539,
+            "tbt_ms": 0,
+            "cls": 0.0014,
+            "si_ms": 479,
+            "tti_ms": 539,
+            "totalByteWeight_bytes": 35478,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 225
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-dashboard",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/dashboard",
+      "finalUrl": "http://localhost:5173/company/dashboard",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-dashboard.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 475,
+        "lcp_ms": 586,
+        "tbt_ms": 0,
+        "cls": 0.0243,
+        "si_ms": 475,
+        "tti_ms": 586,
+        "totalByteWeight_bytes": 17602,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 374
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 3 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 475,
+            "lcp_ms": 586,
+            "tbt_ms": 0,
+            "cls": 0.0243,
+            "si_ms": 475,
+            "tti_ms": 586,
+            "totalByteWeight_bytes": 17602,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 374
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 3 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-offres",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/offers",
+      "finalUrl": "http://localhost:5173/company/offers",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-offres.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 476,
+        "lcp_ms": 476,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 476,
+        "tti_ms": 476,
+        "totalByteWeight_bytes": 10401,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 366
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 3 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 476,
+            "lcp_ms": 476,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 476,
+            "tti_ms": 476,
+            "totalByteWeight_bytes": 10401,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 366
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 3 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-nouvelle-offre",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/offers/new",
+      "finalUrl": "http://localhost:5173/company/offers/new",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-nouvelle-offre.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 485,
+        "lcp_ms": 485,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 485,
+        "tti_ms": 485,
+        "totalByteWeight_bytes": 5198,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 187
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/offers/new",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 485,
+            "lcp_ms": 485,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 485,
+            "tti_ms": 485,
+            "totalByteWeight_bytes": 5198,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 187
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-profil",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/profile",
+      "finalUrl": "http://localhost:5173/company/profile",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-profil.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 469,
+        "lcp_ms": 469,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 469,
+        "tti_ms": 469,
+        "totalByteWeight_bytes": 7376,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 314
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 469,
+            "lcp_ms": 469,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 469,
+            "tti_ms": 469,
+            "totalByteWeight_bytes": 7376,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 314
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-candidatures",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/applications",
+      "finalUrl": "http://localhost:5173/company/applications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-candidatures.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 475,
+        "lcp_ms": 475,
+        "tbt_ms": 0,
+        "cls": 0.0004,
+        "si_ms": 475,
+        "tti_ms": 475,
+        "totalByteWeight_bytes": 14202,
+        "jsTransfer_bytes": 537,
+        "imageTransfer_bytes": 0,
+        "domElements": 204
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 3 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/applications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 475,
+            "lcp_ms": 475,
+            "tbt_ms": 0,
+            "cls": 0.0004,
+            "si_ms": 475,
+            "tti_ms": 475,
+            "totalByteWeight_bytes": 14202,
+            "jsTransfer_bytes": 537,
+            "imageTransfer_bytes": 0,
+            "domElements": 204
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 3 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-dossiers",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/dossiers",
+      "finalUrl": "http://localhost:5173/company/dossiers",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-dossiers.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 476,
+        "lcp_ms": 484,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 476,
+        "tti_ms": 484,
+        "totalByteWeight_bytes": 14383,
+        "jsTransfer_bytes": 716,
+        "imageTransfer_bytes": 0,
+        "domElements": 176
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 3 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/dossiers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 476,
+            "lcp_ms": 484,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 476,
+            "tti_ms": 484,
+            "totalByteWeight_bytes": 14383,
+            "jsTransfer_bytes": 716,
+            "imageTransfer_bytes": 0,
+            "domElements": 176
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 3 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-stats",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/stats",
+      "finalUrl": "http://localhost:5173/company/stats",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-stats.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 471,
+        "lcp_ms": 543,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 471,
+        "tti_ms": 543,
+        "totalByteWeight_bytes": 14384,
+        "jsTransfer_bytes": 716,
+        "imageTransfer_bytes": 0,
+        "domElements": 257
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 3 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/stats",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 471,
+            "lcp_ms": 543,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 471,
+            "tti_ms": 543,
+            "totalByteWeight_bytes": 14384,
+            "jsTransfer_bytes": 716,
+            "imageTransfer_bytes": 0,
+            "domElements": 257
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 3 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-ia",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/ai-assistant",
+      "finalUrl": "http://localhost:5173/company/ai-assistant",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-ia.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 484,
+        "lcp_ms": 484,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 484,
+        "tti_ms": 484,
+        "totalByteWeight_bytes": 8911,
+        "jsTransfer_bytes": 895,
+        "imageTransfer_bytes": 0,
+        "domElements": 173
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 3 KiB"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/ai-assistant",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 484,
+            "lcp_ms": 484,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 484,
+            "tti_ms": 484,
+            "totalByteWeight_bytes": 8911,
+            "jsTransfer_bytes": 895,
+            "imageTransfer_bytes": 0,
+            "domElements": 173
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 3 KiB"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-parametres",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/settings",
+      "finalUrl": "http://localhost:5173/company/settings",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-parametres.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 505,
+        "lcp_ms": 505,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 505,
+        "tti_ms": 505,
+        "totalByteWeight_bytes": 5274,
+        "jsTransfer_bytes": 895,
+        "imageTransfer_bytes": 0,
+        "domElements": 182
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/settings",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 505,
+            "lcp_ms": 505,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 505,
+            "tti_ms": 505,
+            "totalByteWeight_bytes": 5274,
+            "jsTransfer_bytes": 895,
+            "imageTransfer_bytes": 0,
+            "domElements": 182
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-verification",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/verification",
+      "finalUrl": "http://localhost:5173/company/profile?tab=verification",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-verification.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 472,
+        "lcp_ms": 472,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 489,
+        "tti_ms": 472,
+        "totalByteWeight_bytes": 7563,
+        "jsTransfer_bytes": 716,
+        "imageTransfer_bytes": 0,
+        "domElements": 300
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/profile?tab=verification",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 472,
+            "lcp_ms": 472,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 489,
+            "tti_ms": 472,
+            "totalByteWeight_bytes": 7563,
+            "jsTransfer_bytes": 716,
+            "imageTransfer_bytes": 0,
+            "domElements": 300
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entreprise-notifications",
+      "interface": "frontend-public",
+      "role": "entreprise",
+      "auth": true,
+      "url": "http://localhost:5173/company/notifications",
+      "finalUrl": "http://localhost:5173/company/notifications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/entreprise-notifications.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 478,
+        "lcp_ms": 478,
+        "tbt_ms": 0,
+        "cls": 0.0077,
+        "si_ms": 478,
+        "tti_ms": 478,
+        "totalByteWeight_bytes": 3893,
+        "jsTransfer_bytes": 1074,
+        "imageTransfer_bytes": 0,
+        "domElements": 182
+      },
+      "failingAudits": {
+        "performance": [],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "valid-source-maps",
+            "title": "Missing source maps for large first-party JavaScript",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/company/notifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 478,
+            "lcp_ms": 478,
+            "tbt_ms": 0,
+            "cls": 0.0077,
+            "si_ms": 478,
+            "tti_ms": 478,
+            "totalByteWeight_bytes": 3893,
+            "jsTransfer_bytes": 1074,
+            "imageTransfer_bytes": 0,
+            "domElements": 182
+          },
+          "failingAudits": {
+            "performance": [],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "valid-source-maps",
+                "title": "Missing source maps for large first-party JavaScript",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-login",
+      "interface": "backoffice-admin",
+      "role": "admin-public",
+      "auth": false,
+      "url": "http://localhost:4200/login",
+      "finalUrl": "http://localhost:4200/login",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-login.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 333,
+        "lcp_ms": 365,
+        "tbt_ms": 0,
+        "cls": 0.0036,
+        "si_ms": 333,
+        "tti_ms": 365,
+        "totalByteWeight_bytes": 1469,
+        "jsTransfer_bytes": 1130,
+        "imageTransfer_bytes": 0,
+        "domElements": 59
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "11 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/login",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 333,
+            "lcp_ms": 365,
+            "tbt_ms": 0,
+            "cls": 0.0036,
+            "si_ms": 333,
+            "tti_ms": 365,
+            "totalByteWeight_bytes": 1469,
+            "jsTransfer_bytes": 1130,
+            "imageTransfer_bytes": 0,
+            "domElements": 59
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "11 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-dashboard",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/dashboard",
+      "finalUrl": "http://localhost:4200/dashboard",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-dashboard.html",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 324,
+        "lcp_ms": 640,
+        "tbt_ms": 85,
+        "cls": 0.0179,
+        "si_ms": 413,
+        "tti_ms": 692,
+        "totalByteWeight_bytes": 13664,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 415
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.98,
+            "displayValue": "80 ms"
+          },
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.89,
+            "displayValue": "130 ms"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/dashboard",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 324,
+            "lcp_ms": 640,
+            "tbt_ms": 85,
+            "cls": 0.0179,
+            "si_ms": 413,
+            "tti_ms": 692,
+            "totalByteWeight_bytes": 13664,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 415
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "total-blocking-time",
+                "title": "Total Blocking Time",
+                "score": 0.98,
+                "displayValue": "80 ms"
+              },
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.89,
+                "displayValue": "130 ms"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-users",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/users",
+      "finalUrl": "http://localhost:4200/users",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-users.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 305,
+        "lcp_ms": 525,
+        "tbt_ms": 28,
+        "cls": 0.014,
+        "si_ms": 328,
+        "tti_ms": 525,
+        "totalByteWeight_bytes": 16107,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 436
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.99,
+            "displayValue": "80 ms"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 6 KiB"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/users",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 305,
+            "lcp_ms": 525,
+            "tbt_ms": 28,
+            "cls": 0.014,
+            "si_ms": 328,
+            "tti_ms": 525,
+            "totalByteWeight_bytes": 16107,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 436
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "80 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 6 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-offers",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/offers",
+      "finalUrl": "http://localhost:4200/offers",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-offers.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 303,
+        "lcp_ms": 517,
+        "tbt_ms": 22,
+        "cls": 0.0219,
+        "si_ms": 329,
+        "tti_ms": 517,
+        "totalByteWeight_bytes": 16967,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 409
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.99,
+            "displayValue": "70 ms"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 6 KiB"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 303,
+            "lcp_ms": 517,
+            "tbt_ms": 22,
+            "cls": 0.0219,
+            "si_ms": 329,
+            "tti_ms": 517,
+            "totalByteWeight_bytes": 16967,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 409
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "70 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 6 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-applications",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/applications",
+      "finalUrl": "http://localhost:4200/applications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-applications.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 318,
+        "lcp_ms": 705,
+        "tbt_ms": 28,
+        "cls": 0.013,
+        "si_ms": 364,
+        "tti_ms": 705,
+        "totalByteWeight_bytes": 33522,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 430
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 12 KiB"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/applications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 96,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 318,
+            "lcp_ms": 705,
+            "tbt_ms": 28,
+            "cls": 0.013,
+            "si_ms": 364,
+            "tti_ms": 705,
+            "totalByteWeight_bytes": 33522,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 430
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 12 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [
+              {
+                "id": "errors-in-console",
+                "title": "Browser errors were logged to the console",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-verifications",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/verifications",
+      "finalUrl": "http://localhost:4200/verifications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-verifications.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 301,
+        "lcp_ms": 512,
+        "tbt_ms": 23,
+        "cls": 0.0001,
+        "si_ms": 309,
+        "tti_ms": 512,
+        "totalByteWeight_bytes": 13663,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 382
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.99,
+            "displayValue": "70 ms"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 5 KiB"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/verifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 301,
+            "lcp_ms": 512,
+            "tbt_ms": 23,
+            "cls": 0.0001,
+            "si_ms": 309,
+            "tti_ms": 512,
+            "totalByteWeight_bytes": 13663,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 382
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "70 ms"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 5 KiB"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-reporting",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/reporting",
+      "finalUrl": "http://localhost:4200/reporting",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-reporting.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 303,
+        "lcp_ms": 512,
+        "tbt_ms": 20,
+        "cls": 0.0002,
+        "si_ms": 315,
+        "tti_ms": 512,
+        "totalByteWeight_bytes": 13467,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 443
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.99,
+            "displayValue": "70 ms"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/reporting",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 303,
+            "lcp_ms": 512,
+            "tbt_ms": 20,
+            "cls": 0.0002,
+            "si_ms": 315,
+            "tti_ms": 512,
+            "totalByteWeight_bytes": 13467,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 443
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.99,
+                "displayValue": "70 ms"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-settings",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/settings",
+      "finalUrl": "http://localhost:4200/settings",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-settings.html",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 300,
+        "lcp_ms": 498,
+        "tbt_ms": 10,
+        "cls": 0.0981,
+        "si_ms": 300,
+        "tti_ms": 498,
+        "totalByteWeight_bytes": 7538,
+        "jsTransfer_bytes": 1582,
+        "imageTransfer_bytes": 0,
+        "domElements": 196
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "cumulative-layout-shift",
+            "title": "Cumulative Layout Shift",
+            "score": 0.9,
+            "displayValue": "0.098"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "15 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/settings",
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 300,
+            "lcp_ms": 498,
+            "tbt_ms": 10,
+            "cls": 0.0981,
+            "si_ms": 300,
+            "tti_ms": 498,
+            "totalByteWeight_bytes": 7538,
+            "jsTransfer_bytes": 1582,
+            "imageTransfer_bytes": 0,
+            "domElements": 196
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "cumulative-layout-shift",
+                "title": "Cumulative Layout Shift",
+                "score": 0.9,
+                "displayValue": "0.098"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "15 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "admin-notifications",
+      "interface": "backoffice-admin",
+      "role": "admin",
+      "auth": true,
+      "url": "http://localhost:4200/notifications",
+      "finalUrl": "http://localhost:4200/notifications",
+      "redirectedToLogin": false,
+      "runsCount": 1,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c2-final/lighthouse-html/admin-notifications.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63
+      },
+      "metrics": {
+        "fcp_ms": 300,
+        "lcp_ms": 535,
+        "tbt_ms": 49,
+        "cls": 0.003,
+        "si_ms": 300,
+        "tti_ms": 535,
+        "totalByteWeight_bytes": 7844,
+        "jsTransfer_bytes": 1469,
+        "imageTransfer_bytes": 0,
+        "domElements": 245
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "max-potential-fid",
+            "title": "Max Potential First Input Delay",
+            "score": 0.96,
+            "displayValue": "100 ms"
+          },
+          {
+            "id": "uses-long-cache-ttl",
+            "title": "Serve static assets with an efficient cache policy",
+            "score": 0.5,
+            "displayValue": "14 resources found"
+          }
+        ],
+        "accessibility": [],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "is-crawlable",
+            "title": "Page is blocked from indexing",
+            "score": 0,
+            "displayValue": null
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:4200/notifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 63
+          },
+          "metrics": {
+            "fcp_ms": 300,
+            "lcp_ms": 535,
+            "tbt_ms": 49,
+            "cls": 0.003,
+            "si_ms": 300,
+            "tti_ms": 535,
+            "totalByteWeight_bytes": 7844,
+            "jsTransfer_bytes": 1469,
+            "imageTransfer_bytes": 0,
+            "domElements": 245
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "max-potential-fid",
+                "title": "Max Potential First Input Delay",
+                "score": 0.96,
+                "displayValue": "100 ms"
+              },
+              {
+                "id": "uses-long-cache-ttl",
+                "title": "Serve static assets with an efficient cache policy",
+                "score": 0.5,
+                "displayValue": "14 resources found"
+              }
+            ],
+            "accessibility": [],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "is-crawlable",
+                "title": "Page is blocked from indexing",
+                "score": 0,
+                "displayValue": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

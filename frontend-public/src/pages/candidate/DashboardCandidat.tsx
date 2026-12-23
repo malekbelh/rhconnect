@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   FileText,
@@ -20,10 +20,6 @@ import {
   GraduationCap,
   Edit3,
   Info,
-  Bell,
-  Calendar,
-  XCircle,
-  ShieldAlert,
 } from 'lucide-react';
 // import { useNotifications } from '../../context/NotificationsContext';
 import {
@@ -38,6 +34,9 @@ import { ApplicationStatus, VerificationStatus } from '../../types';
 import MatchingBadge from '../../components/offer/MatchingBadge';
 import { useAuth } from '../../context/AuthContext';
 import { useCandidateProfile } from '../../context/CandidateProfileContext';
+
+// Chargement paresseux : la modale IA n'est téléchargée que si le candidat l'ouvre.
+const AIConseilsModal = lazy(() => import('../../components/candidate/AIConseilsModal'));
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
 interface CompletionItem {
@@ -103,49 +102,11 @@ const buildCompletion = (profile: any): { score: number; items: CompletionItem[]
   return { score: Math.round((done / items.length) * 100), items };
 };
 
-const _getNotifIcon = (type: string) => {
-  // Used for future notification rendering if needed
-  switch (type) {
-    case 'INTERVIEW_SCHEDULED':
-      return <Calendar className="w-4 h-4 text-signal dark:text-cyan-400" />;
-    case 'APPLICATION_ACCEPTED':
-      return <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
-    case 'APPLICATION_REFUSED':
-      return <XCircle className="w-4 h-4 text-red-600 dark:text-red-400" />;
-    case 'VERIFICATION_REJECTED':
-      return <ShieldAlert className="w-4 h-4 text-red-600 dark:text-red-400" />;
-    case 'VERIFICATION_VALIDATED':
-      return <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />;
-    case 'OFFER_RECOMMENDED':
-      return <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />;
-    default:
-      return <Bell className="w-4 h-4 text-signal dark:text-cyan-400" />;
-  }
-};
-
-// Helper to format timestamps - used for future notification timestamps if needed
-const _formatTimeAgo = (dateStr: string) => {
-  try {
-    const d = new Date(dateStr);
-    const now = new Date();
-    const diffMs = now.getTime() - d.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    if (diffMins < 1) return 'À l\'instant';
-    if (diffMins < 60) return `Il y a ${diffMins} min`;
-    const diffHours = Math.floor(diffMins / 60);
-    if (diffHours < 24) return `Il y a ${diffHours} h`;
-    const diffDays = Math.floor(diffHours / 24);
-    return `Il y a ${diffDays} j`;
-  } catch {
-    return '';
-  }
-};
-
 /* ── component ───────────────────────────────────────────────────────── */
 const DashboardCandidat: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { photoBlobUrl, profile: ctxProfile, refreshProfile } = useCandidateProfile();
+  const { photoBlobUrl, profile: ctxProfile } = useCandidateProfile();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [profile, setProfile] = useState<any>(null);
@@ -157,37 +118,46 @@ const DashboardCandidat: React.FC = () => {
   const [aiLoading, setAiLoading] = useState(false);
   const [showAllMissing, setShowAllMissing] = useState(false);
 
-  const fallbackFirstName = (profile?.firstName || ctxProfile?.firstName || user?.firstName || '');
-  const fallbackLastName = (profile?.lastName || ctxProfile?.lastName || user?.lastName || '');
+  // Réutilise le profil déjà chargé par CandidateProfileContext pour éviter un double appel.
+  const activeProfile = profile ?? ctxProfile;
+  const fallbackFirstName = activeProfile?.firstName || user?.firstName || '';
+  const fallbackLastName = activeProfile?.lastName || user?.lastName || '';
   const displayFullName = `${fallbackFirstName} ${fallbackLastName}`.trim();
   const initials = `${fallbackFirstName.charAt(0)}${fallbackLastName.charAt(0)}`.toUpperCase() || 'CV';
 
   useEffect(() => {
+    let active = true;
     const loadData = async () => {
       try {
         setLoading(true);
         const [prof, apps, verif, offersRes] = await Promise.all([
-          getProfile().catch(() => null),
+          ctxProfile ? Promise.resolve(ctxProfile) : getProfile().catch(() => null),
           getMyApplications().catch(() => []),
           getMyVerification().catch(() => null),
           getOffers({ limit: 4 }).catch(() => ({ data: [] })),
         ]);
+        if (!active) return;
         setProfile(prof);
         setApplications(apps);
         setVerification(verif);
         setRecommendedOffers(offersRes.data || []);
-        if (prof) refreshProfile();
       } catch (err: any) {
-        setError(err.message || 'Erreur lors du chargement de votre tableau de bord');
+        if (active) {
+          setError(err.message || 'Erreur lors du chargement de votre tableau de bord');
+        }
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
     loadData();
+    return () => {
+      active = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const getStatusCounts = () => {
+  // Mémoïsation des calculs dérivés pour éviter les recalculs lors des interactions UI locales.
+  const counts = useMemo(() => {
     const total = applications.length;
     const enCours = applications.filter(
       (a) =>
@@ -200,7 +170,7 @@ const DashboardCandidat: React.FC = () => {
     const entretien = applications.filter((a) => a.status === ApplicationStatus.ENTRETIEN).length;
     const accepte = applications.filter((a) => a.status === ApplicationStatus.ACCEPTE).length;
     return { total, enCours, entretien, accepte };
-  };
+  }, [applications]);
 
   const handleAIConseils = async () => {
     try {
@@ -215,18 +185,6 @@ const DashboardCandidat: React.FC = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="max-w-7xl mx-auto py-12">
-        <div className="flex flex-col items-center justify-center py-16 gap-2.5">
-          <Loader2 className="w-8 h-8 text-signal dark:text-cyan-400 animate-spin" />
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Chargement de votre espace...</p>
-        </div>
-      </div>
-    );
-  }
-
-  const counts = getStatusCounts();
   const isVerified =
     verification?.statusGlobal === 'VALIDE' ||
     verification?.statusGlobal === 'VERIFIE' ||
@@ -237,36 +195,46 @@ const DashboardCandidat: React.FC = () => {
   const isVerifRejected =
     verification?.statusGlobal === 'REJETE' || verification?.statusGlobal === VerificationStatus.REJETE;
 
-  const { score: completionScore, items: completionItems } = buildCompletion(profile);
-  const missingItems = completionItems.filter((i) => !i.done);
-  const visibleMissing = showAllMissing ? missingItems : missingItems.slice(0, 3);
+  const { score: completionScore, items: completionItems } = useMemo(
+    () => buildCompletion(activeProfile),
+    [activeProfile]
+  );
+  const missingItems = useMemo(() => completionItems.filter((i) => !i.done), [completionItems]);
+  const visibleMissing = useMemo(
+    () => (showAllMissing ? missingItems : missingItems.slice(0, 3)),
+    [showAllMissing, missingItems]
+  );
 
-  /* Alertes dynamiques */
-  const alerts: { icon: React.ReactNode; text: string; link: string; color: string }[] = [];
-  if (completionScore < 100) {
-    alerts.push({
-      icon: <Info className="w-3.5 h-3.5 flex-shrink-0" />,
-      text: `Votre profil est complété à ${completionScore}%. Un profil complet est 3× plus visible.`,
-      link: '/candidate/profile',
-      color: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-400',
-    });
-  }
-  if (isVerifRejected) {
-    alerts.push({
-      icon: <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />,
-      text: 'Une pièce de votre dossier a été rejetée. Consultez la section Vérification pour la corriger.',
-      link: '/candidate/verification',
-      color: 'bg-red-50 border-red-200 text-rose-600 dark:text-rose-400',
-    });
-  }
-  if (!isVerified && !isVerifRejected) {
-    alerts.push({
-      icon: <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />,
-      text: 'Obtenez le badge Certifié en déposant vos pièces justificatives.',
-      link: '/candidate/verification',
-      color: 'bg-emerald-50 dark:bg-signal/10 border-emerald-200 dark:border-signal/30 text-signal dark:text-cyan-400',
-    });
-  }
+  /* Alertes dynamiques (masquées pendant le chargement initial pour éviter un saut de mise en page). */
+  const alerts = useMemo(() => {
+    if (loading) return [];
+    const list: { icon: React.ReactNode; text: string; link: string; color: string }[] = [];
+    if (completionScore < 100) {
+      list.push({
+        icon: <Info className="w-3.5 h-3.5 flex-shrink-0" />,
+        text: `Votre profil est complété à ${completionScore}%. Un profil complet est 3× plus visible.`,
+        link: '/candidate/profile',
+        color: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-400',
+      });
+    }
+    if (isVerifRejected) {
+      list.push({
+        icon: <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />,
+        text: 'Une pièce de votre dossier a été rejetée. Consultez la section Vérification pour la corriger.',
+        link: '/candidate/verification',
+        color: 'bg-red-50 border-red-200 text-rose-600 dark:text-rose-400',
+      });
+    }
+    if (!isVerified && !isVerifRejected) {
+      list.push({
+        icon: <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />,
+        text: 'Obtenez le badge Certifié en déposant vos pièces justificatives.',
+        link: '/candidate/verification',
+        color: 'bg-emerald-50 dark:bg-signal/10 border-emerald-200 dark:border-signal/30 text-signal dark:text-cyan-400',
+      });
+    }
+    return list;
+  }, [loading, completionScore, isVerified, isVerifRejected]);
 
   return (
     <div className="max-w-7xl mx-auto py-5 space-y-5">
@@ -304,6 +272,10 @@ const DashboardCandidat: React.FC = () => {
                   <img
                     src={photoBlobUrl}
                     alt={displayFullName || 'Photo de profil'}
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
                     className="w-14 h-14 object-cover rounded-2xl"
                   />
                 ) : (
@@ -338,18 +310,18 @@ const DashboardCandidat: React.FC = () => {
 
               <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400 mt-1.5 flex-wrap">
                 <span className="font-medium text-slate-700 dark:text-slate-300">
-                  {profile?.bio?.split('•')[0] || 'Complétez votre profil'}
+                  {activeProfile?.bio?.split('•')[0] || 'Complétez votre profil'}
                 </span>
-                {profile?.address && (
+                {activeProfile?.address && (
                   <span className="flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-signal dark:text-cyan-400" />
-                    {profile.address}
+                    {activeProfile.address}
                   </span>
                 )}
-                {profile?.formations?.[0]?.ecole && (
+                {activeProfile?.formations?.[0]?.ecole && (
                   <span className="flex items-center gap-1">
                     <GraduationCap className="w-3.5 h-3.5 text-signal dark:text-cyan-400" />
-                    {profile.formations[0].ecole}
+                    {activeProfile.formations[0].ecole}
                   </span>
                 )}
               </div>
@@ -509,7 +481,13 @@ const DashboardCandidat: React.FC = () => {
               </Link>
             </div>
 
-            {applications.length === 0 ? (
+            {loading ? (
+              <div className="space-y-2" aria-busy="true" aria-label="Chargement des candidatures">
+                {[0, 1].map((idx) => (
+                  <div key={idx} className="h-14 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                ))}
+              </div>
+            ) : applications.length === 0 ? (
               <div className="text-center py-8 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
                 <Briefcase className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto mb-2" />
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">Aucune candidature soumise</p>
@@ -534,9 +512,9 @@ const DashboardCandidat: React.FC = () => {
                         <Building2 className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
+                        <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
                           {app.offerTitle || "Offre d'emploi"}
-                        </h4>
+                        </h3>
                         <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 truncate">
                           <span className="font-medium text-slate-700 dark:text-slate-300">{app.companyName}</span>
                           <span>•</span>
@@ -574,7 +552,13 @@ const DashboardCandidat: React.FC = () => {
               </Link>
             </div>
 
-            {recommendedOffers.length === 0 ? (
+            {loading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-busy="true" aria-label="Chargement des offres">
+                {[0, 1].map((idx) => (
+                  <div key={idx} className="h-28 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+                ))}
+              </div>
+            ) : recommendedOffers.length === 0 ? (
               <div className="text-center py-8 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
                 <Search className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto mb-2" />
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">Aucune offre disponible</p>
@@ -603,9 +587,9 @@ const DashboardCandidat: React.FC = () => {
                           <MatchingBadge score={offer.matchingScore} size="sm" />
                         )}
                       </div>
-                      <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
+                      <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
                         {offer.title}
-                      </h4>
+                      </h3>
                       <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-1">{offer.companyName}</p>
                       <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-600 mt-1.5">
                         <MapPin className="w-3 h-3 text-signal dark:text-cyan-400" />
@@ -636,7 +620,7 @@ const DashboardCandidat: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#F1F5F9]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#059669]" />
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">Dossier de confiance</h3>
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">Dossier de confiance</h2>
               </div>
               <StatusBadge
                 status={verification?.statusGlobal || verification?.statut || VerificationStatus.NON_VERIFIE}
@@ -653,9 +637,9 @@ const DashboardCandidat: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-xs text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-xs text-slate-900 dark:text-white">
                     {isVerified ? 'Dossier 100% Certifié' : 'Dossier en attente de pièces'}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-tight">
                     {isVerified
                       ? 'Pièces officielles vérifiées. Candidatures prioritaires.'
@@ -717,7 +701,7 @@ const DashboardCandidat: React.FC = () => {
 
           {/* Accès rapides */}
           <div className="bg-white border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-5 shadow-2xs">
-            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white mb-3">Accès rapides</h3>
+            <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white mb-3">Accès rapides</h2>
             <div className="grid grid-cols-2 gap-2.5">
               {[
                 { to: '/candidate/profile', icon: UserPlus, label: 'Mon Profil', sub: 'CV & Infos', color: 'bg-emerald-100 dark:bg-emerald-500/20 text-signal dark:text-cyan-400' },
@@ -744,7 +728,7 @@ const DashboardCandidat: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Modal IA ── */}
+      {/* ── Modal IA (chargée à la demande) ── */}
       {showAIConseils && aiConseils && (
         <div className="fixed inset-0 bg-[#172A3A]/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-xl border border-slate-200 dark:border-slate-700 animate-in fade-in zoom-in duration-200">
@@ -754,7 +738,7 @@ const DashboardCandidat: React.FC = () => {
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h3>
+                  <h2 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h2>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400">
                     Impact potentiel :{' '}
                     <span className="font-bold text-signal dark:text-cyan-400">+{aiConseils.scoreAmelioration}%</span>
@@ -788,13 +772,17 @@ const DashboardCandidat: React.FC = () => {
             </div>
           </div>
         </div>
+        <Suspense fallback={null}>
+          <AIConseilsModal
+            scoreAmelioration={aiConseils.scoreAmelioration}
+            conseils={aiConseils.conseils}
+            onClose={() => setShowAIConseils(false)}
+          />
+        </Suspense>
       )}
     </div>
   );
 };
-
-// Export helper functions for use in other components
-export { _getNotifIcon as getNotifIcon, _formatTimeAgo as formatTimeAgo };
 
 export default DashboardCandidat;
 

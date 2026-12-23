@@ -1,33 +1,40 @@
 import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Outlet } from 'react-router-dom';
 import NavbarPublic from './components/layout/NavbarPublic';
-import AppLayout from './components/layout/AppLayout';
 import Footer from './components/layout/Footer';
 import ProtectedRoute from './components/layout/ProtectedRoute';
-import LandingPage from './pages/public/LandingPage';
-import LoginPage from './pages/public/LoginPage';
-import RegisterPage from './pages/public/RegisterPage';
-import ForgotPasswordPage from './pages/public/ForgotPasswordPage';
-import NotFoundPage from './pages/404Page';
+
+// Découpage par route (code splitting) : chaque page et le layout authentifié
+// sont chargés à la demande pour réduire la taille du bundle initial.
+const AppLayout = lazy(() =>
+  import('./components/layout/AppLayout').then((m) => ({ default: m.AppLayout }))
+);
+
+// Public pages
+const LandingPage = lazy(() => import('./pages/public/LandingPage'));
+const LoginPage = lazy(() => import('./pages/public/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/public/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/public/ForgotPasswordPage'));
+const NotFoundPage = lazy(() => import('./pages/404Page'));
 
 // Candidate pages
-import DashboardCandidat from './pages/candidate/DashboardCandidat';
-import ProfilePage from './pages/candidate/ProfilePage';
-import OffersPage from './pages/candidate/OffersPage';
-import OfferDetailPage from './pages/candidate/OfferDetailPage';
-import ApplicationsPage from './pages/candidate/ApplicationsPage';
-import VerificationPage from './pages/candidate/VerificationPage';
+const DashboardCandidat = lazy(() => import('./pages/candidate/DashboardCandidat'));
+const ProfilePage = lazy(() => import('./pages/candidate/ProfilePage'));
+const OffersPage = lazy(() => import('./pages/candidate/OffersPage'));
+const OfferDetailPage = lazy(() => import('./pages/candidate/OfferDetailPage'));
+const ApplicationsPage = lazy(() => import('./pages/candidate/ApplicationsPage'));
+const VerificationPage = lazy(() => import('./pages/candidate/VerificationPage'));
 const CandidateAIAssistantPage = lazy(() => import('./pages/candidate/CandidateAIAssistantPage'));
 const CandidateSettingsPage = lazy(() => import('./pages/candidate/CandidateSettingsPage'));
 const NotificationsPage = lazy(() => import('./pages/candidate/NotificationsPage'));
 
 // Company pages
-import DashboardCompany from './pages/company/DashboardCompany';
-import CompanyOffersPage from './pages/company/CompanyOffersPage';
-import CreateOfferPage from './pages/company/CreateOfferPage';
-import EditOfferPage from './pages/company/EditOfferPage';
-import CompanyProfilePage from './pages/company/CompanyProfilePage';
-import CompanyApplicationsPage from './pages/company/CompanyApplicationsPage';
+const DashboardCompany = lazy(() => import('./pages/company/DashboardCompany'));
+const CompanyOffersPage = lazy(() => import('./pages/company/CompanyOffersPage'));
+const CreateOfferPage = lazy(() => import('./pages/company/CreateOfferPage'));
+const EditOfferPage = lazy(() => import('./pages/company/EditOfferPage'));
+const CompanyProfilePage = lazy(() => import('./pages/company/CompanyProfilePage'));
+const CompanyApplicationsPage = lazy(() => import('./pages/company/CompanyApplicationsPage'));
 const CompanyDossierPage = lazy(() => import('./pages/company/CompanyDossierPage'));
 const CompanyStatsPage = lazy(() => import('./pages/company/CompanyStatsPage'));
 const CompanyAIAssistantPage = lazy(() => import('./pages/company/CompanyAIAssistantPage'));
@@ -36,7 +43,11 @@ const CompanyVerificationPage = lazy(() => import('./pages/company/CompanyVerifi
 const CompanyNotificationsPage = lazy(() => import('./pages/company/CompanyNotificationsPage'));
 
 const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-neutral-50">
+  <div
+    className="min-h-screen flex items-center justify-center bg-neutral-50"
+    role="status"
+    aria-label="Chargement de la page"
+  >
     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500" />
   </div>
 );

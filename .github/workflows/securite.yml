@@ -45,6 +45,14 @@ jobs:
       # Central fichier par fichier et finit bloqué (erreur 429).
       - name: Télécharger les dépendances
         run: mvn -B -ntp -f backend/pom.xml dependency:go-offline
+      # Garde de l'exception CVE-2026-59414 (.trivyignore.yaml) : elle n'est
+      # justifiée que tant que ces filtres de Spring Boot ne sont pas utilisés.
+      - name: Vérifier les exceptions de .trivyignore.yaml
+        run: |
+          if grep -rnE "EndpointRequest|PathRequest" backend/src/main; then
+            echo "::error::EndpointRequest ou PathRequest utilisé : l'exception CVE-2026-59414 n'est plus justifiée"
+            exit 1
+          fi
       - name: Refuser les CVE critiques
         run: |
           docker run --rm -v "$PWD:/repo" -v "$HOME/.m2:/root/.m2:ro" -w /repo aquasec/trivy:0.75.0 \

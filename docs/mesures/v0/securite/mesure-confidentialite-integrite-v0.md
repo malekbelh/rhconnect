@@ -19,23 +19,23 @@
   gitleaks detect --no-git --source /work/src --redact \
     --report-format json --report-path docs/mesures/v0/securite/gitleaks-arborescence.json --exit-code 0
 
-  git grep -n "RhConnect2026" v0-baseline
+  git grep -n -E "RhC[a-z]+[0-9]{4}" v0-baseline
   ```
 - **Fichiers de preuve :**
   - `docs/mesures/v0/securite/gitleaks-historique.json`
   - `docs/mesures/v0/securite/gitleaks-arborescence.json`
 - **Valeurs obtenues sur `v0-baseline` :**
   - **Gitleaks (historique et arborescence) :** `0` secret détecté (`[]`).
-  - **Relevé ciblé des identifiants en dur :** **5 emplacements principaux** contenant le mot de passe de démonstration `RhConnect2026!` (plus les scripts de `test-automation/`), et **aucun fichier `.env.example` à la racine** à l'état `v0-baseline` (`backend/.env.example` existait déjà, mais sans variable `SEED_PASSWORD`) :
-    1. `backend/src/main/java/com/rhconnect/seeder/DatabaseSeeder.java` (l. 65 et l. 667) : `String rawPassword = "RhConnect2026!";` codé en dur (sans variable d'environnement à `v0-baseline`).
+  - **Relevé ciblé des identifiants en dur :** **5 emplacements principaux** contenant le mot de passe de démonstration `RhC***` (plus les scripts de `test-automation/`), et **aucun fichier `.env.example` à la racine** à l'état `v0-baseline` (`backend/.env.example` existait déjà, mais sans variable `SEED_PASSWORD`) :
+    1. `backend/src/main/java/com/rhconnect/seeder/DatabaseSeeder.java` (l. 65 et l. 667) : `String rawPassword = "RhC***";` codé en dur (sans variable d'environnement à `v0-baseline`).
     2. `backend/scripts/seed-test-accounts.js` (l. 14, 183–191) : mot de passe en clair pour candidats, entreprises et `admin@rhconnect.tn`.
-    3. `QUICK_START.txt` (7 occurrences : l. 22, 27, 32, 38, 44, 58, 83) : `Password: RhConnect2026!`.
-    4. `frontend-public/src/pages/candidate/ProfilePage.tsx` (l. 410) : `Identifiants : yassine.trabelsi@rhconnect.tn / RhConnect2026!` affiché côté interface.
+    3. `QUICK_START.txt` (7 occurrences : l. 22, 27, 32, 38, 44, 58, 83) : `Password: RhC***`.
+    4. `frontend-public/src/pages/candidate/ProfilePage.tsx` (l. 410) : `Identifiants : yassine.trabelsi@rhconnect.tn / RhC***` affiché côté interface.
     5. `test-api.ps1` (l. 85) et `test-automation/` (`config.example.json`, `e2e-*.js`, `README.md`, `QUICKSTART.md` avec `Password123!`, `Admin123!`, `Test123!@#`).
   - *Point positif sur `v0-baseline` :* `backend/src/main/resources/application.properties` lit déjà `${JWT_SECRET}` et `${MAIL_PASSWORD:}` par variables d'environnement sans secret JWT codé en dur.
 
 - **Interprétation :**
-  Un résultat Gitleaks à `0` avec les règles par défaut ne signifie pas que `v0-baseline` est exempt d'identifiants en clair. Les règles génériques de Gitleaks détectent les formats standardisés de clés API, tokens et chaînes à forte entropie, mais ignorent les mots de passe littéraux de démonstration comme `RhConnect2026!`. Le contrat qualité impose donc à la fois :
+  Un résultat Gitleaks à `0` avec les règles par défaut ne signifie pas que `v0-baseline` est exempt d'identifiants en clair. Les règles génériques de Gitleaks détectent les formats standardisés de clés API, tokens et chaînes à forte entropie, mais ignorent les mots de passe littéraux de démonstration comme `RhC***`. Le contrat qualité impose donc à la fois :
   1. Un seuil **FERME** de **0 nouveau secret** détecté par Gitleaks sur chaque commit postérieur à `v0-baseline` ;
   2. Le retrait des mots de passe codés en dur dans `DatabaseSeeder.java` et le frontend, l'externalisation par variables d'environnement (`.env.example`), et la révocation/rotation de tout mot de passe de démonstration avant mise en *staging*.
 
@@ -87,5 +87,5 @@ Bien que les CVE ne fassent pas partie des seuils initiaux de la section 1.2, le
 
 | Sous-caractéristique | Mesure | Valeur `v0-baseline` | Cible contrat | Écart |
 |---|---|---|---|---|
-| **Confidentialité** | Secrets détectés par Gitleaks / identifiants démo en dur | `0` alerte Gitleaks ; **5 emplacements** `RhConnect2026!` en dur | `0` nouveau secret (**FERME**) | Retrait/rotation des secrets démo + `.env.example` + blocage Gitleaks CI |
+| **Confidentialité** | Secrets détectés par Gitleaks / identifiants démo en dur | `0` alerte Gitleaks ; **5 emplacements** `RhC***` en dur | `0` nouveau secret (**FERME**) | Retrait/rotation des secrets démo + `.env.example` + blocage Gitleaks CI |
 | **Intégrité** | Routes de changement de statut couvertes par test négatif | **`0 / 3` (0 %)** ; faille `CANDIDATE` sur `PUT /api/applications/{id}` | **`3 / 3` (100 %, FERME)** | Verrouillage rôle + tests négatifs HTTP & service sur les 3 routes |

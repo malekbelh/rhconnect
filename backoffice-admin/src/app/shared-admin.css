@@ -186,8 +186,8 @@
 .kpi-mini.amber  .kpi-mini-val  { color:#D4A72C; }
 .kpi-mini.rose   .kpi-mini-icon { background:#FFF1F3; color:#E11D48; }
 .kpi-mini.rose   .kpi-mini-val  { color:#E11D48; }
-.kpi-mini.emerald .kpi-mini-icon{ background:#ECFDF5; color:#059669; }
-.kpi-mini.emerald .kpi-mini-val { color:#059669; }
+.kpi-mini.emerald .kpi-mini-icon{ background:#ECFDF5; color:#047857; }
+.kpi-mini.emerald .kpi-mini-val { color:#047857; }
 .kpi-mini.ink    .kpi-mini-icon { background:var(--n-100); color:var(--ink); }
 
 /* ── Toolbar (filters row) ────────────────────────────────── */

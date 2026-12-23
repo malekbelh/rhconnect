@@ -144,7 +144,7 @@ Détaillé dans \code{docs/mesures/v0/securite/mesure-confidentialite-integrite-
   \midrule
   Confidentialité &
   Mesure complémentaire sécurité ; Gitleaks~\code{8.21.2} + \code{git grep} &
-  \textbf{0} alerte Gitleaks ; \textbf{5~emplacements} avec \code{RhConnect2026!} ; pas de \code{.env.example} racine &
+  \textbf{0} alerte Gitleaks ; \textbf{5~emplacements} avec \code{RhC***} ; pas de \code{.env.example} racine &
   Les règles génériques ignorent les mots de passe littéraux (\code{DatabaseSeeder.java} l.~65/667, \code{seed-test-accounts.js}, \code{QUICK\_START.txt}, \code{ProfilePage.tsx} l.~410, \code{test-api.ps1}). Seuil \textbf{FERME} : 0~nouveau secret ; externalisation et révocation requises. \\
   \addlinespace
   Intégrité &
@@ -154,7 +154,7 @@ Détaillé dans \code{docs/mesures/v0/securite/mesure-confidentialite-integrite-
   \bottomrule
 \end{tabularx}
 \end{center}
-\noindent\textit{Preuves et commandes :} \code{gitleaks detect --log-opts="v0-baseline"} (\code{gitleaks-historique.json}, \code{gitleaks-\allowbreak arborescence.json}), \code{git grep -n "RhConnect2026" v0-baseline}, \code{docs/mesures/v0/jacoco/ABSENT.txt}.
+\noindent\textit{Preuves et commandes :} \code{gitleaks detect --log-opts="v0-baseline"} (\code{gitleaks-historique.json}, \code{gitleaks-\allowbreak arborescence.json}), \code{git grep -n -E "RhC[a-z]+[0-9]\{4\}" v0-baseline}, \code{docs/mesures/v0/jacoco/ABSENT.txt}.
 
 \begin{itemize}
   \item \textbf{Contexte DevSecOps complémentaire (SonarQube, Trivy, \code{npm audit}) :}
@@ -356,7 +356,7 @@ chaîne de livraison continue.
 \begin{itemize}
   \item \textbf{Principaux écarts mesurés à traiter en phase~3 :} faille
     d'intégrité \code{PUT /api/applications/\{id\}} et couverture négative
-    0/3 ; mots de passe démo en dur (\code{RhConnect2026!}) et 89~CVE
+    0/3 ; mots de passe démo en dur (\code{RhC***}) et 89~CVE
     \code{CRITICAL/HIGH} Trivy ; couverture d'audit M1 à 41,9\,\% et attribution
     M2b à 0/2 ; 0\,\% de couverture JaCoCo (\code{<skip>true</skip>}) ; 1~cycle
     ArchUnit (\code{audit <-> service}), 45~classes $\mathrm{CBO} > 9$ et

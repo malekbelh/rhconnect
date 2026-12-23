@@ -299,7 +299,7 @@ export const AppLayout: React.FC = () => {
               <div className="font-bold text-white text-base tracking-tight leading-tight flex items-center gap-1.5">
                 RhConnect
               </div>
-              <div className="text-[11px] text-white/50 truncate font-medium mt-0.5">
+              <div className="text-[11px] text-white/75 truncate font-medium mt-0.5">
                 {displayRole}
               </div>
             </div>
@@ -315,11 +315,11 @@ export const AppLayout: React.FC = () => {
         </div>
 
         {/* Nav list */}
-        <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10">
+        <nav aria-label="Navigation latérale" className="flex-1 px-3 py-4 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-white/10">
           {sectionsWithBadge.map((section, idx) => (
             <div key={idx} className="space-y-1">
               {!collapsed && (
-                <div className="px-3 text-[10px] font-bold tracking-wider text-white/30 uppercase select-none mb-1">
+                <div className="px-3 text-[10px] font-bold tracking-wider text-white/75 uppercase select-none mb-1">
                   {section.title}
                 </div>
               )}
@@ -374,18 +374,18 @@ export const AppLayout: React.FC = () => {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="p-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/40">
+        <div className="p-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-white/75">
           <button
             type="button"
             onClick={toggleSidebar}
-            className="p-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
+            className="p-2 text-white/75 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
             title={collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar'}
             aria-label={collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar'}
           >
             {collapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
           </button>
           {!collapsed && (
-            <span className="text-[11px] font-medium text-white/30 pr-1 select-none">
+            <span className="text-[11px] font-medium text-white/75 pr-1 select-none">
               RhConnect v1.0
             </span>
           )}
@@ -441,13 +441,17 @@ export const AppLayout: React.FC = () => {
               onClick={() => navigate(isCandidate ? '/candidate/notifications' : '/company/settings')}
               className="relative p-2 text-[#64748B] dark:text-white/60 hover:text-[#172A3A] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 rounded-xl transition-colors"
               title="Notifications"
-              aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} non lues)` : ''}`}
             >
-              <Bell size={18} />
+              <Bell size={18} aria-hidden="true" />
+              <span className="sr-only">Notifications</span>
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none">
-                  {unreadCount > 99 ? '99+' : unreadCount}
-                </span>
+                <>
+                  {/* Nom accessible construit nativement depuis le contenu visible (évite label-content-name-mismatch WCAG 2.5.3). */}
+                  <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-0.5 bg-[#E11D48] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center ring-2 ring-[#F3F6F7] dark:ring-[#0A1520] leading-none">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                  <span className="sr-only"> non lues</span>
+                </>
               )}
             </button>
 

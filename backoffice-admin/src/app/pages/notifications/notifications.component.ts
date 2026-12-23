@@ -108,9 +108,9 @@ type PeriodFilter = 'ALL' | 'TODAY' | 'WEEK' | 'MONTH';
         <svg class="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path stroke-linecap="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>
         </svg>
-        <h3 class="font-bold text-slate-900 dark:text-white text-sm">
+        <h2 class="font-bold text-slate-900 dark:text-white text-sm">
           {{ selectedFilter === 'UNREAD' ? 'Tout est à jour !' : 'Aucune notification' }}
-        </h3>
+        </h2>
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
           {{ selectedFilter === 'UNREAD'
             ? 'Vous avez lu toutes vos notifications.'

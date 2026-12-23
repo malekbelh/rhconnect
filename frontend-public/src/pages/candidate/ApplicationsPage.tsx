@@ -253,6 +253,7 @@ const ApplicationsPage: React.FC = () => {
         <div className="relative">
           <ArrowDownUp className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <select
+            aria-label="Trier les candidatures"
             value={sortKey}
             onChange={(e) => setSortKey(e.target.value as SortKey)}
             className="pl-8 pr-3 py-2 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] appearance-none cursor-pointer"
@@ -267,6 +268,7 @@ const ApplicationsPage: React.FC = () => {
         <div className="relative">
           <Building2 className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <select
+            aria-label="Filtrer par entreprise"
             value={companyFilter}
             onChange={(e) => setCompanyFilter(e.target.value)}
             className="pl-8 pr-3 py-2 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E] appearance-none cursor-pointer"
@@ -300,7 +302,7 @@ const ApplicationsPage: React.FC = () => {
       ) : filteredApplications.length === 0 ? (
         <div className="bg-white border-2 border-dashed border-[#E2E8F0] rounded-3xl p-12 text-center">
           <FileText className="w-12 h-12 text-[#94A3B8] mx-auto mb-3" />
-          <h3 className="font-bold text-[#172A3A] text-base">Aucune candidature trouvée</h3>
+          <h2 className="font-bold text-[#172A3A] text-base">Aucune candidature trouvée</h2>
           <p className="text-xs text-[#64748B] mt-1 mb-5">
             {search || statusFilter !== 'ALL'
               ? 'Modifiez vos critères de recherche pour afficher des résultats.'
@@ -336,9 +338,9 @@ const ApplicationsPage: React.FC = () => {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="font-display font-bold text-base text-[#172A3A] truncate hover:text-[#0F766E] transition-colors">
+                        <h2 className="font-display font-bold text-base text-[#172A3A] truncate hover:text-[#0F766E] transition-colors">
                           {app.offerTitle || 'Offre d\'emploi'}
-                        </h3>
+                        </h2>
                         {app.matchingScore !== undefined && (
                           <MatchingBadge score={app.matchingScore} size="sm" />
                         )}
@@ -372,10 +374,10 @@ const ApplicationsPage: React.FC = () => {
                   <div className="border-t border-[#F1F5F9] bg-[#F8FAFC] p-6 sm:p-7 space-y-6 animate-in fade-in duration-200">
                     {/* Timeline */}
                     <div>
-                      <h4 className="text-xs font-bold text-[#172A3A] uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <h3 className="text-xs font-bold text-[#172A3A] uppercase tracking-wider mb-4 flex items-center gap-2">
                         <Clock className="w-4 h-4 text-[#0F766E]" />
                         Progression du dossier
-                      </h4>
+                      </h3>
 
                       {loadingTimeline === app.id ? (
                         <div className="flex items-center justify-center py-6">
@@ -394,10 +396,10 @@ const ApplicationsPage: React.FC = () => {
                     {/* Motivation letter snippet */}
                     {app.lettreMotivation && (
                       <div className="bg-white p-5 rounded-2xl border border-[#E2E8F0]">
-                        <h4 className="text-xs font-bold text-[#172A3A] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <h3 className="text-xs font-bold text-[#172A3A] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                           <FileText className="w-4 h-4 text-[#0F766E]" />
                           Lettre de motivation transmise
-                        </h4>
+                        </h3>
                         <p className="text-xs text-[#334155] leading-relaxed whitespace-pre-line italic bg-[#F8FAFC] p-4 rounded-xl border border-[#F1F5F9]">
                           "{app.lettreMotivation}"
                         </p>

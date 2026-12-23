@@ -1,0 +1,7 @@
+# Faux positifs Gitleaks vérifiés à la main : une ligne par finding (commit:fichier:règle:ligne).
+# N'ajouter ici que des valeurs qui ne sont pas des secrets, avec la raison.
+#
+# Y3 : l'option -u de curl avec la variable SONAR_TOKEN (run-analysis.sh) n'est pas un secret
+# (jeton d'une instance SonarQube éphémère, jamais stocké). La ligne a été remplacée par
+# « curl -K » dans un commit suivant ; le commit d'origine reste dans l'historique de la PR.
+7ed8652b81b43936ea3c57ac32840c7c4e0e90f5:infra/analyse/run-analysis.sh:curl-auth-user:75
