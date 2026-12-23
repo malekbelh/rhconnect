@@ -1,0 +1,115 @@
+# Tableau de bord qualité — avant / après (phase 5, Control)
+
+| | Avant | Après |
+|---|---|---|
+| **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v1-final` *(à poser par Yosr quand tout est fusionné)* |
+| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | `docs/mesures/v1/` *(à produire)* |
+| **Commande** | `scripts/analyse.sh v0-baseline docs/mesures/v0` | `scripts/analyse.sh v1-final docs/mesures/v1` |
+
+**Règle :** chaque valeur « après » vient de la re-mesure de `v1-final`, avec **les mêmes outils et les mêmes
+commandes** qu'en phase 2, par la personne qui avait fait la mesure « avant ». Aucune valeur n'est recopiée
+à la main d'une autre source. Les seuils sont ceux de [`contrat-qualite.md`](contrat-qualite.md).
+
+Statut : ✅ seuil atteint · ⚠️ amélioré mais seuil non atteint · ❌ non atteint ou en recul · — à mesurer
+
+## 1. Sécurité
+
+| # | Sous-caract. | Indicateur | Resp. | Avant (`v0`) | Seuil | Après (`v1`) | Statut |
+|---|---|---|---|---|---|---|---|
+| S1 | Confidentialité | Secrets ajoutés après `v0-baseline` (Gitleaks, règles du projet) | Malek | 0 alerte Gitleaks (règles par défaut), mais mot de passe de démo en dur dans **5 emplacements** (non détecté par les règles par défaut) | **0** (FERME) | — | — |
+| S2 | Intégrité | Routes de statut couvertes par un test HTTP négatif + tests service | Malek | **0/3** (faille : `CANDIDATE` autorisé sur `PUT /api/applications/{id}`) | **3/3** (FERME) | — | — |
+| S3 | Responsabilité | M1 : endpoints sensibles audités | Ghaya | **26/62** (41,9 %) | **62/62** (FERME) | — | — |
+| S4 | Responsabilité | M2b : scénarios d'impersonation S1 et S2 réussis | Ghaya | **0/2** | **2/2** (FERME) | — | — |
+
+Complément (hors contrat, contrôles DevSecOps de la phase 4) — Malek :
+
+| Indicateur | Avant (`v0`, mesuré le 23/11) | Avant (`v0` rejoué le jour de `v1`) | Après (`v1`) |
+|---|---|---|---|
+| CVE CRITICAL Trivy (dépendances) | **13** (76 HIGH) | — | — *(dont acceptées dans `.trivyignore.yaml` : —)* |
+| npm audit `backoffice-admin` | **4** CRITICAL, 24 HIGH | — | — |
+| npm audit `frontend-public` | 0 CRITICAL, 4 HIGH | — | — |
+| npm audit `backend` (script de seed) | 0 CRITICAL | — | — |
+
+**Pourquoi rejouer `v0` le même jour :** les bases de CVE de Trivy et de npm grossissent chaque jour.
+Le même code `v0-baseline` donne 13 CVE critiques le 23/11 mais **15** le 23/12. Comparer `v0` du 23/11
+avec `v1` d'un autre jour mélangerait l'effet de nos corrections et l'effet des nouvelles CVE publiées.
+Les colonnes « rejoué » et « après » sont donc mesurées le même jour, avec la même base.
+
+**S1, lecture de la valeur :** la mesure compte toute valeur secrète ajoutée dans un commit après
+`v0-baseline`, même si elle a été retirée ensuite, car l'historique Git la garde. Les faux positifs
+vérifiés (identifiants SonarQube, sélecteurs CSS, valeurs de test jetables) sont déclarés dans
+`.gitleaks.toml` et `.gitleaksignore`, avec leur raison. Le mot de passe de démonstration n'y est jamais exclu.
+
+## 2. Maintenabilité
+
+| # | Sous-caract. | Indicateur | Resp. | Avant (`v0`) | Seuil | Après (`v1`) | Statut |
+|---|---|---|---|---|---|---|---|
+| M1 | Testabilité | Couverture de lignes Java du backend (JaCoCo) | Yosr | **0 %** (tests désactivés, `<skip>true</skip>`) | global **≥ 30 %** ; nouveau code **≥ 80 %** (FERME) | — | — |
+| M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | — | — |
+| M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya | **1** (`audit` ↔ `service`) | **0** (FERME) | — | — |
+| M4 | Analysabilité | Maintainability Rating du nouveau code (SonarQube) | Yosr | sans objet (pas de nouveau code) | **A** (FERME) | — | — |
+| M5 | Analysabilité | Duplication sur le nouveau code | Yosr | sans objet | **≤ 3 %** (FERME) | — | — |
+| M6 | Analysabilité | Méthodes avec complexité cognitive > 15 (S3776) | Yosr | **33** | **≤ 16** sur l'existant, 0 sur le nouveau code (FERME) | — | — |
+| M7 | Analysabilité | Dette technique / duplication globales | Yosr | **0,4 %** (note A) / **3,8 %** | A / **≤ 3 %** (FERME) | — | — |
+
+## 3. Qualité à l'utilisation et applications web — Chaima
+
+Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging* (protocole dans
+[`usage-staging/protocole.md`](usage-staging/protocole.md)).
+
+| # | Indicateur | Avant | Seuil (PROVISOIRE) | Après | Statut |
+|---|---|---|---|---|---|
+| U1 | Réussite globale sans aide (A1–A4, B1–B4) | **55 %** (11/20) | **≥ 60 %** (cible 75 %) | — | — |
+| U2 | Passages bloqués ou aidés | **45 %** | **≤ 20 %** | — | — |
+| U3 | Durée médiane par étape | 1,5 – 3,0 min | **≤ 3 min** (A1 ≤ 2 min) | — | — |
+| U4 | Score SUS | **77/100** | **≥ 68** (cible 75) | — | — |
+| U5 | Confiance : données protégées / comptes vérifiés / saisies conservées | 3,60 / **3,20** / 4,20 | **≥ 4,0/5** chacun | — | — |
+| W1 | Lighthouse Performance, page la plus basse (`public-accueil`) | **83** | **≥ 90** | — | — |
+| W2 | Violations axe-core (Jeu 2, 33 pages) | **92** violations / 359 nœuds | en baisse | — | — |
+
+## 4. Livraison (DORA) — Yosr
+
+| Indicateur | Avant (`v0`) | Après (*staging*) |
+|---|---|---|
+| Fréquence de déploiement | 0 déploiement | — |
+| Délai de mise en production (lead time) | non mesurable | — |
+| Taux d'échec des changements | sans objet | — |
+| Temps de restauration (MTTR) | non mesurable | — |
+
+## 5. Verrous en place (ce qui empêche le retour en arrière)
+
+| Verrou | Où | Indicateurs protégés |
+|---|---|---|
+| Branche `main` protégée : 7 contrôles obligatoires, 1 approbation, administrateurs inclus | réglages GitHub | tous |
+| Gitleaks (règles du projet) sur chaque PR, bloquant | `.github/workflows/securite.yml` | S1 |
+| Tests négatifs des 3 routes, dans « Tests unitaires » obligatoire | `ApplicationStatusRoutesSecurityTest` | S2 |
+| Trivy CRITICAL + vérification des exceptions, npm audit critical, bloquants | `.github/workflows/securite.yml` | complément sécurité |
+| Quality Gate SonarQube bloquant | PR #37 (Yosr) *(en cours)* | M1, M4–M7 |
+| ArchUnit / M1 / M2b en CI | Ghaya *(en cours)* | S3, S4, M3 |
+
+## 6. Pré-mesure Sécurité (23/12/2026) — essai de la chaîne avant `v1-final`
+
+Essai de `ETAPES=securite scripts/analyse.sh <révision> <dossier>` pour vérifier la chaîne. **Ce ne sont pas
+les valeurs finales**, et ces rapports ne sont pas versionnés : les valeurs « après » viendront de `v1-final`.
+
+| Indicateur | `v0-baseline` rejoué (contrôle) | Branche `feat/control-securite-malek` (`develop` + corrections) |
+|---|---|---|
+| S1 : secrets ajoutés après `v0-baseline` | 0 (aucun commit) | **4** |
+| Mot de passe de démo en clair (même `git grep` qu'en phase 2), hors tests | **5** fichiers (= phase 2 ✓) | **0** |
+| S2 : routes de statut couvertes | **0/3** (= phase 2 ✓) | **3/3** |
+| CVE critiques Trivy (même jour) | 15, dont 0 acceptée | 5 alertes / 4 CVE, **toutes acceptées** et justifiées |
+| npm audit critiques (`backend` / `frontend-public` / `backoffice-admin`) | 1 / 1 / 7 | **0 / 0 / 0** |
+
+Le contrôle sur `v0-baseline` redonne les valeurs de la phase 2 : la chaîne mesure de la même façon.
+
+**Les 4 secrets de S1** sont des copies du **même** mot de passe de démonstration que celui déjà présent à
+`v0-baseline` (pas une nouvelle valeur) : valeur par défaut dans `application.properties` et `DatabaseSeeder`
+(01/12), citation dans le rapport de phase 2 (06/12), script `run-chaima.sh` (07/12). Toutes sont **antérieures**
+au contrôle Gitleaks bloquant de la CI et **retirées** du code depuis (PR #22, #32 ; C2 = 0). Elles restent dans
+l'historique : d'où le changement du mot de passe de démonstration partout où il a servi (postes, *staging*).
+Depuis la mise en place du contrôle bloquant, **0** secret ajouté.
+
+**La re-mesure a trouvé et corrigé 2 dérives** (rôle de la phase Control) : une CVE critique publiée après
+la phase 4 dans le pilote `mongodb` du script de seed, que le contrôle npm de la CI ne couvrait pas
+(corrigée, `backend` ajouté au contrôle), et l'utilisateur non-root des images frontend, invisible pour Trivy
+(`USER 101` explicite).
