@@ -14,9 +14,6 @@ on:
     branches: [main]
   # Relancer un déploiement à la main (par exemple après une panne du staging).
   workflow_dispatch:
-  # TEMPORAIRE : essai depuis la branche avant la PR (à retirer).
-  push:
-    branches: [feature/deploiement]
 
 permissions:
   contents: read
@@ -36,7 +33,7 @@ jobs:
   images:
     name: Publication des images (ghcr.io)
     # Seulement si le pipeline CI est vert sur le commit fusionné.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
