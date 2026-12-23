@@ -29,6 +29,8 @@ services:
 
   analyse:
     build: .
+    # Nom fixe : la CI construit cette image depuis son cache avant de lancer Compose.
+    image: rhconnect-analyse:local
     depends_on:
       sonarqube: { condition: service_healthy }
       mongo: { condition: service_healthy }
@@ -38,10 +40,20 @@ services:
       SONAR_HOST_URL: http://sonarqube:9000
       MONGO_URI: mongodb://mongo:27017/rhconnect
       MONGO_TEST_URI: mongodb://mongo:27017/rhconnect_m2b_test
+      # Phase 5 : true pour que le Quality Gate du contrat fasse échouer l'analyse.
+      QUALITY_GATE_BLOQUANT: ${QUALITY_GATE_BLOQUANT:-false}
+      # Étapes à lancer (voir run-analysis.sh) ; « tout » par défaut.
+      ETAPES: ${ETAPES:-tout}
+      # Révision de référence du « nouveau code » (ex. v0-baseline) ; vide : non mesuré.
+      NOUVEAU_CODE_DEPUIS: ${NOUVEAU_CODE_DEPUIS:-}
     volumes:
       - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
-      - m2-cache:/root/.m2               # cache Maven (accélère les relances)
+      # Cache Maven : volume nommé en local ; en CI, le cache du runner (M2_CACHE),
+      # conservé entre les runs pour ne pas tout retélécharger (Maven Central limite à 429).
+      - ${M2_CACHE:-m2-cache}:/root/.m2
       - trivy-cache:/root/.cache/trivy   # base de vulnérabilités Trivy
+      # Docker de l'hôte, pour les tests d'intégration (Testcontainers lance MongoDB).
+      - /var/run/docker.sock:/var/run/docker.sock
     shm_size: 1gb                        # Chromium (Lighthouse)
 
 volumes:

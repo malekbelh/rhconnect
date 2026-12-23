@@ -31,11 +31,53 @@
   --n-100: #F1F5F9;
   --n-200: #E2E8F0;
   --n-300: #CBD5E1;
-  --n-400: #94A3B8;
-  --n-500: #64748B;
+  --n-400: #526273;
+  --n-500: #475569;
   --n-600: #475569;
   --n-700: #334155;
   --n-800: #1E293B;
+  /* Variables WCAG AA (ratio >= 4,5:1 pour texte normal). */
+  --text-on-dark-muted: rgba(255, 255, 255, 0.74);
+  --success-text: #047857;
+  --warning-text: #92400E;
+  --orange-text: #C2410C;
+  --teal-text: #115E59;
+}
+
+/* Corrections centralisées de contraste (thème clair) sur l'ensemble du back-office. */
+aside .text-white\/30,
+aside .text-white\/40,
+aside .text-white\/50 {
+  color: var(--text-on-dark-muted) !important;
+}
+
+html:not(.dark) [class*="text-[#059669]"] {
+  color: var(--success-text) !important;
+}
+
+html:not(.dark) .text-orange-600 {
+  color: var(--orange-text) !important;
+}
+
+html:not(.dark) .text-amber-500:not([class*="bg-[#172A3A]"]),
+html:not(.dark) .text-amber-600:not([class*="bg-[#172A3A]"]) {
+  color: var(--warning-text) !important;
+}
+
+/* Avatars texte ambre sur fond bleu nuit (#172A3A) : or clair (#FBBF24 = 8,80:1). */
+html:not(.dark) [class*="bg-[#172A3A]"].text-amber-500,
+html:not(.dark) [class*="bg-[#172A3A]"] .text-amber-500 {
+  color: #FBBF24 !important;
+}
+
+html:not(.dark) [class*="text-[#0F766E]"].opacity-90,
+html:not(.dark) .opacity-90 {
+  opacity: 1 !important;
+}
+
+html:not(.dark) .bg-teal-100,
+html:not(.dark) [class*="bg-[#E6F7F5]"] {
+  color: var(--teal-text);
 }
 
 .theme-dark {
@@ -163,7 +205,7 @@ button, input, select, textarea {
 .kpi-mini.teal .kpi-mini-icon { background: #E6F7F5; color: #0F766E; }
 .kpi-mini.amber .kpi-mini-icon { background: #FDF8EC; color: #D4A72C; }
 .kpi-mini.rose .kpi-mini-icon { background: #FFF1F3; color: #E11D48; }
-.kpi-mini.emerald .kpi-mini-icon { background: #ECFDF5; color: #059669; }
+.kpi-mini.emerald .kpi-mini-icon { background: #ECFDF5; color: #047857; }
 
 /* ═════════════════════════════════════════════════════════════
    TOOLBAR

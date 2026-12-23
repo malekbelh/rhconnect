@@ -512,9 +512,9 @@ const DashboardCandidat: React.FC = () => {
                         <Building2 className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
+                        <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors truncate">
                           {app.offerTitle || "Offre d'emploi"}
-                        </h4>
+                        </h3>
                         <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 truncate">
                           <span className="font-medium text-slate-700 dark:text-slate-300">{app.companyName}</span>
                           <span>•</span>
@@ -587,9 +587,9 @@ const DashboardCandidat: React.FC = () => {
                           <MatchingBadge score={offer.matchingScore} size="sm" />
                         )}
                       </div>
-                      <h4 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
+                      <h3 className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-signal dark:text-cyan-400 transition-colors line-clamp-1">
                         {offer.title}
-                      </h4>
+                      </h3>
                       <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-1">{offer.companyName}</p>
                       <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-600 mt-1.5">
                         <MapPin className="w-3 h-3 text-signal dark:text-cyan-400" />
@@ -620,7 +620,7 @@ const DashboardCandidat: React.FC = () => {
             <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-[#F1F5F9]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#059669]" />
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">Dossier de confiance</h3>
+                <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">Dossier de confiance</h2>
               </div>
               <StatusBadge
                 status={verification?.statusGlobal || verification?.statut || VerificationStatus.NON_VERIFIE}
@@ -637,9 +637,9 @@ const DashboardCandidat: React.FC = () => {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-xs text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-xs text-slate-900 dark:text-white">
                     {isVerified ? 'Dossier 100% Certifié' : 'Dossier en attente de pièces'}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-tight">
                     {isVerified
                       ? 'Pièces officielles vérifiées. Candidatures prioritaires.'
@@ -701,7 +701,7 @@ const DashboardCandidat: React.FC = () => {
 
           {/* Accès rapides */}
           <div className="bg-white border border-slate-200 dark:border-slate-700 rounded-2xl p-4 sm:p-5 shadow-2xs">
-            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white mb-3">Accès rapides</h3>
+            <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white mb-3">Accès rapides</h2>
             <div className="grid grid-cols-2 gap-2.5">
               {[
                 { to: '/candidate/profile', icon: UserPlus, label: 'Mon Profil', sub: 'CV & Infos', color: 'bg-emerald-100 dark:bg-emerald-500/20 text-signal dark:text-cyan-400' },
@@ -730,6 +730,48 @@ const DashboardCandidat: React.FC = () => {
 
       {/* ── Modal IA (chargée à la demande) ── */}
       {showAIConseils && aiConseils && (
+        <div className="fixed inset-0 bg-[#172A3A]/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-xl border border-slate-200 dark:border-slate-700 animate-in fade-in zoom-in duration-200">
+            <div className="p-5 border-b border-[#F1F5F9] flex items-center justify-between sticky top-0 bg-white z-10">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 bg-gradient-to-br from-[#0F766E] to-[#14B8A6] rounded-lg flex items-center justify-center text-white">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h2>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                    Impact potentiel :{' '}
+                    <span className="font-bold text-signal dark:text-cyan-400">+{aiConseils.scoreAmelioration}%</span>
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowAIConseils(false)}
+                className="w-7 h-7 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-400 hover:text-neutral-700 transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="p-5 space-y-2.5">
+              {aiConseils.conseils.map((c: string, i: number) => (
+                <div key={i} className="flex gap-3 p-3 bg-emerald-50 dark:bg-signal/10 border border-[#CCF0EB] rounded-xl">
+                  <span className="w-5 h-5 bg-signal dark:bg-cyan-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">
+                    {i + 1}
+                  </span>
+                  <p className="text-xs text-[#134E4A] leading-relaxed font-medium">{c}</p>
+                </div>
+              ))}
+            </div>
+            <div className="p-4 border-t border-[#F1F5F9] bg-slate-100 dark:bg-slate-800 rounded-b-2xl flex justify-end">
+              <button
+                onClick={() => setShowAIConseils(false)}
+                className="px-4 py-2 bg-[#172A3A] text-white text-xs font-bold rounded-lg hover:bg-[#1E3A52] transition-colors"
+              >
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
         <Suspense fallback={null}>
           <AIConseilsModal
             scoreAmelioration={aiConseils.scoreAmelioration}

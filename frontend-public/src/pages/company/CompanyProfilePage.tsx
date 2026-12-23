@@ -510,9 +510,9 @@ const CompanyProfilePage: React.FC = () => {
           {activeTab === 'completion' && (
             <form onSubmit={handleSubmitProfile} className="space-y-8">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   Informations complémentaires de l’entreprise
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Renseignez ces détails pour valoriser votre marque employeur auprès des candidats qualifiés.
                 </p>
@@ -522,10 +522,10 @@ const CompanyProfilePage: React.FC = () => {
               <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 space-y-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <Upload className="w-4 h-4 text-signal dark:text-cyan-400" />
                       Logo officiel de l’entreprise
-                    </h4>
+                    </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Formats acceptés : PNG, JPG, JPEG, WEBP (Max 5 Mo).
                     </p>
@@ -598,11 +598,12 @@ const CompanyProfilePage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 {/* Secteur d'activité */}
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <label htmlFor="company-sector" className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Briefcase className="w-4 h-4 text-signal dark:text-cyan-400" />
                     Secteur d’activité
                   </label>
                   <select
+                    id="company-sector"
                     value={profile.sector || ''}
                     onChange={(e) => setProfile({ ...profile, sector: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-signal/20 focus:border-signal dark:border-cyan-600"
@@ -624,11 +625,12 @@ const CompanyProfilePage: React.FC = () => {
 
                 {/* Taille de l'entreprise */}
                 <div className="space-y-1.5">
-                  <label className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <label htmlFor="company-size" className="block text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-signal dark:text-cyan-400" />
                     Taille de l’entreprise
                   </label>
                   <select
+                    id="company-size"
                     value={profile.size || ''}
                     onChange={(e) => setProfile({ ...profile, size: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-signal/20 focus:border-signal dark:border-cyan-600"
@@ -724,13 +726,13 @@ const CompanyProfilePage: React.FC = () => {
                     <ShieldCheck className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                    <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
                       {isVerified
                         ? 'Entreprise certifiée & vérifiée (RNE)'
                         : pieces.length > 0
                         ? 'Documents en cours d’examen par l’équipe de conformité'
                         : 'Vérification légale de l’entreprise en attente'}
-                    </h3>
+                    </h2>
                     <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed max-w-2xl">
                       {isVerified
                         ? 'Votre compte entreprise a été validé avec succès sur la base de vos documents légaux (RNE / Registre de commerce). Votre badge de vérification est actif.'
@@ -745,9 +747,9 @@ const CompanyProfilePage: React.FC = () => {
               {/* Upload Document Form */}
               <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xs space-y-5">
                 <div>
-                  <h4 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
                     Déposer une nouvelle pièce justificative
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Sélectionnez le type de document puis déposez votre fichier (PDF, JPEG, PNG jusqu’à 10 Mo).
                   </p>
@@ -755,10 +757,11 @@ const CompanyProfilePage: React.FC = () => {
 
                 <div className="grid grid-cols-1 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-900 dark:text-white mb-1.5">
+                    <label htmlFor="company-piece-type" className="block text-xs font-bold text-slate-900 dark:text-white mb-1.5">
                       Type de pièce légale
                     </label>
                     <select
+                      id="company-piece-type"
                       value={pieceType}
                       onChange={(e) => setPieceType(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-900 dark:text-white bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-signal/20 focus:border-signal dark:border-cyan-600"

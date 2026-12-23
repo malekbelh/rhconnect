@@ -71,16 +71,16 @@ import { AdminApiService, DashboardStats, TrendPoint } from '../../core/admin-ap
           <!-- Filter grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6 mb-6">
             <div class="flex flex-col gap-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Date début</label>
-              <input type="date" [(ngModel)]="filterStart" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500"/>
+              <label for="reporting-date-start" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Date début</label>
+              <input id="reporting-date-start" type="date" [(ngModel)]="filterStart" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500"/>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Date fin</label>
-              <input type="date" [(ngModel)]="filterEnd" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500"/>
+              <label for="reporting-date-end" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Date fin</label>
+              <input id="reporting-date-end" type="date" [(ngModel)]="filterEnd" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500"/>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Type de contrat</label>
-              <select [(ngModel)]="filterContractType" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500">
+              <label for="reporting-contract-type" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Type de contrat</label>
+              <select id="reporting-contract-type" [(ngModel)]="filterContractType" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500">
                 <option value="">Tous les contrats</option>
                 <option value="CDI">CDI</option>
                 <option value="CDD">CDD</option>
@@ -90,8 +90,8 @@ import { AdminApiService, DashboardStats, TrendPoint } from '../../core/admin-ap
               </select>
             </div>
             <div class="flex flex-col gap-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Statut candidature</label>
-              <select [(ngModel)]="filterStatus" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500">
+              <label for="reporting-status" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Statut candidature</label>
+              <select id="reporting-status" [(ngModel)]="filterStatus" (ngModelChange)="applyCrossFilter()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 dark:focus:ring-cyan-500/20 focus:border-[#0F766E] dark:focus:border-cyan-500">
                 <option value="">Tous les statuts</option>
                 <option value="POSTULE">Postulé</option>
                 <option value="EN_VERIFICATION">En vérification</option>
@@ -263,7 +263,7 @@ import { AdminApiService, DashboardStats, TrendPoint } from '../../core/admin-ap
                 <div *ngFor="let s of funnelSteps; let last = last" class="flex items-center gap-2">
                   <div class="px-4 py-3 rounded-lg text-center min-w-24 font-semibold text-white text-sm" [style.background]="s.bg" [style.color]="s.color">
                     <div class="font-bold text-lg">{{ s.value }}</div>
-                    <div class="text-xs opacity-90">{{ s.label }}</div>
+                    <div class="text-xs font-medium text-[#115E59] dark:text-cyan-200">{{ s.label }}</div>
                   </div>
                   <div *ngIf="!last" class="flex flex-col items-center text-slate-600 dark:text-slate-400 text-xs font-semibold">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M9 18l6-6-6-6"/></svg>

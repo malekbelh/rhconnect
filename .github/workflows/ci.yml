@@ -1,7 +1,8 @@
 # Pipeline d'intégration continue (manœuvre 4.3, plan d'action ligne 12).
-# Étapes : Build -> Tests unitaires -> Tests d'intégration -> Publication de l'artefact.
-# L'analyse de qualité (scripts/analyse.sh) sera branchée entre les tests et la
-# publication (tâche Y3) ; les contrôles de sécurité sont dans securite.yml.
+# Étapes : Build -> Tests unitaires -> Tests d'intégration -> Analyse -> Publication.
+# L'étape Analyse (tâche Y3) est la version légère de scripts/analyse.sh :
+# SonarQube et le Quality Gate du contrat qualité. L'analyse complète tourne sur
+# develop (analyse.yml) ; les contrôles de sécurité sont dans securite.yml.
 name: CI
 
 on:
@@ -103,7 +104,7 @@ jobs:
           name: couverture-jacoco
           path: backend/target/site/jacoco-merged/
           retention-days: 30
-      # Pas de seuil bloquant ici (Quality Gate = ligne 8 du plan, Y3) : le taux est affiché.
+      # Pas de seuil bloquant ici : le seuil de couverture est jugé par le Quality Gate (étape Analyse).
       - name: Afficher le taux de couverture
         run: |
           awk -F, 'NR>1 { lm+=$8; lc+=$9; bm+=$6; bc+=$7 }
@@ -117,9 +118,61 @@ jobs:
           name: rapports-tests-integration
           path: backend/target/failsafe-reports/
 
+  # Version légère de l'analyse complète (~5 min au lieu de ~8) : mêmes outils et
+  # mêmes versions (infra/analyse/), mais seulement le build et SonarQube.
+  # Le Quality Gate est affiché sans bloquer (phase 4) ; il deviendra bloquant en
+  # phase 5 avec QUALITY_GATE_BLOQUANT=true.
+  analyse:
+    name: Analyse (SonarQube et Quality Gate)
+    needs: tests-integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      # Même image et même cache que l'analyse complète (analyse.yml).
+      # Cache Maven du runner (le même que les jobs de build et de tests), monté
+      # dans le conteneur d'analyse : Maven Central répond 429 si tout est retéléchargé.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - uses: docker/setup-buildx-action@v3
+      - name: Construire l'image d'analyse (cache)
+        uses: docker/build-push-action@v6
+        env:
+          # Pas d'artefact « build record » : seuls les rapports d'analyse sont publiés.
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: infra/analyse
+          load: true
+          tags: rhconnect-analyse:local
+          cache-from: type=gha,scope=analyse
+          cache-to: type=gha,scope=analyse,mode=max
+      - name: Lancer l'analyse légère
+        env:
+          ANALYSE_IMAGE_PRETE: "1"
+          M2_CACHE: /home/runner/.m2
+          ETAPES: build,sonar
+          QUALITY_GATE_BLOQUANT: "false"
+        run: bash scripts/analyse.sh HEAD mesures-ci
+      - name: Afficher la synthèse
+        if: always()
+        run: '[ -f mesures-ci/resume.md ] && cat mesures-ci/resume.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Publier les rapports SonarQube
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analyse-sonarqube
+          path: mesures-ci/
+          retention-days: 7
+
   publication:
     name: Publication de l'artefact
-    needs: [build, tests-integration]
+    needs: [build, analyse]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

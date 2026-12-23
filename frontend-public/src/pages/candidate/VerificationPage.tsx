@@ -176,8 +176,9 @@ const VerificationPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="block text-sm font-bold text-[#172A3A]">Type de pièce justificative</label>
+                <label htmlFor="verification-piece-type" className="block text-sm font-bold text-[#172A3A]">Type de pièce justificative</label>
                 <select
+                  id="verification-piece-type"
                   value={type}
                   onChange={(e) => setType(e.target.value as TypePieceVerification)}
                   className="w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-xs font-medium text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -230,6 +231,7 @@ const VerificationPage: React.FC = () => {
               {pieces.length > 0 && (
                 <div className="flex flex-wrap gap-2 self-start sm:self-center">
                   <select
+                    aria-label="Filtrer les pièces par type"
                     value={pieceTypeFilter}
                     onChange={(e) => setPieceTypeFilter(e.target.value)}
                     className="px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -241,6 +243,7 @@ const VerificationPage: React.FC = () => {
                     <option value={TypePieceVerification.AUTRE}>Autre</option>
                   </select>
                   <select
+                    aria-label="Filtrer les pièces par statut"
                     value={pieceStatusFilter}
                     onChange={(e) => setPieceStatusFilter(e.target.value)}
                     className="px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
