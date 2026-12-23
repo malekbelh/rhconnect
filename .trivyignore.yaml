@@ -7,3 +7,7 @@ vulnerabilities:
     statement: "Exige des routes WebFlux fonctionnelles. Le projet n'utilise WebFlux que pour WebClient (appel à Ollama)."
   - id: CVE-2026-47890
     statement: "Exige l'envoi d'événements SSE avec des vues. Le projet n'envoie aucun flux SSE et n'a aucune vue."
+  # Aucun correctif en Spring Boot 3 (corrigée en 4.0.10 et 4.1.3). La CI vérifie
+  # que EndpointRequest et PathRequest restent absents du code (voir securite.yml).
+  - id: CVE-2026-59414
+    statement: "Exige les filtres EndpointRequest ou PathRequest de Spring Boot. Le projet n'en utilise aucun et n'embarque pas Actuator."
