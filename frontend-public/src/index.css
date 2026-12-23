@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+/* Polices Google Fonts déplacées dans index.html (preconnect + chargement non bloquant display=swap)
+   pour éviter le blocage du premier affichage (FCP/LCP). */
 
 @tailwind base;
 @tailwind components;

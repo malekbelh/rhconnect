@@ -1,0 +1,2600 @@
+{
+  "metadata": {
+    "generatedAt": "2026-12-22T10:56:06.360Z",
+    "targetRef": "perf/chargement",
+    "targetCommit": "a3db94a",
+    "scope": "candidat",
+    "runsPerPage": 3,
+    "lighthouseConfig": "desktop (disableStorageReset=true)",
+    "environment": {
+      "os": "Windows_NT 10.0.26300 (x64)",
+      "node": "v24.21.0",
+      "chrome": "Chrome/159.0.8154.112",
+      "lighthouse": "12.2.1",
+      "axeCore": "4.14.1",
+      "puppeteer": "24.43.1"
+    },
+    "urls": {
+      "publicUrl": "http://localhost:5173",
+      "adminUrl": "http://localhost:4200",
+      "apiUrl": "http://localhost:8081/api"
+    }
+  },
+  "summaryByInterface": {
+    "frontend-public": {
+      "pagesCount": 9,
+      "performanceAvg": 100,
+      "accessibilityAvg": 91.22,
+      "bestPracticesAvg": 100,
+      "seoAvg": 82,
+      "fcpAvg_ms": 360.33,
+      "lcpAvg_ms": 575.44,
+      "tbtAvg_ms": 0,
+      "clsAvg": 0.01
+    }
+  },
+  "pages": [
+    {
+      "id": "candidat-dashboard",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/dashboard",
+      "finalUrl": "http://localhost:5173/candidate/dashboard",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-dashboard.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 92,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 367,
+        "lcp_ms": 534,
+        "tbt_ms": 0,
+        "cls": 0.0352,
+        "si_ms": 493,
+        "tti_ms": 534,
+        "totalByteWeight_bytes": 47248,
+        "jsTransfer_bytes": 5728,
+        "imageTransfer_bytes": 0,
+        "domElements": 434
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 16 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 367,
+            "lcp_ms": 534,
+            "tbt_ms": 0,
+            "cls": 0.0347,
+            "si_ms": 490,
+            "tti_ms": 534,
+            "totalByteWeight_bytes": 112940,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 434
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 375,
+            "lcp_ms": 556,
+            "tbt_ms": 0,
+            "cls": 0.0352,
+            "si_ms": 521,
+            "tti_ms": 557,
+            "totalByteWeight_bytes": 47248,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 434
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/dashboard",
+          "scores": {
+            "performance": 100,
+            "accessibility": 92,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 367,
+            "lcp_ms": 531,
+            "tbt_ms": 0,
+            "cls": 0.0352,
+            "si_ms": 493,
+            "tti_ms": 531,
+            "totalByteWeight_bytes": 47248,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 434
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-profil",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/profile",
+      "finalUrl": "http://localhost:5173/candidate/profile",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-profil.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 89,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 367,
+        "lcp_ms": 507,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 456,
+        "tti_ms": 507,
+        "totalByteWeight_bytes": 34212,
+        "jsTransfer_bytes": 5728,
+        "imageTransfer_bytes": 0,
+        "domElements": 224
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label",
+            "title": "Form elements do not have associated labels",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 456,
+            "lcp_ms": 534,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 456,
+            "tti_ms": 534,
+            "totalByteWeight_bytes": 35167,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 224
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 357,
+            "lcp_ms": 487,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 454,
+            "tti_ms": 487,
+            "totalByteWeight_bytes": 34212,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 224
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/profile",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 367,
+            "lcp_ms": 507,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 480,
+            "tti_ms": 507,
+            "totalByteWeight_bytes": 34212,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 224
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label",
+                "title": "Form elements do not have associated labels",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-offres",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/offers",
+      "finalUrl": "http://localhost:5173/candidate/offers",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-offres.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 88,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 344,
+        "lcp_ms": 657,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 436,
+        "tti_ms": 657,
+        "totalByteWeight_bytes": 38986,
+        "jsTransfer_bytes": 4833,
+        "imageTransfer_bytes": 0,
+        "domElements": 487
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 16 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 436,
+            "lcp_ms": 634,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 436,
+            "tti_ms": 634,
+            "totalByteWeight_bytes": 39941,
+            "jsTransfer_bytes": 4833,
+            "imageTransfer_bytes": 0,
+            "domElements": 487
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 344,
+            "lcp_ms": 664,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 440,
+            "tti_ms": 664,
+            "totalByteWeight_bytes": 38986,
+            "jsTransfer_bytes": 4833,
+            "imageTransfer_bytes": 0,
+            "domElements": 487
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 343,
+            "lcp_ms": 657,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 435,
+            "tti_ms": 657,
+            "totalByteWeight_bytes": 38986,
+            "jsTransfer_bytes": 4833,
+            "imageTransfer_bytes": 0,
+            "domElements": 487
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-candidatures",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/applications",
+      "finalUrl": "http://localhost:5173/candidate/applications",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-candidatures.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 88,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 372,
+        "lcp_ms": 517,
+        "tbt_ms": 0,
+        "cls": 0.0002,
+        "si_ms": 426,
+        "tti_ms": 517,
+        "totalByteWeight_bytes": 34705,
+        "jsTransfer_bytes": 5728,
+        "imageTransfer_bytes": 0,
+        "domElements": 225
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "heading-order",
+            "title": "Heading elements are not in a sequentially-descending order",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/applications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 448,
+            "lcp_ms": 517,
+            "tbt_ms": 0,
+            "cls": 0.0005,
+            "si_ms": 448,
+            "tti_ms": 517,
+            "totalByteWeight_bytes": 35660,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 225
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/applications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 359,
+            "lcp_ms": 517,
+            "tbt_ms": 0,
+            "cls": 0.0002,
+            "si_ms": 395,
+            "tti_ms": 517,
+            "totalByteWeight_bytes": 34705,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 225
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/applications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 88,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 372,
+            "lcp_ms": 537,
+            "tbt_ms": 0,
+            "cls": 0.0002,
+            "si_ms": 426,
+            "tti_ms": 537,
+            "totalByteWeight_bytes": 34705,
+            "jsTransfer_bytes": 5728,
+            "imageTransfer_bytes": 0,
+            "domElements": 225
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "heading-order",
+                "title": "Heading elements are not in a sequentially-descending order",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-verification",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/verification",
+      "finalUrl": "http://localhost:5173/candidate/verification",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-verification.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 90,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 367,
+        "lcp_ms": 508,
+        "tbt_ms": 0,
+        "cls": 0.0001,
+        "si_ms": 457,
+        "tti_ms": 508,
+        "totalByteWeight_bytes": 31522,
+        "jsTransfer_bytes": 5370,
+        "imageTransfer_bytes": 0,
+        "domElements": 234
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/verification",
+          "scores": {
+            "performance": 100,
+            "accessibility": 90,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 455,
+            "lcp_ms": 544,
+            "tbt_ms": 0,
+            "cls": 0.0019,
+            "si_ms": 457,
+            "tti_ms": 544,
+            "totalByteWeight_bytes": 32477,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 234
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/verification",
+          "scores": {
+            "performance": 100,
+            "accessibility": 90,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 367,
+            "lcp_ms": 508,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 466,
+            "tti_ms": 508,
+            "totalByteWeight_bytes": 31522,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 234
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/verification",
+          "scores": {
+            "performance": 100,
+            "accessibility": 90,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 361,
+            "lcp_ms": 501,
+            "tbt_ms": 0,
+            "cls": 0.0001,
+            "si_ms": 438,
+            "tti_ms": 501,
+            "totalByteWeight_bytes": 31522,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 234
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "select-name",
+                "title": "Select elements do not have associated label elements.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-ia",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/ai-assistant",
+      "finalUrl": "http://localhost:5173/candidate/ai-assistant",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-ia.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 345,
+        "lcp_ms": 653,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 356,
+        "tti_ms": 653,
+        "totalByteWeight_bytes": 38807,
+        "jsTransfer_bytes": 4654,
+        "imageTransfer_bytes": 0,
+        "domElements": 156
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 16 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/ai-assistant",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 431,
+            "lcp_ms": 653,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 431,
+            "tti_ms": 653,
+            "totalByteWeight_bytes": 39762,
+            "jsTransfer_bytes": 4654,
+            "imageTransfer_bytes": 0,
+            "domElements": 156
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/ai-assistant",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 345,
+            "lcp_ms": 650,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 345,
+            "tti_ms": 651,
+            "totalByteWeight_bytes": 38807,
+            "jsTransfer_bytes": 4654,
+            "imageTransfer_bytes": 0,
+            "domElements": 156
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/ai-assistant",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 340,
+            "lcp_ms": 663,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 356,
+            "tti_ms": 663,
+            "totalByteWeight_bytes": 38807,
+            "jsTransfer_bytes": 4654,
+            "imageTransfer_bytes": 0,
+            "domElements": 156
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 16 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-parametres",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/settings",
+      "finalUrl": "http://localhost:5173/candidate/settings",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-parametres.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 89,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 368,
+        "lcp_ms": 625,
+        "tbt_ms": 0,
+        "cls": 0.0063,
+        "si_ms": 429,
+        "tti_ms": 625,
+        "totalByteWeight_bytes": 30815,
+        "jsTransfer_bytes": 5370,
+        "imageTransfer_bytes": 0,
+        "domElements": 194
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "button-name",
+            "title": "Buttons do not have an accessible name",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/settings",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 456,
+            "lcp_ms": 625,
+            "tbt_ms": 0,
+            "cls": 0.0063,
+            "si_ms": 456,
+            "tti_ms": 625,
+            "totalByteWeight_bytes": 31741,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 194
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/settings",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 368,
+            "lcp_ms": 647,
+            "tbt_ms": 0,
+            "cls": 0.0063,
+            "si_ms": 429,
+            "tti_ms": 647,
+            "totalByteWeight_bytes": 30815,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 194
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/settings",
+          "scores": {
+            "performance": 100,
+            "accessibility": 89,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 362,
+            "lcp_ms": 619,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 402,
+            "tti_ms": 619,
+            "totalByteWeight_bytes": 30815,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 194
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "button-name",
+                "title": "Buttons do not have an accessible name",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-notifications",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/notifications",
+      "finalUrl": "http://localhost:5173/candidate/notifications",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-notifications.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 340,
+        "lcp_ms": 681,
+        "tbt_ms": 0,
+        "cls": 0.0271,
+        "si_ms": 447,
+        "tti_ms": 681,
+        "totalByteWeight_bytes": 49778,
+        "jsTransfer_bytes": 4654,
+        "imageTransfer_bytes": 0,
+        "domElements": 280
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.7 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/notifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 435,
+            "lcp_ms": 718,
+            "tbt_ms": 0,
+            "cls": 0.0271,
+            "si_ms": 447,
+            "tti_ms": 718,
+            "totalByteWeight_bytes": 50733,
+            "jsTransfer_bytes": 4654,
+            "imageTransfer_bytes": 0,
+            "domElements": 280
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/notifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 338,
+            "lcp_ms": 677,
+            "tbt_ms": 0,
+            "cls": 0.0271,
+            "si_ms": 424,
+            "tti_ms": 677,
+            "totalByteWeight_bytes": 49778,
+            "jsTransfer_bytes": 4654,
+            "imageTransfer_bytes": 0,
+            "domElements": 280
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/notifications",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 340,
+            "lcp_ms": 681,
+            "tbt_ms": 0,
+            "cls": 0.0271,
+            "si_ms": 450,
+            "tti_ms": 681,
+            "totalByteWeight_bytes": 49778,
+            "jsTransfer_bytes": 4654,
+            "imageTransfer_bytes": 0,
+            "domElements": 280
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.7 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidat-offre-detail",
+      "interface": "frontend-public",
+      "role": "candidat",
+      "auth": true,
+      "url": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+      "finalUrl": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+      "redirectedToLogin": false,
+      "runsCount": 3,
+      "htmlReport": "../../.gemini/antigravity/brain/fbc9978e-e82d-4fe4-b0e7-845e1ca28bfc/scratch/c3-candidat/lighthouse-html/candidat-offre-detail.html",
+      "scores": {
+        "performance": 100,
+        "accessibility": 95,
+        "bestPractices": 100,
+        "seo": 82
+      },
+      "metrics": {
+        "fcp_ms": 373,
+        "lcp_ms": 497,
+        "tbt_ms": 0,
+        "cls": 0,
+        "si_ms": 464,
+        "tti_ms": 497,
+        "totalByteWeight_bytes": 39356,
+        "jsTransfer_bytes": 5370,
+        "imageTransfer_bytes": 0,
+        "domElements": 223
+      },
+      "failingAudits": {
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.98,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.99,
+            "displayValue": "0.6 s"
+          },
+          {
+            "id": "uses-text-compression",
+            "title": "Enable text compression",
+            "score": 0.5,
+            "displayValue": "Potential savings of 9 KiB"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "title": "Elements with visible text labels do not have matching accessible names.",
+            "score": 0,
+            "displayValue": null
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": null
+          },
+          {
+            "id": "robots-txt",
+            "title": "robots.txt is not valid",
+            "score": 0,
+            "displayValue": "33 errors found"
+          }
+        ]
+      },
+      "rawRuns": [
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 640,
+            "lcp_ms": 640,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 640,
+            "tti_ms": 640,
+            "totalByteWeight_bytes": 40311,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 223
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "first-contentful-paint",
+                "title": "First Contentful Paint",
+                "score": 0.98,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "largest-contentful-paint",
+                "title": "Largest Contentful Paint",
+                "score": 0.99,
+                "displayValue": "0.6 s"
+              },
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 373,
+            "lcp_ms": 497,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 458,
+            "tti_ms": 497,
+            "totalByteWeight_bytes": 39356,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 223
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        },
+        {
+          "finalUrl": "http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4",
+          "scores": {
+            "performance": 100,
+            "accessibility": 95,
+            "bestPractices": 100,
+            "seo": 82
+          },
+          "metrics": {
+            "fcp_ms": 370,
+            "lcp_ms": 492,
+            "tbt_ms": 0,
+            "cls": 0,
+            "si_ms": 464,
+            "tti_ms": 492,
+            "totalByteWeight_bytes": 39356,
+            "jsTransfer_bytes": 5370,
+            "imageTransfer_bytes": 0,
+            "domElements": 223
+          },
+          "failingAudits": {
+            "performance": [
+              {
+                "id": "uses-text-compression",
+                "title": "Enable text compression",
+                "score": 0.5,
+                "displayValue": "Potential savings of 9 KiB"
+              }
+            ],
+            "accessibility": [
+              {
+                "id": "color-contrast",
+                "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "title": "Elements with visible text labels do not have matching accessible names.",
+                "score": 0,
+                "displayValue": null
+              }
+            ],
+            "best-practices": [],
+            "seo": [
+              {
+                "id": "meta-description",
+                "title": "Document does not have a meta description",
+                "score": 0,
+                "displayValue": null
+              },
+              {
+                "id": "robots-txt",
+                "title": "robots.txt is not valid",
+                "score": 0,
+                "displayValue": "33 errors found"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
