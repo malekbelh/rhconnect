@@ -13,6 +13,7 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 |--------|-------|-----------------|
 | Yosr | Claude Code (modèle Claude Opus 5.5), dans VS Code | Pipeline CI, configuration Maven, tests unitaires et d'intégration |
 | Malek | Claude Code (modèle Claude Opus 5.5), dans VS Code | Sécurité, tests d'accès, Docker, contrôles DevSecOps |
+| Chaima | Antigravity | Qualité frontend/UX, accessibilité, performance, données de staging et protocole d'usage |
 | Chaima | Antigravity (Gemini) | Build, erreurs console, accessibilité, SEO, performance |
 
 ## Journal
@@ -159,6 +160,29 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   - Le parcours complet de Docker dans le navigateur n'a pas été fait sur le
     port 8080 (occupé sur la machine) : l'API a été testée sur le port 18080.
 
+### Chaima : C5, protocole d'usage staging (plan, ligne 18), branche `docs/usage-staging`
+
+- **Tâche demandée** : préparer les documents et le script de calcul pour la
+  campagne finale de 15 participants sur staging (dépend du déploiement de Yosr),
+  sans fabriquer aucun résultat de participant.
+- **Produit par l'IA** :
+  - `docs/usage-staging/protocole.md` (8 scénarios A1–A4 et B1–B4, chronomètre,
+    questionnaire SUS 10 items standard Brooke 1996, règle zéro réponse vide).
+  - `docs/usage-staging/fiche-resultats-modele.md` (modèle vierge pour 1 participant).
+  - `docs/usage-staging/tableau-depouillement-staging.md` (tableau vierge séparé
+    des 5 premiers répondants de `docs/questionnaire/`).
+  - `docs/usage-staging/reponses-staging-modele.csv` (en-tête CSV seul).
+  - `scripts/calc-usage-staging.mjs` (Node natif, zéro dépendance, validation des
+    cellules vides et plages, calcul réussite / blocage / durée médiane / SUS).
+- **Gardé** : séparation stricte dans `docs/usage-staging/` pour ne jamais mélanger
+  la collecte exploratoire (`n = 5`) et la campagne finale (`n = 15`) ; contrôle
+  strict des réponses vides et de la cohérence SUS par participant.
+- **Modifié / rejeté** : aucune donnée fictive incluse dans le dépôt ; le fichier
+  CSV utilisé pour tester la formule du script a été créé dans le dossier temporaire
+  hors dépôt puis supprimé immédiatement.
+- **Vérifications** : tests sur le modèle vide (`exit 1`), cellule SUS vide (`exit 1`)
+  et jeu de test temporaire hors dépôt (SUS exacts `100` et `50`, moyenne `75`,
+  réussite `7/8 = 87.5 %`, blocage `1/8 = 12.5 %`, médiane `120 s`).
 ### Chaima : C3, performance de chargement (plan, ligne 16), branche `perf/chargement`
 
 - **Outil** : Antigravity (assistant de développement).
