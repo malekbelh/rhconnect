@@ -1,0 +1,77 @@
+# Contrôles DevSecOps (manœuvre 4.7) : secrets et dépendances vulnérables.
+# Chaque job est bloquant. Mêmes outils qu'en phase 2 (voir docs/mesures/v0/outils.md).
+name: Securite
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secrets (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Seuls les nouveaux commits sont analysés : l'ancien mot de passe de
+      # démonstration reste dans l'historique et bloquerait toutes les PR.
+      - name: Analyser les nouveaux commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 \
+            git /repo --config /repo/.gitleaks.toml --log-opts="$BASE..$HEAD" --redact --verbose
+
+  dependances-backend:
+    name: Dependances Java (Trivy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      # Trivy lit les dépendances dans ~/.m2 : sans cela il interroge Maven
+      # Central fichier par fichier et finit bloqué (erreur 429).
+      - name: Télécharger les dépendances
+        run: mvn -B -ntp -f backend/pom.xml dependency:go-offline
+      # Garde de l'exception CVE-2026-59414 (.trivyignore.yaml) : elle n'est
+      # justifiée que tant que ces filtres de Spring Boot ne sont pas utilisés.
+      - name: Vérifier les exceptions de .trivyignore.yaml
+        run: |
+          if grep -rnE "EndpointRequest|PathRequest" backend/src/main; then
+            echo "::error::EndpointRequest ou PathRequest utilisé : l'exception CVE-2026-59414 n'est plus justifiée"
+            exit 1
+          fi
+      - name: Refuser les CVE critiques
+        run: |
+          docker run --rm -v "$PWD:/repo" -v "$HOME/.m2:/root/.m2:ro" -w /repo aquasec/trivy:0.75.0 \
+            fs --offline-scan --scanners vuln --severity CRITICAL --exit-code 1 \
+            --ignorefile .trivyignore.yaml backend/pom.xml
+
+  dependances-sites:
+    name: Dependances npm (${{ matrix.site }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [frontend-public, backoffice-admin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refuser les vulnérabilités critiques
+        working-directory: ${{ matrix.site }}
+        run: npm audit --audit-level=critical

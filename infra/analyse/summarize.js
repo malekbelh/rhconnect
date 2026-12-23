@@ -36,8 +36,33 @@ if (sm) {
     `| Fiabilité | Couverture de tests | ${m.coverage ?? '0'} % |`,
     `| Toutes | Violations (bloq./crit./maj./min./info) | ${m.violations} (${m.blocker_violations}/${m.critical_violations}/${m.major_violations}/${m.minor_violations}/${m.info_violations}) |`,
     '');
-  const qg = read('sonarqube/quality-gate-defaut.json');
-  if (qg) md.push(`Quality Gate par défaut de l'outil : **${qg.projectStatus.status}** (pour information ; le gate du projet sera celui du contrat qualité).`, '');
+  // quality-gate.json : gate du contrat qualité (depuis Y3) ;
+  // quality-gate-defaut.json : gate « Sonar way » des mesures v0.
+  const qgContrat = read('sonarqube/quality-gate.json');
+  const qg = qgContrat || read('sonarqube/quality-gate-defaut.json');
+  if (qg && !qgContrat) md.push(`Quality Gate par défaut de l'outil : **${qg.projectStatus.status}** (pour information ; le gate du projet sera celui du contrat qualité).`, '');
+  if (qgContrat) {
+    R.qualityGate = qgContrat.projectStatus;
+    md.push(`### Quality Gate du contrat qualité : **${qgContrat.projectStatus.status}**`, '',
+      'Seuils de `docs/contrat-qualite.md` (section 1.2). Non bloquant en phase 4 ; bloquant en phase 5.', '',
+      '| Métrique | Condition d\'échec | Valeur | Statut |', '|---|---|---|---|');
+    const op = { LT: '<', GT: '>' };
+    for (const c of qgContrat.projectStatus.conditions || []) {
+      md.push(`| \`${c.metricKey}\` | ${op[c.comparator] || c.comparator} ${c.errorThreshold} | ${c.actualValue ?? '— (pas de nouveau code)'} | ${c.status} |`);
+    }
+    if (!(qgContrat.projectStatus.conditions || []).some((c) => c.metricKey.startsWith('new_'))) {
+      md.push('', 'Conditions sur le nouveau code non évaluées ici : elles sont mesurées par l\'analyse complète (`develop`, nouveau code depuis `v0-baseline`).');
+    }
+    md.push('');
+  }
+}
+
+// ---- Complexité cognitive (S3776) : contrat <= 16 méthodes > 15 sur l'existant
+const toutes = read('sonarqube/issues.json');
+if (toutes) {
+  const s3776 = toutes.filter((i) => /:S3776$/.test(i.rule));
+  R.s3776 = s3776.length;
+  md.push(`Méthodes de complexité cognitive > 15 (règle S3776) : **${s3776.length}** (contrat : 16 au maximum ; v0 : 33).`, '');
 }
 
 // ---- Pareto des règles

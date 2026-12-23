@@ -50,7 +50,7 @@ const OfferFilters: React.FC<OfferFiltersProps> = ({ filters, onChange }) => {
       <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#F1F5F9]">
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="w-4 h-4 text-[#0F766E]" />
-          <h3 className="font-bold text-sm text-[#172A3A]">Filtres</h3>
+          <h2 className="font-bold text-sm text-[#172A3A]">Filtres</h2>
         </div>
         {hasActiveFilters && (
           <button
@@ -119,8 +119,9 @@ const OfferFilters: React.FC<OfferFiltersProps> = ({ filters, onChange }) => {
 
         {/* Niveau d'expérience */}
         <div className="space-y-2">
-          <label className="block text-xs font-bold text-[#172A3A]">Niveau d'expérience</label>
+          <label htmlFor="offer-filter-niveau" className="block text-xs font-bold text-[#172A3A]">Niveau d'expérience</label>
           <select
+            id="offer-filter-niveau"
             value={filters.niveauExperience || ''}
             onChange={(e) =>
               onChange({

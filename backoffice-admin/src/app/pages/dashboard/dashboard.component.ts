@@ -133,7 +133,7 @@ import { AuthService } from '../../core/auth.service';
           <div class="bg-white dark:bg-[#0A1520] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-2xs">
             <div class="flex justify-between items-start mb-6">
               <div>
-                <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Rythme des candidatures</h3>
+                <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Rythme des candidatures</h2>
                 <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Total: {{ applicationsTotal }} candidatures (30 jours)</p>
               </div>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#0F766E]">
@@ -170,7 +170,7 @@ import { AuthService } from '../../core/auth.service';
 
           <!-- Status Breakdown -->
           <div class="bg-white dark:bg-[#0A1520] border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xs">
-            <h3 class="font-display text-base font-bold text-slate-900 dark:text-white mb-4">Statut des candidatures</h3>
+            <h2 class="font-display text-base font-bold text-slate-900 dark:text-white mb-4">Statut des candidatures</h2>
             <div class="space-y-4">
               <div *ngFor="let s of statusBreakdown" class="space-y-2">
                 <div class="flex items-center justify-between">
@@ -194,7 +194,7 @@ import { AuthService } from '../../core/auth.service';
                #pendingQueueSection>
             <div class="flex items-center justify-between mb-3.5 pb-2.5 border-b border-[#F1F5F9] dark:border-white/10">
               <div>
-                <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">File de vérification</h3>
+                <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">File de vérification</h2>
                 <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">À traiter en priorité</p>
               </div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#0F766E] dark:text-cyan-400"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -235,7 +235,7 @@ import { AuthService } from '../../core/auth.service';
 
           <!-- System Health & Key Metrics -->
           <div class="bg-white dark:bg-[#0A1520] border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-5 shadow-2xs">
-            <h3 class="font-display text-base font-bold text-slate-900 dark:text-white mb-3">Métriques clés</h3>
+            <h2 class="font-display text-base font-bold text-slate-900 dark:text-white mb-3">Métriques clés</h2>
             <div class="grid grid-cols-2 gap-2.5">
               <!-- Metric 1 -->
               <div class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:border-[#0F766E] dark:hover:border-cyan-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all">
@@ -293,7 +293,7 @@ import { AuthService } from '../../core/auth.service';
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-[#F1F5F9] dark:border-white/10">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Top 5 offres les plus attractives</h3>
+              <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Top 5 offres les plus attractives</h2>
               <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20">En forte demande</span>
             </div>
             <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Offres ayant reçu le plus grand volume de candidatures</p>

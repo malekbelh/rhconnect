@@ -152,10 +152,11 @@ const CompanyAIAssistantPage: React.FC = () => {
           <p className="text-sm text-[#64748B] mt-1 mb-4">Analysez tous les dossiers reçus pour une offre et obtenez des recommandations basées sur le matching et la vérification.</p>
             <div className="flex gap-3">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-[#172A3A] mb-1.5">
+                <label htmlFor="company-ai-analyse-offer" className="block text-sm font-medium text-[#172A3A] mb-1.5">
                   Sélectionnez une offre
                 </label>
                 <select
+                  id="company-ai-analyse-offer"
                   value={analyserOfferId}
                   onChange={(e) => setAnalyserOfferId(e.target.value)}
                   className="w-full px-3 py-2.5 border border-[#CBD5E1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"
@@ -319,10 +320,11 @@ const CompanyAIAssistantPage: React.FC = () => {
             <h2 className="font-semibold text-[#172A3A] mb-4">Obtenir des conseils pour une offre</h2>
             <div className="flex gap-3">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-[#172A3A] mb-1.5">
+                <label htmlFor="company-ai-conseils-offer" className="block text-sm font-medium text-[#172A3A] mb-1.5">
                   Sélectionnez une offre
                 </label>
                 <select
+                  id="company-ai-conseils-offer"
                   value={conseilsOfferId}
                   onChange={(e) => setConseilsOfferId(e.target.value)}
                   className="w-full px-3 py-2.5 border border-[#CBD5E1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0F766E] bg-white"

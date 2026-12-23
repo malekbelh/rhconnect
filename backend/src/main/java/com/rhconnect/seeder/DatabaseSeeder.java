@@ -38,14 +38,18 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Value("${rhconnect.seed.force:false}")
     private boolean forceSeed;
 
-    /** Mot de passe des comptes de démonstration, utilisé uniquement à leur création. */
-    @Value("${rhconnect.seed.password:RhConnect2026!}")
+    /** Mot de passe des comptes de démonstration, utilisé uniquement à leur création. Aucune valeur par défaut. */
+    @Value("${rhconnect.seed.password:}")
     private String seedPassword;
 
     private static final String ADMIN_EMAIL = "admin@rhconnect.tn";
 
     @Override
     public void run(String... args) {
+        if (seedPassword == null || seedPassword.isBlank()) {
+            log.warn("=== RHCONNECT SEED SKIP: SEED_PASSWORD non défini, aucun compte de démonstration créé ===");
+            return;
+        }
         if (!forceSeed && userRepository.count() > 0) {
             // Base existante : ne jamais modifier les données des utilisateurs au démarrage.
             ensureAdminExists();

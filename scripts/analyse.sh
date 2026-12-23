@@ -15,5 +15,6 @@ git rev-parse --verify --quiet "$REF^{commit}" >/dev/null || { echo "Révision i
 echo "Mesure de $REF -> $OUT_DIR"
 
 trap '"${COMPOSE[@]}" down --remove-orphans >/dev/null 2>&1' EXIT
-"${COMPOSE[@]}" build analyse
+# ANALYSE_IMAGE_PRETE=1 : image déjà construite (en CI, à partir du cache).
+[ "${ANALYSE_IMAGE_PRETE:-0}" = "1" ] || "${COMPOSE[@]}" build analyse
 "${COMPOSE[@]}" run --rm analyse

@@ -43,7 +43,7 @@
 
     <!-- SIDEBAR NAVIGATION -->
     <div class="lg:col-span-1">
-      <nav class="space-y-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-3xl shadow-xs min-h-fit">
+      <nav aria-label="Sections des paramètres" class="space-y-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-3xl shadow-xs min-h-fit">
         <button
           type="button"
           (click)="activeSection = 'notifications'"
@@ -110,6 +110,7 @@
               type="button"
               (click)="toggle('notifyOnNewUser')"
               [attr.aria-checked]="settings.notifyOnNewUser"
+              aria-label="Notifier lors d'un nouvel utilisateur"
               role="switch"
               class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer flex-shrink-0"
               [ngClass]="settings.notifyOnNewUser ? 'bg-[#0F766E] dark:bg-cyan-600' : 'bg-slate-300 dark:bg-slate-700'">
@@ -127,6 +128,7 @@
               type="button"
               (click)="toggle('notifyOnNewApplication')"
               [attr.aria-checked]="settings.notifyOnNewApplication"
+              aria-label="Notifier lors d'une nouvelle candidature"
               role="switch"
               class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer flex-shrink-0"
               [ngClass]="settings.notifyOnNewApplication ? 'bg-[#0F766E] dark:bg-cyan-600' : 'bg-slate-300 dark:bg-slate-700'">
@@ -144,6 +146,7 @@
               type="button"
               (click)="toggle('notifyOnDisputeOpened')"
               [attr.aria-checked]="settings.notifyOnDisputeOpened"
+              aria-label="Notifier lors de l'ouverture d'un litige"
               role="switch"
               class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer flex-shrink-0"
               [ngClass]="settings.notifyOnDisputeOpened ? 'bg-[#0F766E] dark:bg-cyan-600' : 'bg-slate-300 dark:bg-slate-700'">
@@ -161,6 +164,7 @@
               type="button"
               (click)="toggle('notifyOnVerificationRequest')"
               [attr.aria-checked]="settings.notifyOnVerificationRequest"
+              aria-label="Notifier lors d'une demande de vérification"
               role="switch"
               class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-pointer flex-shrink-0"
               [ngClass]="settings.notifyOnVerificationRequest ? 'bg-[#0F766E] dark:bg-cyan-600' : 'bg-slate-300 dark:bg-slate-700'">
