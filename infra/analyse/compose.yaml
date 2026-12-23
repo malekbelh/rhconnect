@@ -48,7 +48,9 @@ services:
       NOUVEAU_CODE_DEPUIS: ${NOUVEAU_CODE_DEPUIS:-}
     volumes:
       - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
-      - m2-cache:/root/.m2               # cache Maven (accélère les relances)
+      # Cache Maven : volume nommé en local ; en CI, le cache du runner (M2_CACHE),
+      # conservé entre les runs pour ne pas tout retélécharger (Maven Central limite à 429).
+      - ${M2_CACHE:-m2-cache}:/root/.m2
       - trivy-cache:/root/.cache/trivy   # base de vulnérabilités Trivy
       # Docker de l'hôte, pour les tests d'intégration (Testcontainers lance MongoDB).
       - /var/run/docker.sock:/var/run/docker.sock
