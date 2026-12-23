@@ -11,7 +11,7 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 
 | Membre | Outil | Usage principal |
 |--------|-------|-----------------|
-| Yosr | Claude Code (modèle Claude Opus 5.5), dans VS Code | Pipeline CI, configuration Maven, tests unitaires et d'intégration, analyse de qualité dans la CI |
+| Yosr | Claude Code (modèle Claude Opus 5.5), dans VS Code | Pipeline CI, configuration Maven, tests unitaires et d'intégration, analyse de qualité dans la CI, déploiement vers le staging |
 | Malek | Claude Code (modèle Claude Opus 5.5), dans VS Code | Sécurité, tests d'accès, Docker, contrôles DevSecOps |
 | Chaima | Antigravity (Gemini) | Build, erreurs console, accessibilité (WCAG AA / axe-core), SEO |
 | Chaima | Antigravity | Qualité frontend/UX, accessibilité, performance, données de staging et protocole d'usage |
@@ -281,6 +281,46 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   - `cd backend && mvn -B -ntp test` : `27/27` tests verts.
   - `public-accueil` à froid (`lighthouse`, `disableStorageReset=false`, 3 runs) : `Perf = 99 / 99 / 99` (médiane **`99`**, `FCP = 472 ms`, `LCP = 836 ms`, `SI = 717 ms`, vs médiane `83` et `FCP = LCP = 1 816 ms` en `v0`).
   - `measure-web.mjs public` et `candidat` (`LH_RUNS=3`, médiane) : `Perf = 100` sur `4/4` pages publiques et `9/9` pages candidat (`candidat-dashboard` : **`100`**, `FCP = 367 ms`, `LCP = 534 ms`, `SI = 493 ms`, `TBT = 0 ms`, `CLS = 0,0352`, vs `72` et `FCP = LCP = 2 524 ms` en `v0`).
+
+### Yosr : Y5, déploiement vers le staging (plan, ligne 14), branche `feature/deploiement`
+
+- **Tâche demandée** : à chaque fusion vers `main`, construire l'image, lui donner
+  un numéro de version et la publier sur `ghcr.io` ; écrire `scripts/deploy.sh`,
+  qui lance cette version avec Compose et vérifie `/api/public/health`, et qui
+  sert aussi sur le PC du test utilisateurs. Terminé quand une fusion vers `main`
+  déclenche tout sans commande manuelle.
+- **Produit par l'IA** :
+  - `deploiement.yml` : déclenché quand le pipeline CI est vert sur `main`
+    (`workflow_run`), il publie les trois images (`1.0.<n>`, `sha-<commit>`,
+    `latest`) puis déploie cette version dans l'environnement GitHub `staging` ;
+    relance à la main possible (`workflow_dispatch`) ;
+  - `deploy/compose.staging.yaml` : surcharge du `compose.yaml` de Malek (M3),
+    images du registre au lieu d'être construites, ports réglables ;
+  - `scripts/deploy.sh <version>` : télécharge les images, démarre les services,
+    vérifie l'API (`health`), la base (`stats`, car `health` ne lit pas MongoDB)
+    et les deux sites ; en cas d'échec, affiche l'état des services et leurs
+    journaux, et renvoie une erreur.
+- **Vérifié** :
+  - en local, avec des images construites sur le poste : déploiement réussi ;
+    avec une clé JWT invalide, le script échoue et affiche la cause
+    (`Illegal base64 character`) ; redéploiement réussi après correction ;
+  - sur GitHub, depuis la branche (déclencheur temporaire, retiré ensuite) :
+    publication des trois images puis déploiement à partir du registre, en
+    ~3 min ; les images se téléchargent sans connexion (paquets publics comme le
+    dépôt). La version d'essai porte le nom de la branche, sans `latest` ni `1.0.x`.
+- **Erreurs et problèmes rattrapés en vérifiant** :
+  - Erreur de l'IA : la première version du script s'arrêtait sur l'échec de
+    `docker compose up` (les sites attendent un backend sain) sans rien
+    afficher. Le diagnostic est maintenant affiché dans ce cas aussi.
+  - Le port 8080 était déjà pris sur le poste de test (comme sur celui de Malek) :
+    les ports du staging sont réglables (`PORT_API`, `PORT_SITE`, `PORT_ADMIN`).
+- **Choix** : le déploiement attend le pipeline CI vert sur le même commit, pour
+  ne jamais publier une version non testée. Pas de comptes de démonstration sur
+  le staging du pipeline (`SEED_PASSWORD` vide) : les données de test sont le
+  travail de Chaima (C4).
+- **Point à surveiller** : le déploiement ne part qu'après une fusion vers
+  `main`, protégée par une relecture. Le site public appelle l'API sur le port
+  8080, fixé à la construction de l'image.
 
 ## Analyse critique
 

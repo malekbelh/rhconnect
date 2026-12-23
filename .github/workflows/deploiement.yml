@@ -1,0 +1,122 @@
+# Livraison continue vers le staging (tâche Y5, plan d'action ligne 14, manœuvre 4.5).
+# Après chaque fusion vers main, une fois le pipeline CI vert sur ce commit :
+#   1. construit les trois images, leur donne un numéro de version (1.0.<n>) et
+#      les publie dans le registre GitHub (ghcr.io) ;
+#   2. déploie cette version sur le staging avec scripts/deploy.sh, le même script
+#      que sur le PC du test utilisateurs, qui vérifie /api/public/health.
+# Aucune commande manuelle : la fusion vers main déclenche tout.
+name: Deploiement
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  # Relancer un déploiement à la main (par exemple après une panne du staging).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Un seul déploiement à la fois ; celui en cours n'est pas interrompu.
+concurrency:
+  group: deploiement-staging
+  cancel-in-progress: false
+
+env:
+  REGISTRE: ghcr.io/${{ github.repository_owner }}
+  # Commit testé par la CI (workflow_run), ou commit choisi (workflow_dispatch).
+  COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  images:
+    name: Publication des images (ghcr.io)
+    # Seulement si le pipeline CI est vert sur le commit fusionné.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    strategy:
+      matrix:
+        include:
+          - service: backend
+            contexte: backend
+          - service: frontend
+            contexte: frontend-public
+          - service: backoffice
+            contexte: backoffice-admin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.COMMIT }}
+      # Même numéro pour les trois images d'un run : 1.0.<numéro du run> pour main ;
+      # depuis une autre branche (essai, relance à la main) : <branche>-<numéro>, sans « latest ».
+      - name: Numéro de version
+        id: version
+        env:
+          BRANCHE: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+        run: |
+          if [ "$BRANCHE" = main ]; then v="1.0.${{ github.run_number }}"; latest=true
+          else v="$(echo "$BRANCHE" | tr -c 'a-zA-Z0-9.\n' '-')-${{ github.run_number }}"; latest=false; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Construire et publier rhconnect-${{ matrix.service }}
+        uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: ${{ matrix.contexte }}
+          push: true
+          tags: |
+            ${{ env.REGISTRE }}/rhconnect-${{ matrix.service }}:${{ steps.version.outputs.version }}
+            ${{ env.REGISTRE }}/rhconnect-${{ matrix.service }}:sha-${{ env.COMMIT }}
+            ${{ steps.version.outputs.latest == 'true' && format('{0}/rhconnect-{1}:latest', env.REGISTRE, matrix.service) || '' }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ env.COMMIT }}
+            org.opencontainers.image.version=${{ steps.version.outputs.version }}
+          cache-from: type=gha,scope=image-${{ matrix.service }}
+          cache-to: type=gha,scope=image-${{ matrix.service }},mode=max
+
+  staging:
+    name: Déploiement sur le staging
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.COMMIT }}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Staging éphémère du runner : clé JWT tirée au hasard, jamais stockée ; pas de
+      # comptes de démonstration (SEED_PASSWORD vide). Les données de test viennent de C4.
+      - name: Préparer le fichier .env
+        run: |
+          cp .env.example .env
+          sed -i "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')|" .env
+      - name: Déployer la version ${{ needs.images.outputs.version }}
+        run: bash scripts/deploy.sh "${{ needs.images.outputs.version }}"
+      - name: Résumé
+        if: always()
+        run: |
+          {
+            echo "### Déploiement sur le staging : ${{ job.status }}"
+            echo
+            echo "| Version | Commit | Images |"
+            echo "|---|---|---|"
+            echo "| \`${{ needs.images.outputs.version }}\` | \`${COMMIT::7}\` | \`$REGISTRE/rhconnect-{backend,frontend,backoffice}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
