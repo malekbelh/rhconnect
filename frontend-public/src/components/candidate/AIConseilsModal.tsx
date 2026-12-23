@@ -24,7 +24,7 @@ const AIConseilsModal: React.FC<AIConseilsModalProps> = ({
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h3>
+            <h2 className="font-bold text-slate-900 dark:text-white text-sm">Conseils IA Personnalisés</h2>
             <p className="text-[11px] text-slate-600 dark:text-slate-400">
               Impact potentiel :{' '}
               <span className="font-bold text-signal dark:text-cyan-400">+{scoreAmelioration}%</span>
