@@ -13,6 +13,7 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 |--------|-------|-----------------|
 | Yosr | Claude Code (modèle Claude Opus 5.5), dans VS Code | Pipeline CI, configuration Maven, tests unitaires et d'intégration |
 | Malek | Claude Code (modèle Claude Opus 5.5), dans VS Code | Sécurité, tests d'accès, Docker, contrôles DevSecOps |
+| Chaima | Antigravity (Gemini) | Build, erreurs console, accessibilité, SEO, performance |
 
 ## Journal
 
@@ -157,6 +158,24 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
     de passe reste dans l'historique Git : il ne doit plus être utilisé.
   - Le parcours complet de Docker dans le navigateur n'a pas été fait sur le
     port 8080 (occupé sur la machine) : l'API a été testée sur le port 18080.
+
+### Chaima : C3, performance de chargement (plan, ligne 16), branche `perf/chargement`
+
+- **Outil** : Antigravity (assistant de développement).
+- **Tâche demandée** : découper toutes les routes à la demande (`React.lazy` / `Suspense` dans `App.tsx`), supprimer le blocage CSS de Google Fonts (`index.css` / `index.html`) et alléger `DashboardCandidat.tsx`, puis re-mesurer sur au moins 3 runs (médiane).
+- **Conservé** :
+  - `frontend-public/src/App.tsx` : conversion des 17 pages restantes et de `AppLayout` en imports dynamiques `React.lazy`, avec un `PageLoader` accessible (`role="status"`). Le chunk principal `index-*.js` passe de `698,40 kB` (`183,10 kB` gzip) à `278,25 kB` (`87,64 kB` gzip), soit `-60,2 %`.
+  - `frontend-public/src/index.css` et `frontend-public/index.html` : suppression de `@import url(...)` bloquant ; ajout de `preconnect` (`fonts.googleapis.com`, `fonts.gstatic.com`) et chargement asynchrone (`media="print"` + `onload="this.media='all'"` + `<noscript>`) avec `display=swap`.
+  - `frontend-public/src/pages/candidate/DashboardCandidat.tsx` et `frontend-public/src/components/candidate/AIConseilsModal.tsx` : réutilisation de `ctxProfile` sans appel redondant à `refreshProfile()`, rendu immédiat de l'en-tête et des cartes pendant le chargement (suppression du spinner plein écran bloquant LCP), `useMemo` sur `counts`/`completionItems`/`missingItems`/`alerts`, extraction paresseuse de `AIConseilsModal`, suppression du code mort (`_getNotifIcon`, `_formatTimeAgo`) et attributs `width`/`height`/`loading="lazy"`/`decoding="async"` sur l'avatar.
+- **Rejeté / hors périmètre** :
+  - Auto-hébergement npm (`@fontsource`) écarté pour éviter de modifier `package-lock.json` ; le chargement asynchrone `preconnect` + `display=swap` supprime déjà le blocage sans nouvelle dépendance.
+  - Aucune modification sur `LandingPage.tsx` (animations hero conservées en l'état) ni sur les fichiers de configuration locale (`api-base.ts`, `tsconfig.tsbuildinfo`).
+- **Vérifié avant le commit** :
+  - `cd frontend-public && npx tsc --noEmit && npm run build` vert (chunk principal `278,25 kB`, `DashboardCandidat` `27,33 kB`, `AIConseilsModal` `2,30 kB`).
+  - `cd backoffice-admin && npx tsc --noEmit && npm run build` vert.
+  - `cd backend && mvn -B -ntp test` : `27/27` tests verts.
+  - `public-accueil` à froid (`lighthouse`, `disableStorageReset=false`, 3 runs) : `Perf = 99 / 99 / 99` (médiane **`99`**, `FCP = 472 ms`, `LCP = 836 ms`, `SI = 717 ms`, vs médiane `83` et `FCP = LCP = 1 816 ms` en `v0`).
+  - `measure-web.mjs public` et `candidat` (`LH_RUNS=3`, médiane) : `Perf = 100` sur `4/4` pages publiques et `9/9` pages candidat (`candidat-dashboard` : **`100`**, `FCP = 367 ms`, `LCP = 534 ms`, `SI = 493 ms`, `TBT = 0 ms`, `CLS = 0,0352`, vs `72` et `FCP = LCP = 2 524 ms` en `v0`).
 
 ## Analyse critique
 

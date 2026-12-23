@@ -1,0 +1,10 @@
+id,interface,role,auth,url,final_url,redirected_to_login,performance,accessibility,best_practices,seo,fcp_ms,lcp_ms,tbt_ms,cls,si_ms,tti_ms,total_kb,error
+candidat-dashboard,frontend-public,candidat,true,http://localhost:5173/candidate/dashboard,http://localhost:5173/candidate/dashboard,false,100,92,100,82,367,534,0,0.0352,493,534,46.1,
+candidat-profil,frontend-public,candidat,true,http://localhost:5173/candidate/profile,http://localhost:5173/candidate/profile,false,100,89,100,82,367,507,0,0.0001,456,507,33.4,
+candidat-offres,frontend-public,candidat,true,http://localhost:5173/candidate/offers,http://localhost:5173/candidate/offers,false,100,88,100,82,344,657,0,0,436,657,38.1,
+candidat-candidatures,frontend-public,candidat,true,http://localhost:5173/candidate/applications,http://localhost:5173/candidate/applications,false,100,88,100,82,372,517,0,0.0002,426,517,33.9,
+candidat-verification,frontend-public,candidat,true,http://localhost:5173/candidate/verification,http://localhost:5173/candidate/verification,false,100,90,100,82,367,508,0,0.0001,457,508,30.8,
+candidat-ia,frontend-public,candidat,true,http://localhost:5173/candidate/ai-assistant,http://localhost:5173/candidate/ai-assistant,false,100,95,100,82,345,653,0,0,356,653,37.9,
+candidat-parametres,frontend-public,candidat,true,http://localhost:5173/candidate/settings,http://localhost:5173/candidate/settings,false,100,89,100,82,368,625,0,0.0063,429,625,30.1,
+candidat-notifications,frontend-public,candidat,true,http://localhost:5173/candidate/notifications,http://localhost:5173/candidate/notifications,false,100,95,100,82,340,681,0,0.0271,447,681,48.6,
+candidat-offre-detail,frontend-public,candidat,true,http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4,http://localhost:5173/candidate/offers/6b1065d188ed9a5eb08c69f4,false,100,95,100,82,373,497,0,0,464,497,38.4,
