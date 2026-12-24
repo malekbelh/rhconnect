@@ -45,12 +45,17 @@ jobs:
       # Central fichier par fichier et finit bloqué (erreur 429).
       - name: Télécharger les dépendances
         run: mvn -B -ntp -f backend/pom.xml dependency:go-offline
-      # Garde de l'exception CVE-2026-59414 (.trivyignore.yaml) : elle n'est
-      # justifiée que tant que ces filtres de Spring Boot ne sont pas utilisés.
+      # Gardes des exceptions de .trivyignore.yaml : chacune n'est justifiée
+      # que tant que l'API concernée n'est pas utilisée dans le code.
       - name: Vérifier les exceptions de .trivyignore.yaml
         run: |
           if grep -rnE "EndpointRequest|PathRequest" backend/src/main; then
             echo "::error::EndpointRequest ou PathRequest utilisé : l'exception CVE-2026-59414 n'est plus justifiée"
+            exit 1
+          fi
+          # Routes fonctionnelles (MVC ou WebFlux) et flux SSE : CVE-2026-59313, -47890, -47892
+          if grep -rnE "RouterFunction|ServerResponse|SseEmitter|ServerSentEvent|text/event-stream|TEXT_EVENT_STREAM" backend/src/main; then
+            echo "::error::Routes fonctionnelles ou SSE utilisés : les exceptions CVE-2026-59313, -47890 et -47892 ne sont plus justifiées"
             exit 1
           fi
       - name: Refuser les CVE critiques
