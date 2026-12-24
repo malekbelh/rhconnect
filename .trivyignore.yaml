@@ -11,3 +11,8 @@ vulnerabilities:
   # que EndpointRequest et PathRequest restent absents du code (voir securite.yml).
   - id: CVE-2026-59414
     statement: "Exige les filtres EndpointRequest ou PathRequest de Spring Boot. Le projet n'en utilise aucun et n'embarque pas Actuator."
+  # Sévérité LOW pour Spring (https://spring.io/security/cve-2026-59313). Correctif libre : 7.0.9
+  # seulement (6.2.20 réservé au support payant). La CI vérifie que les routes fonctionnelles
+  # et les flux SSE restent absents du code (voir securite.yml).
+  - id: CVE-2026-59313
+    statement: "Exige des SSE envoyés par des routes fonctionnelles Spring MVC (RouterFunction, ServerResponse.sse()). Le projet n'utilise que des contrôleurs annotés et n'envoie aucun flux SSE."
