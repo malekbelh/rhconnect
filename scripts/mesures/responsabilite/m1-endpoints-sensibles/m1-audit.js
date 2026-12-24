@@ -294,30 +294,94 @@ function readJava(sourceRoot, relativePath, cache) {
   return cache.get(fullPath);
 }
 
-function inspectGroup(group, sourceRoot, cache) {
-  const controllerSource = readJava(sourceRoot, group.controller, cache);
-  const classDeclaration = controllerSource.indexOf('public class');
-  const classHeader = controllerSource.slice(0, classDeclaration < 0 ? controllerSource.length : classDeclaration);
+/**
+ * Depuis la séparation des services admin (phase Improve), une partie des endpoints est servie par un
+ * contrôleur Admin* et sa méthode cible vit dans un service Admin*. Les routes ne changent pas : on cherche
+ * donc le handler dans le contrôleur d'origine puis dans son contrôleur admin, et la méthode cible dans son
+ * fichier d'origine puis dans le service admin. Sur v0-baseline, ces fichiers n'existent pas : rien ne change.
+ */
+const ADMIN_CONTROLLERS = {
+  'controller/AuthController.java': ['controller/AdminUserController.java'],
+  'controller/ApplicationController.java': ['controller/AdminApplicationController.java'],
+  'controller/OfferController.java': ['controller/AdminOfferController.java'],
+  'controller/VerificationController.java': ['controller/AdminVerificationController.java'],
+};
+const ADMIN_SERVICES = {
+  'service/AuthService.java': ['service/AdminUserService.java'],
+  'service/ApplicationService.java': ['service/AdminApplicationService.java'],
+  'service/OfferService.java': ['service/AdminOfferService.java'],
+  'service/VerificationService.java': ['service/AdminVerificationService.java'],
+};
+
+function javaExists(sourceRoot, relativePath) {
+  return fs.existsSync(path.join(sourceRoot, JAVA_ROOT, relativePath));
+}
+
+function classPrefix(source) {
+  const classDeclaration = source.indexOf('public class');
+  const classHeader = source.slice(0, classDeclaration < 0 ? source.length : classDeclaration);
   const requestMapping = classHeader.match(/@RequestMapping(?:\s*\(\s*"([^"]*)"\s*\))?/);
-  const actualPrefix = requestMapping && requestMapping[1] ? requestMapping[1] : '';
+  return requestMapping && requestMapping[1] ? requestMapping[1] : '';
+}
+
+function mappingPath(annotationArguments) {
+  if (!annotationArguments) return '';
+  const value = annotationArguments.match(/(?:^|[,(\s])(?:value\s*=\s*)?"([^"]*)"/);
+  return value ? value[1] : '';
+}
+
+/** Le handler dont le verbe et la route complète (préfixe de classe + chemin) correspondent à la ligne de l'inventaire. */
+function findHandler(sourceRoot, cache, controllers, handler, verb, route, id) {
+  const mappingName = `${verb[0]}${verb.slice(1).toLowerCase()}Mapping`;
+  const mappingPattern = new RegExp(`@${mappingName}\\s*(?:\\(([^)]*)\\))?`);
+  for (const controller of controllers) {
+    const source = readJava(sourceRoot, controller, cache);
+    const prefix = classPrefix(source);
+    for (let occurrence = 1; ; occurrence += 1) {
+      let method;
+      try {
+        method = extractMethod(source, handler, controller, occurrence);
+      } catch (error) {
+        break;
+      }
+      const mapping = method.annotations.match(mappingPattern);
+      if (mapping && `${prefix}${mappingPath(mapping[1])}` === route) return { controller, method };
+    }
+  }
+  throw new Error(`${id}: ${verb} ${route} (${handler}) introuvable dans ${controllers.join(', ')}`);
+}
+
+function findTarget(sourceRoot, cache, candidates, targetMethod, id) {
+  for (const file of candidates) {
+    if (!javaExists(sourceRoot, file)) continue;
+    const source = readJava(sourceRoot, file, cache);
+    try {
+      return { file, source, target: extractMethod(source, targetMethod, file) };
+    } catch (error) {
+      // méthode absente de ce fichier : on essaie le suivant
+    }
+  }
+  throw new Error(`${id}: méthode cible ${targetMethod} introuvable dans ${candidates.join(', ')}`);
+}
+
+function inspectGroup(group, sourceRoot, cache) {
+  const actualPrefix = classPrefix(readJava(sourceRoot, group.controller, cache));
   if (actualPrefix !== group.prefix) {
     throw new Error(`${group.name}: préfixe attendu "${group.prefix}", trouvé "${actualPrefix}"`);
   }
+  const controllers = [group.controller, ...(ADMIN_CONTROLLERS[group.controller] || [])]
+    .filter((controller) => javaExists(sourceRoot, controller));
 
-  return group.rows.map(([id, kind, verb, localPath, handler, targetFile, targetMethod, handlerOccurrence]) => {
+  return group.rows.map(([id, kind, verb, localPath, handler, targetFile, targetMethod]) => {
     const route = `${group.prefix}${localPath}`;
-    const handlerMethod = extractMethod(controllerSource, handler, group.controller, handlerOccurrence || 1);
-    const mappingName = `${verb[0]}${verb.slice(1).toLowerCase()}Mapping`;
-    const mappingPattern = new RegExp(`@${mappingName}\\s*(?:\\(([^)]*)\\))?`);
-    const mapping = handlerMethod.annotations.match(mappingPattern);
-    if (!mapping) throw new Error(`${id}: @${mappingName} introuvable pour ${group.name}#${handler}`);
-    if (localPath && !(mapping[1] || '').includes(`"${localPath}"`)) {
-      throw new Error(`${id}: chemin "${localPath}" introuvable sur ${group.name}#${handler}`);
-    }
+    const found = findHandler(sourceRoot, cache, controllers, handler, verb, route, id);
+    const handlerMethod = found.method;
 
-    const targetSource = readJava(sourceRoot, targetFile, cache);
-    const target = extractMethod(targetSource, targetMethod, targetFile);
-    if (targetFile !== group.controller
+    // Une cible écrite « contrôleur » est la méthode du handler lui-même, là où il se trouve maintenant.
+    const targetIsHandler = targetFile === group.controller;
+    const candidates = targetIsHandler ? [found.controller] : [targetFile, ...(ADMIN_SERVICES[targetFile] || [])];
+    const { file: actualTargetFile, source: targetSource, target } = findTarget(sourceRoot, cache, candidates, targetMethod, id);
+    if (!targetIsHandler
       && !new RegExp(`\\b${escapeRegExp(targetMethod)}\\s*\\(`).test(handlerMethod.body)) {
       throw new Error(`${id}: ${group.name}#${handler} n’appelle pas ${targetMethod}`);
     }
@@ -333,7 +397,7 @@ function inspectGroup(group, sourceRoot, cache) {
       line = lineAt(targetSource, target.bodyStart + 1 + target.body.indexOf(explicitLog[0]));
     }
 
-    const proofPath = path.posix.join('backend/src/main/java/com/rhconnect', targetFile);
+    const proofPath = path.posix.join('backend/src/main/java/com/rhconnect', actualTargetFile);
     const proof = mechanism === 'aucun'
       ? `aucun mécanisme dans \`${proofPath}#${targetMethod}\``
       : `\`${mechanism}\` — \`${proofPath}:${line}\` (\`${targetMethod}\`)`;

@@ -16,9 +16,9 @@ import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.repository.UserRepository;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Sort;
@@ -42,7 +42,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * Y2 : tests unitaires d'ApplicationService, sur ce que ApplicationServiceTest (M2) ne couvre pas :
- * propagation après vérification, actions d'administration, accès et listes.
+ * propagation après vérification, accès et listes (les actions d'administration sont dans AdminApplicationServiceTest).
  */
 @ExtendWith(MockitoExtension.class)
 class ApplicationServiceSuiviTest {
@@ -55,7 +55,16 @@ class ApplicationServiceSuiviTest {
     @Mock private MatchingService matchingService;
     @Mock private UserNotificationService userNotificationService;
     @Mock private EmailNotificationService emailNotificationService;
-    @InjectMocks private ApplicationService service;
+    private ApplicationService service;
+
+    /** Le vrai mapper, sur les mêmes mocks : les réponses sont construites comme en production. */
+    @BeforeEach
+    void setUp() {
+        ApplicationResponseMapper mapper = new ApplicationResponseMapper(applicationRepository, candidateProfileRepository,
+                offerRepository, companyProfileRepository, userRepository, matchingService);
+        service = new ApplicationService(applicationRepository, candidateProfileRepository, offerRepository,
+                companyProfileRepository, userRepository, matchingService, userNotificationService, emailNotificationService, mapper);
+    }
 
     @AfterEach
     void clear() {
@@ -106,88 +115,6 @@ class ApplicationServiceSuiviTest {
         assertEquals(ApplicationStatus.ENTRETIEN, dejaEnEntretien.getStatut());
         verify(applicationRepository).save(enVerification);
         verify(applicationRepository, never()).save(dejaEnEntretien);
-    }
-
-    // ─── Actions d'administration ───────────────────────────────────────────
-
-    @Test
-    void forcer_un_statut_laisse_une_trace_avec_l_admin_et_le_motif() {
-        loginAsAdmin();
-        Application app = givenApplication("a1", ApplicationStatus.TRANSMIS);
-        saveReturnsArgument();
-
-        ApplicationResponse response = service.forceStatus("a1", ApplicationStatus.REFUSE, "Doublon");
-
-        assertEquals(ApplicationStatus.REFUSE, response.getStatut());
-        ApplicationTimelineEntry trace = app.getTimeline().get(0);
-        assertEquals("admin1", trace.getActeurId());
-        assertTrue(trace.getCommentaire().contains("admin@rhconnect.tn"));
-        assertTrue(trace.getCommentaire().endsWith("Doublon"));
-    }
-
-    @Test
-    void une_note_admin_vide_est_refusee() {
-        BusinessException ex = assertThrows(BusinessException.class, () -> service.addAdminNote("a1", "   "));
-
-        assertEquals("INVALID_ARGUMENT", ex.getCode());
-        verify(applicationRepository, never()).save(any());
-    }
-
-    @Test
-    void une_note_admin_est_ajoutee_avec_son_auteur() {
-        loginAsAdmin();
-        Application app = givenApplication("a1", ApplicationStatus.TRANSMIS);
-
-        AdminNote note = service.addAdminNote("a1", "  Appeler le candidat ");
-
-        assertEquals("Appeler le candidat", note.getContent());
-        assertEquals("admin@rhconnect.tn", note.getAuthorEmail());
-        assertEquals(List.of(note), app.getAdminNotes());
-        verify(applicationRepository).save(app);
-    }
-
-    @Test
-    void un_litige_s_ouvre_avec_un_motif_puis_se_resout() {
-        loginAsAdmin();
-        Application app = givenApplication("a1", ApplicationStatus.ENTRETIEN);
-        saveReturnsArgument();
-
-        assertThrows(BusinessException.class, () -> service.openDispute("a1", " "));
-        ApplicationResponse ouvert = service.openDispute("a1", "Réclamation de l'entreprise");
-        assertTrue(ouvert.getDisputeOpen());
-        assertEquals("Réclamation de l'entreprise", app.getDisputeMotif());
-        assertEquals("admin@rhconnect.tn", app.getDisputeOpenedBy());
-
-        ApplicationResponse resolu = service.resolveDispute("a1", null);
-        assertFalse(resolu.getDisputeOpen());
-        assertEquals("admin@rhconnect.tn", app.getDisputeResolvedBy());
-        assertEquals("Litige résolu et clôturé", app.getTimeline().get(1).getCommentaire());
-        assertEquals(ApplicationStatus.ENTRETIEN, app.getStatut());
-    }
-
-    @Test
-    void marquer_un_dossier_incomplet_puis_complet_est_trace() {
-        loginAs("admin1", "ADMIN");
-        Application app = givenApplication("a1", ApplicationStatus.EN_VERIFICATION);
-        saveReturnsArgument();
-
-        service.toggleDossierIncomplet("a1", true, "CIN manquante");
-        assertTrue(app.getDossierIncomplet());
-        assertEquals("Dossier marqué incomplet : CIN manquante", app.getTimeline().get(0).getCommentaire());
-
-        service.toggleDossierIncomplet("a1", false, null);
-        assertFalse(app.getDossierIncomplet());
-        assertEquals("Dossier marqué complet / régularisé", app.getTimeline().get(1).getCommentaire());
-    }
-
-    @Test
-    void supprimer_une_candidature_inconnue_renvoie_introuvable() {
-        when(applicationRepository.existsById("a404")).thenReturn(false);
-
-        BusinessException ex = assertThrows(BusinessException.class, () -> service.deleteApplicationAdmin("a404"));
-
-        assertEquals(404, ex.getHttpStatus());
-        verify(applicationRepository, never()).deleteById(any());
     }
 
     // ─── Accès du candidat et de l'entreprise ───────────────────────────────
@@ -251,19 +178,5 @@ class ApplicationServiceSuiviTest {
         BusinessException ex = assertThrows(BusinessException.class, () -> service.getApplicationsByCompany());
 
         assertEquals(403, ex.getHttpStatus());
-    }
-
-    @Test
-    void la_liste_admin_garde_une_seule_candidature_par_candidat_et_par_offre() {
-        Application refusee = candidature("a-refusee", "c1", "k1", ApplicationStatus.REFUSE);
-        refusee.setCreatedAt(LocalDateTime.now());
-        Application active = candidature("a-active", "c1", "k1", ApplicationStatus.ENTRETIEN);
-        active.setCreatedAt(LocalDateTime.now().minusDays(1));
-        Application autre = candidature("a-autre", "c2", "k1", ApplicationStatus.POSTULE);
-        when(applicationRepository.findAll(any(Sort.class))).thenReturn(List.of(refusee, active, autre));
-
-        List<ApplicationResponse> result = service.getAllApplicationsForAdmin();
-
-        assertEquals(List.of("a-active", "a-autre"), result.stream().map(ApplicationResponse::getId).toList());
     }
 }

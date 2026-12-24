@@ -4,7 +4,6 @@ import com.rhconnect.audit.AuditService;
 import com.rhconnect.dto.request.LoginRequest;
 import com.rhconnect.dto.request.RegisterRequest;
 import com.rhconnect.dto.response.AuthResponse;
-import com.rhconnect.dto.response.UserResponse;
 import com.rhconnect.exception.BusinessException;
 import com.rhconnect.model.CompanyProfile;
 import com.rhconnect.model.PasswordResetToken;
@@ -16,7 +15,6 @@ import com.rhconnect.model.enums.VerificationStatus;
 import com.rhconnect.repository.CandidateProfileRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.PasswordResetTokenRepository;
-import com.rhconnect.repository.RefreshTokenRepository;
 import com.rhconnect.repository.UserRepository;
 import com.rhconnect.repository.VerificationRepository;
 import com.rhconnect.security.JwtService;
@@ -54,7 +52,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Y2 : tests unitaires d'AuthService (inscription, connexion, compte, actions d'administration, mot de passe oublié). */
+/** Y2 : tests unitaires d'AuthService (inscription, connexion, compte, mot de passe oublié). */
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
 
@@ -64,7 +62,7 @@ class AuthServiceTest {
     @Mock private CandidateProfileRepository candidateProfileRepository;
     @Mock private CompanyProfileRepository companyProfileRepository;
     @Mock private RefreshTokenService refreshTokenService;
-    @Mock private RefreshTokenRepository refreshTokenRepository;
+    @Mock private UserResponseMapper userResponseMapper;
     @Mock private PasswordResetTokenRepository passwordResetTokenRepository;
     @Mock private PasswordEncoder passwordEncoder;
     @Mock private AuditService auditService;
@@ -277,63 +275,6 @@ class AuthServiceTest {
 
         verify(accountDataService).deleteAllDataOf("u1");
         verify(userRepository).delete(user);
-    }
-
-    // ─── Administration des comptes ─────────────────────────────────────────
-
-    @Test
-    void seul_un_admin_peut_donner_le_role_admin() {
-        loginAs("rec1", "RECRUITER");
-
-        BusinessException ex = assertThrows(BusinessException.class, () -> service.updateUserRole("u1", "admin"));
-
-        assertEquals("INSUFFICIENT_PRIVILEGE", ex.getCode());
-        verify(userRepository, never()).save(any());
-    }
-
-    @Test
-    void un_admin_ne_peut_pas_se_desactiver_lui_meme() {
-        loginAs("admin1", "ADMIN");
-
-        BusinessException ex = assertThrows(BusinessException.class, () -> service.toggleUserStatus("admin1"));
-
-        assertEquals("SELF_ACTION_FORBIDDEN", ex.getCode());
-    }
-
-    @Test
-    void desactiver_un_compte_ferme_toutes_ses_sessions() {
-        loginAs("admin1", "ADMIN");
-        User user = givenUser("u1", "ali@test.tn", Role.CANDIDATE, true);
-        when(userRepository.save(user)).thenReturn(user);
-
-        UserResponse response = service.toggleUserStatus("u1");
-
-        assertFalse(response.isEnabled());
-        verify(refreshTokenService).revokeAllUserRefreshTokens("u1");
-    }
-
-    @Test
-    void seul_un_admin_supprime_un_utilisateur() {
-        loginAs("rec1", "RECRUITER");
-
-        BusinessException ex = assertThrows(BusinessException.class, () -> service.deleteUser("u1"));
-
-        assertEquals(403, ex.getHttpStatus());
-        verify(accountDataService, never()).deleteAllDataOf(anyString());
-    }
-
-    @Test
-    void retirer_la_verification_d_une_entreprise_validee_la_remet_en_attente() {
-        User user = givenUser("u1", "rh@acme.tn", Role.COMPANY, true);
-        CompanyProfile profil = CompanyProfile.builder().id("k1").userId("u1").verifiedStatus(VerificationStatus.VALIDE).build();
-        when(companyProfileRepository.findByUserId("u1")).thenReturn(Optional.of(profil));
-        when(userRepository.save(user)).thenReturn(user);
-
-        service.toggleUserVerification("u1");
-
-        assertFalse(user.isVerified());
-        assertEquals(VerificationStatus.EN_ATTENTE, profil.getVerifiedStatus());
-        verify(companyProfileRepository).save(profil);
     }
 
     // ─── Mot de passe oublié ────────────────────────────────────────────────

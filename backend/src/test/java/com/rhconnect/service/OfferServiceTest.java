@@ -22,7 +22,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
+import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
@@ -52,7 +52,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** Y2 : tests unitaires d'OfferService (création, droits de l'entreprise, modération, visibilité). */
+/** Y2 : tests unitaires d'OfferService (création, droits de l'entreprise, visibilité). */
 @ExtendWith(MockitoExtension.class)
 class OfferServiceTest {
 
@@ -63,8 +63,15 @@ class OfferServiceTest {
     @Mock private MongoTemplate mongoTemplate;
     @Mock private MatchingService matchingService;
     @Mock private CandidateService candidateService;
-    @Mock private UserNotificationService userNotificationService;
-    @InjectMocks private OfferService service;
+    private OfferService service;
+
+    /** Le vrai mapper, sur les mêmes mocks : les réponses sont construites comme en production. */
+    @BeforeEach
+    void setUp() {
+        OfferResponseMapper mapper = new OfferResponseMapper(companyProfileRepository, applicationRepository, userRepository, matchingService);
+        service = new OfferService(offerRepository, companyProfileRepository, applicationRepository, userRepository,
+                mongoTemplate, candidateService, mapper);
+    }
 
     @AfterEach
     void clear() {
@@ -218,101 +225,6 @@ class OfferServiceTest {
         service.deleteOffer("o1");
 
         verify(offerRepository).delete(offer);
-    }
-
-    // ─── Modération ─────────────────────────────────────────────────────────
-
-    @Test
-    void approuver_publie_l_offre_trace_l_action_et_previent_l_entreprise() {
-        loginAs("admin1", "ADMIN");
-        Offer offer = givenOffer("o1", "k1", OfferStatus.PENDING_MODERATION);
-        offer.setDateExpiration(LocalDate.now().minusDays(2));
-        saveReturnsArgument();
-        when(companyProfileRepository.findById("k1")).thenReturn(Optional.of(
-                CompanyProfile.builder().id("k1").userId("u1").companyName("Acme").build()));
-
-        OfferResponse response = service.moderateOffer("o1", "approve", "Conforme");
-
-        assertEquals(OfferStatus.ACTIVE, offer.getStatut());
-        assertEquals(LocalDate.now(), offer.getDatePublication());
-        assertEquals(LocalDate.now().plusDays(30), offer.getDateExpiration());
-        assertEquals("admin1", offer.getModeratorId());
-        assertEquals(ModerationAction.APPROVE, offer.getModerationHistory().get(0).getAction());
-        assertEquals("Acme", response.getCompanyName());
-        verify(userNotificationService).createCandidateNotification(
-                eq("u1"), eq("OFFER_APPROVED"), anyString(), anyString(), eq("/company/offers"));
-    }
-
-    @Test
-    void rejeter_une_offre_transmet_la_raison_a_l_entreprise() {
-        loginAs("admin1", "ADMIN");
-        Offer offer = givenOffer("o1", "k1", OfferStatus.PENDING_MODERATION);
-        saveReturnsArgument();
-        when(companyProfileRepository.findById("k1")).thenReturn(Optional.of(
-                CompanyProfile.builder().id("k1").userId("u1").build()));
-
-        service.moderateOffer("o1", "REJECT", "Salaire manquant");
-
-        assertEquals(OfferStatus.REJECTED, offer.getStatut());
-        assertEquals("Salaire manquant", offer.getModerationComment());
-        verify(userNotificationService).createCandidateNotification(
-                eq("u1"), eq("OFFER_REJECTED"), anyString(), contains("Salaire manquant"), anyString());
-    }
-
-    @Test
-    void une_action_de_moderation_inconnue_est_refusee() {
-        loginAs("admin1", "ADMIN");
-        givenOffer("o1", "k1", OfferStatus.PENDING_MODERATION);
-
-        BusinessException ex = assertThrows(BusinessException.class, () -> service.moderateOffer("o1", "SUPPRIMER", null));
-
-        assertEquals("INVALID_MODERATION_ACTION", ex.getCode());
-        verify(offerRepository, never()).save(any());
-    }
-
-    @Test
-    void un_statut_inconnu_est_refuse_dans_la_mise_a_jour_admin() {
-        givenOffer("o1", "k1", OfferStatus.DRAFT);
-
-        BusinessException ex = assertThrows(BusinessException.class,
-                () -> service.updateOfferAdmin("o1", Map.of("statut", "PUBLIEE")));
-
-        assertEquals("INVALID_STATUS", ex.getCode());
-    }
-
-    @Test
-    void dupliquer_cree_une_copie_en_brouillon_sans_partager_les_listes() {
-        Offer source = givenOffer("o1", "k1", OfferStatus.ACTIVE);
-        source.setCompetencesRequises(new ArrayList<>(List.of("Java")));
-        source.setViewCount(42);
-        ArgumentCaptor<Offer> copie = ArgumentCaptor.forClass(Offer.class);
-        when(offerRepository.save(copie.capture())).thenAnswer(inv -> inv.getArgument(0));
-
-        service.duplicateOffer("o1");
-
-        assertEquals("[Copie] Développeur Java", copie.getValue().getTitle());
-        assertEquals(OfferStatus.DRAFT, copie.getValue().getStatut());
-        assertEquals(0, copie.getValue().getViewCount());
-        assertEquals(List.of("Java"), copie.getValue().getCompetencesRequises());
-        assertNotSame(source.getCompetencesRequises(), copie.getValue().getCompetencesRequises());
-    }
-
-    @Test
-    void les_statistiques_admin_comptent_les_offres_par_statut() {
-        when(offerRepository.findAll()).thenReturn(List.of(
-                Offer.builder().statut(OfferStatus.ACTIVE).viewCount(10).build(),
-                Offer.builder().statut(OfferStatus.ACTIVE).viewCount(5).build(),
-                Offer.builder().statut(OfferStatus.PENDING_MODERATION).build()));
-        when(applicationRepository.count()).thenReturn(7L);
-
-        Map<String, Object> stats = service.getAdminStats();
-
-        assertEquals(3L, stats.get("total"));
-        assertEquals(2L, stats.get("active"));
-        assertEquals(1L, stats.get("pending"));
-        assertEquals(0L, stats.get("rejected"));
-        assertEquals(15L, stats.get("totalViews"));
-        assertEquals(7L, stats.get("totalApplications"));
     }
 
     // ─── Visibilité et recherche ────────────────────────────────────────────

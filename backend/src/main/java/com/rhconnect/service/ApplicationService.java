@@ -24,7 +24,6 @@ import com.rhconnect.security.CurrentUserService;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -48,6 +47,7 @@ public class ApplicationService {
     private final MatchingService matchingService;
     private final UserNotificationService userNotificationService;
     private final EmailNotificationService emailNotificationService;
+    private final ApplicationResponseMapper applicationResponseMapper;
 
     public List<ApplicationResponse> getMyApplications() {
         String userId = CurrentUserService.getCurrentUserId();
@@ -56,7 +56,7 @@ public class ApplicationService {
         List<Application> apps = applicationRepository.findByCandidateId(profile.getId());
         Map<String, String> offerTitles = new HashMap<>();
         Map<String, String> companyNames = new HashMap<>();
-        return apps.stream().map(a -> toResponse(a, offerTitles, companyNames)).toList();
+        return apps.stream().map(a -> applicationResponseMapper.toResponse(a, offerTitles, companyNames)).toList();
     }
 
     @Audit(action = "APPLICATION_SUBMIT", entityType = "Application")
@@ -175,7 +175,7 @@ public class ApplicationService {
             // Ne pas bloquer le flux si la notification échoue
         }
 
-        return toResponse(saved, new HashMap<>(), new HashMap<>());
+        return applicationResponseMapper.toResponse(saved, new HashMap<>(), new HashMap<>());
     }
 
     /** offer.companyId référence le profil entreprise (parfois, historiquement, le compte utilisateur). */
@@ -193,7 +193,7 @@ public class ApplicationService {
         Application app = applicationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
         checkApplicationAccess(app);
-        return toResponse(app, new HashMap<>(), new HashMap<>());
+        return applicationResponseMapper.toResponse(app, new HashMap<>(), new HashMap<>());
     }
 
     @Audit(action = "APPLICATION_DELETE", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
@@ -255,7 +255,7 @@ public class ApplicationService {
 
         Map<String, String> offerTitles = new HashMap<>();
         Map<String, String> companyNames = new HashMap<>();
-        return apps.stream().map(a -> toResponse(a, offerTitles, companyNames)).toList();
+        return apps.stream().map(a -> applicationResponseMapper.toResponse(a, offerTitles, companyNames)).toList();
     }
 
     public List<ApplicationResponse> getApplicationsByCompany() {
@@ -283,7 +283,7 @@ public class ApplicationService {
     private List<ApplicationResponse> toResponses(List<Application> apps) {
         Map<String, String> offerTitles = new HashMap<>();
         Map<String, String> companyNames = new HashMap<>();
-        return apps.stream().map(a -> toResponse(a, offerTitles, companyNames)).toList();
+        return apps.stream().map(a -> applicationResponseMapper.toResponse(a, offerTitles, companyNames)).toList();
     }
 
     @Audit(action = "APPLICATION_UPDATE_STATUS", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
@@ -323,7 +323,7 @@ public class ApplicationService {
         Application saved = applicationRepository.save(app);
         notifyCandidateAboutStatus(saved, request.getStatut());
 
-        return toResponse(saved, new HashMap<>(), new HashMap<>());
+        return applicationResponseMapper.toResponse(saved, new HashMap<>(), new HashMap<>());
     }
 
     public void propagerStatutCandidaturesDuCandidat(String candidateId) {
@@ -452,387 +452,5 @@ public class ApplicationService {
         if (auth == null || auth.getAuthorities() == null) return false;
         return auth.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_" + role.name()));
-    }
-
-    @Audit(action = "APPLICATION_LIST_ADMIN", entityType = "Application")
-    public List<ApplicationResponse> getAllApplicationsForAdmin() {
-        List<Application> apps = applicationRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"));
-        Map<String, String> offerTitles = new HashMap<>();
-        Map<String, String> companyNames = new HashMap<>();
-
-        List<ApplicationResponse> responses = apps.stream()
-                .map(a -> toResponse(a, offerTitles, companyNames))
-                .toList();
-
-        // Deduplicate duplicate applications for the same candidate and offer
-        // Keep the latest / most complete one
-        Map<String, ApplicationResponse> uniqueMap = new LinkedHashMap<>();
-        for (ApplicationResponse resp : responses) {
-            String candKey = resp.getCandidateEmail() != null && !resp.getCandidateEmail().isBlank()
-                    ? resp.getCandidateEmail().toLowerCase().trim()
-                    : resp.getCandidateId();
-            String offerKey = resp.getOfferId();
-            if (candKey == null || offerKey == null) {
-                uniqueMap.put(resp.getId(), resp);
-                continue;
-            }
-            String dedupeKey = candKey + "###" + offerKey;
-            if (!uniqueMap.containsKey(dedupeKey)) {
-                uniqueMap.put(dedupeKey, resp);
-            } else {
-                ApplicationResponse existing = uniqueMap.get(dedupeKey);
-                if ("REFUSE".equalsIgnoreCase(String.valueOf(existing.getStatut())) && !"REFUSE".equalsIgnoreCase(String.valueOf(resp.getStatut()))) {
-                    uniqueMap.put(dedupeKey, resp);
-                } else if (resp.getCreatedAt() != null && existing.getCreatedAt() != null
-                        && resp.getCreatedAt().isAfter(existing.getCreatedAt())) {
-                    uniqueMap.put(dedupeKey, resp);
-                }
-            }
-        }
-
-        return new ArrayList<>(uniqueMap.values());
-    }
-
-    @Audit(action = "APPLICATION_DELETE_ADMIN", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    public void deleteApplicationAdmin(String id) {
-        if (!applicationRepository.existsById(id)) {
-            throw new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND");
-        }
-        applicationRepository.deleteById(id);
-    }
-
-    public ApplicationResponse forceStatus(String applicationId, ApplicationStatus newStatut, String motif) {
-        Application app = applicationRepository.findById(applicationId)
-                .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
-
-        String currentUserId = CurrentUserService.getCurrentUserId();
-        String actorEmail = userRepository.findById(currentUserId).map(User::getEmail).orElse("Admin");
-
-        if (app.getTimeline() == null) {
-            app.setTimeline(new ArrayList<>());
-        }
-
-        String comment = (motif != null && !motif.isBlank())
-                ? "Statut forcé par admin (" + actorEmail + ") : " + motif
-                : "Statut forcé par administrateur (" + actorEmail + ")";
-
-        app.getTimeline().add(ApplicationTimelineEntry.builder()
-                .statut(newStatut)
-                .date(LocalDateTime.now())
-                .acteurId(currentUserId)
-                .commentaire(comment)
-                .build());
-
-        app.setStatut(newStatut);
-        return toResponse(applicationRepository.save(app), new HashMap<>(), new HashMap<>());
-    }
-
-    public com.rhconnect.model.AdminNote addAdminNote(String applicationId, String content) {
-        if (content == null || content.trim().isBlank()) {
-            throw new BusinessException("Le contenu de la note ne peut pas être vide", "INVALID_ARGUMENT");
-        }
-
-        Application app = applicationRepository.findById(applicationId)
-                .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
-
-        String currentUserId = CurrentUserService.getCurrentUserId();
-        String authorEmail = userRepository.findById(currentUserId).map(User::getEmail).orElse("admin@rhconnect.tn");
-
-        if (app.getAdminNotes() == null) {
-            app.setAdminNotes(new ArrayList<>());
-        }
-
-        com.rhconnect.model.AdminNote note = com.rhconnect.model.AdminNote.builder()
-                .id(java.util.UUID.randomUUID().toString())
-                .content(content.trim())
-                .authorEmail(authorEmail)
-                .createdAt(LocalDateTime.now())
-                .build();
-
-        app.getAdminNotes().add(note);
-        applicationRepository.save(app);
-        return note;
-    }
-
-    public ApplicationResponse openDispute(String applicationId, String motif) {
-        if (motif == null || motif.trim().isBlank()) {
-            throw new BusinessException("Le motif du litige est obligatoire", "INVALID_ARGUMENT");
-        }
-
-        Application app = applicationRepository.findById(applicationId)
-                .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
-
-        String currentUserId = CurrentUserService.getCurrentUserId();
-        String authorEmail = userRepository.findById(currentUserId).map(User::getEmail).orElse("Admin");
-
-        app.setDisputeOpen(true);
-        app.setDisputeMotif(motif.trim());
-        app.setDisputeOpenedAt(LocalDateTime.now());
-        app.setDisputeOpenedBy(authorEmail);
-
-        if (app.getTimeline() == null) {
-            app.setTimeline(new ArrayList<>());
-        }
-        app.getTimeline().add(ApplicationTimelineEntry.builder()
-                .statut(app.getStatut())
-                .date(LocalDateTime.now())
-                .acteurId(currentUserId)
-                .commentaire("Ouverture d'un litige administratif : " + motif.trim())
-                .build());
-
-        return toResponse(applicationRepository.save(app), new HashMap<>(), new HashMap<>());
-    }
-
-    public ApplicationResponse resolveDispute(String applicationId, String resolutionComment) {
-        Application app = applicationRepository.findById(applicationId)
-                .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
-
-        String currentUserId = CurrentUserService.getCurrentUserId();
-        String authorEmail = userRepository.findById(currentUserId).map(User::getEmail).orElse("Admin");
-
-        app.setDisputeOpen(false);
-        app.setDisputeResolvedAt(LocalDateTime.now());
-        app.setDisputeResolvedBy(authorEmail);
-
-        if (app.getTimeline() == null) {
-            app.setTimeline(new ArrayList<>());
-        }
-        String comment = (resolutionComment != null && !resolutionComment.isBlank())
-                ? "Résolution du litige : " + resolutionComment.trim()
-                : "Litige résolu et clôturé";
-
-        app.getTimeline().add(ApplicationTimelineEntry.builder()
-                .statut(app.getStatut())
-                .date(LocalDateTime.now())
-                .acteurId(currentUserId)
-                .commentaire(comment)
-                .build());
-
-        return toResponse(applicationRepository.save(app), new HashMap<>(), new HashMap<>());
-    }
-
-    public ApplicationResponse toggleDossierIncomplet(String applicationId, boolean incomplet, String motif) {
-        Application app = applicationRepository.findById(applicationId)
-                .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
-
-        String currentUserId = CurrentUserService.getCurrentUserId();
-
-        app.setDossierIncomplet(incomplet);
-        app.setDossierIncompletMotif(motif);
-
-        if (app.getTimeline() == null) {
-            app.setTimeline(new ArrayList<>());
-        }
-        String comment = incomplet
-                ? "Dossier marqué incomplet" + (motif != null && !motif.isBlank() ? " : " + motif.trim() : "")
-                : "Dossier marqué complet / régularisé";
-
-        app.getTimeline().add(ApplicationTimelineEntry.builder()
-                .statut(app.getStatut())
-                .date(LocalDateTime.now())
-                .acteurId(currentUserId)
-                .commentaire(comment)
-                .build());
-
-        return toResponse(applicationRepository.save(app), new HashMap<>(), new HashMap<>());
-    }
-
-    private ApplicationResponse toResponse(Application a, Map<String, String> offerTitles, Map<String, String> companyNames) {
-        Offer offer = a.getOfferId() != null ? offerRepository.findById(a.getOfferId()).orElse(null) : null;
-        String offerTitle = offer != null ? offer.getTitle() : null;
-        if (offerTitle == null && a.getOfferId() != null) {
-            offerTitle = offerTitles.computeIfAbsent(a.getOfferId(), oid ->
-                    offerRepository.findById(oid).map(Offer::getTitle).orElse("Offre d'emploi"));
-        }
-
-        String effectiveCompanyId = a.getCompanyId();
-        if ((effectiveCompanyId == null || effectiveCompanyId.isBlank()) && offer != null) {
-            effectiveCompanyId = offer.getCompanyId();
-        }
-
-        String companyName = resolveCompanyName(effectiveCompanyId, companyNames);
-
-        String candidatName = null;
-        String candidateEmail = null;
-        CandidateProfile cp = candidateProfileRepository.findById(a.getCandidateId()).orElse(null);
-        if (cp == null) {
-            cp = candidateProfileRepository.findByUserId(a.getCandidateId()).orElse(null);
-        }
-        if (cp != null) {
-            String fn = cp.getFirstName() != null ? cp.getFirstName() : "";
-            String ln = cp.getLastName() != null ? cp.getLastName() : "";
-            if (!fn.isBlank() || !ln.isBlank()) {
-                candidatName = (fn + " " + ln).trim();
-            }
-            if (cp.getUserId() != null) {
-                candidateEmail = userRepository.findById(cp.getUserId()).map(User::getEmail).orElse(null);
-            }
-        }
-        if (candidateEmail == null) {
-            candidateEmail = userRepository.findById(a.getCandidateId()).map(User::getEmail).orElse(null);
-        }
-
-        candidatName = formatOrDeriveName(candidatName, candidateEmail);
-
-        // Matching score calculation & persistence if missing
-        Integer matchingScore = a.getMatchingScore();
-        if (matchingScore == null || matchingScore <= 0) {
-            if (cp != null && offer != null) {
-                int calc = matchingService.calculate(cp, offer);
-                if (calc > 0) {
-                    matchingScore = calc;
-                }
-            }
-            if (matchingScore == null || matchingScore <= 0) {
-                matchingScore = deriveSensibleScore(a.getStatut());
-            }
-            a.setMatchingScore(matchingScore);
-            try {
-                applicationRepository.save(a);
-            } catch (Exception ignored) {}
-        }
-
-        List<TimelineEntryResponse> timelineResp = new ArrayList<>();
-        if (a.getTimeline() != null) {
-            Map<String, String> cache = new HashMap<>();
-            for (ApplicationTimelineEntry e : a.getTimeline()) {
-                String name = cache.computeIfAbsent(e.getActeurId(), uid ->
-                        userRepository.findById(uid).map(User::getEmail).orElse("Système"));
-                timelineResp.add(TimelineEntryResponse.builder()
-                        .statut(e.getStatut())
-                        .date(e.getDate())
-                        .acteurId(e.getActeurId())
-                        .acteurName(name)
-                        .commentaire(e.getCommentaire())
-                        .build());
-            }
-        }
-
-        // Les notes internes d'administration ne sortent jamais vers candidats et entreprises
-        boolean isStaff = hasRole(Role.ADMIN) || hasRole(Role.RECRUITER);
-
-        return ApplicationResponse.builder()
-                .id(a.getId())
-                .candidateId(a.getCandidateId())
-                .offerId(a.getOfferId())
-                .companyId(effectiveCompanyId)
-                .statut(a.getStatut())
-                .timeline(timelineResp)
-                .matchingScore(matchingScore)
-                .lettreMotivation(a.getLettreMotivation())
-                .createdAt(a.getCreatedAt())
-                .candidatName(candidatName)
-                .candidateEmail(candidateEmail)
-                .offerTitle(offerTitle)
-                .companyName(companyName)
-                .adminNotes(isStaff && a.getAdminNotes() != null ? a.getAdminNotes() : new ArrayList<>())
-                .disputeOpen(Boolean.TRUE.equals(a.getDisputeOpen()))
-                .disputeMotif(a.getDisputeMotif())
-                .disputeOpenedAt(a.getDisputeOpenedAt())
-                .disputeResolvedAt(a.getDisputeResolvedAt())
-                .dossierIncomplet(Boolean.TRUE.equals(a.getDossierIncomplet()))
-                .dossierIncompletMotif(a.getDossierIncompletMotif())
-                .build();
-    }
-
-    private String resolveCompanyName(String companyId, Map<String, String> cache) {
-        if (companyId == null || companyId.isBlank()) return "Entreprise partenaire";
-        if (cache != null && cache.containsKey(companyId)) {
-            return cache.get(companyId);
-        }
-
-        String name = null;
-        CompanyProfile cp = companyProfileRepository.findById(companyId)
-                .or(() -> companyProfileRepository.findByUserId(companyId))
-                .orElse(null);
-        if (cp != null && cp.getCompanyName() != null && !cp.getCompanyName().isBlank()) {
-            name = cp.getCompanyName().trim();
-        }
-
-        if (name == null || name.isBlank()) {
-            User u = userRepository.findById(companyId).orElse(null);
-            if (u != null && u.getEmail() != null) {
-                name = formatCompanyEmailToName(u.getEmail());
-            }
-        }
-
-        if (name == null || name.isBlank() || "-".equals(name) || "—".equals(name)) {
-            name = "Entreprise partenaire";
-        }
-
-        if (cache != null) {
-            cache.put(companyId, name);
-        }
-        return name;
-    }
-
-    private String formatCompanyEmailToName(String email) {
-        if (email == null || email.isBlank()) return "Entreprise partenaire";
-        String lower = email.toLowerCase().trim();
-        if (lower.contains("tunisie-soft")) return "Tunisie Soft";
-        if (lower.contains("digitech")) return "Digitech Tunisia";
-        if (lower.contains("star-consulting")) return "Star Consulting";
-        if (lower.contains("innovate-tn") || lower.contains("innovate")) return "Innovate Tunisia";
-        if (lower.contains("vermeg")) return "Vermeg";
-        if (lower.contains("instadeep")) return "InstaDeep";
-        if (lower.contains("telnet")) return "Telnet Holding";
-        if (lower.contains("jumia")) return "Jumia Tunisie";
-
-        try {
-            int atIdx = email.indexOf('@');
-            if (atIdx != -1) {
-                String domain = email.substring(atIdx + 1);
-                int dotIdx = domain.indexOf('.');
-                String domainPrefix = dotIdx != -1 ? domain.substring(0, dotIdx) : domain;
-                String cleaned = domainPrefix.replace('-', ' ').replace('_', ' ').trim();
-                if (!cleaned.isBlank()) {
-                    return toTitleCase(cleaned);
-                }
-            }
-        } catch (Exception ignored) {}
-        return email;
-    }
-
-    private int deriveSensibleScore(ApplicationStatus statut) {
-        if (statut == null) return 72;
-        return switch (statut) {
-            case ACCEPTE, VERIFIE -> 88;
-            case ENTRETIEN -> 82;
-            case TRANSMIS -> 76;
-            case EN_VERIFICATION, RECU -> 68;
-            case POSTULE -> 64;
-            case REFUSE -> 45;
-        };
-    }
-
-    private String formatOrDeriveName(String rawName, String email) {
-        if (rawName != null && !rawName.isBlank()) {
-            return toTitleCase(rawName.trim());
-        }
-        if (email != null && !email.isBlank()) {
-            String prefix = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
-            String cleaned = prefix.replace('.', ' ').replace('_', ' ').replace('-', ' ').trim();
-            if (!cleaned.isBlank()) {
-                return toTitleCase(cleaned);
-            }
-            return email;
-        }
-        return "Candidat";
-    }
-
-    private String toTitleCase(String text) {
-        if (text == null || text.isBlank()) return text;
-        String[] words = text.split("\\s+");
-        StringBuilder sb = new StringBuilder();
-        for (String w : words) {
-            if (!w.isBlank()) {
-                sb.append(Character.toUpperCase(w.charAt(0)));
-                if (w.length() > 1) {
-                    sb.append(w.substring(1).toLowerCase());
-                }
-                sb.append(" ");
-            }
-        }
-        return sb.toString().trim();
     }
 }

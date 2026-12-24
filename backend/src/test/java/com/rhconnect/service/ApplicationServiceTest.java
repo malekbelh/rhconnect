@@ -16,12 +16,12 @@ import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.repository.UserRepository;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -55,7 +55,16 @@ class ApplicationServiceTest {
     @Mock private MatchingService matchingService;
     @Mock private UserNotificationService userNotificationService;
     @Mock private EmailNotificationService emailNotificationService;
-    @InjectMocks private ApplicationService service;
+    private ApplicationService service;
+
+    /** Le vrai mapper, sur les mêmes mocks : les réponses sont construites comme en production. */
+    @BeforeEach
+    void setUp() {
+        ApplicationResponseMapper mapper = new ApplicationResponseMapper(applicationRepository, candidateProfileRepository,
+                offerRepository, companyProfileRepository, userRepository, matchingService);
+        service = new ApplicationService(applicationRepository, candidateProfileRepository, offerRepository,
+                companyProfileRepository, userRepository, matchingService, userNotificationService, emailNotificationService, mapper);
+    }
 
     @AfterEach
     void clear() {

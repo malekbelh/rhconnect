@@ -30,7 +30,7 @@ public class OfferModerationService {
 
     private final OfferRepository offerRepository;
     private final CompanyProfileRepository companyProfileRepository;
-    private final OfferService offerService;
+    private final AdminOfferService adminOfferService;
     private final UserNotificationService userNotificationService;
 
     /**
@@ -76,7 +76,7 @@ public class OfferModerationService {
         if (findOffer(offerId).getStatut() != OfferStatus.PENDING_MODERATION) {
             throw new BusinessException("Seules les offres en attente de modération peuvent être approuvées", "INVALID_STATUS");
         }
-        offerService.moderateOffer(offerId, "APPROVE", approvalComment != null ? approvalComment : "Offre approuvée");
+        adminOfferService.moderateOffer(offerId, "APPROVE", approvalComment != null ? approvalComment : "Offre approuvée");
         return findOffer(offerId);
     }
 
@@ -90,7 +90,7 @@ public class OfferModerationService {
         if (statut != OfferStatus.PENDING_MODERATION && statut != OfferStatus.ACTIVE) {
             throw new BusinessException("Seules les offres en modération ou publiées peuvent être rejetées", "INVALID_STATUS");
         }
-        offerService.moderateOffer(offerId, "REJECT", rejectionReason);
+        adminOfferService.moderateOffer(offerId, "REJECT", rejectionReason);
         return findOffer(offerId);
     }
 

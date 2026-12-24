@@ -4,6 +4,7 @@ import com.rhconnect.config.SecurityConfig;
 import com.rhconnect.dto.response.ApplicationResponse;
 import com.rhconnect.repository.UserRepository;
 import com.rhconnect.security.RateLimitingService;
+import com.rhconnect.service.AdminApplicationService;
 import com.rhconnect.service.ApplicationService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,13 +33,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Intégrité (contrat qualité, seuil ferme 3/3) : les trois routes qui changent le statut
  * d'une candidature refusent les appelants non autorisés, avec la vraie configuration de sécurité.
+ * La route force-status est servie par AdminApplicationController depuis la séparation des services admin.
  */
-@WebMvcTest(ApplicationController.class)
+@WebMvcTest({ApplicationController.class, AdminApplicationController.class})
 @Import(SecurityConfig.class)
 class ApplicationStatusRoutesSecurityTest {
 
     @Autowired private MockMvc mvc;
     @MockBean private ApplicationService applicationService;
+    @MockBean private AdminApplicationService adminApplicationService;
     @MockBean private UserRepository userRepository;
     @MockBean private RateLimitingService rateLimitingService;
     /** Exigé par @EnableMongoAuditing sur la classe principale ; aucune base n'est utilisée ici. */
@@ -62,7 +65,7 @@ class ApplicationStatusRoutesSecurityTest {
         mvc.perform(changeStatus(method, url).with(user("u1").roles("CANDIDATE")))
                 .andExpect(status().isForbidden());
 
-        verifyNoInteractions(applicationService);
+        verifyNoInteractions(applicationService, adminApplicationService);
     }
 
     @ParameterizedTest(name = "{0} {1}")
@@ -70,7 +73,7 @@ class ApplicationStatusRoutesSecurityTest {
     void anonymous_is_unauthorized(HttpMethod method, String url) throws Exception {
         mvc.perform(changeStatus(method, url)).andExpect(status().isUnauthorized());
 
-        verifyNoInteractions(applicationService);
+        verifyNoInteractions(applicationService, adminApplicationService);
     }
 
     /** Forcer un statut contourne les règles de transition : l'entreprise n'y a pas droit. */
@@ -80,7 +83,7 @@ class ApplicationStatusRoutesSecurityTest {
                         .with(user("u2").roles("COMPANY")))
                 .andExpect(status().isForbidden());
 
-        verifyNoInteractions(applicationService);
+        verifyNoInteractions(applicationService, adminApplicationService);
     }
 
     /** Contre-épreuve : les refus ci-dessus viennent bien du rôle, pas d'une requête invalide. */

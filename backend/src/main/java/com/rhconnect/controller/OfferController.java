@@ -1,6 +1,5 @@
 package com.rhconnect.controller;
 
-import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.CreateOfferRequest;
 import com.rhconnect.dto.request.UpdateOfferRequest;
 import com.rhconnect.dto.response.OfferResponse;
@@ -21,7 +20,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/offers")
@@ -83,54 +81,4 @@ public class OfferController {
         offerService.deleteOffer(id);
         return ResponseEntity.noContent().build();
     }
-
-    // ─── Endpoints Admin ──────────────────────────────────────────────────────
-
-    @GetMapping("/admin/all")
-    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
-    @Operation(summary = "Toutes les offres pour admin", description = "ADMIN/RECRUITER: liste complète de toutes les offres avec stats (vues, candidatures, infos modération).")
-    public ResponseEntity<List<OfferResponse>> getAllOffersForAdmin() {
-        return ResponseEntity.ok(offerService.getAllOffersForAdmin());
-    }
-
-    @GetMapping("/admin/stats")
-    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
-    @Operation(summary = "Statistiques globales des offres", description = "ADMIN/RECRUITER: total, par statut, vues totales, candidatures totales.")
-    public ResponseEntity<Map<String, Object>> getAdminStats() {
-        return ResponseEntity.ok(offerService.getAdminStats());
-    }
-
-    @PatchMapping("/admin/{id}/moderate")
-    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
-    @Audit(action = "OFFER_MODERATED", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    @Operation(summary = "Modérer une offre", description = "ADMIN/RECRUITER: APPROVE → ACTIVE, REJECT → REJECTED, REQUEST_EDIT → DRAFT. Historique de modération conservé.")
-    public ResponseEntity<OfferResponse> moderateOffer(
-            @PathVariable String id,
-            @RequestBody Map<String, String> body
-    ) {
-        String action = body.get("action");
-        String comment = body.getOrDefault("comment", "");
-        return ResponseEntity.ok(offerService.moderateOffer(id, action, comment));
-    }
-
-    @PatchMapping("/admin/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
-    @Audit(action = "OFFER_ADMIN_UPDATE", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    @Operation(summary = "Mise à jour admin d'une offre", description = "ADMIN/RECRUITER: modifier statut, titre, description, note modération.")
-    public ResponseEntity<OfferResponse> updateOfferAdmin(
-            @PathVariable String id,
-            @RequestBody Map<String, Object> body
-    ) {
-        return ResponseEntity.ok(offerService.updateOfferAdmin(id, body));
-    }
-
-    @PostMapping("/admin/{id}/duplicate")
-    @PreAuthorize("hasAnyRole('ADMIN','RECRUITER')")
-    @Audit(action = "OFFER_DUPLICATED", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
-    @Operation(summary = "Dupliquer une offre", description = "ADMIN/RECRUITER: clone une offre en DRAFT avec le préfixe [Copie].")
-    public ResponseEntity<OfferResponse> duplicateOffer(@PathVariable String id) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(offerService.duplicateOffer(id));
-    }
 }
-
-
