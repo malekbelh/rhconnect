@@ -347,6 +347,25 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   `main`, protégée par une relecture. Le site public appelle l'API sur le port
   8080, fixé à la construction de l'image.
 
+### Yosr : Y4, duplication des pages de notifications (plan, ligne 11), branche `refactor/complexite`
+
+- **Tâche demandée** : réduire la duplication globale (3,7 %, seuil du contrat
+  ≤ 3 %) en commençant par les deux pages de notifications, presque identiques.
+- **Produit par l'IA** : module partagé `frontend-public/src/components/notifications/`
+  (styles, filtres, liste, actions) ; les pages candidat et entreprise ne gardent
+  que leurs différences (icônes, filtres, source des données, « Supprimer tout »,
+  liens cliquables).
+- **Vérifié** : anciennes et nouvelles pages comparées par un test temporaire (non
+  versionné), listes remplies et vides, avec filtres, recherche, lecture et
+  suppression : même rendu hors différences ci-dessous, mêmes appels à l'API, même
+  stockage local. Types et build corrects avec le correctif de la PR #40.
+- **Différences visuelles volontaires** : la page entreprise reprend les ombres,
+  l'espacement et le message vide de la page candidat ; le titre du message vide de
+  la page candidat passe de `h3` à `h2`.
+- **Point à surveiller** : pages non ouvertes dans un vrai navigateur. La duplication
+  après correction est à lire dans le rapport SonarQube de la PR. La complexité
+  (33 méthodes S3776, cible 16) reste à traiter.
+
 ## Analyse critique
 
 *À compléter par chaque membre au fil du projet.*
