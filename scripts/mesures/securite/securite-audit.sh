@@ -144,7 +144,9 @@ jq -n --arg ref "$REF" --arg commit "$COMMIT" --arg date "$(date -u +%Y-%m-%dT%H
     trivy_critiques:{acceptees:$acc, non_acceptees:$nacc}}' > "$D/securite-resume-$SUF.json"
 
 statut() { [ "$1" = "$2" ] && echo "atteint" || echo "**non atteint**"; }
-cat > "$D/mesure-confidentialite-integrite-$SUF.md" <<EOF
+# Nom distinct du rapport rédigé à la main en phase 2 (mesure-confidentialite-integrite-v0.md),
+# pour ne jamais l'écraser, même si OUT pointe vers docs/mesures/v0.
+cat > "$D/securite-contrat-$SUF.md" <<EOF
 # Sécurité — Confidentialité & Intégrité (\`$REF\`)
 
 *Rapport produit par \`scripts/mesures/securite/securite-audit.sh\` (pas de saisie manuelle).*

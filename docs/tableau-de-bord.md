@@ -1,10 +1,16 @@
 # Tableau de bord qualité — avant / après (phase 5, Control)
 
-| | Avant | Après |
-|---|---|---|
-| **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v1-final` *(à poser par Yosr quand tout est fusionné)* |
-| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | `docs/mesures/v1/` *(à produire)* |
-| **Commande** | `scripts/analyse.sh v0-baseline docs/mesures/v0` | `scripts/analyse.sh v1-final docs/mesures/v1` |
+| | Avant (phase 2) | `v0` rejoué le jour de `v1` | Après |
+|---|---|---|---|
+| **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v0-baseline` | tag `v1-final` *(à poser par Yosr quand tout est fusionné)* |
+| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | `docs/mesures/v0-rejoue/` *(à produire)* | `docs/mesures/v1/` *(à produire)* |
+| **Commande** | déjà faite, **ne pas relancer** | `ETAPES=securite scripts/analyse.sh v0-baseline docs/mesures/v0-rejoue` | `NOUVEAU_CODE_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1` |
+
+⚠️ **Ne jamais relancer une mesure dans `docs/mesures/v0/`** : ce dossier contient les rapports de la phase 2,
+dont plusieurs rédigés à la main ; une nouvelle exécution les remplacerait. Pour rejouer `v0`, utiliser
+`docs/mesures/v0-rejoue/`. `NOUVEAU_CODE_DEPUIS=v0-baseline` est indispensable pour `v1` : sans lui,
+SonarQube ne mesure pas le nouveau code, et M4, M5 et la partie « nouveau code » de M1 et M6 resteraient vides.
+`v0` n'est rejoué que pour l'étape `securite` : seules les bases de CVE (Trivy, npm) changent avec le temps.
 
 **Règle :** chaque valeur « après » vient de la re-mesure de `v1-final`, avec **les mêmes outils et les mêmes
 commandes** qu'en phase 2, par la personne qui avait fait la mesure « avant ». Aucune valeur n'est recopiée
@@ -23,7 +29,7 @@ Statut : ✅ seuil atteint · ⚠️ amélioré mais seuil non atteint · ❌ no
 
 Complément (hors contrat, contrôles DevSecOps de la phase 4) — Malek :
 
-| Indicateur | Avant (`v0`, mesuré le 23/11) | Avant (`v0` rejoué le jour de `v1`) | Après (`v1`) |
+| Indicateur | Avant (`v0`, mesuré le 23/11) | Avant (`v0` rejoué le jour de `v1`, dans `docs/mesures/v0-rejoue/`) | Après (`v1`) |
 |---|---|---|---|
 | CVE CRITICAL Trivy (dépendances) | **13** (76 HIGH) | — | — *(dont acceptées dans `.trivyignore.yaml` : —)* |
 | npm audit `backoffice-admin` | **4** CRITICAL, 24 HIGH | — | — |
@@ -84,7 +90,7 @@ Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging*
 | Gitleaks (règles du projet) sur chaque PR, bloquant | `.github/workflows/securite.yml` | S1 |
 | Tests négatifs des 3 routes, dans « Tests unitaires » obligatoire | `ApplicationStatusRoutesSecurityTest` | S2 |
 | Trivy CRITICAL + vérification des exceptions, npm audit critical, bloquants | `.github/workflows/securite.yml` | complément sécurité |
-| Quality Gate SonarQube bloquant | PR #37 (Yosr) *(en cours)* | M1, M4–M7 |
+| Quality Gate SonarQube du contrat | PR #37 (Yosr), fusionnée : calculé à chaque PR, **pas encore bloquant** (`QUALITY_GATE_BLOQUANT: "false"` dans `ci.yml`, à passer à `"true"`) | M1, M4–M7 |
 | ArchUnit / M1 / M2b en CI | Ghaya *(en cours)* | S3, S4, M3 |
 
 ## 6. Pré-mesure Sécurité (23/12/2026) — essai de la chaîne avant `v1-final`
