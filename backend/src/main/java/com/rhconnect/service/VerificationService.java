@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.ValidateVerificationRequest;
 import com.rhconnect.dto.response.VerificationDocResponse;
 import com.rhconnect.dto.response.VerificationResponse;
@@ -52,6 +53,7 @@ public class VerificationService {
         return toCompanyResponse(verification, cp);
     }
 
+    @Audit(action = "VERIFICATION_UPLOAD_COMPANY_PIECE", entityType = "Verification")
     public VerificationResponse uploadCompanyPiece(MultipartFile fichier, String nomFichier, String type) throws IOException {
         String userId = CurrentUserService.getCurrentUserId();
         CompanyProfile cp = companyProfileRepository.findByUserId(userId)
@@ -116,6 +118,7 @@ public class VerificationService {
         return toResponse(verification);
     }
 
+    @Audit(action = "VERIFICATION_UPLOAD_PIECE", entityType = "Verification")
     public VerificationResponse uploadPiece(MultipartFile fichier, String nomFichier, String type) throws IOException {
         String userId = CurrentUserService.getCurrentUserId();
         CandidateProfile cp = candidateProfileRepository.findByUserId(userId)
@@ -197,6 +200,7 @@ public class VerificationService {
         }
     }
 
+    @Audit(action = "VERIFICATION_LIST_PENDING", entityType = "Verification")
     public List<VerificationResponse> getPendingVerifications() {
         syncCompanyVerifications();
         List<Verification> list = verificationRepository.findByStatut(VerificationStatus.EN_ATTENTE);
@@ -209,6 +213,7 @@ public class VerificationService {
         return list.stream().map(this::toResponse).toList();
     }
 
+    @Audit(action = "VERIFICATION_LIST", entityType = "Verification")
     public List<VerificationResponse> getAllVerifications(String status) {
         syncCompanyVerifications();
         List<Verification> list;
@@ -231,12 +236,14 @@ public class VerificationService {
         return list.stream().map(this::toResponse).toList();
     }
 
+    @Audit(action = "VERIFICATION_VIEW", entityType = "Verification", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public VerificationResponse getVerificationById(String id) {
         Verification v = verificationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Vérification introuvable", "VERIFICATION_NOT_FOUND"));
         return toResponse(v);
     }
 
+    @Audit(action = "VERIFICATION_DOWNLOAD_PIECE", entityType = "Verification", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public Resource downloadPiece(String verificationId, String pieceId) {
         Verification v = verificationRepository.findById(verificationId)
                 .orElseThrow(() -> new BusinessException("Vérification introuvable", "VERIFICATION_NOT_FOUND"));

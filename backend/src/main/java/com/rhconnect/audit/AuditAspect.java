@@ -79,7 +79,7 @@ public class AuditAspect {
                 Map<String, Object> argsMap = new HashMap<>();
                 for (int i = 0; i < paramNames.length; i++) {
                     Object val = args[i];
-                    if (isSafeToLog(val)) {
+                    if (isSafeToLog(paramNames[i], val)) {
                         argsMap.put(paramNames[i], String.valueOf(val));
                     } else {
                         argsMap.put(paramNames[i], "[REDACTED]");
@@ -93,7 +93,16 @@ public class AuditAspect {
         return details;
     }
 
-    private boolean isSafeToLog(Object val) {
+    /** Noms de paramètres dont la valeur ne doit jamais entrer dans le journal. */
+    private static final java.util.regex.Pattern SENSITIVE_PARAM =
+            java.util.regex.Pattern.compile("(?i).*(password|passwd|motdepasse|secret|token|otp).*");
+
+    /**
+     * Le nom du paramètre décide d'abord : un mot de passe (ex. newPassword de resetUserPassword)
+     * était auparavant écrit en clair, car seul le contenu de la valeur était examiné.
+     */
+    private boolean isSafeToLog(String paramName, Object val) {
+        if (paramName != null && SENSITIVE_PARAM.matcher(paramName).matches()) return false;
         if (val == null) return true;
         String className = val.getClass().getSimpleName().toLowerCase();
         String strVal = String.valueOf(val).toLowerCase();

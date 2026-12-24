@@ -136,23 +136,33 @@ const groups = [
 ];
 
 function parseArgs(argv) {
-  const options = {
-    output: path.resolve(REPO_ROOT, 'docs', 'mesures', 'v0', 'responsabilite', 'm1-endpoints-sensibles', 'm1-audit-v0.md'),
-  };
+  const options = { ref: 'v0-baseline', output: null, seuil: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help') {
-      console.log('Usage: node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js [--output <report.md>]');
+      console.log('Usage: node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js [--ref <révision>] [--output <report.md>] [--seuil <n>]');
+      console.log('  --ref    révision mesurée (défaut : v0-baseline, dont le commit est vérifié)');
+      console.log('  --output rapport Markdown ; obligatoire si --ref n’est pas v0-baseline (protège le rapport v0)');
+      console.log('  --seuil  code de sortie 1 si moins de n endpoints sont audités (contrôle de CI)');
       process.exit(0);
     }
-    if (arg !== '--output') {
+    if (!['--output', '--ref', '--seuil'].includes(arg)) {
       throw new Error(`Option inconnue : ${arg}`);
     }
     if (!argv[i + 1]) {
       throw new Error(`Valeur manquante pour ${arg}`);
     }
-    options[arg.slice(2)] = path.resolve(REPO_ROOT, argv[i + 1]);
+    const value = argv[i + 1];
+    if (arg === '--output') options.output = path.resolve(REPO_ROOT, value);
+    else if (arg === '--seuil') options.seuil = Number.parseInt(value, 10);
+    else options.ref = value;
     i += 1;
+  }
+  if (!options.output) {
+    if (options.ref !== 'v0-baseline') {
+      throw new Error('--output est obligatoire hors v0-baseline : le rapport v0 ne doit pas être écrasé.');
+    }
+    options.output = path.resolve(REPO_ROOT, 'docs', 'mesures', 'v0', 'responsabilite', 'm1-endpoints-sensibles', 'm1-audit-v0.md');
   }
   return options;
 }
@@ -339,11 +349,10 @@ function markdownTable(rows) {
   ].join('\n');
 }
 
-function createBaselineSnapshot() {
-  const ref = 'v0-baseline';
+function createBaselineSnapshot(ref) {
   const commit = execFileSync('git', ['-C', REPO_ROOT, 'rev-parse', `${ref}^{commit}`], { encoding: 'utf8' }).trim();
   const tree = execFileSync('git', ['-C', REPO_ROOT, 'rev-parse', `${ref}^{tree}`], { encoding: 'utf8' }).trim();
-  if (commit !== BASELINE_COMMIT || tree !== BASELINE_TREE) {
+  if (ref === 'v0-baseline' && (commit !== BASELINE_COMMIT || tree !== BASELINE_TREE)) {
     throw new Error(`Tag incorrect : attendu ${BASELINE_COMMIT} (${BASELINE_TREE}), trouvé ${commit} (${tree})`);
   }
 
@@ -363,7 +372,7 @@ function createBaselineSnapshot() {
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
-  const baseline = createBaselineSnapshot();
+  const baseline = createBaselineSnapshot(options.ref);
   options.source = baseline.sourcePath;
   const { commit, tree } = baseline;
 
@@ -384,19 +393,21 @@ function main() {
       return `| ${group.name} | ${groupRows.filter((row) => row.audited).length}/${groupRows.length} |`;
     });
     const report = [
-      '# M1 — Audit des endpoints sensibles (v0-baseline)',
+      `# M1 — Audit des endpoints sensibles (${options.ref})`,
       '',
       '- **Famille de métriques (section 2.2) :** ISO 5055 — qualité du code source; mesure personnalisée de sécurité du code source, non normalisée par ISO 5055.',
       '- **Caractéristique / sous-caractéristique ISO/IEC 25010 :** Sécurité — Responsabilité (*accountability*).',
-      `- **Référence mesurée :** tag \`v0-baseline\`, commit \`${commit}\` (arbre \`${tree}\`).`,
+      `- **Référence mesurée :** \`${options.ref}\`, commit \`${commit}\` (arbre \`${tree}\`).`,
       `- **Outil :** script de contrôle statique \`scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js\` — Node.js ${process.version}; Git; tar.`,
       '- **Préparation :** le tag est extrait dans un dossier temporaire avec `git archive`, puis ce dossier est supprimé après la mesure.',
       '- **Règle :** un endpoint est compté comme audité si sa méthode cible porte `@Audit` ou appelle `auditService.logAsUser(...)`.',
-      '- **Commande :** `node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js` (lancée depuis la racine du dépôt).',
+      `- **Commande :** \`node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js${options.ref === 'v0-baseline' ? '' : ` --ref ${options.ref} --output <rapport>`}\` (lancée depuis la racine du dépôt).`,
       `- **Valeur exacte :** **${audited}/${rows.length} = ${percent} %** (${audited} endpoints instrumentés sur 62).`,
       `- **Composition du dénominateur :** ${writes} endpoints d’écriture et ${reads} endpoints de lecture de données de tiers.`,
       '- **Seuil :** 100 % des 62 endpoints sensibles (seuil FERME).',
-      `- **Interprétation :** seuil non atteint; il manque **${rows.length - audited} endpoints** à instrumenter, soit ${(100 - audited / rows.length * 100).toFixed(1).replace('.', ',')} points de pourcentage.`,
+      audited === rows.length
+        ? '- **Interprétation :** seuil atteint; les 62 endpoints sensibles sont instrumentés.'
+        : `- **Interprétation :** seuil non atteint; il manque **${rows.length - audited} endpoints** à instrumenter, soit ${(100 - audited / rows.length * 100).toFixed(1).replace('.', ',')} points de pourcentage.`,
       '- **Limite :** mesure statique de la présence du mécanisme dans le code; elle ne vérifie pas l’écriture effective en base à l’exécution. L’aspect `@Audit` traite les appels réussis; les échecs d’audit runtime ne sont pas testés ici.',
       '',
       '## Résumé par contrôleur',
@@ -417,6 +428,11 @@ function main() {
     fs.writeFileSync(options.output, report, 'utf8');
     console.log(`M1 : ${audited}/${rows.length} (${percent} %)`);
     console.log(`Rapport : ${options.output}`);
+    if (options.seuil !== null && audited < options.seuil) {
+      console.error(`M1 sous le seuil : ${audited} < ${options.seuil}. Endpoints sans audit :`);
+      rows.filter((row) => !row.audited).forEach((row) => console.error(`  #${row.id} ${row.verb} ${row.route} — ${row.proof}`));
+      process.exitCode = 1;
+    }
   } finally {
     fs.rmSync(baseline.directory, { recursive: true, force: true });
   }
