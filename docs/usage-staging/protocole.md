@@ -10,6 +10,7 @@
 | Taux de réussite global (étapes réalisées sans aide) | 11/20 (55 %) | **≥ 60 %** |
 | Taux de blocage global | 9/20 (45 %) | **≤ 20 %** |
 | Score SUS moyen | 77,0 / 100 | **≥ 68 / 100** |
+| Confiance (U5) : données protégées / comptes vérifiés / saisies conservées | 3,60 / 3,20 / 4,20 (/ 5) | **≥ 4,0 / 5 chacun** |
 | Durée médiane par étape | 2,0–3,0 min (moy. exploratoire : 1,5–3,33 min) | **≤ 3 min (180 s) par étape** (A1–A4 et B1–B4) |
 | Effectif minimal pour verdict | n = 5 (exploratoire) | **n = 15 participants distincts** (sinon `échantillon incomplet (n/15)`) |
 | Réponses vides | 3 cellules vides (R1, A2–A4) | **0 réponse vide** |
@@ -23,7 +24,7 @@
    - 1 offre existante active (`Ingénieur Backend Java / Spring Boot (Staging)`) ;
    - 1 candidature vérifiée (`VERIFIE`) visible côté entreprise.
 3. Un chronomètre est prêt (déclenché à la lecture de la consigne, arrêté dès que la tâche est terminée ou abandonnée).
-4. L'observateur dispose de la fiche [fiche-resultats-modele.md](fiche-resultats-modele.md) (une copie par participant, anonymisée `P01` à `P15`).
+4. L'observateur dispose de la fiche de consentement ([consentement.md](consentement.md)) et de la fiche [fiche-resultats-modele.md](fiche-resultats-modele.md) (une copie par participant, anonymisée `P01` à `P15`).
 
 ## 3. Règles d'animation et de collecte
 
@@ -33,8 +34,9 @@
 - **Chronomètre** : la durée est mesurée en **secondes entières** (`duree_sec > 0`) du début de la consigne jusqu'à l'aboutissement ou l'abandon.
 - **Aucune réponse vide** : chaque participant doit renseigner :
   - les **4 étapes** de son rôle (`reussi`, `bloque`, `duree_sec`, `aisance_1_7`) ;
-  - les **10 items** du questionnaire SUS (`1` à `5`).
-  Le script [calc-usage-staging.mjs](../../scripts/calc-usage-staging.mjs) rejette tout fichier contenant une cellule vide obligatoire.
+  - les **10 items** du questionnaire SUS (`1` à `5`) ;
+  - les **3 questions de confiance U5** (`1` à `5`).
+  Le script [calc-usage-staging.mjs](../../scripts/calc-usage-staging.mjs) rejette tout fichier contenant une cellule vide obligatoire ou hors plage.
 
 ## 4. Scénarios de test
 
@@ -73,6 +75,16 @@ Répondre à **toutes** les affirmations de **1 (Pas du tout d'accord)** à **5 
 | Q8 | J'ai trouvé cette plateforme très lourde à utiliser. | ☐ | ☐ | ☐ | ☐ | ☐ |
 | Q9 | Je me suis senti très en confiance en utilisant cette plateforme. | ☐ | ☐ | ☐ | ☐ | ☐ |
 | Q10 | J'ai dû apprendre beaucoup de choses avant de pouvoir utiliser cette plateforme. | ☐ | ☐ | ☐ | ☐ | ☐ |
+
+## 5b. Questions de confiance post-essai (U5)
+
+Répondre à **toutes** les affirmations de **1 (Pas du tout d'accord)** à **5 (Tout à fait d'accord)** — intitulés exacts issus du questionnaire de phase 2 ([tableau-depouillement.md](../questionnaire/tableau-depouillement.md)).
+
+| Code CSV | Affirmation exacte | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | :-: | :-: | :-: | :-: | :-: |
+| `confiance_donnees_1_5` | Mes données personnelles sont protégées | ☐ | ☐ | ☐ | ☐ | ☐ |
+| `confiance_verif_1_5` | Les comptes et les offres sont vérifiés | ☐ | ☐ | ☐ | ☐ | ☐ |
+| `confiance_saisies_1_5` | Ce que j'ai saisi ou envoyé est conservé | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## 6. Dépouillement après collecte
 
