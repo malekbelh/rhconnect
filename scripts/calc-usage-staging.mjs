@@ -45,6 +45,15 @@ const REQUIRED_COLUMNS = [
   'sus_q8',
   'sus_q9',
   'sus_q10',
+  'confiance_donnees_1_5',
+  'confiance_verif_1_5',
+  'confiance_saisies_1_5',
+];
+
+const CONFIDENCE_FIELDS = [
+  { key: 'confiance_donnees_1_5', label: 'Mes données personnelles sont protégées' },
+  { key: 'confiance_verif_1_5', label: 'Les comptes et les offres sont vérifiés' },
+  { key: 'confiance_saisies_1_5', label: "Ce que j'ai saisi ou envoyé est conservé" },
 ];
 
 const NON_EMPTY_COLUMNS = REQUIRED_COLUMNS.filter((c) => c !== 'commentaire');
@@ -61,6 +70,7 @@ const TARGETS = {
   blockRatePct: 20,
   susMean: 68,
   maxMedianStepSec: 180,
+  minConfidenceMean: 4.0,
 };
 
 function formatVerdict(sampleComplete, sampleCount, conditionMet) {
@@ -222,6 +232,17 @@ function main() {
       }
     }
 
+    const confidenceValues = [];
+    for (const { key } of CONFIDENCE_FIELDS) {
+      const rawConf = row[key];
+      const numConf = Number(rawConf);
+      if (!Number.isInteger(numConf) || numConf < 1 || numConf > 5) {
+        errors.push(`Ligne ${lineNo} : "${key}" doit être un entier entre 1 et 5 ("${rawConf}")`);
+      } else {
+        confidenceValues.push(numConf);
+      }
+    }
+
     rows.push({
       participantId: row.participant_id,
       role,
@@ -231,6 +252,7 @@ function main() {
       dureeSec,
       aisance,
       susValues,
+      confidenceValues,
     });
   }
 
@@ -242,6 +264,7 @@ function main() {
   }
 
   const susByParticipant = [];
+  const confidenceByParticipant = [];
   for (const [pid, pRows] of byParticipant.entries()) {
     const role = pRows[0].role;
     const expectedSteps = STEPS_BY_ROLE[role] || [];
@@ -257,11 +280,25 @@ function main() {
         break;
       }
     }
+    const firstConfKey = pRows[0].confidenceValues.join(',');
+    for (const r of pRows.slice(1)) {
+      if (r.confidenceValues.join(',') !== firstConfKey) {
+        errors.push(`Participant ${pid} : les notes de confiance U5 diffèrent entre les lignes`);
+        break;
+      }
+    }
     if (pRows[0].susValues.length === 10) {
       susByParticipant.push({
         participantId: pid,
         role,
         sus: computeSusScore(pRows[0].susValues),
+      });
+    }
+    if (pRows[0].confidenceValues.length === CONFIDENCE_FIELDS.length) {
+      confidenceByParticipant.push({
+        participantId: pid,
+        role,
+        values: pRows[0].confidenceValues,
       });
     }
   }
@@ -312,6 +349,19 @@ function main() {
   const blockRatePct = (blockCount / totalSteps) * 100;
   const susMeanVal = mean(allSusScores);
 
+  const u5Confiance = CONFIDENCE_FIELDS.map((field, idx) => {
+    const vals = confidenceByParticipant.map((p) => p.values[idx]);
+    const avg = round(mean(vals), 2);
+    return {
+      key: field.key,
+      label: field.label,
+      moyenne: avg,
+      cibleAtteinte: avg !== null && avg >= TARGETS.minConfidenceMean,
+      verdict: formatVerdict(sampleComplete, participantCount, avg !== null && avg >= TARGETS.minConfidenceMean),
+    };
+  });
+  const allConfidenceMet = u5Confiance.every((c) => c.cibleAtteinte);
+
   const summary = {
     source: resolvedPath,
     participants: participantCount,
@@ -326,11 +376,13 @@ function main() {
     susMoyen: round(susMeanVal, 1),
     susMedian: round(median(allSusScores), 1),
     susParParticipant: susByParticipant,
+    u5Confiance,
     parEtape: byStep,
     cibles: {
       reussite: formatVerdict(sampleComplete, participantCount, successRatePct >= TARGETS.successRatePct),
       blocage: formatVerdict(sampleComplete, participantCount, blockRatePct <= TARGETS.blockRatePct),
       sus: formatVerdict(sampleComplete, participantCount, susMeanVal >= TARGETS.susMean),
+      u5Confiance: formatVerdict(sampleComplete, participantCount, allConfidenceMet),
       dureeToutesEtapes: formatVerdict(sampleComplete, participantCount, allStepsDurationMet),
     },
   };
@@ -355,6 +407,10 @@ function main() {
   console.log(
     `SUS moyen    : ${summary.susMoyen} / 100 (médiane : ${summary.susMedian}) — cible >= ${TARGETS.susMean} : ${summary.cibles.sus}`
   );
+  console.log(`Confiance U5 : cible >= ${TARGETS.minConfidenceMean} / 5 chacun : ${summary.cibles.u5Confiance}`);
+  for (const c of u5Confiance) {
+    console.log(`  - ${c.label} : ${c.moyenne} / 5 (${c.verdict})`);
+  }
   console.log('\nPar étape (cible durée médiane <= 180 s / 3 min) :');
   for (const s of byStep) {
     if (s.n === 0) {

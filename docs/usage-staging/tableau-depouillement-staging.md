@@ -21,6 +21,9 @@
 | Durée médiane par étape (A1–A4, B1–B4) | 2,0–3,0 min (moy. : 1,5–3,33 min) | ≤ 3 min (180 s) / étape | À compléter | ⏳ En attente |
 | Score SUS moyen | 77,0 / 100 | ≥ 68 / 100 | À compléter | ⏳ En attente |
 | Score SUS médian | 75,0 / 100 | ≥ 68 / 100 | À compléter | ⏳ En attente |
+| Confiance (U5) : Mes données personnelles sont protégées | 3,60 / 5 | ≥ 4,0 / 5 | À compléter | ⏳ En attente |
+| Confiance (U5) : Les comptes et les offres sont vérifiés | 3,20 / 5 | ≥ 4,0 / 5 | À compléter | ⏳ En attente |
+| Confiance (U5) : Ce que j'ai saisi ou envoyé est conservé | 4,20 / 5 | ≥ 4,0 / 5 | À compléter | ⏳ En attente |
 | Effectif minimal | 5 (exploratoire) | 15 participants distincts | 0/15 | ⏳ échantillon incomplet (0/15) |
 | Cellules obligatoires vides | 3 (R1, A2–A4) | 0 | À compléter | ⏳ En attente |
 

@@ -42,15 +42,27 @@
 | **Q9** | Je me suis senti très en confiance en utilisant cette plateforme. | |
 | **Q10** | J'ai dû apprendre beaucoup de choses avant de pouvoir utiliser cette plateforme. | |
 
-## 4. Commentaire libre post-test
+## 4. Questions de confiance post-essai (U5, 3 items obligatoires)
+
+> Échelle : `1` = Pas du tout d'accord · `5` = Tout à fait d'accord.
+
+| Code CSV | Affirmation | Score (1–5) |
+| --- | --- | :---: |
+| `confiance_donnees_1_5` | Mes données personnelles sont protégées | |
+| `confiance_verif_1_5` | Les comptes et les offres sont vérifiés | |
+| `confiance_saisies_1_5` | Ce que j'ai saisi ou envoyé est conservé | |
+
+## 5. Commentaire libre post-test
 
 - **Ce qui a bien fonctionné** :
 - **Difficulté principale rencontrée** :
 - **Suggestion d'amélioration** :
 
-## 5. Contrôle de complétude avant saisie CSV
+## 6. Contrôle de complétude avant saisie CSV
 
+- [ ] Consentement éclairé confirmé ([consentement.md](consentement.md))
 - [ ] Identifiant, date, rôle et appareil renseignés
 - [ ] Les 4 étapes du rôle ont `reussi`, `bloque`, `duree_sec > 0` et `aisance_1_7`
 - [ ] Les 10 items SUS (`Q1` à `Q10`) sont tous renseignés entre `1` et `5`
+- [ ] Les 3 items de confiance U5 sont tous renseignés entre `1` et `5`
 - [ ] Aucun mot de passe ni donnée personnelle réelle n'apparaît dans la fiche
