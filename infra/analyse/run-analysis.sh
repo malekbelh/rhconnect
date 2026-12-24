@@ -281,24 +281,25 @@ veut build    && step "Build backend + tests + JaCoCo" build_backend
 veut sonar    && step "SonarQube (ISO 5055)"           sonar
 veut ck       && step "CK (métriques OO)"              ck_metrics
 veut securite && step "Sécurité (Gitleaks, Trivy, npm audit, C1/C2/I1)" security
-if veut ghaya && [ "$REF" = "v0-baseline" ]; then
+# Mesures de Ghaya (M1, M2b, CBO, cycles) pour toute révision. Les fichiers prennent le nom
+# du dossier de sortie (v0, v1...) : avec OUT_DIR=docs/mesures/v0 on retrouve les noms de la phase 2.
+if veut ghaya; then
+  SUF="$(basename "$OUT")"
   step "M1 (audit statique des endpoints)" \
-    node /repo/scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \
-    --output "$OUT/responsabilite/m1-endpoints-sensibles/m1-audit-v0.md"
+    node /repo/scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js --ref "$REF" \
+    --output "$OUT/responsabilite/m1-endpoints-sensibles/m1-audit-$SUF.md"
   step "M2b (audit d'impersonation)" \
     pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/responsabilite/m2b-impersonation/m2b-audit.ps1 \
-    -Output "$OUT/responsabilite/m2b-impersonation/m2b-impersonation-v0.md" \
+    -Ref "$REF" -Output "$OUT/responsabilite/m2b-impersonation/m2b-impersonation-$SUF.md" \
     -MongoUri "$MONGO_TEST_URI"
   step "CBO (CKJM Extended)" \
     pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/modularite/cbo/ckjm-audit.ps1 \
-    -Output "$OUT/modularite/cbo/cbo-ckjm-v0.md" \
-    -CsvOutput "$OUT/modularite/cbo/cbo-ckjm-v0.csv"
+    -Ref "$REF" -Output "$OUT/modularite/cbo/cbo-ckjm-$SUF.md" \
+    -CsvOutput "$OUT/modularite/cbo/cbo-ckjm-$SUF.csv"
   step "Cycles inter-packages (ArchUnit)" \
     pwsh -NoLogo -NoProfile -File /repo/scripts/mesures/modularite/cycles/cycles-audit.ps1 \
-    -Output "$OUT/modularite/cycles/cycles-archunit-v0.md" \
-    -Results "$OUT/modularite/cycles/cycles-archunit-junit-v0.txt"
-elif veut ghaya; then
-  log "Mesures de Ghaya non rejouees pour $REF : leurs runners sont actuellement epingles a v0-baseline."
+    -Ref "$REF" -Output "$OUT/modularite/cycles/cycles-archunit-$SUF.md" \
+    -Results "$OUT/modularite/cycles/cycles-archunit-junit-$SUF.txt"
 fi
 veut web && { step "Démarrage des applications" start_apps && step "Lighthouse" lighthouse_runs; }
 step "Synthèse"                       node /opt/analyse/summarize.js "$OUT"

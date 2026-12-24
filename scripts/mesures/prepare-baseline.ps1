@@ -3,16 +3,18 @@ function New-BaselineSnapshot {
         [Parameter(Mandatory = $true)]
         [string]$RepositoryRoot,
         [Parameter(Mandatory = $true)]
-        [string]$Name
+        [string]$Name,
+        # Revision mesuree ; commit et arbre verifies seulement pour v0-baseline.
+        [string]$Ref = 'v0-baseline'
     )
 
     $baselineCommit = '2106a2643b73131429f26b3bb826d80cd95fee56'
     $baselineTree = '8a378e5cdf027fa7ad33b008ca412c07fd749771'
-    $commit = (& git -C $RepositoryRoot rev-parse 'v0-baseline^{commit}').Trim()
-    if ($LASTEXITCODE -ne 0) { throw 'Unable to resolve tag v0-baseline. Fetch repository tags and retry.' }
-    $tree = (& git -C $RepositoryRoot rev-parse 'v0-baseline^{tree}').Trim()
-    if ($LASTEXITCODE -ne 0) { throw 'Unable to resolve the v0-baseline tree.' }
-    if ($commit -ne $baselineCommit -or $tree -ne $baselineTree) {
+    $commit = (& git -C $RepositoryRoot rev-parse "$Ref^{commit}").Trim()
+    if ($LASTEXITCODE -ne 0) { throw "Unable to resolve $Ref. Fetch repository tags and retry." }
+    $tree = (& git -C $RepositoryRoot rev-parse "$Ref^{tree}").Trim()
+    if ($LASTEXITCODE -ne 0) { throw "Unable to resolve the $Ref tree." }
+    if ($Ref -eq 'v0-baseline' -and ($commit -ne $baselineCommit -or $tree -ne $baselineTree)) {
         throw "Wrong baseline tag: expected $baselineCommit ($baselineTree), found $commit ($tree)."
     }
 
