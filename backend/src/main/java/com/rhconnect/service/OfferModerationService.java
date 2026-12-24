@@ -7,7 +7,7 @@ import com.rhconnect.model.enums.OfferStatus;
 import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;

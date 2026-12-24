@@ -6,7 +6,7 @@ import com.rhconnect.exception.BusinessException;
 import com.rhconnect.model.CompanyProfile;
 import com.rhconnect.model.enums.VerificationStatus;
 import com.rhconnect.repository.CompanyProfileRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;

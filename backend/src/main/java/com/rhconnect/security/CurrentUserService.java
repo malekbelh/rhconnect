@@ -1,4 +1,4 @@
-package com.rhconnect.service.util;
+package com.rhconnect.security;
 
 import io.jsonwebtoken.Claims;
 import org.springframework.security.core.Authentication;

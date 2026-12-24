@@ -1,7 +1,7 @@
 package com.rhconnect.audit;
 
 import com.rhconnect.model.enums.Role;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import io.jsonwebtoken.Claims;
 import java.time.Instant;
 import java.util.ArrayList;
