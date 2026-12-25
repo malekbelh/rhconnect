@@ -347,6 +347,44 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   `main`, protégée par une relecture. Le site public appelle l'API sur le port
   8080, fixé à la construction de l'image.
 
+### Yosr : Y4, duplication des pages de notifications (plan, ligne 11), branche `refactor/complexite`
+
+- **Tâche demandée** : réduire la duplication globale (3,7 %, seuil du contrat
+  ≤ 3 %) en commençant par les deux pages de notifications, presque identiques.
+- **Produit par l'IA** : module partagé `frontend-public/src/components/notifications/`
+  (styles, filtres, liste, actions) ; les pages candidat et entreprise ne gardent
+  que leurs différences (icônes, filtres, source des données, « Supprimer tout »,
+  liens cliquables).
+- **Vérifié** : anciennes et nouvelles pages comparées par un test temporaire (non
+  versionné), listes remplies et vides, avec filtres, recherche, lecture et
+  suppression : même rendu hors différences ci-dessous, mêmes appels à l'API, même
+  stockage local. Types et build corrects avec le correctif de la PR #40.
+- **Différences visuelles volontaires** : la page entreprise reprend les ombres,
+  l'espacement et le message vide de la page candidat ; le titre du message vide de
+  la page candidat passe de `h3` à `h2`.
+- **Point à surveiller** : pages non ouvertes dans un vrai navigateur. La duplication
+  après correction est à lire dans le rapport SonarQube de la PR. La complexité
+  (33 méthodes S3776, cible 16) reste à traiter.
+
+### Yosr : phase 5, Quality Gate bloquant, branche `ci/quality-gate-bloquant`
+
+- **Tâche demandée** : faire échouer le pipeline quand le nouveau code ne respecte
+  pas le contrat (note A, duplication ≤ 3 %, couverture ≥ 80 %).
+- **Produit par l'IA** : `QUALITY_GATE_BLOQUANT: "true"` dans `ci.yml` ; mesure du
+  code ajouté par chaque PR vers `develop` (`NOUVEAU_CODE_MODE=diff`) ; journal qui
+  liste les conditions non respectées.
+- **Problème évité** : SonarQube classe une ligne d'après la date de son commit. Une
+  PR commencée avant la dernière fusion dans `develop` aurait échappé au contrôle. La
+  copie analysée reçoit un historique de deux commits (base, puis PR).
+- **Vérifié en local** : détection des lignes ajoutées sur un clone partiel, avec une
+  PR plus ancienne que la base ; message d'échec sur un rapport réel. L'analyse
+  SonarQube est vérifiée par la CI de la PR et par une PR de démonstration.
+- **Choix humains** : juger le code ajouté par chaque PR, pas tout le code depuis
+  `v0-baseline`. Vers `main`, seuls les seuils globaux bloquent ; la couverture du
+  code écrit depuis `v0-baseline` reste mesurée par `analyse.yml`.
+- **Point à surveiller** : un pipeline rouge n'empêche la fusion que si le contrôle
+  « Analyse (SonarQube et Quality Gate) » est obligatoire dans les réglages GitHub.
+
 ## Analyse critique
 
 *À compléter par chaque membre au fil du projet.*

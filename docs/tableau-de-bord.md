@@ -90,7 +90,7 @@ Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging*
 | Gitleaks (règles du projet) sur chaque PR, bloquant | `.github/workflows/securite.yml` | S1 |
 | Tests négatifs des 3 routes, dans « Tests unitaires » obligatoire | `ApplicationStatusRoutesSecurityTest` | S2 |
 | Trivy CRITICAL + vérification des exceptions, npm audit critical, bloquants | `.github/workflows/securite.yml` | complément sécurité |
-| Quality Gate SonarQube du contrat | PR #37 (Yosr), fusionnée : calculé à chaque PR, **pas encore bloquant** (`QUALITY_GATE_BLOQUANT: "false"` dans `ci.yml`, à passer à `"true"`) | M1, M4–M7 |
+| Quality Gate SonarQube du contrat | `.github/workflows/ci.yml` (Yosr) : bloquant sur chaque PR, code global et code ajouté par la PR | M1, M4–M7 |
 | ArchUnit / M1 / M2b en CI | Ghaya *(en cours)* | S3, S4, M3 |
 
 ## 6. Pré-mesure Sécurité (23/12/2026) — essai de la chaîne avant `v1-final`

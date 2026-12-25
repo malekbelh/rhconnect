@@ -120,8 +120,9 @@ jobs:
 
   # Version légère de l'analyse complète (~5 min au lieu de ~8) : mêmes outils et
   # mêmes versions (infra/analyse/), mais seulement le build et SonarQube.
-  # Le Quality Gate est affiché sans bloquer (phase 4) ; il deviendra bloquant en
-  # phase 5 avec QUALITY_GATE_BLOQUANT=true.
+  # Le Quality Gate est bloquant (phase 5). Vers develop, il juge le code global et le
+  # code ajouté par la PR. Vers main, seulement le code global : le nouveau code y a déjà
+  # été jugé PR par PR, et le total depuis v0-baseline est mesuré par analyse.yml.
   analyse:
     name: Analyse (SonarQube et Quality Gate)
     needs: tests-integration
@@ -132,6 +133,8 @@ jobs:
         working-directory: .
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # le commit testé et la branche cible (HEAD^1)
       # Même image et même cache que l'analyse complète (analyse.yml).
       # Cache Maven du runner (le même que les jobs de build et de tests), monté
       # dans le conteneur d'analyse : Maven Central répond 429 si tout est retéléchargé.
@@ -157,7 +160,10 @@ jobs:
           ANALYSE_IMAGE_PRETE: "1"
           M2_CACHE: /home/runner/.m2
           ETAPES: build,sonar
-          QUALITY_GATE_BLOQUANT: "false"
+          QUALITY_GATE_BLOQUANT: "true"
+          # HEAD est le commit de fusion ; son premier parent est la branche cible.
+          NOUVEAU_CODE_DEPUIS: ${{ (github.base_ref || github.ref_name) == 'develop' && 'HEAD^1' || '' }}
+          NOUVEAU_CODE_MODE: diff
         run: bash scripts/analyse.sh HEAD mesures-ci
       - name: Afficher la synthèse
         if: always()

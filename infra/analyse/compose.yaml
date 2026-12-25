@@ -46,6 +46,9 @@ services:
       ETAPES: ${ETAPES:-tout}
       # Révision de référence du « nouveau code » (ex. v0-baseline) ; vide : non mesuré.
       NOUVEAU_CODE_DEPUIS: ${NOUVEAU_CODE_DEPUIS:-}
+      # « diff » : nouveau code = différence avec NOUVEAU_CODE_DEPUIS (CI des PR) ;
+      # sinon, d'après les dates de l'historique Git (mesure depuis v0-baseline).
+      NOUVEAU_CODE_MODE: ${NOUVEAU_CODE_MODE:-historique}
     volumes:
       - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
       # Cache Maven : volume nommé en local ; en CI, le cache du runner (M2_CACHE),
