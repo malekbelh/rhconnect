@@ -44,7 +44,7 @@ if (sm) {
   if (qgContrat) {
     R.qualityGate = qgContrat.projectStatus;
     md.push(`### Quality Gate du contrat qualité : **${qgContrat.projectStatus.status}**`, '',
-      'Seuils de `docs/contrat-qualite.md` (section 1.2). Non bloquant en phase 4 ; bloquant en phase 5.', '',
+      'Seuils de `docs/contrat-qualite.md` (section 1.2). Bloquant sur les PR depuis la phase 5.', '',
       '| Métrique | Condition d\'échec | Valeur | Statut |', '|---|---|---|---|');
     const op = { LT: '<', GT: '>' };
     for (const c of qgContrat.projectStatus.conditions || []) {
