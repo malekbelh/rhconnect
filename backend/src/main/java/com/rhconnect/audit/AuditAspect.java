@@ -66,7 +66,7 @@ public class AuditAspect {
         }
     }
 
-    private Map<String, Object> buildDetails(ProceedingJoinPoint joinPoint) {
+    Map<String, Object> buildDetails(ProceedingJoinPoint joinPoint) {
         Map<String, Object> details = new HashMap<>();
         try {
             MethodSignature signature = (MethodSignature) joinPoint.getSignature();
@@ -107,7 +107,7 @@ public class AuditAspect {
      * (téléphone, adresse, bio, lettre de motivation). Un mot de passe est masqué d'après le nom du
      * paramètre (ex. newPassword de resetUserPassword, auparavant écrit en clair).
      */
-    private boolean isSafeToLog(String paramName, Object val) {
+    static boolean isSafeToLog(String paramName, Object val) {
         if (paramName != null && SENSITIVE_PARAM.matcher(paramName).matches()) return false;
         if (val == null || val instanceof Enum<?> || val instanceof Boolean || val instanceof Number) return true;
         return val instanceof CharSequence && paramName != null && KEPT_TEXT_PARAM.matcher(paramName).matches();
