@@ -22,11 +22,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * Responsabilité (M1) : les endpoints sensibles laissent une trace dans audit_logs, à l'exécution
- * (M1 ne vérifie que la présence de @Audit dans le code), et aucun mot de passe n'y est écrit.
+ * (M1 ne vérifie que la présence de @Audit dans le code). Le journal garde l'action, l'auteur et les
+ * identifiants : ni mot de passe, ni donnée personnelle d'un formulaire n'y est écrit.
  */
 class AuditJournalIT extends AbstractIT {
 
     private static final String NEW_PASSWORD = "Nouveau!Mdp2026";
+    private static final String PHONE = "+21698765432";
+    private static final String ADDRESS = "12 rue de Carthage, Tunis";
+    private static final String BIO = "Developpeuse Java passionnee";
 
     @Autowired private PasswordEncoder passwordEncoder;
 
@@ -58,8 +62,29 @@ class AuditJournalIT extends AbstractIT {
         assertEquals(HttpStatus.OK, response.getStatusCode());
 
         AuditLog log = auditLog("USER_RESET_PASSWORD");
-        assertEquals("[REDACTED]", ((Map<?, ?>) log.getDetails().get("args")).get("newPassword"));
+        Map<?, ?> args = (Map<?, ?>) log.getDetails().get("args");
+        assertEquals("[REDACTED]", args.get("newPassword"));
+        assertEquals(userId("candidat@test.tn"), args.get("userId"), "l'identifiant reste dans le journal");
         assertAucunMotDePasseDansLeJournal();
+    }
+
+    /** Avant correction, String.valueOf écrivait tout le formulaire : téléphone, adresse et bio en clair. */
+    @Test
+    void modifier_son_profil_est_journalise_sans_les_donnees_personnelles() {
+        String token = register("candidat@test.tn", "CANDIDATE", Map.of("firstName", "Amel"));
+
+        ResponseEntity<Map> response = exchange(HttpMethod.PUT, "/api/candidates/me", token,
+                Map.of("phone", PHONE, "address", ADDRESS, "bio", BIO), Map.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+
+        AuditLog log = auditLog("CANDIDATE_UPDATE_PROFILE");
+        assertEquals(userId("candidat@test.tn"), log.getActorId());
+        assertEquals("[REDACTED]", ((Map<?, ?>) log.getDetails().get("args")).get("request"));
+        for (Document entry : mongo.findAll(Document.class, "audit_logs")) {
+            String json = entry.toJson();
+            assertFalse(json.contains(PHONE) || json.contains(ADDRESS) || json.contains(BIO),
+                    "donnée personnelle dans audit_logs : " + json);
+        }
     }
 
     @Test
