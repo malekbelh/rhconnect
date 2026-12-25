@@ -10,7 +10,7 @@ import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CandidateProfileRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.bson.types.ObjectId;
 import org.springframework.core.io.Resource;

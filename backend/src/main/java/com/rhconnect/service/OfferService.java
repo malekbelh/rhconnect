@@ -19,7 +19,7 @@ import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.repository.UserRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;

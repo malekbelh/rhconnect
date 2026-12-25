@@ -8,7 +8,7 @@ import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.CandidateProfileRepository;
 import com.rhconnect.repository.UserNotificationRepository;
 import com.rhconnect.repository.UserRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

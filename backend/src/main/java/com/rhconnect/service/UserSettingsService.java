@@ -2,7 +2,7 @@ package com.rhconnect.service;
 
 import com.rhconnect.model.UserSettings;
 import com.rhconnect.repository.UserSettingsRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

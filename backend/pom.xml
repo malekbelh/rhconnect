@@ -136,6 +136,13 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Règles d'architecture (cycles entre packages) : même version que la mesure v0 -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>1.4.1</version>
+            <scope>test</scope>
+        </dependency>
         <!-- Tests d'intégration : MongoDB réel lancé par Testcontainers (Docker requis) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

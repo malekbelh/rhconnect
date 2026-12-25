@@ -23,7 +23,7 @@ import com.rhconnect.repository.PasswordResetTokenRepository;
 import com.rhconnect.repository.RefreshTokenRepository;
 import com.rhconnect.repository.UserRepository;
 import com.rhconnect.security.JwtService;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
