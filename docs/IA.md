@@ -347,15 +347,61 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   `main`, protégée par une relecture. Le site public appelle l'API sur le port
   8080, fixé à la construction de l'image.
 
+### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
+
+- **Contexte** : les tâches de phase 4 de Ghaya ont été faites par Malek, avec
+  l'accord de Ghaya et de Yosr.
+- **Outil** : Claude Code (modèle Claude Opus 5.5), dans VS Code. L'IA a écrit le
+  code et les tests, lancé les vérifications et ouvert les PR ; Malek a choisi
+  les options et autorisé chaque envoi sur GitHub.
+- **Produit par l'IA** :
+  - #45 : déplacement de `CurrentUserService` dans `security/` (cycle 1 → 0) et test ArchUnit ;
+  - #46 : jeton d'impersonation qui garde l'admin réel, attribution dans le
+    journal d'audit, refus de l'impersonation imbriquée, `ImpersonationAuditIT` (M2b 0/2 → 2/2) ;
+  - #47 : `@Audit` sur les 36 endpoints qui manquaient (M1 26/62 → 62/62),
+    masquage dans `AuditAspect`, job CI « Audit des endpoints (M1) », `AuditJournalIT` ;
+  - #48 : scripts de Ghaya utilisables sur toute révision, et l'expérience de
+    séparation admin des 4 services (branche `refactor/services-admin`, non fusionnée).
+- **Vérifié** : `mvn clean verify` (101 tests unitaires, 18 d'intégration) ;
+  chaque correction a sa contre-épreuve (sans elle, le test échoue) ; les scripts
+  redonnent les valeurs v0 de Ghaya (CBO 139/184, M1 26/62).
+- **Relecture humaine** : Yosr (#45 à #48).
+- **Erreurs de l'IA, et comment elles ont été rattrapées** :
+  - Dans #47, le premier masquage ne visait que les mots de passe. L'aspect
+    écrivait encore tout le contenu des formulaires (téléphone, adresse, bio,
+    lettre de motivation) dans `audit_logs`. Yosr l'a vu en relecture ; le journal
+    ne garde plus que l'action, l'auteur et les identifiants, et un test le prouve.
+  - La note de l'expérience citait un commit resté sur le poste de Malek. Yosr
+    l'a relevé ; la branche a été poussée.
+  - Un test d'intégration plaçait un identifiant de test sur la même ligne qu'une
+    variable `...Token` : Gitleaks l'a pris pour une clé. Identifiants passés en
+    constantes, et les 3 faux positifs sont déclarés dans `.gitleaksignore`.
+  - Un remplacement de texte en JavaScript (`$'` dans la chaîne de remplacement)
+    a corrompu `ckjm-audit.ps1`. Le fichier a été restauré avec Git, puis modifié autrement.
+  - L'IA avait estimé que la séparation admin ferait baisser le pourcentage de
+    CBO ≤ 9 à environ 71,7 %. La mesure réelle donne 68,9 %, car 4 classes non
+    modifiées dépassent aussi le seuil.
+- **Découvert grâce aux vérifications** :
+  - Le masquage des mots de passe ne regardait que la valeur, pas le nom du
+    paramètre : `resetUserPassword` écrivait le nouveau mot de passe en clair
+    depuis la v0 (CWE-532).
+  - L'impersonation imbriquée donnait les vrais jetons d'un autre compte, sans trace.
+  - Sous PowerShell 5.1, CKJM perdait une classe sur 184 (BOM ajouté au premier chemin).
+- **Décision humaine** : ne pas fusionner la séparation admin. Elle améliore les
+  4 services, mais fait reculer l'indicateur suivi (73,2 % → 68,9 %, sous v0).
+  Les mesures sont dans `docs/mesures/experiences/separation-admin/`.
+
 ## Analyse critique
 
 *À compléter par chaque membre au fil du projet.*
 
 - Situations où l'IA a réellement aidé :
   - (Malek) Exécuter les vérifications longues (tests, Docker, Trivy) et prouver que chaque contrôle bloque vraiment.
+  - (Malek, pour Ghaya) Mesurer une refonte avant de la fusionner : la séparation admin a été écartée sur des chiffres, pas sur une impression.
 - Situations où elle a induit en erreur ou fait perdre du temps :
   - (Malek) Affirmations non vérifiées (Redis, « 17 CVE »), version de Vite inventée.
 - Erreurs de l'IA rattrapées par le pipeline :
   - (Malek) Aucune : elles ont été rattrapées par les tests locaux, avant la CI.
+  - (Malek, pour Ghaya) Gitleaks a signalé 3 faux positifs dans un test ; la relecture humaine (Yosr) a trouvé les données personnelles dans le journal, que ni les tests ni la CI ne voyaient.
 - Ce que nous avons appris en évaluant ses réponses :
   - (Malek) Toujours vérifier une affirmation dans le code, pas dans la configuration. Une exception de sécurité acceptée doit avoir une justification que l'on peut revérifier.
