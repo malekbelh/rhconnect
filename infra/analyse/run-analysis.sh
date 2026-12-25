@@ -13,6 +13,25 @@ FAILED=()
 log()  { echo -e "\n\033[1;34m==> $*\033[0m"; }
 step() { local name="$1"; shift; log "$name"; if ! "$@"; then echo "!! Échec : $name"; FAILED+=("$name"); return 1; fi; }
 
+# Mode « diff » (CI des PR) : le nouveau code est exactement la différence entre
+# NOUVEAU_CODE_DEPUIS et REF. SonarQube classe une ligne d'après la date de son commit ;
+# or les commits d'une PR sont souvent plus anciens que le dernier commit de develop et
+# passeraient pour de l'ancien code. La copie analysée reçoit donc un historique de deux
+# commits : la base à sa vraie date, puis REF à la date du jour. /repo n'est pas modifié.
+historique_diff() {
+  local copie="$1" base tete date_base c1 c2
+  local g=(git -C "$copie" -c user.name=analyse -c user.email=analyse@localhost)
+  base=$("${g[@]}" rev-parse --verify "$NOUVEAU_CODE_DEPUIS^{commit}") || return 1
+  tete=$("${g[@]}" rev-parse --verify "$REF^{commit}") || return 1
+  date_base=$("${g[@]}" log -1 --format=%cI "$base") || return 1
+  c1=$(GIT_AUTHOR_DATE="$date_base" GIT_COMMITTER_DATE="$date_base" \
+    "${g[@]}" commit-tree "$base^{tree}" -m "base") || return 1
+  c2=$("${g[@]}" commit-tree "$tete^{tree}" -p "$c1" -m "nouveau code") || return 1
+  # Un clone partiel (.git/shallow) ferait ignorer l'historique par SonarQube.
+  rm -f "$copie/.git/shallow"
+  "${g[@]}" reset -q "$c2"
+}
+
 # ---------------------------------------------------------------------------
 prepare() {
   rm -rf "$SRC" && mkdir -p "$SRC" "$OUT"
@@ -20,7 +39,12 @@ prepare() {
   # Historique Git pour SonarQube (date de chaque ligne), seulement si le nouveau
   # code est mesuré : le contenu analysé reste celui de l'archive.
   if [ -n "${NOUVEAU_CODE_DEPUIS:-}" ]; then
-    cp -r /repo/.git "$SRC/.git" && git -C "$SRC" reset -q "$(git -C /repo rev-parse "$REF^{commit}")"
+    cp -r /repo/.git "$SRC/.git"
+    if [ "${NOUVEAU_CODE_MODE:-historique}" = "diff" ]; then
+      historique_diff "$SRC" || { echo "!! Historique du nouveau code non construit"; return 1; }
+    else
+      git -C "$SRC" reset -q "$(git -C /repo rev-parse "$REF^{commit}")"
+    fi
   fi
   jq -n --arg ref "$REF" \
         --arg commit "$(git -C /repo rev-parse "$REF^{commit}")" \
@@ -83,8 +107,8 @@ sonar_api() { curl -fsS -K <(sonar_auth) "$SONAR_URL/api/$1"; }
 sonar_post() { local route="$1"; shift; curl -fsS -K <(sonar_auth) -X POST "$SONAR_URL/api/$route" "$@" >/dev/null; }
 
 # Quality Gate du projet : seuils de docs/contrat-qualite.md (section 1.2), à la
-# place du gate « Sonar way » par défaut. Il est préparé en phase 4 et ne devient
-# bloquant qu'en phase 5 (QUALITY_GATE_BLOQUANT=true).
+# place du gate « Sonar way » par défaut. Bloquant dans la CI depuis la phase 5
+# (QUALITY_GATE_BLOQUANT=true dans ci.yml) ; affiché seulement dans les autres cas.
 # Le nombre de méthodes S3776 (complexité cognitive > 15) n'est pas une métrique
 # SonarQube : il est compté dans la synthèse (summarize.js).
 QG_NOM="RHConnect - contrat qualite"
@@ -199,7 +223,10 @@ critical_violations,major_violations,minor_violations,info_violations,comment_li
   local statut; statut=$(jq -r '.projectStatus.status // "INCONNU"' "$d/quality-gate.json")
   echo "Quality Gate « $QG_NOM » : $statut"
   if [ "${QUALITY_GATE_BLOQUANT:-false}" = "true" ] && [ "$statut" != "OK" ]; then
-    echo "!! Quality Gate bloquant en échec"
+    echo "!! Quality Gate bloquant en échec. Conditions non respectées :"
+    jq -r '.projectStatus.conditions[] | select(.status == "ERROR")
+      | "   - \(.metricKey) : \(.actualValue) (échec si \(if .comparator == "GT" then ">" else "<" end) \(.errorThreshold))"' \
+      "$d/quality-gate.json"
     return 1
   fi
 }
