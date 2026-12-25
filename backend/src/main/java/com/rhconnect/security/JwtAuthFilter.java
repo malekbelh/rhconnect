@@ -1,6 +1,7 @@
 package com.rhconnect.security;
 
 import com.rhconnect.model.User;
+import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.UserRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -42,7 +43,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         Claims claims = parseAccessToken(authHeader.substring(7));
         User user = claims != null ? userRepository.findById(claims.getSubject()).orElse(null) : null;
 
-        if (user == null || !user.isEnabled() || user.getRoles() == null) {
+        if (user == null || !user.isEnabled() || user.getRoles() == null
+                || (claims.get(JwtService.IMPERSONATOR_ID) != null && !impersonatorIsActiveAdmin(claims))) {
             SecurityContextHolder.clearContext();
             if (toleratesInvalidToken(request)) {
                 filterChain.doFilter(request, response);
@@ -74,6 +76,18 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         } catch (JwtException | IllegalArgumentException e) {
             return null;
         }
+    }
+
+    /**
+     * Jeton d'impersonation : l'administrateur réel doit toujours exister, être actif et ADMIN.
+     * Sinon le jeton est refusé, comme celui d'un compte désactivé.
+     */
+    private boolean impersonatorIsActiveAdmin(Claims claims) {
+        String adminId = claims.get(JwtService.IMPERSONATOR_ID, String.class);
+        return userRepository.findById(adminId)
+                .filter(User::isEnabled)
+                .filter(admin -> admin.getRoles() != null && admin.getRoles().contains(Role.ADMIN))
+                .isPresent();
     }
 
     /** Connexion, refresh, inscription... doivent rester joignables avec un token périmé. */

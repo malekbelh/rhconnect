@@ -57,10 +57,25 @@ public class AuditService {
     private AuditLog doLog(String actorId, String actorEmail, String actorRole,
                            String action, String entityType, String entityId,
                            Map<String, Object> details, String ip) {
+        // Impersonation : celui qui agit est l'administrateur réel, pas le compte imité.
+        // Le jeton n'est accepté que si cet administrateur existe, est actif et ADMIN (JwtAuthFilter).
+        String impersonatedUserId = null;
+        String impersonatedUserEmail = null;
+        String impersonatorId = CurrentUserService.getImpersonatorId();
+        if (impersonatorId != null && actorId != null && actorId.equals(CurrentUserService.getCurrentUserId())) {
+            impersonatedUserId = actorId;
+            impersonatedUserEmail = actorEmail;
+            actorId = impersonatorId;
+            actorEmail = CurrentUserService.getImpersonatorEmail();
+            actorRole = Role.ADMIN.name();
+        }
+
         AuditLog auditLog = AuditLog.builder()
                 .actorId(actorId)
                 .actorEmail(actorEmail)
                 .actorRole(actorRole)
+                .impersonatedUserId(impersonatedUserId)
+                .impersonatedUserEmail(impersonatedUserEmail)
                 .action(action)
                 .entityType(entityType)
                 .entityId(entityId)
