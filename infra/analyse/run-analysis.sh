@@ -219,9 +219,10 @@ security() {
   # Historique Git jusqu'à REF
   gitleaks detect --source /repo --log-opts="$REF" --redact \
       --report-format json --report-path "$OUT/securite/gitleaks-historique.json" --exit-code 0
-  # Contenu de l'arborescence à REF
-  gitleaks detect --no-git --source "$SRC" --redact \
-      --report-format json --report-path "$OUT/securite/gitleaks-arborescence.json" --exit-code 0
+  # Contenu de l'arborescence à REF. Lancé depuis $SRC : chemins relatifs (docs/…), sinon les
+  # exceptions de .gitleaks.toml (ancrées sur ^docs/…) ne s'appliquent pas.
+  ( cd "$SRC" && gitleaks detect --no-git --source . --redact \
+      --report-format json --report-path "$OUT/securite/gitleaks-arborescence.json" --exit-code 0 )
   trivy fs --quiet --scanners vuln,secret,misconfig --format json \
       --output "$OUT/securite/trivy-fs.json" "$SRC"
   trivy convert --format table --output "$OUT/securite/trivy-fs.txt" "$OUT/securite/trivy-fs.json"
@@ -229,6 +230,8 @@ security() {
     [ -f "$SRC/$p/package-lock.json" ] || continue
     ( cd "$SRC/$p" && npm audit --package-lock-only --json > "$OUT/securite/npm-audit-$p.json" ) || true
   done
+  # Indicateurs du contrat (Confidentialité, Intégrité), pour toute révision.
+  bash /repo/scripts/mesures/securite/securite-audit.sh "$REF" "$SRC" "$OUT"
 }
 
 # --- 5. Lighthouse : métriques web (application démarrée) --------------------
@@ -277,7 +280,7 @@ step "Préparation de $REF"            prepare
 veut build    && step "Build backend + tests + JaCoCo" build_backend
 veut sonar    && step "SonarQube (ISO 5055)"           sonar
 veut ck       && step "CK (métriques OO)"              ck_metrics
-veut securite && step "Sécurité (Gitleaks, Trivy, npm audit)" security
+veut securite && step "Sécurité (Gitleaks, Trivy, npm audit, C1/C2/I1)" security
 if veut ghaya && [ "$REF" = "v0-baseline" ]; then
   step "M1 (audit statique des endpoints)" \
     node /repo/scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \

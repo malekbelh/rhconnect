@@ -27,6 +27,16 @@ public class AuditLog {
 
     private String actorRole;
 
+    /**
+     * Compte imité quand l'action est faite en impersonation : actorId est alors
+     * l'administrateur réel (celui qui agit), et ces champs le compte dont il a pris les droits.
+     * Vides en dehors de l'impersonation.
+     */
+    @Indexed
+    private String impersonatedUserId;
+
+    private String impersonatedUserEmail;
+
     @Indexed
     private String action;
 

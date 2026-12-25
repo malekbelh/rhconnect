@@ -14,7 +14,7 @@ import com.rhconnect.model.CompanyProfile;
 import com.rhconnect.repository.CandidateProfileRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.VerificationRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.security.core.Authentication;

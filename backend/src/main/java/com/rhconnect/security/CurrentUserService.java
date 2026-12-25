@@ -1,4 +1,4 @@
-package com.rhconnect.service.util;
+package com.rhconnect.security;
 
 import io.jsonwebtoken.Claims;
 import org.springframework.security.core.Authentication;
@@ -44,6 +44,17 @@ public class CurrentUserService {
             return claims.get("email", String.class);
         }
         return null;
+    }
+
+    /** Administrateur réel si la requête est faite en impersonation, sinon null. */
+    public static String getImpersonatorId() {
+        Claims claims = getCurrentClaims();
+        return claims != null ? claims.get(JwtService.IMPERSONATOR_ID, String.class) : null;
+    }
+
+    public static String getImpersonatorEmail() {
+        Claims claims = getCurrentClaims();
+        return claims != null ? claims.get(JwtService.IMPERSONATOR_EMAIL, String.class) : null;
     }
 
     public static boolean hasRole(com.rhconnect.model.enums.Role role) {

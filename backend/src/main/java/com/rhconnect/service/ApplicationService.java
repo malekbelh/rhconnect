@@ -19,7 +19,7 @@ import com.rhconnect.repository.CandidateProfileRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.repository.UserRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;

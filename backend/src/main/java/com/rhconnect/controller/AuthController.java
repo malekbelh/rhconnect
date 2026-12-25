@@ -8,7 +8,7 @@ import com.rhconnect.dto.response.AuthResponse;
 import com.rhconnect.dto.response.UserResponse;
 import com.rhconnect.service.AuthService;
 import com.rhconnect.service.TokenCleanupService;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
