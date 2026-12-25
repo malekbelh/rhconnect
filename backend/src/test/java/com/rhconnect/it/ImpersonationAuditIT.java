@@ -35,6 +35,8 @@ class ImpersonationAuditIT extends AbstractIT {
     private static final String RECRUITER = "recruteur";
     private static final String OTHER_ADMIN = "admin-cible";
     private static final String CANDIDATE = "candidat";
+    private static final String APPLICATION_S1 = "candidature-s1";
+    private static final String APPLICATION_S3 = "candidature-s3";
 
     @Autowired private PasswordEncoder passwordEncoder;
 
@@ -47,8 +49,8 @@ class ImpersonationAuditIT extends AbstractIT {
         mongo.save(user(RECRUITER, Role.RECRUITER, hash));
         mongo.save(user(OTHER_ADMIN, Role.ADMIN, hash));
         mongo.save(user(CANDIDATE, Role.CANDIDATE, hash));
-        mongo.save(Application.builder().id("candidature-s1").candidateId(CANDIDATE).statut(ApplicationStatus.POSTULE).build());
-        mongo.save(Application.builder().id("candidature-s3").candidateId(CANDIDATE).statut(ApplicationStatus.POSTULE).build());
+        mongo.save(Application.builder().id(APPLICATION_S1).candidateId(CANDIDATE).statut(ApplicationStatus.POSTULE).build());
+        mongo.save(Application.builder().id(APPLICATION_S3).candidateId(CANDIDATE).statut(ApplicationStatus.POSTULE).build());
         adminToken = login(ADMIN);
     }
 
@@ -56,9 +58,9 @@ class ImpersonationAuditIT extends AbstractIT {
     void s1_changement_force_en_impersonation_est_attribue_a_l_admin_reel() {
         String recruiterToken = impersonate(adminToken, RECRUITER);
 
-        assertEquals(HttpStatus.OK, forceStatus(recruiterToken, "candidature-s1").getStatusCode());
+        assertEquals(HttpStatus.OK, forceStatus(recruiterToken, APPLICATION_S1).getStatusCode());
 
-        AuditLog log = auditLog("APPLICATION_FORCE_STATUS", "candidature-s1");
+        AuditLog log = auditLog("APPLICATION_FORCE_STATUS", APPLICATION_S1);
         assertEquals(ADMIN, log.getActorId());
         assertEquals(ADMIN + "@test.tn", log.getActorEmail());
         assertEquals("ADMIN", log.getActorRole());
@@ -81,9 +83,9 @@ class ImpersonationAuditIT extends AbstractIT {
 
     @Test
     void s3_sans_impersonation_le_journal_ne_mentionne_aucune_impersonation() {
-        assertEquals(HttpStatus.OK, forceStatus(adminToken, "candidature-s3").getStatusCode());
+        assertEquals(HttpStatus.OK, forceStatus(adminToken, APPLICATION_S3).getStatusCode());
 
-        AuditLog log = auditLog("APPLICATION_FORCE_STATUS", "candidature-s3");
+        AuditLog log = auditLog("APPLICATION_FORCE_STATUS", APPLICATION_S3);
         assertEquals(ADMIN, log.getActorId());
         assertNull(log.getImpersonatedUserId());
         assertTrue(log.getDetails().keySet().stream().noneMatch(k -> k.toLowerCase().contains("impersonat")));
@@ -106,7 +108,7 @@ class ImpersonationAuditIT extends AbstractIT {
         admin.setEnabled(false);
         mongo.save(admin);
 
-        assertEquals(HttpStatus.UNAUTHORIZED, forceStatus(recruiterToken, "candidature-s1").getStatusCode());
+        assertEquals(HttpStatus.UNAUTHORIZED, forceStatus(recruiterToken, APPLICATION_S1).getStatusCode());
     }
 
     private static User user(String id, Role role, String hash) {
