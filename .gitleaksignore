@@ -9,3 +9,8 @@
 # Gitleaks 8.21 (conteneur d'analyse) la place à la ligne 55, Gitleaks 8.24 (CI) à la ligne 60.
 ea19243bbf22a101b29626217bafa8f5bb9c2c2f:infra/analyse/run-analysis.sh:curl-auth-user:55
 ea19243bbf22a101b29626217bafa8f5bb9c2c2f:infra/analyse/run-analysis.sh:curl-auth-user:60
+# Faux positifs (generic-api-key) : identifiant de candidature de test sur la même ligne qu'une variable
+# « ...Token » dans ImpersonationAuditIT. Ce ne sont pas des secrets ; les identifiants sont depuis des constantes.
+9115f3ff4f6b569993cfceb277356b289a58d2fd:backend/src/test/java/com/rhconnect/it/ImpersonationAuditIT.java:generic-api-key:59
+9115f3ff4f6b569993cfceb277356b289a58d2fd:backend/src/test/java/com/rhconnect/it/ImpersonationAuditIT.java:generic-api-key:84
+9115f3ff4f6b569993cfceb277356b289a58d2fd:backend/src/test/java/com/rhconnect/it/ImpersonationAuditIT.java:generic-api-key:109
