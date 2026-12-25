@@ -97,18 +97,20 @@ public class AuditAspect {
     private static final java.util.regex.Pattern SENSITIVE_PARAM =
             java.util.regex.Pattern.compile("(?i).*(password|passwd|motdepasse|secret|token|otp).*");
 
+    /** Paramètres texte gardés en clair : des identifiants et des valeurs de référence, jamais des données personnelles. */
+    private static final java.util.regex.Pattern KEPT_TEXT_PARAM =
+            java.util.regex.Pattern.compile("id|[a-z][A-Za-z]*Id(s|FromAdmin)?|status|roleStr|referential|type");
+
     /**
-     * Le nom du paramètre décide d'abord : un mot de passe (ex. newPassword de resetUserPassword)
-     * était auparavant écrit en clair, car seul le contenu de la valeur était examiné.
+     * Le journal garde l'action, l'auteur et les identifiants, rien d'autre. Un objet de formulaire
+     * (profil, candidature, offre) est masqué en entier : String.valueOf en écrivait tous les champs
+     * (téléphone, adresse, bio, lettre de motivation). Un mot de passe est masqué d'après le nom du
+     * paramètre (ex. newPassword de resetUserPassword, auparavant écrit en clair).
      */
     private boolean isSafeToLog(String paramName, Object val) {
         if (paramName != null && SENSITIVE_PARAM.matcher(paramName).matches()) return false;
-        if (val == null) return true;
-        String className = val.getClass().getSimpleName().toLowerCase();
-        String strVal = String.valueOf(val).toLowerCase();
-        return !className.contains("password")
-                && !className.contains("secret")
-                && !strVal.contains("password");
+        if (val == null || val instanceof Enum<?> || val instanceof Boolean || val instanceof Number) return true;
+        return val instanceof CharSequence && paramName != null && KEPT_TEXT_PARAM.matcher(paramName).matches();
     }
 
     private String extractClientIp() {
