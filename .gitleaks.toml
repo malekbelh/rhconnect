@@ -39,3 +39,8 @@ paths = [
   # Tests des runners de mesure : base jetable rhconnect_m2b_test, valeurs de test
   '''^scripts/mesures/.+Test\.java$''',
 ]
+# Rapports de Gitleaks lancés avec --redact : la valeur trouvée y est remplacée par le mot REDACTED,
+# que les règles du projet reprennent comme une valeur. Chaque rapport recopie aussi la description
+# de la règle, dont l'exemple « ${X_PASSWORD:valeur} » est reconnu par la règle elle-même.
+# Seules ces deux valeurs exactes sont ignorées : une vraie valeur, même dans un rapport, reste détectée.
+regexes = ['''^(REDACTED|valeur)$''']
