@@ -495,6 +495,27 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   4 services, mais fait reculer l'indicateur suivi (73,2 % → 68,9 %, sous v0).
   Les mesures sont dans `docs/mesures/experiences/separation-admin/`.
 
+### Malek : phase 5, mesures finales sur `v1-final` (sécurité, et partie de Ghaya), branche `docs/mesures-v1-malek-ghaya`
+
+- **Tâche demandée** : mesurer la sécurité sur `v1-final` et rejouer `v0` le même jour, mesurer
+  la partie de Ghaya (M1, M2b, CBO, cycles), puis remplir le tableau de bord et les deux chapitres Control.
+- **Outil** : Claude Code (modèle Claude Opus 5.5), dans VS Code. L'IA a lancé la chaîne
+  d'analyse (`ETAPES=securite`, puis `ETAPES=ghaya`) et rédigé les textes ; Malek a validé chaque étape.
+- **Vérifié** : `v0` rejoué redonne les valeurs de la phase 2 (5 fichiers, 0/3) ; le `meta.json`
+  pointe sur `a1442b4` ; aucun rapport ne contient le mot de passe en clair (toutes les valeurs de
+  Gitleaks sont `REDACTED`, et une recherche par empreinte ne trouve aucune valeur) ; les 4
+  trouvailles de l'arborescence de `v1` ont été comparées au mot de passe par empreinte, sans les afficher.
+- **Erreurs rattrapées** :
+  - Le premier rapport M2b de `v1` disait « seuil non atteint » et « S1 et S2 échouent » avec un
+    résultat de 2/2 : les textes des scripts M2b, CBO et cycles étaient écrits pour `v0`. Les
+    scripts ont été corrigés, sans changer leur texte pour `v0`, et la mesure a été relancée.
+  - Une première vérification rapide du mot de passe dans les arborescences donnait 0 même pour
+    `v0-baseline` : elle ne marchait pas et n'a pas été utilisée. Les valeurs viennent du script de mesure.
+  - La première mesure a échoué sans le signaler clairement, car Docker Desktop était arrêté.
+- **Relevé par l'équipe** : Chaima a signalé une seconde variante du mot de passe, que la mesure
+  ne cherche pas, et demandé de préciser que « 0 en clair » concerne le code actuel. Les deux points
+  sont écrits dans le tableau de bord et dans le chapitre Control.
+
 ## Analyse critique
 
 *À compléter par chaque membre au fil du projet.*

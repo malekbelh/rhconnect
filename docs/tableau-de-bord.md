@@ -3,7 +3,7 @@
 | | Avant (phase 2) | `v0` rejoué le jour de `v1` | Après |
 |---|---|---|---|
 | **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v0-baseline` | tag `v1-final` (commit `a1442b4`, posé le 26/12/2026) |
-| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | `docs/mesures/v0-rejoue/` *(à produire)* | `docs/mesures/v1/` : [M1, M4 à M7](mesures/v1/testabilite-analysabilite-v1.md) et [DORA](mesures/v1/dora-v1.md) faits ; autres parties *à produire* |
+| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | [`docs/mesures/v0-rejoue/`](mesures/v0-rejoue/resume.md) (sécurité) | [`docs/mesures/v1/`](mesures/v1/resume.md) : [M1, M4 à M7](mesures/v1/testabilite-analysabilite-v1.md), [DORA](mesures/v1/dora-v1.md), sécurité, responsabilité et modularité faits ; web et usage *à produire* |
 | **Commande** | déjà faite, **ne pas relancer** | `ETAPES=securite scripts/analyse.sh v0-baseline docs/mesures/v0-rejoue` | `NOUVEAU_CODE_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1` |
 
 ⚠️ **Ne jamais relancer une mesure dans `docs/mesures/v0/`** : ce dossier contient les rapports de la phase 2,
@@ -22,22 +22,26 @@ Statut : ✅ seuil atteint · ⚠️ amélioré mais seuil non atteint · ❌ no
 
 | # | Sous-caract. | Indicateur | Resp. | Avant (`v0`) | Seuil | Après (`v1`) | Statut |
 |---|---|---|---|---|---|---|---|
-| S1 | Confidentialité | Secrets ajoutés après `v0-baseline` (Gitleaks, règles du projet) | Malek | 0 alerte Gitleaks (règles par défaut), mais mot de passe de démo en dur dans **5 emplacements** (non détecté par les règles par défaut) | **0** (FERME) | — | — |
-| S2 | Intégrité | Routes de statut couvertes par un test HTTP négatif + tests service | Malek | **0/3** (faille : `CANDIDATE` autorisé sur `PUT /api/applications/{id}`) | **3/3** (FERME) | — | — |
-| S3 | Responsabilité | M1 : endpoints sensibles audités | Ghaya | **26/62** (41,9 %) | **62/62** (FERME) | — | — |
-| S4 | Responsabilité | M2b : scénarios d'impersonation S1 et S2 réussis | Ghaya | **0/2** | **2/2** (FERME) | — | — |
+| S1 | Confidentialité | Secrets ajoutés après `v0-baseline` (Gitleaks, règles du projet) | Malek | 0 alerte Gitleaks (règles par défaut), mais mot de passe de démo en dur dans **5 emplacements** (non détecté par les règles par défaut) | **0** (FERME) | **4** dans l'historique (187 commits), toutes antérieures au contrôle bloquant ; **0** fichier du code actuel avec le mot de passe en clair (5 à `v0` rejoué) | ❌ (écart expliqué) |
+| S2 | Intégrité | Routes de statut couvertes par un test HTTP négatif + tests service | Malek | **0/3** (faille : `CANDIDATE` autorisé sur `PUT /api/applications/{id}`) | **3/3** (FERME) | **3/3** | ✅ |
+| S3 | Responsabilité | M1 : endpoints sensibles audités | Ghaya + Malek | **26/62** (41,9 %) | **62/62** (FERME) | **62/62** | ✅ |
+| S4 | Responsabilité | M2b : scénarios d'impersonation S1 et S2 réussis | Ghaya + Malek | **0/2** | **2/2** (FERME) | **2/2** | ✅ |
+
+Rapports : [`v1/securite/securite-contrat-v1.md`](mesures/v1/securite/securite-contrat-v1.md),
+[`v0-rejoue/securite/securite-contrat-v0-rejoue.md`](mesures/v0-rejoue/securite/securite-contrat-v0-rejoue.md),
+[`v1/responsabilite/`](mesures/v1/responsabilite/) (M1, M2b). Mesurés le 26/12/2026, le même jour.
 
 Complément (hors contrat, contrôles DevSecOps de la phase 4) — Malek :
 
 | Indicateur | Avant (`v0`, mesuré le 23/11) | Avant (`v0` rejoué le jour de `v1`, dans `docs/mesures/v0-rejoue/`) | Après (`v1`) |
 |---|---|---|---|
-| CVE CRITICAL Trivy (dépendances) | **13** (76 HIGH) | — | — *(dont acceptées dans `.trivyignore.yaml` : —)* |
-| npm audit `backoffice-admin` | **4** CRITICAL, 24 HIGH | — | — |
-| npm audit `frontend-public` | 0 CRITICAL, 4 HIGH | — | — |
-| npm audit `backend` (script de seed) | 0 CRITICAL | — | — |
+| CVE CRITICAL Trivy (dépendances) | **13** (69 HIGH) | **16** (75 HIGH), dont 0 acceptée | **5** (23 HIGH), **toutes acceptées** et justifiées dans `.trivyignore.yaml` ; 0 non justifiée |
+| npm audit `backoffice-admin` | **4** CRITICAL, 24 HIGH | **7** CRITICAL, 34 HIGH | **0** CRITICAL, 25 HIGH |
+| npm audit `frontend-public` | 0 CRITICAL, 4 HIGH | **1** CRITICAL, 5 HIGH | **0** CRITICAL, 0 HIGH |
+| npm audit `backend` (script de seed) | 0 CRITICAL | **1** CRITICAL | **0** CRITICAL |
 
 **Pourquoi rejouer `v0` le même jour :** les bases de CVE de Trivy et de npm grossissent chaque jour.
-Le même code `v0-baseline` donne 13 CVE critiques le 23/11 mais **15** le 23/12. Comparer `v0` du 23/11
+Le même code `v0-baseline` donne 13 CVE critiques le 23/11, **15** le 23/12 et **16** le 26/12. Comparer `v0` du 23/11
 avec `v1` d'un autre jour mélangerait l'effet de nos corrections et l'effet des nouvelles CVE publiées.
 Les colonnes « rejoué » et « après » sont donc mesurées le même jour, avec la même base.
 
@@ -49,17 +53,31 @@ Seule exception, pour la CI uniquement : `.github/gitleaks-historique-ci.ignore`
 exactes des copies historiques qui bloquaient la première PR `develop` → `main` (#54). La mesure S1 ne lit
 pas ce fichier : ces copies restent comptées.
 
+**S1, ce que veut dire « 0 en clair » :** il s'agit du **code actuel** (fichiers suivis à `v1-final`, même
+`git grep` qu'en phase 2), **pas de l'historique**. L'historique garde les 4 copies comptées par S1, comme
+`v0-baseline` et les anciennes branches. Le mot de passe doit donc être considéré comme connu et changé partout
+où il a servi : sur les postes de l'équipe (*à vérifier*). Le *staging* n'est pas concerné : il est temporaire et
+n'a pas de compte de démonstration. **Limite de la mesure :** `git grep` et les règles du projet ne cherchent que la valeur connue.
+Une seconde variante, signalée par Chaima dans les premiers scripts de seed, n'est comptée ni dans S1 ni dans
+le « 0 en clair » ; elle doit aussi être changée. L'analyse de l'arborescence de `v1-final` signale par ailleurs
+4 faux positifs, vérifiés un par un : une valeur d'exemple commentée, un libellé d'interface, le compte
+`admin:admin` du SonarQube jetable de la chaîne d'analyse et une valeur générique d'un script de test.
+
 ## 2. Maintenabilité
 
 | # | Sous-caract. | Indicateur | Resp. | Avant (`v0`) | Seuil | Après (`v1`) | Statut |
 |---|---|---|---|---|---|---|---|
 | M1 | Testabilité | Couverture de lignes Java du backend (JaCoCo) | Yosr | **0 %** (tests désactivés, `<skip>true</skip>`) | global **≥ 30 %** ; nouveau code **≥ 80 %** (FERME) | global **48,6 %** ; nouveau code **89,0 %** | ✅ |
-| M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | — | — |
-| M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya | **1** (`audit` ↔ `service`) | **0** (FERME) | — | — |
+| M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya + Malek | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | **73,2 %** (134/183) ; 2 classes au nom nouveau > 9 : `AccountDataService` (16, ajoutée par `Fixversion0`) et `CurrentUserService` (21, déplacée de `service.util`, 17 à `v0`) | ❌ (écart expliqué) |
+| M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya + Malek | **1** (`audit` ↔ `service`) | **0** (FERME) | **0** | ✅ |
 | M4 | Analysabilité | Maintainability Rating du nouveau code (SonarQube) | Yosr | sans objet (pas de nouveau code) | **A** (FERME) | **A** | ✅ |
 | M5 | Analysabilité | Duplication sur le nouveau code | Yosr | sans objet | **≤ 3 %** (FERME) | **0,3 %** | ✅ |
 | M6 | Analysabilité | Méthodes avec complexité cognitive > 15 (S3776) | Yosr | **33** | **≤ 16** sur l'existant, 0 sur le nouveau code (FERME) | **16** au total, dont **2** dans le nouveau code (`ApplicationService`) | ⚠️ total atteint, nouveau code non atteint |
 | M7 | Analysabilité | Dette technique / duplication globales | Yosr | **0,4 %** (note A) / **3,8 %** | A / **≤ 3 %** (FERME) | **0,3 %** (note A) / **2,9 %** | ✅ |
+
+Rapports : [`v1/modularite/`](mesures/v1/modularite/) (CBO, cycles). M2 : la séparation des services
+d'administration a été essayée puis écartée, car elle fait reculer cet indicateur (CKJM compte le couplage
+dans les deux sens) ; voir [`experiences/separation-admin/`](mesures/experiences/separation-admin/README.md).
 
 ## 3. Qualité à l'utilisation et applications web — Chaima
 
@@ -92,12 +110,14 @@ Détail, preuves et limites : [`mesures/v1/dora-v1.md`](mesures/v1/dora-v1.md).
 | Verrou | Où | Indicateurs protégés |
 |---|---|---|
 | Branche `main` protégée : 10 contrôles obligatoires, 1 approbation, administrateurs inclus | réglages GitHub | tous |
-| Branche `develop` protégée (26/12) : 10 contrôles obligatoires, administrateurs inclus | réglages GitHub | tous |
+| Branche `develop` protégée (26/12) : 10 contrôles obligatoires, administrateurs inclus, ni *force push* ni suppression | réglages GitHub | tous |
 | Gitleaks (règles du projet) sur chaque PR, bloquant | `.github/workflows/securite.yml` | S1 |
 | Tests négatifs des 3 routes, dans « Tests unitaires » obligatoire | `ApplicationStatusRoutesSecurityTest` | S2 |
 | Trivy CRITICAL + vérification des exceptions, npm audit critical, bloquants | `.github/workflows/securite.yml` | complément sécurité |
 | Quality Gate SonarQube du contrat | `.github/workflows/ci.yml` (Yosr) : bloquant sur chaque PR, code global et code ajouté par la PR | M1, M4–M7 |
-| Audit des endpoints (M1), `ImpersonationAuditIT` (M2b) et ArchUnit (cycles), obligatoires | CI (Ghaya + Malek) | S3, S4, M3 |
+| `ArchitectureTest` (aucun cycle) dans « Tests unitaires », obligatoire | `backend/src/test/.../architecture/` (Ghaya + Malek) | M3 |
+| `ImpersonationAuditIT` et `AuditJournalIT` dans « Tests d'intégration », obligatoire | `backend/src/test/.../it/` (Ghaya + Malek) | S3, S4 |
+| « Audit des endpoints (M1) » : refuse un endpoint sensible sans audit, obligatoire | `.github/workflows/ci.yml` (Ghaya + Malek) | S3 |
 
 ## 6. Pré-mesure Sécurité (23/12/2026) — essai de la chaîne avant `v1-final`
 
@@ -118,7 +138,7 @@ Le contrôle sur `v0-baseline` redonne les valeurs de la phase 2 : la chaîne me
 `v0-baseline` (pas une nouvelle valeur) : valeur par défaut dans `application.properties` et `DatabaseSeeder`
 (01/12), citation dans le rapport de phase 2 (06/12), script `run-chaima.sh` (07/12). Toutes sont **antérieures**
 au contrôle Gitleaks bloquant de la CI et **retirées** du code depuis (PR #22, #32 ; C2 = 0). Elles restent dans
-l'historique : d'où le changement du mot de passe de démonstration partout où il a servi (postes, *staging*).
+l'historique : d'où le changement du mot de passe de démonstration sur les postes de l'équipe (le *staging*, temporaire, n'a pas de compte de démonstration).
 Depuis la mise en place du contrôle bloquant, **0** secret ajouté.
 
 **La re-mesure a trouvé et corrigé 2 dérives** (rôle de la phase Control) : une CVE critique publiée après

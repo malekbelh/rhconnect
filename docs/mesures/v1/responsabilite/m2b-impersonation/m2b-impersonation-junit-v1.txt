@@ -1,0 +1,4 @@
+M2B_S1=PASS actor=m2b-admin-real action=APPLICATION_FORCE_STATUS target=m2b-application-s1 timestamp=2026-12-26T13:25:38.666Z
+M2B_S2=PASS actor=m2b-admin-real action=USER_UPDATE_ROLE target=m2b-candidate timestamp=2026-12-26T13:25:38.800Z
+M2B_S3_GARDE_FOU_=PASS actor=m2b-admin-real action=APPLICATION_FORCE_STATUS target=m2b-application-s3 timestamp=2026-12-26T13:25:38.833Z
+M2B_SCORE=2/2

@@ -21,11 +21,23 @@ function Resolve-RepoPath([string]$Path) {
     return [System.IO.Path]::GetFullPath((Join-Path $repoRoot $Path))
 }
 
+# Chemin relatif au dépôt, avec des /, pour le citer dans le rapport.
+function Get-RepoRelativePath([string]$FullPath) {
+    $root = [System.IO.Path]::GetFullPath($repoRoot).TrimEnd('\', '/')
+    if ($FullPath.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $FullPath.Substring($root.Length).TrimStart('\', '/').Replace('\', '/')
+    }
+    return $FullPath.Replace('\', '/')
+}
+
 $outputPath = Resolve-RepoPath $Output
 $testSource = Join-Path $PSScriptRoot 'M2bAuditBaselineTest.java'
 $containerName = "rhconnect-m2b-$PID"
 $temporaryLog = Join-Path $env:TEMP "$containerName.log"
-$resultsPath = Join-Path (Split-Path $outputPath -Parent) 'm2b-impersonation-junit-v0.txt'
+# La preuve brute prend le suffixe du rapport (m2b-impersonation-v1.md -> m2b-impersonation-junit-v1.txt).
+$outputName = [System.IO.Path]::GetFileNameWithoutExtension($outputPath)
+$junitName = if ($outputName -match '^m2b-impersonation-(.+)$') { "m2b-impersonation-junit-$($Matches[1]).txt" } else { 'm2b-impersonation-junit-v0.txt' }
+$resultsPath = Join-Path (Split-Path $outputPath -Parent) $junitName
 $baselineSnapshot = $null
 $sourcePath = $null
 $containerStarted = $false
@@ -169,7 +181,7 @@ try {
         '- **Configuration :** les scenarios jouent les appels HTTP reels et interrogent audit_logs; les donnees sont isolees dans rhconnect_m2b_test. Le tag est extrait dans un dossier temporaire; le script y cree puis supprime un POM et un test temporaires, sans modifier le tag. Dans Compose, MongoDB est fourni par le service `mongo`.',
         ('- **Valeur exacte :** **{0}/2 = {1} %** (S1 et S2; S3 est un garde-fou hors calcul).' -f $passed, $percentage),
         '- **Seuil :** 100% des scenarios S1/S2 (seuil strict).',
-        "- **Interpretation :** seuil non atteint; $failureText",
+        $(if ($failed -eq 0) { '- **Interpretation :** seuil atteint; S1 et S2 reussissent.' } else { "- **Interpretation :** seuil non atteint; $failureText" }),
         '',
         '## Resultats',
         '',
@@ -179,9 +191,13 @@ try {
         ('| S2 - modifier le role sous impersonation d''un admin | {0} | {1} | {2} | {3} | oui ({4}) |' -f $s2Status, $s2Actor, $s2Action, $s2Target, $s2Timestamp),
         ('| S3 - admin reel sans impersonation (garde-fou) | {0} | {1} | {2} | {3} | oui ({4}) |' -f $s3Status, $s3Actor, $s3Action, $s3Target, $s3Timestamp),
         '',
-        'S1 et S2 echouent au critere d''attribution : le journal enregistre le compte impersonne, et non l''administrateur reel. S3 passe avec l''administrateur connecte.',
+        $(if ($failed -eq 0) {
+            'S1 et S2 reussissent le critere d''attribution : le journal enregistre l''administrateur reel, et non le compte impersonne. S3 passe avec l''administrateur connecte.'
+        } else {
+            'S1 et S2 echouent au critere d''attribution : le journal enregistre le compte impersonne, et non l''administrateur reel. S3 passe avec l''administrateur connecte.'
+        }),
         '',
-        ('- **Preuve brute :** docs/mesures/v0/responsabilite/m2b-impersonation/m2b-impersonation-junit-v0.txt (resume JUnit : {0}).' -f $testSummary.Line.Trim()),
+        ('- **Preuve brute :** {0} (resume JUnit : {1}).' -f (Get-RepoRelativePath $resultsPath), $testSummary.Line.Trim()),
         $warningNote,
         '',
         '_Mesure d''integration executee sur le code applicatif du tag; le test reste separe du baseline gele._',

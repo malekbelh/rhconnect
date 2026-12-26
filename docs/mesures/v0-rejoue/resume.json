@@ -1,0 +1,12 @@
+{
+  "couverture": 0,
+  "trivy": {
+    "CRITICAL": 16,
+    "HIGH": 82,
+    "MEDIUM": 84,
+    "LOW": 18,
+    "UNKNOWN": 0,
+    "secrets": 0,
+    "misconfig": 0
+  }
+}
