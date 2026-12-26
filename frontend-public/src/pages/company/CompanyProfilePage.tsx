@@ -24,6 +24,7 @@ import {
 import { getProfile, updateProfile, uploadLogo } from '../../api/company.api';
 import client from '../../api/client';
 import FileDropZone from '../../components/forms/FileDropZone';
+import BusyIcon from '../../components/ui/BusyIcon';
 import { useLang } from '../../context/LangContext';
 
 type TabId = 'completion' | 'verification' | 'account';
@@ -41,6 +42,123 @@ const STATUS_ICON: Record<string, React.ReactNode> = {
   EN_COURS: <Clock className="w-4 h-4 text-amber-500" />,
   NON_VERIFIE: <Clock className="w-4 h-4 text-slate-400" />,
 };
+
+type RneState = 'verified' | 'pending' | 'missing';
+
+/** Avancement de la vérification légale (RNE) de l'entreprise. */
+const getRneState = (isVerified: boolean, piecesCount: number): RneState => {
+  if (isVerified) return 'verified';
+  return piecesCount > 0 ? 'pending' : 'missing';
+};
+
+const RNE_BANNER: Record<RneState, { box: string; icon: string; title: string; text: string }> = {
+  verified: {
+    box: 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30',
+    icon: 'bg-emerald-600 text-white',
+    title: 'Entreprise certifiée & vérifiée (RNE)',
+    text: 'Votre compte entreprise a été validé avec succès sur la base de vos documents légaux (RNE / Registre de commerce). Votre badge de vérification est actif.',
+  },
+  pending: {
+    box: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30',
+    icon: 'bg-amber-500 text-white',
+    title: 'Documents en cours d’examen par l’équipe de conformité',
+    text: 'Vos pièces justificatives ont bien été transmises. Notre équipe procède à la vérification dans un délai de 24 à 48 heures ouvrées.',
+  },
+  missing: {
+    box: 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700',
+    icon: 'bg-slate-700 text-white',
+    title: 'Vérification légale de l’entreprise en attente',
+    text: 'Déposez votre extrait du Registre National des Entreprises (RNE) ou vos statuts légaux pour débloquer le badge Entreprise Vérifiée et maximiser la confiance des candidats.',
+  },
+};
+
+const RneStatusBanner: React.FC<{ state: RneState }> = ({ state }) => {
+  const { box, icon, title, text } = RNE_BANNER[state];
+  return (
+    <div
+      className={`p-6 sm:p-8 rounded-3xl border shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${box}`}
+    >
+      <div className="flex items-start sm:items-center gap-4">
+        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${icon}`}>
+          <ShieldCheck className="w-7 h-7" />
+        </div>
+        <div>
+          <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">{title}</h2>
+          <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed max-w-2xl">{text}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Badge affiché à côté du nom de l'entreprise. */
+const RneBadge: React.FC<{ state: RneState }> = ({ state }) =>
+  state === 'verified' ? (
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">
+      <ShieldCheck className="w-3.5 h-3.5" /> Vérifiée RNE
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30">
+      <Clock className="w-3.5 h-3.5" />
+      {state === 'pending' ? 'Examen RNE en cours' : 'Vérification RNE en attente'}
+    </span>
+  );
+
+/** Badge affiché dans l'onglet « Vérification des documents ». */
+const RneTabBadge: React.FC<{ state: RneState; piecesCount: number }> = ({ state, piecesCount }) => {
+  if (state === 'missing') return null;
+  return state === 'verified' ? (
+    <span className="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+      Vérifié
+    </span>
+  ) : (
+    <span className="px-1.5 py-0.5 text-[10px] rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300">
+      En cours ({piecesCount})
+    </span>
+  );
+};
+
+/** Résultat du dernier envoi de document. */
+const DocMessage: React.FC<{ message: { ok: boolean; text: string }; onClose: () => void }> = ({ message, onClose }) => (
+  <div
+    className={`p-4 rounded-2xl border flex items-center justify-between gap-3 text-sm font-medium ${
+      message.ok
+        ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
+        : 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-rose-700 dark:text-rose-400'
+    }`}
+  >
+    <div className="flex items-center gap-2">
+      {message.ok ? (
+        <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+      ) : (
+        <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+      )}
+      <span>{message.text}</span>
+    </div>
+    <button
+      onClick={onClose}
+      className="font-bold text-slate-400 hover:text-slate-700 cursor-pointer"
+    >
+      ✕
+    </button>
+  </div>
+);
+
+/** Couleurs de la barre de complétude selon le pourcentage. */
+const getCompletionStyle = (percent: number): { text: string; bar: string } => {
+  if (percent === 100)
+    return { text: 'text-emerald-600 dark:text-emerald-400', bar: 'bg-gradient-to-r from-emerald-500 to-teal-400' };
+  if (percent >= 60)
+    return { text: 'text-amber-600 dark:text-amber-400', bar: 'bg-gradient-to-r from-amber-500 to-yellow-400' };
+  return { text: 'text-rose-600 dark:text-rose-400', bar: 'bg-gradient-to-r from-rose-500 to-red-400' };
+};
+
+const tabClass = (active: boolean): string =>
+  `flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+    active
+      ? 'bg-white dark:bg-slate-900 text-signal dark:text-cyan-400 shadow-sm border border-slate-200 dark:border-slate-700'
+      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
+  }`;
 
 const CompanyProfilePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -263,7 +381,10 @@ const CompanyProfilePage: React.FC = () => {
     ? 'VERIFIE'
     : verification?.statusGlobal ?? 'NON_VERIFIE';
   const isVerified = globalStatus === 'VERIFIE' || profile.verified;
+  const logoSrc = logoBase64 || profile.logoUrl;
+  const rneState = getRneState(isVerified, pieces.length);
   const completionData = calculateCompletion();
+  const completionStyle = getCompletionStyle(completionData.percent);
 
   if (loading) {
     return (
@@ -299,10 +420,10 @@ const CompanyProfilePage: React.FC = () => {
           <div className="flex items-start sm:items-center gap-5">
             {/* Logo */}
             <div className="relative flex-shrink-0">
-              {logoBase64 || profile.logoUrl ? (
+              {logoSrc ? (
                 <div className="w-20 h-20 rounded-2xl bg-slate-50 dark:bg-slate-800 border-2 border-signal/20 dark:border-signal/30 shadow-md flex items-center justify-center overflow-hidden">
                   <img
-                    src={logoBase64 || profile.logoUrl}
+                    src={logoSrc}
                     alt={profile.companyName}
                     className="w-full h-full object-cover"
                   />
@@ -329,16 +450,7 @@ const CompanyProfilePage: React.FC = () => {
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
                   {profile.companyName || 'Mon Entreprise'}
                 </h1>
-                {isVerified ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Vérifiée RNE
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30">
-                    <Clock className="w-3.5 h-3.5" />
-                    {pieces.length > 0 ? 'Examen RNE en cours' : 'Vérification RNE en attente'}
-                  </span>
-                )}
+                <RneBadge state={rneState} />
               </div>
 
               <div className="flex items-center gap-3.5 text-xs text-slate-600 dark:text-slate-400 mt-2 flex-wrap">
@@ -380,7 +492,7 @@ const CompanyProfilePage: React.FC = () => {
               disabled={saving}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-signal dark:bg-cyan-600 hover:bg-[#115E59] text-white rounded-xl font-bold text-xs shadow-md shadow-signal/20 transition-all disabled:opacity-60 cursor-pointer"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              <BusyIcon busy={saving} icon={Save} />
               {saving ? 'Enregistrement...' : 'Enregistrer le profil'}
             </button>
           </div>
@@ -399,13 +511,7 @@ const CompanyProfilePage: React.FC = () => {
               </span>
             </div>
             <span
-              className={`text-xs font-extrabold ${
-                completionData.percent === 100
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : completionData.percent >= 60
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-rose-600 dark:text-rose-400'
-              }`}
+              className={`text-xs font-extrabold ${completionStyle.text}`}
             >
               {completionData.percent}%
             </span>
@@ -413,13 +519,7 @@ const CompanyProfilePage: React.FC = () => {
 
           <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
-                completionData.percent === 100
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
-                  : completionData.percent >= 60
-                  ? 'bg-gradient-to-r from-amber-500 to-yellow-400'
-                  : 'bg-gradient-to-r from-rose-500 to-red-400'
-              }`}
+              className={`h-full rounded-full transition-all duration-500 ${completionStyle.bar}`}
               style={{ width: `${completionData.percent}%` }}
             />
           </div>
@@ -455,11 +555,7 @@ const CompanyProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleTabChange('completion')}
-            className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-              activeTab === 'completion'
-                ? 'bg-white dark:bg-slate-900 text-signal dark:text-cyan-400 shadow-sm border border-slate-200 dark:border-slate-700'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
-            }`}
+            className={tabClass(activeTab === 'completion')}
           >
             <Sparkles className="w-4 h-4" />
             Complétion du profil
@@ -471,33 +567,17 @@ const CompanyProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleTabChange('verification')}
-            className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-              activeTab === 'verification'
-                ? 'bg-white dark:bg-slate-900 text-signal dark:text-cyan-400 shadow-sm border border-slate-200 dark:border-slate-700'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
-            }`}
+            className={tabClass(activeTab === 'verification')}
           >
             <ShieldCheck className="w-4 h-4" />
             Vérification des documents (RNE)
-            {isVerified ? (
-              <span className="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-                Vérifié
-              </span>
-            ) : pieces.length > 0 ? (
-              <span className="px-1.5 py-0.5 text-[10px] rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                En cours ({pieces.length})
-              </span>
-            ) : null}
+            <RneTabBadge state={rneState} piecesCount={pieces.length} />
           </button>
 
           <button
             type="button"
             onClick={() => handleTabChange('account')}
-            className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-              activeTab === 'account'
-                ? 'bg-white dark:bg-slate-900 text-signal dark:text-cyan-400 shadow-sm border border-slate-200 dark:border-slate-700'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50'
-            }`}
+            className={tabClass(activeTab === 'account')}
           >
             <Building2 className="w-4 h-4" />
             Informations de base (Inscription)
@@ -532,11 +612,7 @@ const CompanyProfilePage: React.FC = () => {
                   </div>
 
                   <label className="inline-flex items-center gap-2 px-4 py-2 bg-signal dark:bg-cyan-600 hover:bg-[#115E59] text-white rounded-xl font-bold text-xs cursor-pointer shadow-xs transition-all disabled:opacity-60">
-                    {uploadingLogo ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Upload className="w-3.5 h-3.5" />
-                    )}
+                    <BusyIcon busy={uploadingLogo} icon={Upload} size="w-3.5 h-3.5" />
                     {uploadingLogo ? 'Téléversement...' : 'Changer le logo'}
                     <input
                       type="file"
@@ -549,10 +625,10 @@ const CompanyProfilePage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-4 pt-2">
-                  {logoBase64 || profile.logoUrl ? (
+                  {logoSrc ? (
                     <div className="w-24 h-24 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2 flex items-center justify-center overflow-hidden shadow-2xs">
                       <img
-                        src={logoBase64 || profile.logoUrl}
+                        src={logoSrc}
                         alt="Logo"
                         className="w-full h-full object-contain"
                       />
@@ -566,7 +642,7 @@ const CompanyProfilePage: React.FC = () => {
 
                   <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
                     <p className="font-semibold text-slate-800 dark:text-slate-200">
-                      {logoBase64 || profile.logoUrl ? '✓ Logo configuré' : '⚠️ Aucun logo sélectionné'}
+                      {logoSrc ? '✓ Logo configuré' : '⚠️ Aucun logo sélectionné'}
                     </p>
                     <p className="text-[11px] text-slate-500">
                       Le logo apparaîtra sur vos offres d’emploi et le tableau de bord des candidats.
@@ -667,7 +743,7 @@ const CompanyProfilePage: React.FC = () => {
                   disabled={saving}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-signal dark:bg-cyan-600 hover:bg-[#115E59] text-white rounded-xl font-bold text-sm shadow-md shadow-signal/20 transition-all disabled:opacity-50 cursor-pointer"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   {saving ? 'Enregistrement en cours...' : 'Enregistrer les informations'}
                 </button>
               </div>
@@ -678,71 +754,9 @@ const CompanyProfilePage: React.FC = () => {
           {activeTab === 'verification' && (
             <div className="space-y-8">
               {/* Message de confirmation de téléversement */}
-              {docMessage && (
-                <div
-                  className={`p-4 rounded-2xl border flex items-center justify-between gap-3 text-sm font-medium ${
-                    docMessage.ok
-                      ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
-                      : 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-rose-700 dark:text-rose-400'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    {docMessage.ok ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    ) : (
-                      <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
-                    )}
-                    <span>{docMessage.text}</span>
-                  </div>
-                  <button
-                    onClick={() => setDocMessage(null)}
-                    className="font-bold text-slate-400 hover:text-slate-700 cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </div>
-              )}
+              {docMessage && <DocMessage message={docMessage} onClose={() => setDocMessage(null)} />}
 
-              {/* Status Banner */}
-              <div
-                className={`p-6 sm:p-8 rounded-3xl border shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
-                  isVerified
-                    ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30'
-                    : pieces.length > 0
-                    ? 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30'
-                    : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'
-                }`}
-              >
-                <div className="flex items-start sm:items-center gap-4">
-                  <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${
-                      isVerified
-                        ? 'bg-emerald-600 text-white'
-                        : pieces.length > 0
-                        ? 'bg-amber-500 text-white'
-                        : 'bg-slate-700 text-white'
-                    }`}
-                  >
-                    <ShieldCheck className="w-7 h-7" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                      {isVerified
-                        ? 'Entreprise certifiée & vérifiée (RNE)'
-                        : pieces.length > 0
-                        ? 'Documents en cours d’examen par l’équipe de conformité'
-                        : 'Vérification légale de l’entreprise en attente'}
-                    </h2>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed max-w-2xl">
-                      {isVerified
-                        ? 'Votre compte entreprise a été validé avec succès sur la base de vos documents légaux (RNE / Registre de commerce). Votre badge de vérification est actif.'
-                        : pieces.length > 0
-                        ? 'Vos pièces justificatives ont bien été transmises. Notre équipe procède à la vérification dans un délai de 24 à 48 heures ouvrées.'
-                        : 'Déposez votre extrait du Registre National des Entreprises (RNE) ou vos statuts légaux pour débloquer le badge Entreprise Vérifiée et maximiser la confiance des candidats.'}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <RneStatusBanner state={rneState} />
 
               {/* Upload Document Form */}
               <div className="p-6 rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xs space-y-5">
@@ -794,11 +808,7 @@ const CompanyProfilePage: React.FC = () => {
                       disabled={uploadingDoc}
                       className="inline-flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 hover:bg-[#115E59] text-white rounded-xl font-bold text-xs shadow-md shadow-signal/20 transition-all cursor-pointer disabled:opacity-50"
                     >
-                      {uploadingDoc ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Upload className="w-4 h-4" />
-                      )}
+                      <BusyIcon busy={uploadingDoc} icon={Upload} />
                       {uploadingDoc ? 'Envoi en cours...' : 'Transmettre pour vérification'}
                     </button>
                   </div>
@@ -998,7 +1008,7 @@ const CompanyProfilePage: React.FC = () => {
                   disabled={saving}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-signal dark:bg-cyan-600 hover:bg-[#115E59] text-white rounded-xl font-bold text-sm shadow-md shadow-signal/20 transition-all disabled:opacity-50 cursor-pointer"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   {saving ? 'Enregistrement...' : 'Mettre à jour les coordonnées'}
                 </button>
               </div>

@@ -102,6 +102,49 @@ const buildCompletion = (profile: any): { score: number; items: CompletionItem[]
   return { score: Math.round((done / items.length) * 100), items };
 };
 
+const describeCandidate = (profile: any, user: any) => {
+  const firstName: string = profile?.firstName || user?.firstName || '';
+  const lastName: string = profile?.lastName || user?.lastName || '';
+  return {
+    displayFullName: `${firstName} ${lastName}`.trim(),
+    initials: `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase() || 'CV',
+  };
+};
+
+const isDossierVerified = (verification: any): boolean =>
+  [verification?.statusGlobal, verification?.statut].some((s) => s === 'VALIDE' || s === 'VERIFIE');
+
+/** Couleurs de l'indicateur de complétude selon le score. */
+const getCompletionStyle = (score: number): { text: string; bar: string } => {
+  if (score === 100) return { text: 'text-[#059669]', bar: 'bg-gradient-to-r from-[#059669] to-[#34D399]' };
+  if (score >= 60)
+    return { text: 'text-amber-500 dark:text-amber-400', bar: 'bg-gradient-to-r from-[#D4A72C] to-[#FBBF24]' };
+  return { text: 'text-rose-600 dark:text-rose-400', bar: 'bg-gradient-to-r from-[#E11D48] to-[#FB7185]' };
+};
+
+const DossierSummary: React.FC<{ isVerified: boolean }> = ({ isVerified }) => (
+  <div className="p-3 rounded-xl bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] border border-slate-200 dark:border-slate-700 mb-3">
+    <div className="flex items-center gap-3">
+      <div
+        className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${isVerified ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#059669]' : 'bg-amber-50 dark:bg-amber-500/10 text-amber-500 dark:text-amber-400'
+          }`}
+      >
+        <ShieldCheck className="w-5 h-5" />
+      </div>
+      <div>
+        <h3 className="font-bold text-xs text-slate-900 dark:text-white">
+          {isVerified ? 'Dossier 100% Certifié' : 'Dossier en attente de pièces'}
+        </h3>
+        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-tight">
+          {isVerified
+            ? 'Pièces officielles vérifiées. Candidatures prioritaires.'
+            : 'Téléversez vos pièces pour obtenir le badge vérifié.'}
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
 /* ── component ───────────────────────────────────────────────────────── */
 const DashboardCandidat: React.FC = () => {
   const navigate = useNavigate();
@@ -120,10 +163,7 @@ const DashboardCandidat: React.FC = () => {
 
   // Réutilise le profil déjà chargé par CandidateProfileContext pour éviter un double appel.
   const activeProfile = profile ?? ctxProfile;
-  const fallbackFirstName = activeProfile?.firstName || user?.firstName || '';
-  const fallbackLastName = activeProfile?.lastName || user?.lastName || '';
-  const displayFullName = `${fallbackFirstName} ${fallbackLastName}`.trim();
-  const initials = `${fallbackFirstName.charAt(0)}${fallbackLastName.charAt(0)}`.toUpperCase() || 'CV';
+  const { displayFullName, initials } = describeCandidate(activeProfile, user);
 
   useEffect(() => {
     let active = true;
@@ -185,12 +225,7 @@ const DashboardCandidat: React.FC = () => {
     }
   };
 
-  const isVerified =
-    verification?.statusGlobal === 'VALIDE' ||
-    verification?.statusGlobal === 'VERIFIE' ||
-    verification?.statut === 'VALIDE' ||
-    verification?.statut === 'VERIFIE' ||
-    verification?.statusGlobal === VerificationStatus.VERIFIE;
+  const isVerified = isDossierVerified(verification);
 
   const isVerifRejected =
     verification?.statusGlobal === 'REJETE' || verification?.statusGlobal === VerificationStatus.REJETE;
@@ -199,6 +234,7 @@ const DashboardCandidat: React.FC = () => {
     () => buildCompletion(activeProfile),
     [activeProfile]
   );
+  const completionStyle = getCompletionStyle(completionScore);
   const missingItems = useMemo(() => completionItems.filter((i) => !i.done), [completionItems]);
   const visibleMissing = useMemo(
     () => (showAllMissing ? missingItems : missingItems.slice(0, 3)),
@@ -359,20 +395,14 @@ const DashboardCandidat: React.FC = () => {
               Complétion du profil
             </span>
             <span
-              className={`text-xs font-extrabold ${completionScore === 100 ? 'text-[#059669]' : completionScore >= 60 ? 'text-amber-500 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'
-                }`}
+              className={`text-xs font-extrabold ${completionStyle.text}`}
             >
               {completionScore}%
             </span>
           </div>
           <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-700 ${completionScore === 100
-                ? 'bg-gradient-to-r from-[#059669] to-[#34D399]'
-                : completionScore >= 60
-                  ? 'bg-gradient-to-r from-[#D4A72C] to-[#FBBF24]'
-                  : 'bg-gradient-to-r from-[#E11D48] to-[#FB7185]'
-                }`}
+              className={`h-full rounded-full transition-all duration-700 ${completionStyle.bar}`}
               style={{ width: `${completionScore}%` }}
             />
           </div>
@@ -628,26 +658,7 @@ const DashboardCandidat: React.FC = () => {
               />
             </div>
 
-            <div className="p-3 rounded-xl bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] border border-slate-200 dark:border-slate-700 mb-3">
-              <div className="flex items-center gap-3">
-                <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${isVerified ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#059669]' : 'bg-amber-50 dark:bg-amber-500/10 text-amber-500 dark:text-amber-400'
-                    }`}
-                >
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-xs text-slate-900 dark:text-white">
-                    {isVerified ? 'Dossier 100% Certifié' : 'Dossier en attente de pièces'}
-                  </h3>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-tight">
-                    {isVerified
-                      ? 'Pièces officielles vérifiées. Candidatures prioritaires.'
-                      : 'Téléversez vos pièces pour obtenir le badge vérifié.'}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <DossierSummary isVerified={isVerified} />
 
             {verification?.pieces && verification.pieces.length > 0 ? (
               <div className="space-y-1.5 text-xs">

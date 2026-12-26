@@ -385,6 +385,24 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 - **Point à surveiller** : un pipeline rouge n'empêche la fusion que si le contrôle
   « Analyse (SonarQube et Quality Gate) » est obligatoire dans les réglages GitHub.
 
+### Yosr : Y4, complexité du frontend (plan, ligne 10), branche `refactor/complexite-frontend`
+
+- **Tâche demandée** : réduire le nombre de fonctions trop complexes (règle S3776,
+  complexité cognitive > 15 ; 33 à v0, cible ≤ 16) en commençant par le frontend.
+- **Produit par l'IA** : découpage de 15 fonctions du site public et du backoffice en
+  petites fonctions et petits composants nommés, sans changement de comportement.
+  Deux éléments partagés : `BusyIcon` (icône de bouton pendant un traitement) et
+  `countActiveFilters` (nombre de filtres actifs des offres).
+- **Vérifié** : ancien et nouveau code comparés par des tests temporaires (non
+  versionnés), avec les mêmes données : mêmes résultats, mêmes appels à l'API, même
+  stockage local. Types et builds corrects. Complexité mesurée en local avec
+  `eslint-plugin-sonarjs` 1.0.4, qui donne les mêmes valeurs que SonarQube.
+- **Erreur de l'IA rattrapée** : après le premier découpage, `AppLayout` restait à 16.
+  La mesure relancée après chaque étape l'a montré.
+- **Point à surveiller** : 16 fonctions attendues, soit exactement la cible, sans
+  marge. La valeur réelle est dans le rapport SonarQube de la PR. `NavbarAuth.tsx`
+  compte parmi elles et n'est utilisé nulle part.
+
 ### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
 
 - **Contexte** : les tâches de phase 4 de Ghaya ont été faites par Malek, avec

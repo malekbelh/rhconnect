@@ -11,42 +11,49 @@ import type {
   PaginatedResponse,
 } from '../types';
 
+/** L'API omet les champs non renseignés : les formulaires attendent une chaîne vide. */
+const orEmpty = (value: any): string => value || '';
+
+const toFormation = (f: any) => ({
+  id: f.id,
+  diplome: f.diplome || f.diploma || '',
+  ecole: f.ecole || f.school || '',
+  annee: f.annee || (f.year ? String(f.year) : ''),
+});
+
+const toParcours = (e: any) => ({
+  id: e.id,
+  titre: e.titre || e.title || '',
+  entreprise: e.entreprise || e.company || '',
+  dateDebut: e.dateDebut || (e.startDate ? String(e.startDate) : ''),
+  dateFin: e.dateFin || (e.endDate ? String(e.endDate) : ''),
+  description: e.description || '',
+});
+
 export const getProfile = async (): Promise<CandidateProfile> => {
   const response = await client.get<any>('/candidates/me');
   const d = response.data || {};
   return {
-    id: d.id || '',
-    userId: d.userId || '',
-    firstName: d.firstName || '',
-    lastName: d.lastName || '',
-    phone: d.phone || '',
-    address: d.address || '',
-    bio: d.bio || '',
-    linkedin: d.linkedin || '',
-    portfolio: d.portfolio || '',
+    id: orEmpty(d.id),
+    userId: orEmpty(d.userId),
+    firstName: orEmpty(d.firstName),
+    lastName: orEmpty(d.lastName),
+    phone: orEmpty(d.phone),
+    address: orEmpty(d.address),
+    bio: orEmpty(d.bio),
+    linkedin: orEmpty(d.linkedin),
+    portfolio: orEmpty(d.portfolio),
     searchPreferences: d.searchPreferences || { typeContrat: [], secteur: '', localisation: '' },
     competences: d.competences || [],
-    formations: (d.formation || d.formations || []).map((f: any) => ({
-      id: f.id,
-      diplome: f.diplome || f.diploma || '',
-      ecole: f.ecole || f.school || '',
-      annee: f.annee || (f.year ? String(f.year) : ''),
-    })),
-    parcours: (d.parcours || []).map((e: any) => ({
-      id: e.id,
-      titre: e.titre || e.title || '',
-      entreprise: e.entreprise || e.company || '',
-      dateDebut: e.dateDebut || (e.startDate ? String(e.startDate) : ''),
-      dateFin: e.dateFin || (e.endDate ? String(e.endDate) : ''),
-      description: e.description || '',
-    })),
-    cvFileName: d.cvFileName || '',
+    formations: (d.formation || d.formations || []).map(toFormation),
+    parcours: (d.parcours || []).map(toParcours),
+    cvFileName: orEmpty(d.cvFileName),
     cvFileUrl: d.cvFileId ? `${API_BASE_URL}/candidates/me/cv` : '',
-    photoFileId: d.photoFileId || '',
-    photoFileName: d.photoFileName || '',
+    photoFileId: orEmpty(d.photoFileId),
+    photoFileName: orEmpty(d.photoFileName),
     photoFileUrl: d.photoFileId ? `${API_BASE_URL}/candidates/me/photo` : '',
-    createdAt: d.createdAt || '',
-    updatedAt: d.updatedAt || '',
+    createdAt: orEmpty(d.createdAt),
+    updatedAt: orEmpty(d.updatedAt),
   };
 };
 

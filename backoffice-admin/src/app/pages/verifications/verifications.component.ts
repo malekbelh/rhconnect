@@ -706,40 +706,29 @@ export class VerificationsComponent implements OnInit {
     const roleType = this.roleTypeFilter;
     const q = this.searchQuery.trim().toLowerCase();
 
-    this.filteredVerifications = this.allVerifications.filter((v) => {
-      // Filtre statut
-      if (tab === 'EN_ATTENTE') {
-        const isPending = v.statut !== 'VALIDE' && v.statut !== 'REJETE';
-        if (!isPending) return false;
-      } else if (tab === 'REJETE') {
-        if (v.statut !== 'REJETE') return false;
-      } else if (tab === 'VALIDE') {
-        if (v.statut !== 'VALIDE') return false;
-      }
-
-      // Filtre type (Entreprise vs Candidat)
-      if (roleType === 'COMPANY' && !this.isCompany(v)) {
-        return false;
-      } else if (roleType === 'CANDIDATE' && this.isCompany(v)) {
-        return false;
-      }
-
-      // Filtre recherche
-      if (q) {
-        const matchName = v.candidatName?.toLowerCase().includes(q);
-        const matchEmail = v.candidatEmail?.toLowerCase().includes(q);
-        const matchSiret = v.siret?.toLowerCase().includes(q);
-        const matchIndustry = v.industry?.toLowerCase().includes(q);
-        if (!matchName && !matchEmail && !matchSiret && !matchIndustry) {
-          return false;
-        }
-      }
-
-      return true;
-    });
+    this.filteredVerifications = this.allVerifications.filter(
+      (v) => this.matchesStatus(v, tab) && this.matchesRoleType(v, roleType) && this.matchesSearch(v, q)
+    );
 
     this.totalPages = Math.max(1, Math.ceil(this.filteredVerifications.length / this.pageSize));
     this.updatePagination();
+  }
+
+  private matchesStatus(v: AdminVerification, tab: StatusFilter): boolean {
+    if (tab === 'ALL') return true;
+    if (tab === 'EN_ATTENTE') return v.statut !== 'VALIDE' && v.statut !== 'REJETE';
+    return v.statut === tab;
+  }
+
+  private matchesRoleType(v: AdminVerification, roleType: string): boolean {
+    if (roleType === 'COMPANY') return this.isCompany(v);
+    if (roleType === 'CANDIDATE') return !this.isCompany(v);
+    return true;
+  }
+
+  private matchesSearch(v: AdminVerification, q: string): boolean {
+    if (!q) return true;
+    return [v.candidatName, v.candidatEmail, v.siret, v.industry].some((value) => value?.toLowerCase().includes(q));
   }
 
   updatePagination(): void {

@@ -38,6 +38,7 @@ import {
 import type { CandidateProfile, Experience, Formation } from '../../types';
 import { TypeContrat, VerificationStatus as _VerificationStatus } from '../../types';
 import FileDropZone from '../../components/forms/FileDropZone';
+import BusyIcon from '../../components/ui/BusyIcon';
 import { useAuth } from '../../context/AuthContext';
 import { useCandidateProfile } from '../../context/CandidateProfileContext';
 
@@ -96,6 +97,67 @@ const POPULAR_SKILLS = [
   'PostgreSQL',
   'AWS',
 ];
+
+const SESSION_EXPIRED_ERROR = {
+  title: 'Session expirée',
+  text: "Votre session a expiré ou vous n'avez pas les droits nécessaires. Veuillez vous reconnecter avec vos identifiants candidat.",
+  box: 'bg-amber-50 border-amber-200',
+  icon: 'text-amber-400',
+};
+const SERVER_UNREACHABLE_ERROR = {
+  title: 'Serveur inaccessible',
+  text: 'Impossible de joindre le serveur. Vérifiez que le backend est bien démarré sur le port 8080.',
+  box: 'bg-red-50 border-red-200',
+  icon: 'text-red-400',
+};
+const UNKNOWN_ERROR = {
+  ...SERVER_UNREACHABLE_ERROR,
+  title: 'Profil introuvable',
+  text: 'Une erreur inattendue est survenue lors du chargement de votre profil.',
+};
+
+const describeLoadError = (error: string | null) => {
+  if (error === 'SESSION_EXPIRED') return SESSION_EXPIRED_ERROR;
+  if (error === 'SERVER_UNREACHABLE') return SERVER_UNREACHABLE_ERROR;
+  return UNKNOWN_ERROR;
+};
+
+/** Affiché à la place de la page quand le profil n'a pas pu être chargé. */
+const ProfileLoadError: React.FC<{ error: string | null; onLogin: () => void; onRetry: () => void }> = ({
+  error,
+  onLogin,
+  onRetry,
+}) => {
+  const { title, text, box, icon } = describeLoadError(error);
+  return (
+    <div className="flex flex-col items-center justify-center py-24 gap-5">
+      <div className={`w-16 h-16 rounded-2xl flex items-center justify-center border ${box}`}>
+        <AlertCircle className={`w-8 h-8 ${icon}`} />
+      </div>
+      <div className="text-center max-w-sm">
+        <h2 className="text-base font-bold text-slate-900 dark:text-white">{title}</h2>
+        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">{text}</p>
+      </div>
+      <div className="flex gap-2">
+        {error === 'SESSION_EXPIRED' ? (
+          <button
+            onClick={onLogin}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-xl hover:bg-teal-700 dark:bg-signal transition-all"
+          >
+            Se reconnecter
+          </button>
+        ) : (
+          <button
+            onClick={onRetry}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-xl hover:bg-teal-700 dark:bg-signal transition-all"
+          >
+            <Loader2 className="w-3.5 h-3.5" /> Réessayer
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
@@ -385,46 +447,7 @@ const ProfilePage: React.FC = () => {
   }
 
   if (!formData) {
-    const isAuthError = error === 'SESSION_EXPIRED';
-    const isNetworkError = error === 'SERVER_UNREACHABLE';
-    return (
-      <div className="flex flex-col items-center justify-center py-24 gap-5">
-        <div className={`w-16 h-16 rounded-2xl flex items-center justify-center border ${
-          isAuthError ? 'bg-amber-50 border-amber-200' : 'bg-red-50 border-red-200'
-        }`}>
-          <AlertCircle className={`w-8 h-8 ${isAuthError ? 'text-amber-400' : 'text-red-400'}`} />
-        </div>
-        <div className="text-center max-w-sm">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            {isAuthError ? 'Session expirée' : isNetworkError ? 'Serveur inaccessible' : 'Profil introuvable'}
-          </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-            {isAuthError
-              ? 'Votre session a expiré ou vous n\'avez pas les droits nécessaires. Veuillez vous reconnecter avec vos identifiants candidat.'
-              : isNetworkError
-              ? 'Impossible de joindre le serveur. Vérifiez que le backend est bien démarré sur le port 8080.'
-              : 'Une erreur inattendue est survenue lors du chargement de votre profil.'}
-          </p>
-        </div>
-        <div className="flex gap-2">
-          {isAuthError ? (
-            <button
-              onClick={() => navigate('/auth/login')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-xl hover:bg-teal-700 dark:bg-signal transition-all"
-            >
-              Se reconnecter
-            </button>
-          ) : (
-            <button
-              onClick={loadProfile}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-xl hover:bg-teal-700 dark:bg-signal transition-all"
-            >
-              <Loader2 className="w-3.5 h-3.5" /> Réessayer
-            </button>
-          )}
-        </div>
-      </div>
-    );
+    return <ProfileLoadError error={error} onLogin={() => navigate('/auth/login')} onRetry={loadProfile} />;
   }
   const completion = calculateCompletion();
 
@@ -502,7 +525,7 @@ const ProfilePage: React.FC = () => {
                     disabled={photoUploading}
                     className="inline-flex items-center gap-1 px-2.5 py-1 bg-signal dark:bg-cyan-600 hover:bg-teal-700 dark:bg-signal text-white rounded-lg text-[10px] font-bold shadow-xs transition-all disabled:opacity-70"
                   >
-                    {photoUploading ? <Loader2 className="w-3 h-3 animate-spin" /> : <ImagePlus className="w-3 h-3" />}
+                    <BusyIcon busy={photoUploading} icon={ImagePlus} size="w-3 h-3" />
                     Valider
                   </button>
                   <button
@@ -568,7 +591,7 @@ const ProfilePage: React.FC = () => {
               disabled={aiLoading}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 dark:bg-signal/10 hover:bg-emerald-200 dark:bg-emerald-500/30 text-signal dark:text-cyan-400 border border-signal dark:border-cyan-600/30 rounded-xl font-bold text-xs transition-all cursor-pointer"
             >
-              {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+              <BusyIcon busy={aiLoading} icon={Sparkles} size="w-3.5 h-3.5" />
               Conseils IA
             </button>
             <button
@@ -576,7 +599,7 @@ const ProfilePage: React.FC = () => {
               disabled={saving}
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-signal dark:bg-cyan-600 hover:bg-teal-700 dark:bg-signal text-white rounded-xl font-bold text-xs shadow-xs transition-all disabled:opacity-70 cursor-pointer"
             >
-              {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+              <BusyIcon busy={saving} icon={Save} size="w-3.5 h-3.5" />
               Sauvegarder
             </button>
           </div>
@@ -689,7 +712,7 @@ const ProfilePage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 dark:bg-signal transition-all shadow-sm"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   Enregistrer les modifications
                 </button>
               </div>
@@ -780,7 +803,7 @@ const ProfilePage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 dark:bg-signal transition-all shadow-sm"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   Enregistrer les compétences
                 </button>
               </div>
@@ -884,7 +907,7 @@ const ProfilePage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 dark:bg-signal transition-all shadow-sm"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   Enregistrer les expériences
                 </button>
               </div>
@@ -970,7 +993,7 @@ const ProfilePage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 dark:bg-signal transition-all shadow-sm"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   Enregistrer les formations
                 </button>
               </div>
@@ -1029,7 +1052,7 @@ const ProfilePage: React.FC = () => {
                     disabled={cvUploading}
                     className="flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 dark:bg-signal transition-all shadow-sm"
                   >
-                    {cvUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                    <BusyIcon busy={cvUploading} icon={Save} />
                     Confirmer et téléverser le CV
                   </button>
                 </div>
@@ -1169,7 +1192,7 @@ const ProfilePage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal dark:bg-cyan-600 text-white rounded-xl font-bold text-xs hover:bg-teal-700 dark:bg-signal transition-all shadow-sm"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   Enregistrer les préférences
                 </button>
               </div>
