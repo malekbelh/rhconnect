@@ -29,6 +29,26 @@ import StatusBadge from '../../components/ui/StatusBadge';
 import MatchingBadge from '../../components/offer/MatchingBadge';
 import { useLang } from '../../context/LangContext';
 
+/** Action proposée quand une liste est vide : créer une offre, ou faire vérifier l'entreprise d'abord. */
+const CreateOfferAction: React.FC<{ verified: boolean }> = ({ verified }) => {
+  const { t } = useLang();
+  return verified ? (
+    <Link
+      to="/company/offers/new"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-lg hover:bg-[#115E59] transition-all"
+    >
+      <Plus className="w-3.5 h-3.5" /> {t('company.dashboard.createOffer')}
+    </Link>
+  ) : (
+    <Link
+      to="/company/profile?tab=verification"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg transition-all"
+    >
+      <Lock className="w-3.5 h-3.5" /> Vérifier mon entreprise
+    </Link>
+  );
+};
+
 const DashboardCompany: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useLang();
@@ -385,21 +405,7 @@ const DashboardCompany: React.FC = () => {
                 <Users className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto mb-2" />
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">{t('company.dashboard.noApplications')}</p>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 mb-3">{t('company.dashboard.createOffer')}</p>
-                {profile?.verified ? (
-                  <Link
-                    to="/company/offers/new"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-lg hover:bg-[#115E59] transition-all"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> {t('company.dashboard.createOffer')}
-                  </Link>
-                ) : (
-                  <Link
-                    to="/company/profile?tab=verification"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg transition-all"
-                  >
-                    <Lock className="w-3.5 h-3.5" /> Vérifier mon entreprise
-                  </Link>
-                )}
+                <CreateOfferAction verified={Boolean(profile?.verified)} />
               </div>
             ) : (
               <div className="space-y-2">
@@ -458,21 +464,7 @@ const DashboardCompany: React.FC = () => {
                 <Search className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto mb-2" />
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">{t('company.dashboard.noActiveOffers')}</p>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 mb-3">{t('company.dashboard.createOffer')}</p>
-                {profile?.verified ? (
-                  <Link
-                    to="/company/offers/new"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-signal dark:bg-cyan-600 text-white text-xs font-bold rounded-lg hover:bg-[#115E59] transition-all"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> {t('company.dashboard.createOffer')}
-                  </Link>
-                ) : (
-                  <Link
-                    to="/company/profile?tab=verification"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg transition-all"
-                  >
-                    <Lock className="w-3.5 h-3.5" /> Vérifier mon entreprise
-                  </Link>
-                )}
+                <CreateOfferAction verified={Boolean(profile?.verified)} />
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

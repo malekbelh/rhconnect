@@ -2,10 +2,31 @@ import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
+type RequiredRole = 'CANDIDATE' | 'COMPANY' | 'ADMIN';
+
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  requireRole?: 'CANDIDATE' | 'COMPANY' | 'ADMIN';
+  requireRole?: RequiredRole;
 }
+
+/** Rôles acceptés par espace : les routes COMPANY acceptent aussi RECRUITER. */
+const ACCEPTED_ROLES: Record<RequiredRole, string[]> = {
+  CANDIDATE: ['CANDIDATE'],
+  COMPANY: ['COMPANY', 'RECRUITER'],
+  ADMIN: ['ADMIN'],
+};
+
+const hasRequiredRole = (required: RequiredRole, userRole: string | undefined, roles: unknown): boolean => {
+  const owned: unknown[] = Array.isArray(roles) ? [userRole, ...roles] : [userRole];
+  return ACCEPTED_ROLES[required].some((role) => owned.includes(role));
+};
+
+/** Page d'accueil de l'utilisateur quand l'espace demandé ne lui est pas ouvert. */
+const homeFor = (userRole: string | undefined): string => {
+  if (userRole === 'CANDIDATE') return '/candidate/dashboard';
+  if (userRole === 'COMPANY' || userRole === 'RECRUITER') return '/company/dashboard';
+  return '/';
+};
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requireRole }) => {
   const { accessToken, user, loading } = useAuth();
@@ -25,28 +46,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requireRole }
 
   const userRole = user?.role || (user?.roles && user.roles[0]);
 
-  if (requireRole && user) {
-    let hasRole = false;
-    
-    if (requireRole === 'CANDIDATE') {
-      hasRole = userRole === 'CANDIDATE' || (Array.isArray(user?.roles) && user.roles.includes('CANDIDATE'));
-    } else if (requireRole === 'COMPANY') {
-      // COMPANY routes accept both COMPANY and RECRUITER roles
-      hasRole = userRole === 'COMPANY' || userRole === 'RECRUITER' || 
-                (Array.isArray(user?.roles) && (user.roles.includes('COMPANY') || user.roles.includes('RECRUITER')));
-    } else if (requireRole === 'ADMIN') {
-      hasRole = userRole === 'ADMIN' || (Array.isArray(user?.roles) && user.roles.includes('ADMIN'));
-    }
-
-    if (!hasRole) {
-      if (userRole === 'CANDIDATE') {
-        return <Navigate to="/candidate/dashboard" replace />;
-      }
-      if (userRole === 'COMPANY' || userRole === 'RECRUITER') {
-        return <Navigate to="/company/dashboard" replace />;
-      }
-      return <Navigate to="/" replace />;
-    }
+  if (requireRole && user && !hasRequiredRole(requireRole, userRole, user.roles)) {
+    return <Navigate to={homeFor(userRole)} replace />;
   }
 
   return <>{children}</>;

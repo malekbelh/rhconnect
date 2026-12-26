@@ -41,6 +41,66 @@ interface NavSection {
   items: NavItem[];
 }
 
+type User = ReturnType<typeof useAuth>['user'];
+type Profile = ReturnType<typeof useCandidateProfile>['profile'];
+
+const ROLE_LABELS: Record<string, string> = {
+  CANDIDATE: 'Espace Candidat',
+  RECRUITER: 'Espace Recruteur',
+};
+
+const getUserRole = (user: User) => user?.role || user?.roles?.[0];
+
+const candidateIdentity = (user: User, profile: Profile) => {
+  const firstName = profile?.firstName || user?.firstName || '';
+  const lastName = profile?.lastName || user?.lastName || '';
+  return {
+    displayName: `${firstName} ${lastName}`.trim() || user?.email || 'Candidat',
+    avatarLetter: (firstName.charAt(0) + lastName.charAt(0)).toUpperCase() || 'U',
+  };
+};
+
+const companyIdentity = (user: User) => {
+  const displayName = user?.companyName || user?.email || 'Entreprise';
+  return { displayName, avatarLetter: displayName.charAt(0).toUpperCase() };
+};
+
+/** Identité affichée dans l'en-tête et la barre latérale. */
+const describeUser = (user: User, profile: Profile) => {
+  const userRole = getUserRole(user);
+  const isCandidate = userRole === 'CANDIDATE';
+  return {
+    isCandidate,
+    displayRole: ROLE_LABELS[userRole ?? ''] ?? 'Espace Entreprise',
+    ...(isCandidate ? candidateIdentity(user, profile) : companyIdentity(user)),
+  };
+};
+
+const UserAvatar: React.FC<{ photo?: string | null; alt: string; letter: string }> = ({ photo, alt, letter }) =>
+  photo ? (
+    <img
+      src={photo}
+      alt={alt}
+      className="w-9 h-9 rounded-full object-cover flex-shrink-0 border border-white/20"
+    />
+  ) : (
+    <div className="w-9 h-9 rounded-full bg-[#0F766E] text-white font-bold text-xs flex items-center justify-center shadow-[0_2px_8px_rgba(15,118,110,0.35)] border border-white/20 select-none flex-shrink-0">
+      {letter}
+    </div>
+  );
+
+const ThemeToggle: React.FC<{ isDark: boolean; onToggle: () => void }> = ({ isDark, onToggle }) => (
+  <button
+    type="button"
+    onClick={onToggle}
+    className="p-2 text-[#64748B] dark:text-white/60 hover:text-[#172A3A] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 rounded-xl transition-colors"
+    title={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+    aria-label={isDark ? 'Mode clair' : 'Mode sombre'}
+  >
+    {isDark ? <Sun size={18} className="text-[#D4A72C]" /> : <Moon size={18} />}
+  </button>
+);
+
 export const AppLayout: React.FC = () => {
   const { user, logout } = useAuth();
   const { photoBlobUrl, profile: candidateProfile } = useCandidateProfile();
@@ -138,25 +198,7 @@ export const AppLayout: React.FC = () => {
     }
   };
 
-  const userRole = user?.role || (user?.roles && user.roles[0]);
-  const isCandidate = userRole === 'CANDIDATE';
-
-  const displayName = isCandidate
-    ? `${candidateProfile?.firstName || user?.firstName || ''} ${candidateProfile?.lastName || user?.lastName || ''}`.trim() || user?.email || 'Candidat'
-    : user?.companyName || user?.email || 'Entreprise';
-
-  const displayRole = isCandidate
-    ? 'Espace Candidat'
-    : userRole === 'RECRUITER'
-      ? 'Espace Recruteur'
-      : 'Espace Entreprise';
-
-  const avatarLetter = (
-    isCandidate
-      ? (candidateProfile?.firstName?.charAt(0) || user?.firstName?.charAt(0) || '') +
-        (candidateProfile?.lastName?.charAt(0) || user?.lastName?.charAt(0) || '')
-      : displayName.charAt(0)
-  ).toUpperCase() || 'U';
+  const { isCandidate, displayName, displayRole, avatarLetter } = describeUser(user, candidateProfile);
 
   // Navigation sections with i18n
   const candidateSections: NavSection[] = [
@@ -222,6 +264,7 @@ export const AppLayout: React.FC = () => {
     },
   ];
 
+  const sidebarLabel = collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar';
   const sections = isCandidate ? candidateSections : companySections;
 
   // Injecte le badge non-lu sur l'item Notifications (candidat et company)
@@ -379,8 +422,8 @@ export const AppLayout: React.FC = () => {
             type="button"
             onClick={toggleSidebar}
             className="p-2 text-white/75 hover:text-white hover:bg-white/[0.08] rounded-lg transition-colors flex items-center justify-center"
-            title={collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar'}
-            aria-label={collapsed ? 'Déplier la sidebar' : 'Réduire la sidebar'}
+            title={sidebarLabel}
+            aria-label={sidebarLabel}
           >
             {collapsed ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
           </button>
@@ -456,15 +499,7 @@ export const AppLayout: React.FC = () => {
             </button>
 
             {/* Toggle thème */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-2 text-[#64748B] dark:text-white/60 hover:text-[#172A3A] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 rounded-xl transition-colors"
-              title={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
-              aria-label={isDark ? 'Mode clair' : 'Mode sombre'}
-            >
-              {isDark ? <Sun size={18} className="text-[#D4A72C]" /> : <Moon size={18} />}
-            </button>
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
 
             <div className="w-[1px] h-6 bg-[#E2E8F0] dark:bg-white/10 mx-1" />
 
@@ -480,25 +515,11 @@ export const AppLayout: React.FC = () => {
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="true"
               >
-                {companyLogo && !isCandidate ? (
-                  <img
-                    src={companyLogo}
-                    alt="Logo"
-                    className="w-9 h-9 rounded-full object-cover flex-shrink-0 border border-white/20"
-                  />
-                ) : isCandidate && photoBlobUrl ? (
-                  <img
-                    src={photoBlobUrl}
-                    alt={displayName || 'Photo de profil'}
-                    className="w-9 h-9 rounded-full object-cover flex-shrink-0 border border-white/20"
-                  />
-                ) : (
-                  <div
-                    className="w-9 h-9 rounded-full bg-[#0F766E] text-white font-bold text-xs flex items-center justify-center shadow-[0_2px_8px_rgba(15,118,110,0.35)] border border-white/20 select-none flex-shrink-0"
-                  >
-                    {avatarLetter}
-                  </div>
-                )}
+                <UserAvatar
+                  photo={isCandidate ? photoBlobUrl : companyLogo}
+                  alt={isCandidate ? displayName : 'Logo'}
+                  letter={avatarLetter}
+                />
                 <div className="text-left leading-tight">
                   <div className="text-xs font-bold text-[#172A3A] whitespace-nowrap">
                     {displayName}

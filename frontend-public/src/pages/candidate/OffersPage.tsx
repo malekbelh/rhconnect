@@ -3,6 +3,7 @@ import { Loader2, SlidersHorizontal, X, Briefcase } from 'lucide-react';
 import { getOffers } from '../../api/candidate.api';
 import OfferCard from '../../components/offer/OfferCard';
 import OfferFilters from '../../components/offer/OfferFilters';
+import { countActiveFilters } from '../../components/offer/activeFilters';
 import type { Offer, OfferFiltersParams } from '../../types';
 
 const PAGE_SIZE = 10;
@@ -48,11 +49,7 @@ const OffersPage: React.FC = () => {
     setPage(0);
   };
 
-  const activeFilterCount =
-    (filters.keyword ? 1 : 0) +
-    (filters.localisation ? 1 : 0) +
-    (filters.niveauExperience ? 1 : 0) +
-    ((filters.typeContrat?.length ?? 0) > 0 ? 1 : 0);
+  const activeFilterCount = countActiveFilters(filters);
 
   return (
     <div className="max-w-7xl mx-auto py-5 space-y-5">
