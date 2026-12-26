@@ -362,6 +362,15 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   `main`, protégée par une relecture. Le site public appelle l'API sur le port
   8080, fixé à la construction de l'image.
 
+### Yosr : chapitre Improve, partie de Yosr (Y1 à Y5), branche `docs/improve-yosr`
+
+- **Tâche demandée** : rédiger la partie de Yosr du chapitre Improve (plan, lignes 9 à 12 et 14).
+- **Produit par l'IA** : `docs/improve/yosr-improve.tex`, avec le modèle de la partie de Malek.
+- **Vérifié** : valeurs « après » reprises des rapports de `docs/mesures/v1/` ; actions relues dans les
+  PR citées ; document compilé en PDF.
+- **Écarts avec le plan, déclarés dans le texte** : la duplication a été réduite dans les pages de
+  notifications et la complexité dans les frontends, alors que le plan visait des classes Java.
+
 ### Yosr : Y4, duplication des pages de notifications (plan, ligne 11), branche `refactor/complexite`
 
 - **Tâche demandée** : réduire la duplication globale (3,7 %, seuil du contrat
