@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.SubmitApplicationRequest;
 import com.rhconnect.dto.request.UpdateApplicationStatusRequest;
 import com.rhconnect.dto.response.ApplicationResponse;
@@ -58,6 +59,7 @@ public class ApplicationService {
         return apps.stream().map(a -> toResponse(a, offerTitles, companyNames)).toList();
     }
 
+    @Audit(action = "APPLICATION_SUBMIT", entityType = "Application")
     public ApplicationResponse submitApplication(SubmitApplicationRequest request) {
         String userId = CurrentUserService.getCurrentUserId();
         CandidateProfile candidate = candidateProfileRepository.findByUserId(userId)
@@ -186,6 +188,7 @@ public class ApplicationService {
                 .orElse(null);
     }
 
+    @Audit(action = "APPLICATION_VIEW", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public ApplicationResponse getApplicationById(String id) {
         Application app = applicationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
@@ -193,6 +196,7 @@ public class ApplicationService {
         return toResponse(app, new HashMap<>(), new HashMap<>());
     }
 
+    @Audit(action = "APPLICATION_DELETE", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public void deleteMyApplication(String id) {
         Application app = applicationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
@@ -208,6 +212,7 @@ public class ApplicationService {
         applicationRepository.delete(app);
     }
 
+    @Audit(action = "APPLICATION_VIEW_TIMELINE", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public List<TimelineEntryResponse> getApplicationTimeline(String id) {
         Application app = applicationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
@@ -231,6 +236,7 @@ public class ApplicationService {
         return result;
     }
 
+    @Audit(action = "APPLICATION_LIST_BY_OFFER", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public List<ApplicationResponse> getApplicationsByOffer(String offerId) {
         offerRepository.findById(offerId)
                 .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
@@ -280,6 +286,7 @@ public class ApplicationService {
         return apps.stream().map(a -> toResponse(a, offerTitles, companyNames)).toList();
     }
 
+    @Audit(action = "APPLICATION_UPDATE_STATUS", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public ApplicationResponse updateApplicationStatus(String id, UpdateApplicationStatusRequest request) {
         Application app = applicationRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND"));
@@ -447,6 +454,7 @@ public class ApplicationService {
                 .anyMatch(a -> a.getAuthority().equals("ROLE_" + role.name()));
     }
 
+    @Audit(action = "APPLICATION_LIST_ADMIN", entityType = "Application")
     public List<ApplicationResponse> getAllApplicationsForAdmin() {
         List<Application> apps = applicationRepository.findAll(Sort.by(Sort.Direction.DESC, "createdAt"));
         Map<String, String> offerTitles = new HashMap<>();
@@ -485,6 +493,7 @@ public class ApplicationService {
         return new ArrayList<>(uniqueMap.values());
     }
 
+    @Audit(action = "APPLICATION_DELETE_ADMIN", entityType = "Application", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public void deleteApplicationAdmin(String id) {
         if (!applicationRepository.existsById(id)) {
             throw new BusinessException("Candidature introuvable", "APPLICATION_NOT_FOUND");
