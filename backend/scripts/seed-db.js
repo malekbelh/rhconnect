@@ -2,10 +2,17 @@
 
 /**
  * Script Node.js pour vider et remplir la base de données MongoDB
- * Usage: node backend/scripts/seed-db.js
+ * Usage: SEED_PASSWORD=... node backend/scripts/seed-db.js
  */
 
 const { MongoClient, ObjectId } = require('mongodb');
+const bcrypt = require('bcrypt');
+
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+  console.error('SEED_PASSWORD est obligatoire (mot de passe des comptes de démonstration).');
+  process.exit(1);
+}
 
 const MONGO_URL = process.env.MONGO_URL || 'mongodb://localhost:27017';
 const DB_NAME = 'rhconnect';
@@ -48,7 +55,7 @@ async function seedData(db) {
   console.log('📝 Création des utilisateurs...\n');
 
   const usersCollection = db.collection('users');
-  const BCRYPT_HASH = '$2b$12$BuvVN7fKjaUloKq.4BvchebYtTvzRHhmu31nNZFWZTrnLmQHPFgVi'; // rhconnect@123 (bcrypt cost 12)
+  const BCRYPT_HASH = bcrypt.hashSync(SEED_PASSWORD, 12);
   
   const users = await usersCollection.insertMany([
     // ADMIN
@@ -855,15 +862,15 @@ async function seedData(db) {
   console.log('📝 Test de connexion:\n');
   console.log('Admin:');
   console.log('  Email: admin@rhconnect.tn');
-  console.log('  Mot de passe: rhconnect@123\n');
+  console.log('  Mot de passe: valeur de SEED_PASSWORD\n');
 
   console.log('Candidat:');
   console.log('  Email: ahmed.ben.ali@email.tn');
-  console.log('  Mot de passe: rhconnect@123\n');
+  console.log('  Mot de passe: valeur de SEED_PASSWORD\n');
 
   console.log('Entreprise:');
   console.log('  Email: rh@tunisie-soft.tn');
-  console.log('  Mot de passe: rhconnect@123\n');
+  console.log('  Mot de passe: valeur de SEED_PASSWORD\n');
 }
 
 async function main() {

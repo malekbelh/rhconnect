@@ -1,12 +1,13 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.UpdateCompanyRequest;
 import com.rhconnect.dto.response.CompanyProfileResponse;
 import com.rhconnect.exception.BusinessException;
 import com.rhconnect.model.CompanyProfile;
 import com.rhconnect.model.enums.VerificationStatus;
 import com.rhconnect.repository.CompanyProfileRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,7 @@ public class CompanyService {
         return toResponse(profile);
     }
 
+    @Audit(action = "COMPANY_UPDATE_PROFILE", entityType = "CompanyProfile")
     public CompanyProfileResponse updateMyProfile(UpdateCompanyRequest request) {
         String userId = CurrentUserService.getCurrentUserId();
         CompanyProfile profile = companyProfileRepository.findByUserId(userId)
@@ -48,6 +50,7 @@ public class CompanyService {
         return toResponse(companyProfileRepository.save(profile));
     }
 
+    @Audit(action = "COMPANY_UPLOAD_LOGO", entityType = "CompanyProfile")
     public CompanyProfileResponse uploadLogo(MultipartFile file) throws IOException {
         String userId = CurrentUserService.getCurrentUserId();
         CompanyProfile profile = companyProfileRepository.findByUserId(userId)

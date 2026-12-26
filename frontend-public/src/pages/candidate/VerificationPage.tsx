@@ -44,6 +44,40 @@ const PIECE_TYPE_LABEL: Record<TypePieceVerification, string> = {
   [TypePieceVerification.AUTRE]: 'Autre justificatif',
 };
 
+/** Bandeau de tête : état global du dossier. */
+const VerificationStatusCard: React.FC<{ status: string; isVerified: boolean }> = ({ status, isVerified }) => (
+  <div
+    className={`p-6 sm:p-8 rounded-3xl border shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+      isVerified
+        ? 'bg-gradient-to-r from-[#ECFDF5] via-[#F0FDF4] to-[#E6F7F5] dark:from-emerald-500/10 dark:via-emerald-500/5 dark:to-emerald-500/10 border-[#A7F3D0] dark:border-emerald-500/25'
+        : 'bg-gradient-to-r from-[#FDF8EC] via-[#FFFBEB] to-[#FEF3C7] dark:from-yellow-500/10 dark:via-yellow-500/5 dark:to-yellow-500/10 border-[#FDE68A] dark:border-yellow-500/25'
+    }`}
+  >
+    <div className="flex items-start sm:items-center gap-4">
+      <div
+        className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${
+          isVerified ? 'bg-[#059669] text-white' : 'bg-[#D4A72C] text-white'
+        }`}
+      >
+        <ShieldCheck className="w-8 h-8" />
+      </div>
+      <div>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <h2 className="font-display text-xl font-extrabold text-[#172A3A]">
+            {isVerified ? 'Dossier 100% Vérifié & Certifié' : 'Dossier en cours d’examen'}
+          </h2>
+          <StatusBadge status={status} />
+        </div>
+        <p className="text-xs text-[#475569] mt-1.5 leading-relaxed max-w-xl">
+          {isVerified
+            ? 'Toutes vos pièces justificatives ont été contrôlées et validées avec succès par notre équipe de conformité RHConnect.'
+            : 'Vos pièces justificatives sont en cours d’examen. Dès validation, votre profil recevra le badge officiel Certifié.'}
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
 const VerificationPage: React.FC = () => {
   const { t } = useLang();
   const [verification, setVerification] = useState<any>(null);
@@ -133,37 +167,7 @@ const VerificationPage: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-8">
-          {/* Status Hero Card */}
-          <div
-            className={`p-6 sm:p-8 rounded-3xl border shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
-              isVerified
-                ? 'bg-gradient-to-r from-[#ECFDF5] via-[#F0FDF4] to-[#E6F7F5] dark:from-emerald-500/10 dark:via-emerald-500/5 dark:to-emerald-500/10 border-[#A7F3D0] dark:border-emerald-500/25'
-                : 'bg-gradient-to-r from-[#FDF8EC] via-[#FFFBEB] to-[#FEF3C7] dark:from-yellow-500/10 dark:via-yellow-500/5 dark:to-yellow-500/10 border-[#FDE68A] dark:border-yellow-500/25'
-            }`}
-          >
-            <div className="flex items-start sm:items-center gap-4">
-              <div
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm ${
-                  isVerified ? 'bg-[#059669] text-white' : 'bg-[#D4A72C] text-white'
-                }`}
-              >
-                <ShieldCheck className="w-8 h-8" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="font-display text-xl font-extrabold text-[#172A3A]">
-                    {isVerified ? 'Dossier 100% Vérifié & Certifié' : 'Dossier en cours d’examen'}
-                  </h2>
-                  <StatusBadge status={globalStatus} />
-                </div>
-                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed max-w-xl">
-                  {isVerified
-                    ? 'Toutes vos pièces justificatives ont été contrôlées et validées avec succès par notre équipe de conformité RHConnect.'
-                    : 'Vos pièces justificatives sont en cours d’examen. Dès validation, votre profil recevra le badge officiel Certifié.'}
-                </p>
-              </div>
-            </div>
-          </div>
+          <VerificationStatusCard status={globalStatus} isVerified={isVerified} />
 
           {/* Upload New Document Card */}
           <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
@@ -176,8 +180,9 @@ const VerificationPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="block text-sm font-bold text-[#172A3A]">Type de pièce justificative</label>
+                <label htmlFor="verification-piece-type" className="block text-sm font-bold text-[#172A3A]">Type de pièce justificative</label>
                 <select
+                  id="verification-piece-type"
                   value={type}
                   onChange={(e) => setType(e.target.value as TypePieceVerification)}
                   className="w-full px-4 py-2.5 rounded-xl border border-[#CBD5E1] text-xs font-medium text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -230,6 +235,7 @@ const VerificationPage: React.FC = () => {
               {pieces.length > 0 && (
                 <div className="flex flex-wrap gap-2 self-start sm:self-center">
                   <select
+                    aria-label="Filtrer les pièces par type"
                     value={pieceTypeFilter}
                     onChange={(e) => setPieceTypeFilter(e.target.value)}
                     className="px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -241,6 +247,7 @@ const VerificationPage: React.FC = () => {
                     <option value={TypePieceVerification.AUTRE}>Autre</option>
                   </select>
                   <select
+                    aria-label="Filtrer les pièces par statut"
                     value={pieceStatusFilter}
                     onChange={(e) => setPieceStatusFilter(e.target.value)}
                     className="px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#172A3A] bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"

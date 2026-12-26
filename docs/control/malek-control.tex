@@ -1,0 +1,195 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Control --- partie de Malek Belhouchet
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 5 Control (Malek) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Control}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 5 : Control}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Mise en évidence des valeurs encore à mesurer sur v1-final.
+\newcommand{\amesurer}{\textcolor{orange}{\textit{à compléter après \code{v1-final}}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 5 --- Control}\\[3pt]
+{\large Sécurité : re-mesure, écarts et verrous}\\[3pt]
+{\normalsize Malek Belhouchet --- indicateurs S1, S2 et contrôles DevSecOps}
+\end{center}
+
+\noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small
+\textbf{Brouillon.} Les valeurs « après » définitives viennent de la re-mesure de \code{v1-final},
+avec les mêmes outils et les mêmes commandes qu'en phase~2. Les valeurs données ici viennent de la
+pré-mesure du 23/12/2026 (\code{docs/tableau-de-bord.md}, section~6) ; elles sont marquées comme telles.}}
+
+\medskip
+La phase Control vérifie trois choses : que les améliorations de la phase~4 tiennent quand on
+re-mesure, que les écarts restants sont expliqués, et que des verrous empêchent le retour en
+arrière. L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
+
+\section*{5.M.1 --- Avant et après}
+\addcontentsline{toc}{section}{5.M.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}P{3.4cm} P{3.3cm} P{3.0cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Pré-mesure (23/12) puis \code{v1-final}} & \\\midrule
+S1 : secrets ajoutés après \code{v0-baseline} & mot de passe de démonstration dans 5~fichiers & 0 (ferme) & \textbf{4}, toutes antérieures au contrôle bloquant (5.M.2) ; \amesurer & \koun\\
+Mot de passe de démo dans le code (même \code{git grep}) & 5~fichiers & 0 & \textbf{0} ; \amesurer & \okun\\
+S2 : routes de statut couvertes & 0/3 & 3/3 (ferme) & \textbf{3/3} ; \amesurer & \okun\\
+CVE critiques Trivy (même jour) & 15 (\code{v0} rejoué le 23/12) & 0 non justifiée & 4~CVE, \textbf{toutes justifiées} ; \amesurer & \okun\\
+npm audit critiques (\code{backend} / \code{frontend-public} / \code{backoffice-admin}) & 1 / 1 / 7 (rejoué) & 0 & \textbf{0 / 0 / 0} ; \amesurer & \okun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~seuil atteint \quad \koun~seuil non atteint (écart expliqué en 5.M.2).}
+
+\textbf{Pourquoi rejouer \code{v0} le même jour.} Les bases de CVE grossissent chaque jour : le même
+code \code{v0-baseline} donne 13~CVE critiques le 23/11 et 15 le 23/12. L'avant et l'après sont donc
+mesurés le même jour, avec la même base, pour ne comparer que l'effet de nos corrections. Le rejeu de
+\code{v0} redonne bien les valeurs de la phase~2 (5~fichiers, 0/3) : la chaîne mesure de la même façon.
+
+\section*{5.M.2 --- Écart : S1 vaut 4 au lieu de 0}
+\addcontentsline{toc}{section}{5.M.2 --- Écart sur S1}
+
+\textbf{Constat.} Gitleaks, avec les règles du projet, trouve 4~ajouts de secret après
+\code{v0-baseline}. Ce sont 4~copies du \textbf{même} mot de passe de démonstration, déjà présent à
+\code{v0-baseline} : valeur par défaut dans \code{application.properties} et \code{DatabaseSeeder}
+(01/12), citation dans le rapport de phase~2 (06/12), script \code{run-chaima.sh} (07/12).
+
+\textbf{Cause.} Ces commits sont antérieurs au contrôle Gitleaks bloquant. Les règles par défaut de
+Gitleaks ne reconnaissaient pas ce mot de passe : deux règles propres au projet ont été ajoutées en
+phase~4.
+
+\textbf{Pourquoi l'écart reste.} Les copies sont retirées du code (PR \no22) et masquées dans la
+documentation (PR \no32), mais l'historique Git les garde. Les effacer demanderait de réécrire
+l'historique partagé de l'équipe, ce qui casserait les branches de chacun. Nous avons choisi de ne
+pas le faire.
+
+\textbf{Mesure compensatoire.} Le mot de passe est considéré comme connu : il a été changé partout où
+il a servi (postes de l'équipe, \textit{staging}). Depuis la mise en place du contrôle bloquant,
+\textbf{0}~secret a été ajouté. Les faux positifs vérifiés (identifiants SonarQube, sélecteurs CSS,
+valeurs de test) sont déclarés avec leur raison dans \code{.gitleaks.toml} et \code{.gitleaksignore} ;
+le mot de passe de démonstration n'y est jamais exclu, et la mesure S1 lit ces deux fichiers.
+
+\textbf{Seule exception, limitée à la CI.} La première PR de \code{develop} vers \code{main}
+(\no54) analyse tous les commits depuis \code{v0} et retrouvait deux de ces copies historiques
+(\code{run-chaima.sh}, 07/12 ; rapport de phase~2, 06/12). Le contrôle étant obligatoire, la mise en
+production était bloquée. Leurs deux empreintes exactes (commit, fichier, règle, ligne) sont
+déclarées dans \code{.github/gitleaks-historique-ci.ignore}, lu \textbf{seulement} par la CI. Ce
+n'est ni une règle ni un fichier entier : une nouvelle copie dans un autre commit reste bloquée. La
+mesure S1 ne lit pas ce fichier, donc les deux copies restent comptées (S1~=~4).
+
+\section*{5.M.3 --- Dérives trouvées par la re-mesure}
+\addcontentsline{toc}{section}{5.M.3 --- Dérives trouvées}
+
+Re-mesurer a trouvé des problèmes apparus \textbf{après} la phase~4. C'est le rôle de la phase Control :
+\begin{itemize}
+\item une CVE critique publiée dans le pilote \code{mongodb} du script de seed, que le contrôle npm de
+  la CI ne couvrait pas : corrigée, et \code{backend} ajouté au contrôle (PR \no41) ;
+\item l'utilisateur non-root des images frontend, invisible pour Trivy : \code{USER 101} explicite (PR \no41) ;
+\item deux nouvelles CVE critiques de Spring : CVE-2026-59414 (filtres \code{EndpointRequest} et
+  \code{PathRequest}) et CVE-2026-59313 (flux SSE envoyés par des routes fonctionnelles). Leur
+  correctif libre exige Spring Boot~4, une migration majeure hors périmètre. Le code n'utilise
+  aucune de ces fonctions : elles sont acceptées avec leur justification dans
+  \code{.trivyignore.yaml} (PR \no39 et \no43). Une étape de la CI échoue si ces fonctions
+  apparaissent dans \code{backend/src/main} : soit la justification reste vraie, soit le pipeline
+  devient rouge.
+\end{itemize}
+
+\section*{5.M.4 --- Verrous : ce qui empêche le retour en arrière}
+\addcontentsline{toc}{section}{5.M.4 --- Verrous}
+
+\begin{tabularx}{\textwidth}{@{}P{5.4cm} L P{1.9cm}@{}}\toprule
+\rowcolor{gris}\textbf{Verrou} & \textbf{Ce qu'il bloque} & \textbf{Indicateur}\\\midrule
+Gitleaks (règles du projet), bloquant sur chaque PR & un nouveau secret, y compris le mot de passe de démonstration & S1\\
+\code{ApplicationStatus\-Routes\-Security\-Test} dans « Tests unitaires » & le retour du rôle \code{CANDIDATE} sur une route de statut & S2\\
+Trivy CRITICAL, avec vérification des exceptions & une CVE critique non justifiée ; une justification devenue fausse & CVE\\
+npm audit critical (3~projets) & une dépendance npm critique & npm\\
+\code{main} : 10~contrôles obligatoires, 1~approbation, administrateurs inclus & une fusion sans revue ou avec un contrôle rouge & tous\\
+\code{develop} protégée (26/12) : 10~contrôles obligatoires, administrateurs inclus, sans \textit{force push} ni suppression & une fusion vers \code{develop} avec un contrôle rouge & tous\\\bottomrule
+\end{tabularx}
+
+\smallskip
+Les 10~contrôles sont : build, tests unitaires, tests d'intégration, Gitleaks, Trivy, npm audit des
+3~projets, Quality Gate SonarQube et « Audit des endpoints (M1) » de Ghaya (ajouté le 26/12, après
+la fusion de la PR \no47).
+
+\textbf{Preuves que les verrous bloquent} (phase~4) : un faux secret et l'ancien \code{pom.xml}
+(13~CVE) sont refusés par la CI ; en remettant le rôle \code{CANDIDATE} sur \code{PUT}, le test passe
+au rouge.
+
+\section*{5.M.5 --- Comment re-mesurer}
+\addcontentsline{toc}{section}{5.M.5 --- Re-mesure}
+
+Le script \code{scripts/mesures/securite/securite-audit.sh} mesure n'importe quelle révision. Il est
+appelé par la chaîne d'analyse :
+\begin{itemize}
+\item \code{v0} rejoué (même jour que \code{v1}) :\\
+  \code{ETAPES=securite scripts/analyse.sh v0-baseline docs/mesures/v0-rejoue} ;
+\item \code{v1} :\\
+  \code{NOUVEAU\_CODE\_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1}.
+\end{itemize}
+Le dossier \code{docs/mesures/v0/} n'est jamais réécrit : il contient les rapports de la phase~2.
+
+\section*{5.M.6 --- Reste à faire}
+\addcontentsline{toc}{section}{5.M.6 --- Reste à faire}
+
+\begin{itemize}
+\item Après la pose de \code{v1-final} : lancer les deux mesures ci-dessus, remplacer les valeurs
+  « pré-mesure » de 5.M.1 et remplir \code{docs/tableau-de-bord.md}.
+\end{itemize}
+
+\end{document}

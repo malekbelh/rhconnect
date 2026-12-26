@@ -1,0 +1,256 @@
+# CBO - Couplage entre classes (v0-baseline)
+
+- **Reference mesuree :** tag `v0-baseline`, commit `2106a2643b73131429f26b3bb826d80cd95fee56`, tree `8a378e5cdf027fa7ad33b008ca412c07fd749771`.
+- **Famille de métriques (section 2.2) :** métriques orientées objet.
+- **Caractéristique / sous-caractéristique ISO/IEC 25010 :** Maintenabilité — Modularité (mesurée ici par le couplage CBO).
+- **Preparation :** le tag est extrait dans un dossier temporaire avec `git archive`; le worktree Git du clone reste inchange.
+- **Outil :** CKJM Extended 2.11, analyse du bytecode compile; Java 17, Maven 3.10.2.
+- **Configuration :** CKJM Extended `2.11` (SHA-256 `F214CDB3E8B2D03247DD7483DE7B557D692C6F7FABEF8D3BFC7CA88A9C5443AF`), BCEL `6.14.1`, Ant `1.10.18`, Commons Math `3.6.1`.
+- **Perimetre :** toutes les classes compilees de `backend/target/classes/com/rhconnect/**`, classes internes comprises; tests et bibliotheques externes exclus comme sujets mesures.
+- **Commande :** `powershell -ExecutionPolicy Bypass -File scripts\mesures\modularite\cbo\ckjm-audit.ps1` (depuis la racine du depot).
+- **Valeur exacte :** 139 classes conformes sur 184 (CBO <= 9), soit **75,5 %**; 45 classes depassent le seuil.
+- **Distribution :** moyenne 7,66; mediane 5,00; maximum 53.
+- **Interpretation :** le seuil provisoire de CBO <= 9 par classe est non respecte.
+- **Valeurs detaillees :** `docs/mesures/v0/modularite/cbo/cbo-ckjm-v0.csv` contient le CBO exact de chaque classe mesuree.
+
+## Classes au-dessus du seuil
+
+| Classe | CBO | Seuil |
+|---|---:|:---:|
+| `com.rhconnect.service.AuthService` | 53 | depasse |
+| `com.rhconnect.seeder.DatabaseSeeder` | 48 | depasse |
+| `com.rhconnect.service.OfferService` | 45 | depasse |
+| `com.rhconnect.service.ApplicationService` | 42 | depasse |
+| `com.rhconnect.service.VerificationService` | 36 | depasse |
+| `com.rhconnect.service.StatsService` | 23 | depasse |
+| `com.rhconnect.service.AIService` | 22 | depasse |
+| `com.rhconnect.ai.provider.OllamaAIProvider` | 19 | depasse |
+| `com.rhconnect.model.enums.ApplicationStatus` | 19 | depasse |
+| `com.rhconnect.service.UserNotificationService` | 19 | depasse |
+| `com.rhconnect.config.SecurityConfig` | 18 | depasse |
+| `com.rhconnect.controller.AuthController` | 18 | depasse |
+| `com.rhconnect.model.enums.VerificationStatus` | 18 | depasse |
+| `com.rhconnect.service.FileStorageService` | 18 | depasse |
+| `com.rhconnect.security.JwtAuthFilter` | 17 | depasse |
+| `com.rhconnect.service.CandidateService` | 17 | depasse |
+| `com.rhconnect.service.CompanyService` | 17 | depasse |
+| `com.rhconnect.service.util.CurrentUserService` | 17 | depasse |
+| `com.rhconnect.controller.OfferController` | 16 | depasse |
+| `com.rhconnect.model.Offer` | 16 | depasse |
+| `com.rhconnect.model.CandidateProfile` | 15 | depasse |
+| `com.rhconnect.service.OfferModerationService` | 15 | depasse |
+| `com.rhconnect.audit.AuditAspect` | 14 | depasse |
+| `com.rhconnect.exception.BusinessException` | 14 | depasse |
+| `com.rhconnect.exception.GlobalExceptionHandler` | 14 | depasse |
+| `com.rhconnect.model.enums.TypeContrat` | 14 | depasse |
+| `com.rhconnect.model.enums.NiveauExperience` | 13 | depasse |
+| `com.rhconnect.security.RateLimitingFilter` | 13 | depasse |
+| `com.rhconnect.controller.ApplicationController` | 12 | depasse |
+| `com.rhconnect.controller.CandidateController` | 12 | depasse |
+| `com.rhconnect.controller.CompanyController` | 12 | depasse |
+| `com.rhconnect.controller.VerificationController` | 12 | depasse |
+| `com.rhconnect.model.enums.Role` | 12 | depasse |
+| `com.rhconnect.security.RateLimitingService` | 12 | depasse |
+| `com.rhconnect.model.enums.OfferStatus` | 11 | depasse |
+| `com.rhconnect.model.User` | 11 | depasse |
+| `com.rhconnect.repository.OfferRepository` | 11 | depasse |
+| `com.rhconnect.repository.UserRepository` | 11 | depasse |
+| `com.rhconnect.security.JwtService` | 11 | depasse |
+| `com.rhconnect.security.XssFilter` | 11 | depasse |
+| `com.rhconnect.service.EmailService` | 11 | depasse |
+| `com.rhconnect.audit.AuditService` | 10 | depasse |
+| `com.rhconnect.controller.AuditController` | 10 | depasse |
+| `com.rhconnect.service.AiSupervisionService` | 10 | depasse |
+| `com.rhconnect.service.RefreshTokenService` | 10 | depasse |
+
+## CBO de toutes les classes mesurees
+
+| Classe | CBO | Seuil atteint |
+|---|---:|:---:|
+| `com.rhconnect.ai.AIProvider` | 6 | oui |
+| `com.rhconnect.ai.AIProvider$AiContext` | 9 | oui |
+| `com.rhconnect.ai.AIProvider$AIRecord` | 7 | oui |
+| `com.rhconnect.ai.provider.FallbackAIProvider` | 6 | oui |
+| `com.rhconnect.ai.provider.OllamaAIProvider` | 19 | non |
+| `com.rhconnect.annotation.Sanitize` | 1 | oui |
+| `com.rhconnect.annotation.Sanitize$SanitizeType` | 2 | oui |
+| `com.rhconnect.audit.Audit` | 1 | oui |
+| `com.rhconnect.audit.AuditAspect` | 14 | non |
+| `com.rhconnect.audit.AuditLog` | 7 | oui |
+| `com.rhconnect.audit.AuditLog$AuditLogBuilder` | 3 | oui |
+| `com.rhconnect.audit.AuditLogRepository` | 6 | oui |
+| `com.rhconnect.audit.AuditService` | 10 | non |
+| `com.rhconnect.config.HttpHeadersConfig` | 5 | oui |
+| `com.rhconnect.config.HttpHeadersConfig$SecurityHeadersInterceptor` | 4 | oui |
+| `com.rhconnect.config.MongoIndexConfig` | 7 | oui |
+| `com.rhconnect.config.OpenApiConfig` | 9 | oui |
+| `com.rhconnect.config.SecurityConfig` | 18 | non |
+| `com.rhconnect.config.WebConfig` | 7 | oui |
+| `com.rhconnect.controller.AIController` | 4 | oui |
+| `com.rhconnect.controller.AiSupervisionController` | 4 | oui |
+| `com.rhconnect.controller.ApplicationController` | 12 | non |
+| `com.rhconnect.controller.AuditController` | 10 | non |
+| `com.rhconnect.controller.AuditQueryController` | 6 | oui |
+| `com.rhconnect.controller.AuthController` | 18 | non |
+| `com.rhconnect.controller.CandidateController` | 12 | non |
+| `com.rhconnect.controller.CompanyController` | 12 | non |
+| `com.rhconnect.controller.OfferController` | 16 | non |
+| `com.rhconnect.controller.OfferModerationController` | 6 | oui |
+| `com.rhconnect.controller.PublicController` | 3 | oui |
+| `com.rhconnect.controller.StatsController` | 3 | oui |
+| `com.rhconnect.controller.SystemSettingsController` | 5 | oui |
+| `com.rhconnect.controller.UserNotificationController` | 3 | oui |
+| `com.rhconnect.controller.UserSettingsController` | 3 | oui |
+| `com.rhconnect.controller.VerificationController` | 12 | non |
+| `com.rhconnect.dto.request.AIAdviceRequest` | 2 | oui |
+| `com.rhconnect.dto.request.AIAdviceRequest$AIAdviceRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.CreateOfferRequest` | 7 | oui |
+| `com.rhconnect.dto.request.CreateOfferRequest$CreateOfferRequestBuilder` | 5 | oui |
+| `com.rhconnect.dto.request.LoginRequest` | 4 | oui |
+| `com.rhconnect.dto.request.LoginRequest$LoginRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.RefreshTokenRequest` | 3 | oui |
+| `com.rhconnect.dto.request.RefreshTokenRequest$RefreshTokenRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.RegisterRequest` | 5 | oui |
+| `com.rhconnect.dto.request.RegisterRequest$RegisterRequestBuilder` | 3 | oui |
+| `com.rhconnect.dto.request.SubmitApplicationRequest` | 4 | oui |
+| `com.rhconnect.dto.request.SubmitApplicationRequest$SubmitApplicationRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.UpdateApplicationStatusRequest` | 5 | oui |
+| `com.rhconnect.dto.request.UpdateApplicationStatusRequest$UpdateApplicationStatusRequestBuilder` | 3 | oui |
+| `com.rhconnect.dto.request.UpdateCandidateRequest` | 4 | oui |
+| `com.rhconnect.dto.request.UpdateCandidateRequest$UpdateCandidateRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.UpdateCompanyRequest` | 4 | oui |
+| `com.rhconnect.dto.request.UpdateCompanyRequest$UpdateCompanyRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.UpdateOfferRequest` | 6 | oui |
+| `com.rhconnect.dto.request.UpdateOfferRequest$UpdateOfferRequestBuilder` | 4 | oui |
+| `com.rhconnect.dto.request.UploadPieceRequest` | 2 | oui |
+| `com.rhconnect.dto.request.UploadPieceRequest$UploadPieceRequestBuilder` | 2 | oui |
+| `com.rhconnect.dto.request.ValidateVerificationRequest` | 5 | oui |
+| `com.rhconnect.dto.request.ValidateVerificationRequest$ValidateVerificationRequestBuilder` | 3 | oui |
+| `com.rhconnect.dto.response.AIRResponse` | 4 | oui |
+| `com.rhconnect.dto.response.AIRResponse$AIRResponseBuilder` | 3 | oui |
+| `com.rhconnect.dto.response.ApiResponse` | 6 | oui |
+| `com.rhconnect.dto.response.ApiResponse$ApiResponseBuilder` | 2 | oui |
+| `com.rhconnect.dto.response.ApplicationResponse` | 5 | oui |
+| `com.rhconnect.dto.response.ApplicationResponse$ApplicationResponseBuilder` | 4 | oui |
+| `com.rhconnect.dto.response.AuthResponse` | 5 | oui |
+| `com.rhconnect.dto.response.AuthResponse$AuthResponseBuilder` | 4 | oui |
+| `com.rhconnect.dto.response.CandidateProfileResponse` | 7 | oui |
+| `com.rhconnect.dto.response.CandidateProfileResponse$CandidateProfileResponseBuilder` | 4 | oui |
+| `com.rhconnect.dto.response.CompanyProfileResponse` | 8 | oui |
+| `com.rhconnect.dto.response.CompanyProfileResponse$CompanyProfileResponseBuilder` | 5 | oui |
+| `com.rhconnect.dto.response.NotificationResponse` | 3 | oui |
+| `com.rhconnect.dto.response.NotificationResponse$NotificationResponseBuilder` | 3 | oui |
+| `com.rhconnect.dto.response.OfferResponse` | 7 | oui |
+| `com.rhconnect.dto.response.OfferResponse$OfferResponseBuilder` | 6 | oui |
+| `com.rhconnect.dto.response.StatsResponse` | 5 | oui |
+| `com.rhconnect.dto.response.StatsResponse$StatsResponseBuilder` | 3 | oui |
+| `com.rhconnect.dto.response.StatsResponse$TopOfferStats` | 3 | oui |
+| `com.rhconnect.dto.response.StatsResponse$TopOfferStats$TopOfferStatsBuilder` | 3 | oui |
+| `com.rhconnect.dto.response.TimelineEntryResponse` | 4 | oui |
+| `com.rhconnect.dto.response.TimelineEntryResponse$TimelineEntryResponseBuilder` | 4 | oui |
+| `com.rhconnect.dto.response.UserResponse` | 8 | oui |
+| `com.rhconnect.dto.response.UserResponse$UserResponseBuilder` | 5 | oui |
+| `com.rhconnect.dto.response.VerificationDocResponse` | 3 | oui |
+| `com.rhconnect.dto.response.VerificationDocResponse$VerificationDocResponseBuilder` | 3 | oui |
+| `com.rhconnect.dto.response.VerificationResponse` | 5 | oui |
+| `com.rhconnect.dto.response.VerificationResponse$VerificationResponseBuilder` | 4 | oui |
+| `com.rhconnect.exception.BusinessException` | 14 | non |
+| `com.rhconnect.exception.EntityNotFoundException` | 3 | oui |
+| `com.rhconnect.exception.GlobalExceptionHandler` | 14 | non |
+| `com.rhconnect.model.AdminNote` | 4 | oui |
+| `com.rhconnect.model.AdminNote$AdminNoteBuilder` | 3 | oui |
+| `com.rhconnect.model.AiUsageLog` | 4 | oui |
+| `com.rhconnect.model.AiUsageLog$AiUsageLogBuilder` | 3 | oui |
+| `com.rhconnect.model.Application` | 7 | oui |
+| `com.rhconnect.model.Application$ApplicationBuilder` | 5 | oui |
+| `com.rhconnect.model.ApplicationTimelineEntry` | 6 | oui |
+| `com.rhconnect.model.ApplicationTimelineEntry$ApplicationTimelineEntryBuilder` | 5 | oui |
+| `com.rhconnect.model.CandidateProfile` | 15 | non |
+| `com.rhconnect.model.CandidateProfile$CandidateProfileBuilder` | 6 | oui |
+| `com.rhconnect.model.CompanyProfile` | 9 | oui |
+| `com.rhconnect.model.CompanyProfile$CompanyProfileBuilder` | 6 | oui |
+| `com.rhconnect.model.enums.ApplicationStatus` | 19 | non |
+| `com.rhconnect.model.enums.NiveauExperience` | 13 | non |
+| `com.rhconnect.model.enums.OfferStatus` | 11 | non |
+| `com.rhconnect.model.enums.Role` | 12 | non |
+| `com.rhconnect.model.enums.TypeContrat` | 14 | non |
+| `com.rhconnect.model.enums.VerificationStatus` | 18 | non |
+| `com.rhconnect.model.Experience` | 4 | oui |
+| `com.rhconnect.model.Experience$ExperienceBuilder` | 3 | oui |
+| `com.rhconnect.model.Formation` | 3 | oui |
+| `com.rhconnect.model.Formation$FormationBuilder` | 3 | oui |
+| `com.rhconnect.model.ModerationHistoryEntry` | 5 | oui |
+| `com.rhconnect.model.ModerationHistoryEntry$ModerationAction` | 5 | oui |
+| `com.rhconnect.model.ModerationHistoryEntry$ModerationHistoryEntryBuilder` | 5 | oui |
+| `com.rhconnect.model.Offer` | 16 | non |
+| `com.rhconnect.model.Offer$OfferBuilder` | 7 | oui |
+| `com.rhconnect.model.PasswordResetToken` | 3 | oui |
+| `com.rhconnect.model.PasswordResetToken$PasswordResetTokenBuilder` | 3 | oui |
+| `com.rhconnect.model.RefreshToken` | 5 | oui |
+| `com.rhconnect.model.RefreshToken$RefreshTokenBuilder` | 3 | oui |
+| `com.rhconnect.model.SystemSettings` | 4 | oui |
+| `com.rhconnect.model.SystemSettings$SystemSettingsBuilder` | 3 | oui |
+| `com.rhconnect.model.User` | 11 | non |
+| `com.rhconnect.model.User$UserBuilder` | 4 | oui |
+| `com.rhconnect.model.UserNotification` | 4 | oui |
+| `com.rhconnect.model.UserNotification$UserNotificationBuilder` | 4 | oui |
+| `com.rhconnect.model.UserSettings` | 4 | oui |
+| `com.rhconnect.model.UserSettings$UserSettingsBuilder` | 3 | oui |
+| `com.rhconnect.model.Verification` | 6 | oui |
+| `com.rhconnect.model.Verification$VerificationBuilder` | 6 | oui |
+| `com.rhconnect.model.VerificationDoc` | 4 | oui |
+| `com.rhconnect.model.VerificationDoc$VerificationDocBuilder` | 4 | oui |
+| `com.rhconnect.repository.AiUsageLogRepository` | 2 | oui |
+| `com.rhconnect.repository.ApplicationRepository` | 8 | oui |
+| `com.rhconnect.repository.ApplicationRepositoryCustom` | 2 | oui |
+| `com.rhconnect.repository.ApplicationRepositoryImpl` | 9 | oui |
+| `com.rhconnect.repository.ApplicationRepositoryImpl$1` | 4 | oui |
+| `com.rhconnect.repository.ApplicationRepositoryImpl$2` | 4 | oui |
+| `com.rhconnect.repository.CandidateProfileRepository` | 9 | oui |
+| `com.rhconnect.repository.CompanyProfileRepository` | 8 | oui |
+| `com.rhconnect.repository.OfferRepository` | 11 | non |
+| `com.rhconnect.repository.PasswordResetTokenRepository` | 3 | oui |
+| `com.rhconnect.repository.RefreshTokenRepository` | 5 | oui |
+| `com.rhconnect.repository.SystemSettingsRepository` | 2 | oui |
+| `com.rhconnect.repository.UserNotificationRepository` | 3 | oui |
+| `com.rhconnect.repository.UserRepository` | 11 | non |
+| `com.rhconnect.repository.UserSettingsRepository` | 3 | oui |
+| `com.rhconnect.repository.VerificationRepository` | 6 | oui |
+| `com.rhconnect.RhconnectApplication` | 2 | oui |
+| `com.rhconnect.security.JwtAuthFilter` | 17 | non |
+| `com.rhconnect.security.JwtService` | 11 | non |
+| `com.rhconnect.security.RateLimitingFilter` | 13 | non |
+| `com.rhconnect.security.RateLimitingService` | 12 | non |
+| `com.rhconnect.security.RateLimitingService$RateLimitConfig` | 1 | oui |
+| `com.rhconnect.security.XssFilter` | 11 | non |
+| `com.rhconnect.security.XssSanitizationAspect` | 4 | oui |
+| `com.rhconnect.seeder.DatabaseSeeder` | 48 | non |
+| `com.rhconnect.seeder.DatabaseSeeder$1` | 2 | oui |
+| `com.rhconnect.service.AIService` | 22 | non |
+| `com.rhconnect.service.AiSupervisionService` | 10 | non |
+| `com.rhconnect.service.ApplicationService` | 42 | non |
+| `com.rhconnect.service.ApplicationService$1` | 2 | oui |
+| `com.rhconnect.service.AuditQueryService` | 9 | oui |
+| `com.rhconnect.service.AuthService` | 53 | non |
+| `com.rhconnect.service.CandidateService` | 17 | non |
+| `com.rhconnect.service.CompanyService` | 17 | non |
+| `com.rhconnect.service.EmailNotificationService` | 6 | oui |
+| `com.rhconnect.service.EmailService` | 11 | non |
+| `com.rhconnect.service.FileStorageService` | 18 | non |
+| `com.rhconnect.service.MatchingService` | 7 | oui |
+| `com.rhconnect.service.OfferModerationService` | 15 | non |
+| `com.rhconnect.service.OfferService` | 45 | non |
+| `com.rhconnect.service.RefreshTokenService` | 10 | non |
+| `com.rhconnect.service.StatsService` | 23 | non |
+| `com.rhconnect.service.SystemSettingsService` | 7 | oui |
+| `com.rhconnect.service.TokenCleanupService` | 7 | oui |
+| `com.rhconnect.service.UserNotificationService` | 19 | non |
+| `com.rhconnect.service.UserSettingsService` | 7 | oui |
+| `com.rhconnect.service.util.CurrentUserService` | 17 | non |
+| `com.rhconnect.service.VerificationService` | 36 | non |
+| `com.rhconnect.util.FileValidationUtil` | 1 | oui |
+| `com.rhconnect.util.PasswordPolicyValidator` | 4 | oui |
+| `com.rhconnect.util.XssSanitizer` | 1 | oui |
+
+La synthese preexistante `docs/mesures/v0/resume.md` provient de CK 0.7.0 et non de CKJM Extended; ses valeurs ne sont pas substituees a cette mesure du protocole.
+

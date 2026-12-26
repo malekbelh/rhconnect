@@ -1,0 +1,4 @@
+# Back-office d'administration interne : ne doit jamais être indexé par les moteurs de recherche.
+# Remarque Lighthouse : Disallow: / valide l'audit robots-txt, mais déclenche volontairement is-crawlable.
+User-agent: *
+Disallow: /

@@ -1,0 +1,4 @@
+﻿M2B_S1=FAIL actor=m2b-recruiter action=APPLICATION_FORCE_STATUS target=m2b-application-s1 timestamp=2026-12-07T13:03:43.030Z
+M2B_S2=FAIL actor=m2b-admin-target action=USER_UPDATE_ROLE target=m2b-candidate timestamp=2026-12-07T13:03:43.886Z
+M2B_S3_GARDE_FOU_=PASS actor=m2b-admin-real action=APPLICATION_FORCE_STATUS target=m2b-application-s3 timestamp=2026-12-07T13:03:44.037Z
+M2B_SCORE=0/2

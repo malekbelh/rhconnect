@@ -121,7 +121,7 @@ type QuickStatusFilter = 'ALL' | 'PENDING_MODERATION' | 'ACTIVE' | 'DRAFT' | 'RE
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-4-4"/></svg>
           <input type="text" [(ngModel)]="search" (ngModelChange)="onFilterChange()" placeholder="Rechercher par titre, entreprise ou ville…" class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]" />
         </div>
-        <select [(ngModel)]="statusFilter" (ngModelChange)="onSelectFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
+        <select aria-label="Filtrer les offres par statut" [(ngModel)]="statusFilter" (ngModelChange)="onSelectFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
           <option value="ALL">Statut : Tous</option>
           <option value="PENDING_MODERATION">En attente modération</option>
           <option value="ACTIVE">Active</option>
@@ -130,7 +130,7 @@ type QuickStatusFilter = 'ALL' | 'PENDING_MODERATION' | 'ACTIVE' | 'DRAFT' | 'RE
           <option value="EXPIRED">Expirée</option>
           <option value="UNPUBLISHED">Dépubliée / Clôturée</option>
         </select>
-        <select [(ngModel)]="contractFilter" (ngModelChange)="onFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
+        <select aria-label="Filtrer les offres par type de contrat" [(ngModel)]="contractFilter" (ngModelChange)="onFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
           <option value="ALL">Contrat : Tous</option>
           <option value="CDI">CDI</option>
           <option value="CDD">CDD</option>
@@ -139,7 +139,7 @@ type QuickStatusFilter = 'ALL' | 'PENDING_MODERATION' | 'ACTIVE' | 'DRAFT' | 'RE
           <option value="FREELANCE">Freelance</option>
           <option value="ALTERNANCE">Alternance</option>
         </select>
-        <select [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
+        <select aria-label="Trier les offres" [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]">
           <option value="recent">Tri : Plus récentes</option>
           <option value="title">Tri : Titre alphabétique</option>
           <option value="candidates">Tri : Plus de candidatures</option>

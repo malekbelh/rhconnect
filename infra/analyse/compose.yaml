@@ -1,0 +1,64 @@
+# Environnement de mesure reproductible (phase Measure / Control).
+# Usage : scripts/analyse.sh [REF] [DOSSIER_SORTIE]
+#   ou    REF=v0-baseline OUT_DIR=docs/mesures/v0 docker compose -f infra/analyse/compose.yaml run --rm analyse
+name: rhconnect-analyse
+
+services:
+  sonarqube:
+    image: sonarqube:10.7.0-community
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      # Mémoire bornée pour tenir sur un poste de 8 Go
+      SONAR_WEB_JAVAOPTS: "-Xmx512m"
+      SONAR_CE_JAVAOPTS: "-Xmx1g"
+      SONAR_SEARCH_JAVAOPTS: "-Xmx512m -Xms512m"
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9000/api/system/status | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  mongo:
+    image: mongo:7.0.14
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+
+  analyse:
+    build: .
+    # Nom fixe : la CI construit cette image depuis son cache avant de lancer Compose.
+    image: rhconnect-analyse:local
+    depends_on:
+      sonarqube: { condition: service_healthy }
+      mongo: { condition: service_healthy }
+    environment:
+      REF: ${REF:-v0-baseline}
+      OUT_DIR: ${OUT_DIR:-docs/mesures/v0}
+      SONAR_HOST_URL: http://sonarqube:9000
+      MONGO_URI: mongodb://mongo:27017/rhconnect
+      MONGO_TEST_URI: mongodb://mongo:27017/rhconnect_m2b_test
+      # Phase 5 : true pour que le Quality Gate du contrat fasse échouer l'analyse.
+      QUALITY_GATE_BLOQUANT: ${QUALITY_GATE_BLOQUANT:-false}
+      # Étapes à lancer (voir run-analysis.sh) ; « tout » par défaut.
+      ETAPES: ${ETAPES:-tout}
+      # Révision de référence du « nouveau code » (ex. v0-baseline) ; vide : non mesuré.
+      NOUVEAU_CODE_DEPUIS: ${NOUVEAU_CODE_DEPUIS:-}
+      # « diff » : nouveau code = différence avec NOUVEAU_CODE_DEPUIS (CI des PR) ;
+      # sinon, d'après les dates de l'historique Git (mesure depuis v0-baseline).
+      NOUVEAU_CODE_MODE: ${NOUVEAU_CODE_MODE:-historique}
+    volumes:
+      - ../..:/repo                      # dépôt (lecture du tag, écriture des rapports)
+      # Cache Maven : volume nommé en local ; en CI, le cache du runner (M2_CACHE),
+      # conservé entre les runs pour ne pas tout retélécharger (Maven Central limite à 429).
+      - ${M2_CACHE:-m2-cache}:/root/.m2
+      - trivy-cache:/root/.cache/trivy   # base de vulnérabilités Trivy
+      # Docker de l'hôte, pour les tests d'intégration (Testcontainers lance MongoDB).
+      - /var/run/docker.sock:/var/run/docker.sock
+    shm_size: 1gb                        # Chromium (Lighthouse)
+
+volumes:
+  m2-cache:
+  trivy-cache:

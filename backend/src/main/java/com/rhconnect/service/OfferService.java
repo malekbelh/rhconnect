@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.CreateOfferRequest;
 import com.rhconnect.dto.request.UpdateOfferRequest;
 import com.rhconnect.dto.response.OfferResponse;
@@ -19,7 +20,7 @@ import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
 import com.rhconnect.repository.UserRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -135,6 +136,7 @@ public class OfferService {
     }
 
     @CacheEvict(value = {"offers_search", "my_offers", "admin_offers"}, allEntries = true)
+    @Audit(action = "OFFER_CREATE", entityType = "Offer")
     public OfferResponse createOffer(CreateOfferRequest request, String companyIdFromAdmin) {
         validateSalary(request.getSalaireMin(), request.getSalaireMax());
         validateExpiration(request.getDateExpiration());
@@ -216,6 +218,7 @@ public class OfferService {
     }
 
     @CacheEvict(value = {"offers_search", "my_offers", "offer_by_id", "admin_offers"}, allEntries = true)
+    @Audit(action = "OFFER_UPDATE", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public OfferResponse updateOffer(String id, UpdateOfferRequest request) {
         Offer offer = offerRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));
@@ -248,6 +251,7 @@ public class OfferService {
     }
 
     @CacheEvict(value = {"offers_search", "my_offers", "offer_by_id", "admin_offers"}, allEntries = true)
+    @Audit(action = "OFFER_DELETE", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public void deleteOffer(String id) {
         Offer offer = offerRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("Offre introuvable", "OFFER_NOT_FOUND"));

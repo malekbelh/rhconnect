@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.UpdateCandidateRequest;
 import com.rhconnect.dto.response.CandidateProfileResponse;
 import com.rhconnect.exception.BusinessException;
@@ -10,7 +11,7 @@ import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.ApplicationRepository;
 import com.rhconnect.repository.CandidateProfileRepository;
 import com.rhconnect.repository.CompanyProfileRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import org.bson.types.ObjectId;
 import org.springframework.core.io.Resource;
@@ -38,6 +39,7 @@ public class CandidateService {
         return toResponse(profile);
     }
 
+    @Audit(action = "CANDIDATE_UPDATE_PROFILE", entityType = "CandidateProfile")
     public CandidateProfileResponse updateMyProfile(UpdateCandidateRequest request) {
         String userId = CurrentUserService.getCurrentUserId();
         CandidateProfile profile = candidateProfileRepository.findByUserId(userId)
@@ -56,6 +58,7 @@ public class CandidateService {
         return toResponse(candidateProfileRepository.save(profile));
     }
 
+    @Audit(action = "CANDIDATE_UPLOAD_CV", entityType = "CandidateProfile")
     public CandidateProfileResponse uploadCv(MultipartFile file) throws IOException {
         String userId = CurrentUserService.getCurrentUserId();
         CandidateProfile profile = candidateProfileRepository.findByUserId(userId)
@@ -79,6 +82,7 @@ public class CandidateService {
         return toResponse(saved);
     }
 
+    @Audit(action = "CANDIDATE_UPLOAD_PHOTO", entityType = "CandidateProfile")
     public CandidateProfileResponse uploadPhoto(MultipartFile file) throws IOException {
         String userId = CurrentUserService.getCurrentUserId();
         CandidateProfile profile = candidateProfileRepository.findByUserId(userId)
@@ -138,6 +142,7 @@ public class CandidateService {
         return profile.getCvFileName();
     }
 
+    @Audit(action = "CANDIDATE_DOWNLOAD_CV", entityType = "CandidateProfile", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public Resource downloadCvByCandidateId(String candidateId) {
         CandidateProfile profile = resolveCandidateProfile(candidateId);
 
@@ -152,6 +157,7 @@ public class CandidateService {
         return profile.getCvFileName();
     }
 
+    @Audit(action = "CANDIDATE_DOWNLOAD_PHOTO", entityType = "CandidateProfile", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public Resource downloadPhotoByCandidateId(String candidateId) {
         CandidateProfile profile = resolveCandidateProfile(candidateId);
 

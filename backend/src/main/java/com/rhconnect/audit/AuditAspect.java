@@ -1,6 +1,6 @@
 package com.rhconnect.audit;
 
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
@@ -66,7 +66,7 @@ public class AuditAspect {
         }
     }
 
-    private Map<String, Object> buildDetails(ProceedingJoinPoint joinPoint) {
+    Map<String, Object> buildDetails(ProceedingJoinPoint joinPoint) {
         Map<String, Object> details = new HashMap<>();
         try {
             MethodSignature signature = (MethodSignature) joinPoint.getSignature();
@@ -79,7 +79,7 @@ public class AuditAspect {
                 Map<String, Object> argsMap = new HashMap<>();
                 for (int i = 0; i < paramNames.length; i++) {
                     Object val = args[i];
-                    if (isSafeToLog(val)) {
+                    if (isSafeToLog(paramNames[i], val)) {
                         argsMap.put(paramNames[i], String.valueOf(val));
                     } else {
                         argsMap.put(paramNames[i], "[REDACTED]");
@@ -93,13 +93,24 @@ public class AuditAspect {
         return details;
     }
 
-    private boolean isSafeToLog(Object val) {
-        if (val == null) return true;
-        String className = val.getClass().getSimpleName().toLowerCase();
-        String strVal = String.valueOf(val).toLowerCase();
-        return !className.contains("password")
-                && !className.contains("secret")
-                && !strVal.contains("password");
+    /** Noms de paramètres dont la valeur ne doit jamais entrer dans le journal. */
+    private static final java.util.regex.Pattern SENSITIVE_PARAM =
+            java.util.regex.Pattern.compile("(?i).*(password|passwd|motdepasse|secret|token|otp).*");
+
+    /** Paramètres texte gardés en clair : des identifiants et des valeurs de référence, jamais des données personnelles. */
+    private static final java.util.regex.Pattern KEPT_TEXT_PARAM =
+            java.util.regex.Pattern.compile("id|[a-z][A-Za-z]*Id(s|FromAdmin)?|status|roleStr|referential|type");
+
+    /**
+     * Le journal garde l'action, l'auteur et les identifiants, rien d'autre. Un objet de formulaire
+     * (profil, candidature, offre) est masqué en entier : String.valueOf en écrivait tous les champs
+     * (téléphone, adresse, bio, lettre de motivation). Un mot de passe est masqué d'après le nom du
+     * paramètre (ex. newPassword de resetUserPassword, auparavant écrit en clair).
+     */
+    static boolean isSafeToLog(String paramName, Object val) {
+        if (paramName != null && SENSITIVE_PARAM.matcher(paramName).matches()) return false;
+        if (val == null || val instanceof Enum<?> || val instanceof Boolean || val instanceof Number) return true;
+        return val instanceof CharSequence && paramName != null && KEPT_TEXT_PARAM.matcher(paramName).matches();
     }
 
     private String extractClientIp() {

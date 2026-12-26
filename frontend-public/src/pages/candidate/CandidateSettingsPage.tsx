@@ -22,6 +22,7 @@ import {
 import { getSettings, updateSettings } from '../../api/settings.api';
 import client from '../../api/client';
 import type { UserSettings } from '../../api/settings.api';
+import BusyIcon from '../../components/ui/BusyIcon';
 import { useAuth } from '../../context/AuthContext';
 import { useLang } from '../../context/LangContext';
 import { useNavigate } from 'react-router-dom';
@@ -32,7 +33,8 @@ const Toggle: React.FC<{
   checked: boolean;
   onChange: (v: boolean) => void;
   disabled?: boolean;
-}> = ({ checked, onChange, disabled }) => (
+  label: string;
+}> = ({ checked, onChange, disabled, label }) => (
   <button
     type="button"
     onClick={() => !disabled && onChange(!checked)}
@@ -40,6 +42,7 @@ const Toggle: React.FC<{
       checked ? 'bg-signal dark:bg-cyan-600' : 'bg-slate-300 dark:bg-slate-700'
     } ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
     aria-checked={checked}
+    aria-label={label}
     role="switch"
   >
     <span
@@ -49,6 +52,19 @@ const Toggle: React.FC<{
     />
   </button>
 );
+
+// Password policy criteria check (aligned with backend PasswordPolicyValidator: MIN 10 chars)
+const checkPasswordPolicy = (password: string) => ({
+  length: password.length >= 10,
+  hasUpper: /[A-Z]/.test(password),
+  hasLower: /[a-z]/.test(password),
+  hasDigit: /[0-9]/.test(password),
+  hasSpecial: /[!@#$%^&*()_+\-=\[\]{};:'",.<>?/\\|`~]/.test(password),
+  noSpaces: !/\s/.test(password) && password.length > 0,
+});
+
+const VisibilityIcon: React.FC<{ visible: boolean }> = ({ visible }) =>
+  visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />;
 
 const CandidateSettingsPage: React.FC = () => {
   const { user, logout } = useAuth();
@@ -203,23 +219,8 @@ const CandidateSettingsPage: React.FC = () => {
     }
   };
 
-  // Password policy criteria check (aligned with backend PasswordPolicyValidator: MIN 10 chars)
-  const passwordCriteria = {
-    length: newPwd.length >= 10,
-    hasUpper: /[A-Z]/.test(newPwd),
-    hasLower: /[a-z]/.test(newPwd),
-    hasDigit: /[0-9]/.test(newPwd),
-    hasSpecial: /[!@#$%^&*()_+\-=\[\]{};:'",.<>?/\\|`~]/.test(newPwd),
-    noSpaces: !/\s/.test(newPwd) && newPwd.length > 0,
-  };
-
-  const isPasswordPolicyValid =
-    passwordCriteria.length &&
-    passwordCriteria.hasUpper &&
-    passwordCriteria.hasLower &&
-    passwordCriteria.hasDigit &&
-    passwordCriteria.hasSpecial &&
-    passwordCriteria.noSpaces;
+  const passwordCriteria = checkPasswordPolicy(newPwd);
+  const isPasswordPolicyValid = Object.values(passwordCriteria).every(Boolean);
 
   const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -348,7 +349,7 @@ const CandidateSettingsPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Sidebar nav */}
         <div className="lg:col-span-1">
-          <nav className="space-y-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-3xl shadow-xs">
+          <nav aria-label="Sections des paramètres" className="space-y-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-3xl shadow-xs">
             {sections.map(({ id, label, icon: Icon }) => {
               const active = activeSection === id;
               return (
@@ -417,6 +418,7 @@ const CandidateSettingsPage: React.FC = () => {
                     </div>
                     <Toggle
                       checked={!!settings[key]}
+                      label={label}
                       onChange={(v) => handleToggleChange(key, v)}
                     />
                   </div>
@@ -430,7 +432,7 @@ const CandidateSettingsPage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal hover:bg-signal-dark dark:bg-cyan-600 dark:hover:bg-cyan-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   {t('common.save')}
                 </button>
               </div>
@@ -470,6 +472,7 @@ const CandidateSettingsPage: React.FC = () => {
                     </div>
                     <Toggle
                       checked={!!settings[key]}
+                      label={label}
                       onChange={(v) => updateField(key, v)}
                     />
                   </div>
@@ -483,7 +486,7 @@ const CandidateSettingsPage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal hover:bg-signal-dark dark:bg-cyan-600 dark:hover:bg-cyan-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   {t('common.save')}
                 </button>
               </div>
@@ -540,7 +543,7 @@ const CandidateSettingsPage: React.FC = () => {
                       disabled={emailSaving || !newEmail || !emailPassword}
                       className="flex items-center gap-2 px-6 py-2.5 bg-signal hover:bg-signal-dark dark:bg-cyan-600 dark:hover:bg-cyan-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50"
                     >
-                      {emailSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                      <BusyIcon busy={emailSaving} icon={Save} />
                       {t('settings.sec_email_button')}
                     </button>
                   </div>
@@ -578,7 +581,7 @@ const CandidateSettingsPage: React.FC = () => {
                         onClick={() => setShowCurrentPwd((v) => !v)}
                         className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
                       >
-                        {showCurrentPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                        <VisibilityIcon visible={showCurrentPwd} />
                       </button>
                     </div>
                   </div>
@@ -604,7 +607,7 @@ const CandidateSettingsPage: React.FC = () => {
                           onClick={() => setShowNewPwd((v) => !v)}
                           className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
                         >
-                          {showNewPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                          <VisibilityIcon visible={showNewPwd} />
                         </button>
                       </div>
                     </div>
@@ -678,7 +681,7 @@ const CandidateSettingsPage: React.FC = () => {
                       }
                       className="flex items-center gap-2 px-6 py-2.5 bg-signal hover:bg-signal-dark dark:bg-cyan-600 dark:hover:bg-cyan-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {pwdSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+                      <BusyIcon busy={pwdSaving} icon={KeyRound} />
                       {t('settings.sec_password_button')}
                     </button>
                   </div>
@@ -722,7 +725,7 @@ const CandidateSettingsPage: React.FC = () => {
                   disabled={saving}
                   className="flex items-center gap-2 px-6 py-2.5 bg-signal hover:bg-signal-dark dark:bg-cyan-600 dark:hover:bg-cyan-700 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <BusyIcon busy={saving} icon={Save} />
                   {t('common.save')}
                 </button>
               </div>
@@ -830,7 +833,7 @@ const CandidateSettingsPage: React.FC = () => {
                         disabled={deleting || !isDeleteConfirmationValid(deleteConfirmText) || !deletePassword}
                         className="flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                       >
-                        {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                        <BusyIcon busy={deleting} icon={Trash2} />
                         {t('settings.acc_delete_final')}
                       </button>
                     </div>

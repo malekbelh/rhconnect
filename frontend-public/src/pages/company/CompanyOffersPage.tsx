@@ -11,6 +11,7 @@ import {
 import { getMyOffers, deleteOffer, getProfile } from '../../api/company.api';
 import OfferCard from '../../components/offer/OfferCard';
 import OfferFilters from '../../components/offer/OfferFilters';
+import { countActiveFilters } from '../../components/offer/activeFilters';
 import Alert from '../../components/alert/Alert';
 import ConfirmDialog from '../../components/dialog/ConfirmDialog';
 import type { Offer, OfferFiltersParams } from '../../types';
@@ -107,11 +108,7 @@ const CompanyOffersPage: React.FC = () => {
     }
   };
 
-  const activeFilterCount =
-    (filters.keyword ? 1 : 0) +
-    (filters.localisation ? 1 : 0) +
-    (filters.niveauExperience ? 1 : 0) +
-    ((filters.typeContrat?.length ?? 0) > 0 ? 1 : 0);
+  const activeFilterCount = countActiveFilters(filters);
 
   return (
     <div className="max-w-7xl mx-auto py-5 space-y-5">

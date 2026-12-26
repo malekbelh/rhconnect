@@ -1,0 +1,16 @@
+# Faux positifs Gitleaks vérifiés à la main : une ligne par finding (commit:fichier:règle:ligne).
+# N'ajouter ici que des valeurs qui ne sont pas des secrets, avec la raison.
+#
+# Y3 : l'option -u de curl avec la variable SONAR_TOKEN (run-analysis.sh) n'est pas un secret
+# (jeton d'une instance SonarQube éphémère, jamais stocké). La ligne a été remplacée par
+# « curl -K » dans un commit suivant ; le commit d'origine reste dans l'historique de la PR.
+7ed8652b81b43936ea3c57ac32840c7c4e0e90f5:infra/analyse/run-analysis.sh:curl-auth-user:75
+# Même ligne, commit de création du conteneur d'analyse (trouvé par la re-mesure de phase 5).
+# Gitleaks 8.21 (conteneur d'analyse) la place à la ligne 55, Gitleaks 8.24 (CI) à la ligne 60.
+ea19243bbf22a101b29626217bafa8f5bb9c2c2f:infra/analyse/run-analysis.sh:curl-auth-user:55
+ea19243bbf22a101b29626217bafa8f5bb9c2c2f:infra/analyse/run-analysis.sh:curl-auth-user:60
+# Faux positifs (generic-api-key) : identifiant de candidature de test sur la même ligne qu'une variable
+# « ...Token » dans ImpersonationAuditIT. Ce ne sont pas des secrets ; les identifiants sont depuis des constantes.
+9115f3ff4f6b569993cfceb277356b289a58d2fd:backend/src/test/java/com/rhconnect/it/ImpersonationAuditIT.java:generic-api-key:59
+9115f3ff4f6b569993cfceb277356b289a58d2fd:backend/src/test/java/com/rhconnect/it/ImpersonationAuditIT.java:generic-api-key:84
+9115f3ff4f6b569993cfceb277356b289a58d2fd:backend/src/test/java/com/rhconnect/it/ImpersonationAuditIT.java:generic-api-key:109

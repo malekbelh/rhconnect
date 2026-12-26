@@ -25,6 +25,20 @@ const statusOptions = (current: string): [string, string][] => {
   ]);
 };
 
+/** Offre reçue de l'API → valeurs du formulaire. */
+const toFormData = (offer: any) => ({
+  title: offer.title || '',
+  description: offer.description || '',
+  competencesRequises: (offer.competencesRequises || []).join(', '),
+  salaireMin: offer.salaireMin || '',
+  salaireMax: offer.salaireMax || '',
+  localisation: offer.localisation || '',
+  typeContrat: offer.typeContrat || 'CDI',
+  niveauExperience: offer.niveauExperience || 'JUNIOR',
+  dateExpiration: offer.dateExpiration || '',
+  statut: offer.statut || 'ACTIVE',
+});
+
 const EditOfferPage: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
@@ -55,18 +69,7 @@ const EditOfferPage: React.FC = () => {
         const response = await client.get(`/offers/${id}`);
         if (response.status < 400 && response.data) {
           setInitialStatut(response.data.statut || 'DRAFT');
-          setFormData({
-            title: response.data.title || '',
-            description: response.data.description || '',
-            competencesRequises: (response.data.competencesRequises || []).join(', '),
-            salaireMin: response.data.salaireMin || '',
-            salaireMax: response.data.salaireMax || '',
-            localisation: response.data.localisation || '',
-            typeContrat: response.data.typeContrat || 'CDI',
-            niveauExperience: response.data.niveauExperience || 'JUNIOR',
-            dateExpiration: response.data.dateExpiration || '',
-            statut: response.data.statut || 'ACTIVE',
-          });
+          setFormData(toFormData(response.data));
         } else {
           setError('Offre non trouvée');
         }

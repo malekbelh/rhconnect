@@ -226,7 +226,7 @@ const LandingPage: React.FC = () => {
             >
               <div className="flex justify-between items-start gap-4 pb-5 border-b border-white/15">
                 <div>
-                  <p className="text-xs font-semibold text-white/50">Dossier 0048</p>
+                  <p className="text-xs font-semibold text-white/75">Dossier 0048</p>
                   <h2 className="font-display text-2xl mt-2">Marie Dupont</h2>
                   <p className="text-sm text-white/60 mt-1">Développeuse Fullstack · Tunis</p>
                 </div>
@@ -237,7 +237,7 @@ const LandingPage: React.FC = () => {
                   <span className="w-3 h-3 bg-success-500 rounded-full ring-4 ring-success-500/20" />
                   <div className="flex-1">
                     <p className="font-semibold">Profil complet</p>
-                    <p className="text-sm text-white/50">Compétences et CV contrôlés</p>
+                    <p className="text-sm text-white/75">Compétences et CV contrôlés</p>
                   </div>
                   <Check className="w-4 h-4 text-success-500" />
                 </div>
@@ -246,16 +246,17 @@ const LandingPage: React.FC = () => {
                   <span className="w-3 h-3 bg-primary-500 rounded-full ring-4 ring-primary-500/20" />
                   <div className="flex-1">
                     <p className="font-semibold">Candidature transmise</p>
-                    <p className="text-sm text-white/50">Vermeg · il y a 2 jours</p>
+                    <p className="text-sm text-white/75">Vermeg · il y a 2 jours</p>
                   </div>
                   <span className="text-xs text-accent-500 font-semibold">En cours</span>
                 </div>
                 <div className="h-px bg-white/10 ml-1" />
-                <div className="flex gap-4 items-center opacity-45">
-                  <span className="w-3 h-3 bg-white/50 rounded-full" />
+                <div className="flex gap-4 items-center">
+                  <span className="w-3 h-3 bg-white/60 rounded-full" />
                   <div className="flex-1">
-                    <p className="font-semibold">Entretien</p>
-                    <p className="text-sm text-white/50">La prochaine étape</p>
+                    {/* Sans opacité globale (opacity-45 avant) pour garantir WCAG AA >= 4,5:1 sur #253746. */}
+                    <p className="font-semibold text-white/85">Entretien</p>
+                    <p className="text-sm text-white/75">La prochaine étape</p>
                   </div>
                 </div>
               </div>

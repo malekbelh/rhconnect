@@ -1,0 +1,215 @@
+# Pipeline d'intégration continue (manœuvre 4.3, plan d'action ligne 12).
+# Étapes : Build -> Tests unitaires -> Tests d'intégration -> Analyse -> Publication.
+# L'étape Analyse (tâche Y3) est la version légère de scripts/analyse.sh :
+# SonarQube et le Quality Gate du contrat qualité. L'analyse complète tourne sur
+# develop (analyse.yml) ; les contrôles de sécurité sont dans securite.yml.
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+# Un nouveau push sur la même branche annule le pipeline précédent, devenu inutile.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  build:
+    name: Build (compilation et packaging)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Compiler et produire le jar
+        run: mvn -B -ntp package -DskipTests
+      # Le jar n'est publié qu'après les tests (job publication) ; ici il n'est
+      # conservé qu'un jour pour être transmis entre jobs.
+      - name: Conserver le jar pour la publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar-build
+          path: backend/target/rhconnect-backend-*.jar
+          retention-days: 1
+
+  # Responsabilité (M1) : les 62 endpoints sensibles du contrat doivent garder @Audit
+  # ou auditService.logAsUser(...). Même script que la mesure v0, sur le commit testé.
+  audit-endpoints:
+    name: Audit des endpoints (M1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refuser un endpoint sensible sans audit
+        run: |
+          node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \
+            --ref HEAD --output "$RUNNER_TEMP/m1.md" --seuil 62
+          cat "$RUNNER_TEMP/m1.md" >> "$GITHUB_STEP_SUMMARY"
+
+  tests-unitaires:
+    name: Tests unitaires (Surefire)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      # Un test en échec fait échouer Maven, donc le job, donc le pipeline.
+      - name: Lancer les tests unitaires
+        run: mvn -B -ntp test
+      # Données de couverture des tests unitaires, fusionnées au job suivant
+      # avec celles des tests d'intégration.
+      - name: Transmettre la couverture des tests unitaires
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-ut
+          path: backend/target/jacoco.exec
+          retention-days: 1
+      - name: Garder les rapports en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests-unitaires
+          path: backend/target/surefire-reports/
+
+  tests-integration:
+    name: Tests d'integration (Failsafe)
+    needs: tests-unitaires
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Récupérer la couverture des tests unitaires
+        uses: actions/download-artifact@v4
+        with:
+          name: jacoco-ut
+          path: backend/target
+      # skipUTs saute les *Test déjà passés au job précédent ; Failsafe lance les *IT
+      # contre un MongoDB lancé par Testcontainers (Docker est fourni par le runner).
+      # La phase verify fusionne ensuite les deux couvertures (target/site/jacoco-merged).
+      - name: Lancer les tests d'integration
+        run: mvn -B -ntp verify -DskipUTs=true
+      - name: Publier le rapport de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: couverture-jacoco
+          path: backend/target/site/jacoco-merged/
+          retention-days: 30
+      # Pas de seuil bloquant ici : le seuil de couverture est jugé par le Quality Gate (étape Analyse).
+      - name: Afficher le taux de couverture
+        run: |
+          awk -F, 'NR>1 { lm+=$8; lc+=$9; bm+=$6; bc+=$7 }
+            END { printf "### Couverture JaCoCo (tests unitaires + intégration)\n\n| Lignes | Branches |\n|---|---|\n| %.1f %% (%d/%d) | %.1f %% |\n",
+                  100*lc/(lm+lc), lc, lm+lc, 100*bc/(bm+bc) }' \
+            target/site/jacoco-merged/jacoco.csv >> "$GITHUB_STEP_SUMMARY"
+      - name: Garder les rapports en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests-integration
+          path: backend/target/failsafe-reports/
+
+  # Version légère de l'analyse complète (~5 min au lieu de ~8) : mêmes outils et
+  # mêmes versions (infra/analyse/), mais seulement le build et SonarQube.
+  # Le Quality Gate est bloquant (phase 5). Vers develop, il juge le code global et le
+  # code ajouté par la PR. Vers main, seulement le code global : le nouveau code y a déjà
+  # été jugé PR par PR, et le total depuis v0-baseline est mesuré par analyse.yml.
+  analyse:
+    name: Analyse (SonarQube et Quality Gate)
+    needs: tests-integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # le commit testé et la branche cible (HEAD^1)
+      # Même image et même cache que l'analyse complète (analyse.yml).
+      # Cache Maven du runner (le même que les jobs de build et de tests), monté
+      # dans le conteneur d'analyse : Maven Central répond 429 si tout est retéléchargé.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - uses: docker/setup-buildx-action@v3
+      - name: Construire l'image d'analyse (cache)
+        uses: docker/build-push-action@v6
+        env:
+          # Pas d'artefact « build record » : seuls les rapports d'analyse sont publiés.
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: infra/analyse
+          load: true
+          tags: rhconnect-analyse:local
+          cache-from: type=gha,scope=analyse
+          cache-to: type=gha,scope=analyse,mode=max
+      - name: Lancer l'analyse légère
+        env:
+          ANALYSE_IMAGE_PRETE: "1"
+          M2_CACHE: /home/runner/.m2
+          ETAPES: build,sonar
+          QUALITY_GATE_BLOQUANT: "true"
+          # HEAD est le commit de fusion ; son premier parent est la branche cible.
+          NOUVEAU_CODE_DEPUIS: ${{ (github.base_ref || github.ref_name) == 'develop' && 'HEAD^1' || '' }}
+          NOUVEAU_CODE_MODE: diff
+        run: bash scripts/analyse.sh HEAD mesures-ci
+      - name: Afficher la synthèse
+        if: always()
+        run: '[ -f mesures-ci/resume.md ] && cat mesures-ci/resume.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Publier les rapports SonarQube
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analyse-sonarqube
+          path: mesures-ci/
+          retention-days: 7
+
+  publication:
+    name: Publication de l'artefact
+    needs: [build, analyse]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le jar construit
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-jar-build
+          path: dist
+      - name: Publier le jar testé
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhconnect-backend-${{ github.sha }}
+          path: dist/*.jar
+          retention-days: 30

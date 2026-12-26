@@ -1,7 +1,13 @@
 /**
  * Script pour remplir la base de données avec des données tunisiennes réalistes
- * Usage: mongosh < scripts/02-seed-tunisia-data.js
+ * Usage: SEED_PASSWORD_HASH=... mongosh --file scripts/02-seed-tunisia-data.js
+ * Le hash bcrypt s'obtient avec : SEED_PASSWORD=... node scripts/generate-bcrypt-hash.js
  */
+
+const SEED_HASH = process.env.SEED_PASSWORD_HASH;
+if (!SEED_HASH) {
+  throw new Error('SEED_PASSWORD_HASH est obligatoire (hash bcrypt du mot de passe de démonstration).');
+}
 
 db = db.getSiblingDB('rhconnect');
 
@@ -17,7 +23,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('000000000000000000000001'),
     email: 'admin@rhconnect.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K', // rhconnect@123
+    password: SEED_HASH,
     roles: ['ADMIN'],
     enabled: true,
     createdAt: new Date('2024-01-01'),
@@ -29,7 +35,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('100000000000000000000001'),
     email: 'ahmed.ben.ali@email.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['CANDIDATE'],
     enabled: true,
     createdAt: new Date('2024-02-15'),
@@ -39,7 +45,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('100000000000000000000002'),
     email: 'fatima.hamzaoui@email.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['CANDIDATE'],
     enabled: true,
     createdAt: new Date('2024-03-20'),
@@ -49,7 +55,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('100000000000000000000003'),
     email: 'khadija.slimani@email.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['CANDIDATE'],
     enabled: true,
     createdAt: new Date('2024-01-10'),
@@ -59,7 +65,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('100000000000000000000004'),
     email: 'mouhamed.karim@email.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['CANDIDATE'],
     enabled: true,
     createdAt: new Date('2024-04-05'),
@@ -69,7 +75,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('100000000000000000000005'),
     email: 'salma.bennour@email.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['CANDIDATE'],
     enabled: true,
     createdAt: new Date('2024-02-28'),
@@ -81,7 +87,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('200000000000000000000001'),
     email: 'rh@tunisie-soft.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['COMPANY'],
     enabled: true,
     createdAt: new Date('2024-01-01'),
@@ -91,7 +97,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('200000000000000000000002'),
     email: 'hr@digitech-tunisia.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['COMPANY'],
     enabled: true,
     createdAt: new Date('2024-02-10'),
@@ -101,7 +107,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('200000000000000000000003'),
     email: 'contact@star-consulting.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['COMPANY'],
     enabled: true,
     createdAt: new Date('2024-03-15'),
@@ -111,7 +117,7 @@ const users = db.users.insertMany([
   {
     _id: ObjectId('200000000000000000000004'),
     email: 'hr@innovate-tn.tn',
-    password: '$2b$10$K0dDKZhI7J6K8q2Q7K7K8Kj7K7K7K7K7K7K7K7K7K7K7K7K7K7K',
+    password: SEED_HASH,
     roles: ['COMPANY'],
     enabled: true,
     createdAt: new Date('2024-04-01'),
@@ -783,12 +789,12 @@ console.log('========================================\n');
 console.log('📝 Test de connexion:\n');
 console.log('Admin:');
 console.log('  Email: admin@rhconnect.tn');
-console.log('  Mot de passe: rhconnect@123\n');
+console.log('  Mot de passe: valeur de SEED_PASSWORD\n');
 
 console.log('Candidat:');
 console.log('  Email: ahmed.ben.ali@email.tn');
-console.log('  Mot de passe: rhconnect@123\n');
+console.log('  Mot de passe: valeur de SEED_PASSWORD\n');
 
 console.log('Entreprise:');
 console.log('  Email: rh@tunisie-soft.tn');
-console.log('  Mot de passe: rhconnect@123\n');
+console.log('  Mot de passe: valeur de SEED_PASSWORD\n');

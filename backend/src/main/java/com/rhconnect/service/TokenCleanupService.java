@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.repository.PasswordResetTokenRepository;
 import com.rhconnect.repository.RefreshTokenRepository;
 import lombok.RequiredArgsConstructor;
@@ -48,6 +49,7 @@ public class TokenCleanupService {
     /**
      * Nettoie les tokens manuellement (peut être appelé via un endpoint admin)
      */
+    @Audit(action = "TOKENS_CLEANUP", entityType = "RefreshToken")
     public long manualCleanup() {
         try {
             LocalDateTime now = LocalDateTime.now();

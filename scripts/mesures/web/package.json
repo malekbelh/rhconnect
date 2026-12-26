@@ -1,0 +1,20 @@
+{
+  "name": "rhconnect-measure-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mesures reproductibles Lighthouse 12.2.1 et axe-core 4.14.1 pour RHConnect (Phase 2 v0-baseline / Phase 5 v1-final)",
+  "type": "module",
+  "scripts": {
+    "measure": "node measure-web.mjs all",
+    "measure:public": "node measure-web.mjs public",
+    "measure:candidat": "node measure-web.mjs candidat",
+    "measure:entreprise": "node measure-web.mjs entreprise",
+    "measure:admin": "node measure-web.mjs admin"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "12.2.1",
+    "puppeteer": "24.43.1",
+    "serve": "14.2.4"
+  }
+}

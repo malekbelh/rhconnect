@@ -1,0 +1,370 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre V : Phase 3 Analyze
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 3 Analyze --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Analyze}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 3 : Analyze}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% Diagramme d'Ishikawa : #1 effet, #2-#4 causes du haut, #5-#7 causes du bas
+\newcommand{\ishikawa}[7]{%
+\begin{center}
+\begin{tikzpicture}[
+  cause/.style={text width=4.05cm, align=left, font=\scriptsize, inner sep=3pt, draw=bleu!40, fill=gris, rounded corners=2pt},
+  os/.style={bleu, line width=0.9pt}]
+  \draw[bleu, line width=1.8pt, -latex] (-2,0) -- (12.2,0);
+  \node[anchor=west, text width=2.6cm, align=center, font=\scriptsize\bfseries, fill=bleu, text=white, rounded corners=2pt, inner sep=4pt] at (12.2,0) {#1};
+  \node[cause, anchor=south] (a) at (0,0.8) {#2};
+  \node[cause, anchor=south] (b) at (4.5,0.8) {#3};
+  \node[cause, anchor=south] (c) at (9,0.8) {#4};
+  \node[cause, anchor=north] (d) at (0,-0.8) {#5};
+  \node[cause, anchor=north] (e) at (4.5,-0.8) {#6};
+  \node[cause, anchor=north] (f) at (9,-0.8) {#7};
+  \draw[os] (a.south) -- (1.2,0);  \draw[os] (d.north) -- (1.2,0);
+  \draw[os] (b.south) -- (5.7,0);  \draw[os] (e.north) -- (5.7,0);
+  \draw[os] (c.south) -- (10.2,0); \draw[os] (f.north) -- (10.2,0);
+\end{tikzpicture}
+\end{center}}
+\newcommand{\cat}[1]{\textbf{\textcolor{bleu}{#1}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{bleu} Phase 3 --- Analyze : remonter aux causes}\\[6pt]
+  {\small RHConnect \textbullet{} DevOps \& Qualité du Logiciel \textbullet{} ISAMM, 3\up{ème} INLOG \textbullet{} 2026--2027}
+\end{center}
+\vspace{6pt}{\color{bleu}\hrule height 0.8pt}
+\vspace{8pt}
+
+La phase \textbf{Analyze} transforme les mesures de la phase~2 en décisions : ce
+que l'équipe corrige, dans quel ordre, et ce qu'elle laisse volontairement en
+l'état. Ce chapitre est un rendu commun. Il consolide les quatre analyses de
+\code{docs/analyze/} : sécurité et DevSecOps (Malek Belhouchet), audit et
+modularité (Ghaya Ammari), maintenabilité et DORA (Yosr Ben Abroug), web et
+usage (Chaima Hizaoui).
+
+\medskip
+\noindent\textbf{Référence et correctif anticipé.} Tous les chiffres portent sur le tag
+\code{v0-baseline} (\code{2106a26}). Le 1\up{er}~décembre, avant la phase~4, le
+commit \code{9c53b5c} (\code{Fixversion0}) a modifié 53~fichiers de code
+applicatif : retrait du rôle \code{CANDIDATE} sur \code{PUT
+/api/applications/\{id\}}, réactivation des tests Maven, retrait des deux imports
+qui cassaient \code{tsc}, introduction de \code{SEED\_PASSWORD}. L'état zéro
+n'est pas affecté, car les outils extraient le tag et non la branche. Ces
+corrections ont toutefois précédé l'analyse : le plan d'action (3.4) les signale
+et ne retient que ce qui reste à faire ou à prouver.
+
+% ============================================================
+\section*{3.1 --- Prioriser : le Pareto des défauts}
+\addcontentsline{toc}{section}{3.1 --- Le Pareto des défauts}
+% ============================================================
+
+\subsection*{Par fréquence}
+
+SonarQube relève \textbf{748~violations} réparties sur \textbf{82~règles}.
+\textbf{21~règles (25,6\,\%) concentrent 80,2\,\% des violations}, et les cinq
+premières 53,7\,\%.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=16.4cm, height=7cm, ybar, bar width=10pt, ymin=0, ymax=140,
+  xmin=0.3, xmax=21.7, xtick={1,...,21}, axis y line*=left, axis x line*=bottom,
+  xticklabels={TS S6747,Java S1192,TS S6606,TS S3358,TS S6853,TS S3776,TS S6479,Java S1854,Java S1481,Java S3776,TS S6582,Java S6204,TS S6848,TS S1082,Java S1128,TS S2933,TS S4325,TS S1128,TS S6671,TS S3735,TS S6481},
+  x tick label style={rotate=60, anchor=east, font=\scriptsize}, y tick label style={font=\scriptsize},
+  ylabel={Violations}, ylabel style={font=\small},
+  nodes near coords, every node near coord/.append style={font=\tiny, text=black}]
+\addplot[fill=bleu, draw=bleu] coordinates {(1,123)(2,98)(3,63)(4,59)(5,59)(6,18)(7,17)(8,16)(9,16)(10,15)(11,15)(12,14)(13,14)(14,14)(15,12)(16,10)(17,9)(18,7)(19,7)(20,7)(21,7)};
+\end{axis}
+\begin{axis}[width=16.4cm, height=7cm, ymin=0, ymax=100, xmin=0.3, xmax=21.7,
+  axis y line*=right, axis x line=none, ylabel={Cumul (\%)}, ylabel style={font=\small},
+  y tick label style={font=\scriptsize}]
+\addplot[orange, thick, mark=*, mark size=1.4pt] coordinates {(1,16.4)(2,29.5)(3,38.0)(4,45.9)(5,53.7)(6,56.1)(7,58.4)(8,60.6)(9,62.7)(10,64.7)(11,66.7)(12,68.6)(13,70.5)(14,72.3)(15,73.9)(16,75.3)(17,76.5)(18,77.4)(19,78.3)(20,79.3)(21,80.2)};
+\addplot[rouge, dashed, domain=0.3:21.7, samples=2] {80};
+\end{axis}
+\end{tikzpicture}
+
+{\small Pareto des violations SonarQube, 21 premières règles (source : \code{docs/mesures/v0/sonarqube/pareto.csv}).}
+\end{center}
+
+\noindent\textbf{Lecture.} Le frontend TypeScript domine, et \code{java:S1192}
+(littéraux dupliqués) est la première règle côté backend. La règle \code{S3776}
+(complexité cognitive) apparaît sur deux lignes et totalise 33~méthodes : c'est
+elle qui pilote un seuil du contrat qualité.
+
+\subsection*{Par gravité}
+
+La fréquence ne dit rien de la gravité : les défauts les plus dangereux sont
+rares, ou invisibles pour SonarQube. Les outils ayant des unités différentes
+(violations, routes, CVE, paquets, parcours), leurs résultats ne peuvent pas
+être additionnés ; ils sont classés par gravité dans le Pareto global
+multi-outils ci-dessous.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{4.6cm} l@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Rang} & \textbf{Défaut} & \textbf{Outil} & \textbf{Mesure v0} & \textbf{Gravité} \\
+  \midrule
+  1 & Un candidat peut changer le statut d'une candidature (\code{PUT}) & Revue de code, tests d'autorisation & 1~faille ; 0/3 routes testées & Critique \\
+  2 & Action d'un administrateur attribuée au compte impersonné (M2b) & Test M2b & 0/2 scénarios & Critique \\
+  3 & Dépendances vulnérables & Trivy, \code{npm audit} & 13~CVE critiques, 76~hautes ; 4~paquets critiques, 24~hauts & Critique \\
+  4 & Mot de passe de démonstration en dur & Revue de code & 5~emplacements ; pas de \code{.env.example} racine & Élevée \\
+  5 & Endpoints sensibles non audités (M1) & Script M1 & 36 sur 62 & Élevée \\
+  6 & Parcours bloqués et accessibilité & Tests exploratoires, axe-core & 9/20 blocages ; 92~violations, 359~nœuds & Élevée \\
+  7 & Build \code{tsc} en échec & \code{tsc} & 2~imports inutilisés & Élevée \\
+  8 & Vulnérabilités et hotspots SonarQube & SonarQube & 5~vulnérabilités, 20~hotspots (note E) & Élevée \\
+  9 & Couplage excessif & CKJM & 45/184~classes à CBO~$>9$ & Moyenne \\
+  10 & Cycle \code{audit} / \code{service} & ArchUnit & 1~cycle & Moyenne \\
+  11 & Dette de maintenabilité & SonarQube & 748~violations ; 33~\code{S3776} ; 3,8\,\% de duplication & Faible à moyenne \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent{\small Source : Pareto global de \code{pareto-maintenabilite-dora-yosr.md}. Dans son
+périmètre, \code{web-usage-chaima.md} classe le build \code{tsc} et les blocages de parcours en
+gravité critique. Ce chapitre retient le classement global ; l'écart reste à trancher par
+l'équipe.}
+
+\noindent\textbf{Décision.} L'ordre de traitement est : (1)~les défauts critiques de
+sécurité et de parcours, (2)~les règles qui pilotent un seuil du contrat
+(\code{S3776}, duplication), (3)~les règles fréquentes mais bénignes, par lot et
+seulement dans les fichiers déjà ouverts.
+
+\smallskip
+\noindent{\small\textbf{Réserve sur l'usage.} La réussite de 11/20 (55\,\%) compte comme
+réussites trois réponses laissées vides par un répondant. En lecture stricte elle
+est de 8/20 (40\,\%) et le score SUS de 75,5 au lieu de 77. Les 9~blocages
+restent valables dans les deux cas.}
+
+% ============================================================
+\section*{3.2 --- Remonter : les diagrammes d'Ishikawa}
+\addcontentsline{toc}{section}{3.2 --- Les diagrammes d'Ishikawa}
+% ============================================================
+
+\subsection*{Contrôle d'accès et secrets --- Malek Belhouchet}
+\ishikawa{Faille d'accès \code{PUT}, secrets en dur, dépendances critiques}
+ {\cat{Processus}\\ Code partagé par zip, sans Git\\ Aucune revue de code\\ Pas de critère de sécurité}
+ {\cat{Tests}\\ Surefire désactivé (\code{skip=true})\\ 0~test négatif sur 3~routes}
+ {\cat{Outillage DevOps}\\ Aucun pipeline CI\\ Ni Gitleaks, ni Trivy, ni \code{npm audit}}
+ {\cat{Code}\\ \code{CANDIDATE} autorisé sur \code{PUT}\\ Propriété et transitions vérifiées pour \code{COMPANY} seulement}
+ {\cat{Configuration}\\ Pas de \code{.env.example} à la racine\\ Mot de passe initial non externalisé}
+ {\cat{Mesure}\\ Gitleaks~: 0~alerte, ses règles par défaut ignorent un mot de passe littéral}
+
+\subsection*{Traçabilité et modularité --- Ghaya Ammari}
+\ishikawa{M1 = 26/62, M2b = 0/2, 1~cycle, 45~classes CBO~$>9$}
+ {\cat{Méthode}\\ Aucune convention pour \code{@Audit}\\ Endpoints sensibles non listés avant la phase Define}
+ {\cat{Tests}\\ Aucun test d'impersonation\\ Surefire désactivé (\code{skip=true})}
+ {\cat{Outils}\\ Pas de CI ni d'ArchUnit~: un endpoint non audité, un cycle ou un couplage passe inaperçu}
+ {\cat{Conception (traçabilité)}\\ Jeton sans identité de l'administrateur réel\\ \code{AuditLog} sans champ impersonateur}
+ {\cat{Conception (packages)}\\ \code{CurrentUserService} rangé dans \code{service.util}~: \code{audit} dépend de \code{service}\\ Services mêlant parcours utilisateur et administration}
+ {\cat{Processus}\\ Projet sans Git\\ Pas de revue de code}
+
+\subsection*{Maintenabilité et absence de livraison --- Yosr Ben Abroug}
+\ishikawa{Couverture 0\,\%, 33~\code{S3776}, duplication 3,8\,\%, 0~déploiement}
+ {\cat{Processus}\\ Pas de Git à l'origine\\ Pas de revue de code}
+ {\cat{Tests}\\ \code{skip=true}\\ 1~seule classe de test}
+ {\cat{Outillage DevOps}\\ Pas de CI/CD ni de Quality Gate\\ Pas de conteneurisation}
+ {\cat{Code}\\ Méthodes longues, conditions imbriquées\\ Littéraux et blocs dupliqués}
+ {\cat{Équipe}\\ Travail en solo, sans relecture croisée}
+ {\cat{Mesure}\\ Aucun historique avant v0\\ DORA non calculable}
+
+\subsection*{Web, accessibilité et usage --- Chaima Hizaoui}
+\ishikawa{\code{tsc} en échec, Perf 72/83, 92~violations axe, 9/20 blocages, confiance $<4/5$}
+ {\cat{Méthode}\\ Pas de Git ni de revue de code\\ Aucun critère d'accessibilité ni de SEO\\ Police Google Fonts bloquante}
+ {\cat{Machine (outillage)}\\ \code{tsc} jamais vérifié en CI\\ Aucun contrôle axe-core ou Lighthouse\\ HTTP~500 sur \code{/api/company/contacts}}
+ {\cat{Main-d'œuvre}\\ Conventions WCAG non partagées\\ Aucun test utilisateur avant la phase~2}
+ {\cat{Matière (données)}\\ Aucune offre PFE, entreprise validée ou candidature de test\\ Verrou RNE sans message clair\\ Bundle unique de 693~kB}
+ {\cat{Milieu}\\ Pas de staging avec données\\ Serveur local sans compression\\ Ni \code{robots.txt} ni \code{meta description}}
+ {\cat{Mesure}\\ Collecte locale, $n=5$\\ 3~réponses vides\\ 1~route dynamique non auditée}
+
+\subsection*{Analyse du cycle de vie}
+
+\begin{itemize}
+  \item \textbf{Où le temps se perd.} Le code circulait par archives zip (4~envois
+    relevés, écart médian de 2~jours) : chaque échange imposait une intégration
+    manuelle. Chaque poste devait installer Java, Maven, Node.js, MongoDB et Redis.
+  \item \textbf{Pourquoi un déploiement échouerait.} Aucun déploiement n'a eu lieu, donc
+    aucun échec n'est mesuré. Mais trois obstacles sont constatés : le build strict
+    du frontend échouait, aucune image ni aucun script de déploiement n'existait, et
+    aucun contrôle ne vérifiait l'application avant livraison.
+\end{itemize}
+
+\subsection*{Causes racines communes}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{6.4cm}@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Réf.} & \textbf{Cause racine} & \textbf{Pratique qui y répond} \\
+  \midrule
+  \textbf{CR1} & Aucun workflow d'ingénierie : pas de Git, pas de revue de code & Branches, PR relues et commentées (4.1) \\
+  \textbf{CR2} & Tests désactivés et presque inexistants & Tests unitaires et d'intégration (4.2) \\
+  \textbf{CR3} & Aucun contrôle automatique de qualité ou de sécurité & CI (4.3), DevSecOps (4.7), Quality Gate (5.1) \\
+  \textbf{CR4} & Conception sans règle : responsabilités mêlées, audit sans convention & Refactoring ciblé, ArchUnit et M1 en CI (4.2, 4.3) \\
+  \textbf{CR5} & Environnement et configuration non reproductibles & Docker, staging, IaC (4.4 à 4.6) \\
+  \textbf{CR6} & Accessibilité et parcours réels absents des critères d'acceptation & Critères web en CI, données de staging (4.3, 4.5) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+CR1, CR2 et CR3 se retrouvent dans plusieurs diagrammes : ce sont des causes de
+processus, que la phase~4 traite en premier.
+
+% ============================================================
+\section*{3.3 --- Localiser : les points chauds de dette technique}
+\addcontentsline{toc}{section}{3.3 --- Les points chauds}
+% ============================================================
+
+\noindent\textbf{Limite de méthode.} Le sujet demande de croiser la note des fichiers avec
+leur fréquence de modification. Le projet d'origine n'étant pas sous Git,
+\code{git log} ne contient qu'un import unique avant v0. La fréquence est donc
+remplacée par deux critères : la criticité métier et le nombre d'actions de
+phase~4 qui touchent le fichier.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \rowcolor{gris}\textbf{Fichier} & \textbf{Mesures v0} & \textbf{Décision} \\
+  \midrule
+  \code{ApplicationService} & 183~min, complexité 182, CBO 42 & \textbf{Traiter en premier} : statuts de candidature. Ordre : Malek, Ghaya, Yosr \\
+  \code{VerificationService} & 136~min, complexité 199, CBO 36, duplication 12,5\,\% & \textbf{Traiter} : premier contributeur à la duplication \\
+  \code{AuthService} & 145~min, CBO 53, impersonation & \textbf{Traiter} : authentification et traçabilité \\
+  \code{OfferService} & 133~min, complexité 142, CBO 45 & \textbf{Traiter} : séparer l'administration \\
+  \code{AppLayout.tsx} & 740~min (15,9\,\% de la dette) & \textbf{Traiter} : enveloppe toutes les vues connectées \\
+  \code{CreateOfferPage.tsx} & \code{tsc} en échec, accessibilité 78, parcours B2 : 0/2 & \textbf{Traiter en priorité} : imports, labels et message sur l'état RNE \\
+  \code{DashboardCandidat.tsx}, \code{App.tsx}, \code{index.css} & Performance 72, LCP 2\,524~ms ; bundle 693~kB & \textbf{Traiter} : découpage du bundle, police non bloquante \\
+  \code{ProfilePage.tsx} & 146~min, mot de passe affiché & \textbf{Traiter}. Ordre : Malek, Chaima, Yosr \\
+  \code{StatsService}, \code{OllamaAIProvider} & Duplication 6,3\,\% et 4,9\,\% & \textbf{Traiter} : au-dessus de la cible de 3\,\% \\
+  \midrule
+  \code{DatabaseSeeder} & 276~min, CBO 48 & \textbf{Laisser}, sauf le mot de passe : données de démonstration \\
+  \code{backoffice-admin} & Performance 98 à 100 & \textbf{Laisser} la structure : seules les corrections transversales s'appliquent \\
+  \code{translations.ts} & 12~hotspots & \textbf{Laisser} : libellés contenant « mot de passe », fausses alertes \\
+  CSRF (\code{SecurityConfig}) & 1~hotspot & \textbf{Laisser} : API sans session, jeton \code{Bearer} \\
+  CVE moyennes et faibles & 79 et 18 & \textbf{Différer} après les critiques et hautes \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent{\small CBO mesuré avec CKJM Extended, outil du contrat. CK donne des valeurs plus basses (28 pour \code{ApplicationService}) : les deux ne se comparent pas. Les 10~fichiers les plus endettés portent 46,6\,\% de la dette (2\,170 sur 4\,652~min).}
+
+% ============================================================
+\begin{landscape}
+\section*{3.4 --- Le plan d'action}
+\addcontentsline{toc}{section}{3.4 --- Le plan d'action}
+% ============================================================
+
+\noindent Cibles : \textbf{(F)} ferme et \textbf{(P)} provisoire dans
+\code{docs/contrat-qualite.md} ; \textbf{(contrat)} inscrite au contrat sans statut ; \textbf{(*)} proposée ici, à valider par
+l'équipe. Le numéro entre crochets est la manœuvre du sujet.
+
+{\footnotesize
+\begin{longtable}{@{}c >{\raggedright}p{4cm} >{\raggedright}p{4.3cm} >{\raggedright}p{1.3cm} >{\raggedright}p{8cm} >{\raggedright}p{3.9cm} >{\raggedright\arraybackslash}p{1.7cm}@{}}
+  \toprule
+  \rowcolor{gris}\textbf{\no} & \textbf{Défaut} & \textbf{Métrique témoin (v0)} & \textbf{Cause} & \textbf{Action} & \textbf{Cible} & \textbf{Resp.} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  1 & Changements sans revue ni traçabilité & Aucun commit avant v0 ; 100\,\% du code non relu & CR1 & \textbf{[4.1]} Une branche et une PR par action, relue et commentée par un autre membre ; exiger un pipeline vert sur \code{main} (PR et relecture déjà imposées) & $\geq 4$~PR relues vers \code{develop} (*) & Malek, équipe \\
+  2 & Un candidat peut changer un statut & 0/3 routes testées & CR1, CR2 & \textbf{[4.2]} Rôle déjà retiré par \code{Fixversion0} : le prouver par des tests \code{MockMvc} négatifs sur les 3~routes, et tester propriété et transitions & 3/3 (F) & Malek \\
+  3 & Mot de passe de démonstration en dur & 5~emplacements ; 5~\code{S6437} & CR3, CR5 & \textbf{[4.4]} \code{SEED\_PASSWORD} existe mais garde l'ancienne valeur par défaut : la supprimer partout, créer \code{.env.example} à la racine, changer les comptes & 0~nouveau secret (F) & Malek \\
+  4 & Dépendances vulnérables, secrets non bloqués & 13~CVE critiques ; 4~paquets critiques ; 20~hotspots & CR3 & \textbf{[4.7]} Mettre à jour les dépendances, traiter les hotspots réels ; Gitleaks (avec règle personnalisée) et Trivy / \code{npm audit} bloquants & 2~contrôles actifs, 0~CVE critique non justifiée (*) & Malek \\
+  5 & Cycle entre packages & 1~cycle \code{audit} / \code{service} & CR4 & \textbf{[4.2, 4.3]} Déplacer \code{CurrentUserService} vers \code{security/} ; test ArchUnit en CI & 0~cycle (F) & Ghaya \\
+  6 & Impersonation mal attribuée & M2b : 0/2 & CR2, CR4 & \textbf{[4.2]} Porter l'administrateur réel dans le jeton et le journal ; tests S1 et S2 & 2/2 (F) & Ghaya \\
+  7 & Endpoints sensibles non audités & M1 : 26/62 & CR3, CR4 & \textbf{[4.2, 4.3]} Ajouter \code{@Audit} sur les 36~endpoints manquants ; script M1 en CI & 62/62 (F) & Ghaya \\
+  8 & Couplage excessif & 75,5\,\% de classes à CBO~$\leq 9$ & CR4 & \textbf{[4.2]} Extraire la partie administration des quatre services critiques ; réduire le couplage de 9~autres classes (5~services, 4~contrôleurs) ; CKJM après chaque PR. Il faut 18~classes de plus sous le seuil, le plan en vise 13 : l'écart éventuel sera analysé en Control & $\geq 85\,\%$ ; 0~nouvelle classe $> 9$ (F) & Ghaya \\
+  9 & Absence de filet de sécurité & Couverture 0\,\% & CR2 & \textbf{[4.2]} Tests déjà réactivés : ajouter $\geq 5$~tests unitaires sur les points chauds et $\geq 2$ d'intégration ; publier JaCoCo & $\geq 30\,\%$ ; $\geq 80\,\%$ nouveau code (F) & Yosr \\
+  10 & Méthodes trop complexes & 33~\code{S3776} & CR1, CR3 & \textbf{[4.2]} Refactorer les méthodes des points chauds, sous la protection des tests de la ligne~9 & $\leq 16$ ; 0~nouvelle (F) & Yosr \\
+  11 & Code dupliqué & 3,8\,\% & CR1, CR3 & \textbf{[4.2]} Factoriser \code{VerificationService}, \code{StatsService}, \code{OllamaAIProvider} & $\leq 3\,\%$ (F) & Yosr \\
+  12 & Aucun contrôle automatique & 0~pipeline & CR3 & \textbf{[4.3]} Pipeline en étapes (build, tests, analyse, artefact), puis Quality Gate bloquant sur les seuils du contrat & Pipeline vert sur chaque PR ; rouge si un test échoue ou si un seuil est franchi (*) & Yosr \\
+  13 & Environnement non reproductible & 0~image, installation manuelle & CR5 & \textbf{[4.4, 4.6]} \code{Dockerfile} multi-stage, \code{compose.yaml} avec volume, environnement décrit en code et versionné & \code{docker compose up} sur un poste vierge ; un tiers reconstruit l'environnement sans aide ; taille d'image relevée (*) & Yosr \\
+  14 & Aucune livraison & DORA : 0~déploiement & CR3, CR5 & \textbf{[4.5]} Image versionnée et publiée, \code{deploy.sh} vers staging, vérification de \code{/api/public/health} & $\geq 1$~déploiement staging automatisé ; DORA mesurable (*) & Yosr \\
+  15 & Build, erreurs console, accessibilité et SEO & \code{tsc} en échec ; Bonnes pratiques 96 ; 92~violations ; SEO 82 & CR3, CR6 & \textbf{[4.1, 4.2, 4.3]} Imports déjà retirés : vérifier \code{tsc} en CI ; corriger \code{/api/company/contacts} (HTTP~500) et les notifications admin ; corriger contrastes, \code{select}, labels et titres ; ajouter \code{meta description} et \code{robots.txt} & \code{tsc} vert ; 0~erreur console ; 0~violation critique, accessibilité $\geq 90$ ; SEO 100 (*) & Chaima \\
+  16 & Chargement lent & Performance 72 et 83 ; LCP 2\,524~ms ; bundle 693~kB & CR6 & \textbf{[4.2, 4.3, 4.6]} Découper le bundle (\code{React.lazy}), rendre la police non bloquante, alléger \code{DashboardCandidat.tsx} ; re-mesurer en plusieurs passages & $\geq 90$ sur staging (contrat) ; LCP $< 2\,500$~ms (*) & Chaima \\
+  17 & Parcours bloqués, confiance faible & B2--B4 : 0/6 ; A3 : 1/3 ; confiance 3,20/5 & CR5, CR6 & \textbf{[4.2, 4.4, 4.5, 4.6]} Message clair sur l'état RNE, suivi des candidatures, mentions de vérification ; script de données de staging versionné (avec Malek et Yosr) & 0~blocage dû aux données ou au verrou RNE (*) & Chaima \\
+  18 & Usage non validé sur staging & 9/20 blocages ; réussite 11/20 ; SUS 77 & CR5, CR6 & \textbf{[4.5, 4.6]} Campagne formelle avec 15~participants sur staging, séparée de l'exploratoire & Réussite $\geq 60\,\%$ ; blocages $\leq 20\,\%$ ; SUS $\geq 68$ ; satisfaction $\geq 4/5$ (P) & Chaima \\
+\end{longtable}}
+
+\noindent\textbf{Ordre sur les fichiers partagés.} \code{ApplicationService} et \code{AuthService} : Malek, Ghaya, puis Yosr. \code{ProfilePage.tsx} : Malek, Chaima, puis Yosr. Les tests (lignes~2 et~9) précèdent tout refactoring.
+\end{landscape}
+
+% ============================================================
+\section*{3.5 --- Synthèse et livrables}
+\addcontentsline{toc}{section}{3.5 --- Synthèse et livrables}
+% ============================================================
+
+\begin{itemize}
+  \item \textbf{Ce que l'analyse établit.} Les défauts les plus graves ne sont pas les plus
+    fréquents, et leurs causes dominantes sont de processus : ni revue, ni tests, ni
+    contrôle automatique. Les sept manœuvres de la phase~4 (4.1 à 4.7) sont chacune
+    reliées à un défaut mesuré.
+  \item \textbf{Écart déjà connu.} Le mot de passe de démonstration a été réécrit après
+    \code{v0-baseline}, notamment dans \code{application.properties} et
+    \code{backend/.env.example}. Le seuil « 0~nouveau secret » n'est donc pas respecté
+    à ce jour ; les lignes~3 et~4 du plan le traitent.
+  \item \textbf{À valider par l'équipe.} Les cibles marquées (*) doivent être confirmées,
+    puis inscrites dans \code{docs/contrat-qualite.md} par un commit justifié.
+  \item \textbf{Livrables.} Le présent chapitre et les quatre analyses détaillées :
+    \code{securite-malek.md}, \code{ghaya-analyze.md},
+    \code{pareto-maintenabilite-dora-yosr.md} et \code{web-usage-chaima.md}.
+\end{itemize}
+
+\end{document}

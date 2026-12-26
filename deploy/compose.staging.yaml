@@ -1,0 +1,22 @@
+# Staging (tâche Y5) : surcharge de compose.yaml.
+# Les images ne sont pas construites ici : elles viennent du registre GitHub
+# (ghcr.io), avec le numéro de version publié par le workflow de déploiement.
+# Les ports sont réglables si la machine de staging les utilise déjà
+# (PORT_API, PORT_SITE, PORT_ADMIN). Attention : le site public appelle l'API sur
+# le port 8080, fixé à la construction de l'image ; changer PORT_API ne sert qu'aux
+# vérifications.
+#
+#   scripts/deploy.sh <version>      (voir le script : .env obligatoire)
+services:
+  backend:
+    image: ${REGISTRE:-ghcr.io/malekbelh}/rhconnect-backend:${APP_VERSION:?APP_VERSION est obligatoire}
+    ports: !override
+      - "127.0.0.1:${PORT_API:-8080}:8080"
+  frontend:
+    image: ${REGISTRE:-ghcr.io/malekbelh}/rhconnect-frontend:${APP_VERSION:?APP_VERSION est obligatoire}
+    ports: !override
+      - "127.0.0.1:${PORT_SITE:-5173}:8080"
+  backoffice:
+    image: ${REGISTRE:-ghcr.io/malekbelh}/rhconnect-backoffice:${APP_VERSION:?APP_VERSION est obligatoire}
+    ports: !override
+      - "127.0.0.1:${PORT_ADMIN:-4200}:8080"

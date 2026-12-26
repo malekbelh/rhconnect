@@ -86,10 +86,128 @@ function getCurrentRole(): string {
   }
 }
 
+type RawNotif = Omit<Notification, 'read'>;
+
+const now = (): string => new Date().toISOString();
+
+/** Notification associée à chaque statut de candidature (les autres statuts n'en génèrent pas). */
+const APPLICATION_NOTIFS: Record<
+  string,
+  { idPrefix: string; type: NotifType; title: string; message: (offerTitle: string, companyName?: string) => string }
+> = {
+  ENTRETIEN: {
+    idPrefix: 'app-interview',
+    type: 'INTERVIEW_SCHEDULED',
+    title: 'Entretien planifié',
+    message: (offerTitle, companyName) =>
+      `${companyName || 'Une entreprise'} vous invite à un entretien pour le poste "${offerTitle}".`,
+  },
+  ACCEPTE: {
+    idPrefix: 'app-accepted',
+    type: 'APPLICATION_ACCEPTED',
+    title: 'Candidature acceptée 🎉',
+    message: (offerTitle, companyName) =>
+      `Votre candidature pour "${offerTitle}"${companySuffix(companyName)} a été acceptée.`,
+  },
+  REFUSE: {
+    idPrefix: 'app-refused',
+    type: 'APPLICATION_REFUSED',
+    title: 'Candidature non retenue',
+    message: (offerTitle, companyName) =>
+      `Votre candidature pour "${offerTitle}"${companySuffix(companyName)} n'a pas été retenue.`,
+  },
+  TRANSMIS: {
+    idPrefix: 'app-transmis',
+    type: 'APPLICATION_STATUS',
+    title: 'Dossier transmis au recruteur',
+    message: (offerTitle, companyName) =>
+      `Votre dossier pour "${offerTitle}"${companySuffix(companyName)} a été transmis à l'entreprise.`,
+  },
+};
+
+function companySuffix(companyName?: string): string {
+  return companyName ? ` — ${companyName}` : '';
+}
+
+async function addApplications(notifs: RawNotif[]): Promise<void> {
+  const res = await client.get<any[]>('/applications/me');
+  for (const app of res.data || []) {
+    const model = APPLICATION_NOTIFS[app.status || app.statut];
+    if (!model) continue;
+    notifs.push({
+      id: `${model.idPrefix}-${app.id}`,
+      type: model.type,
+      title: model.title,
+      message: model.message(app.offerTitle || "l'offre", app.companyName),
+      link: '/candidate/applications',
+      createdAt: app.updatedAt || app.dateSoumission || now(),
+    });
+  }
+}
+
+async function addVerification(notifs: RawNotif[]): Promise<void> {
+  const { data: verif } = await client.get<any>('/verifications/me');
+  if (!verif) return;
+
+  if (['VERIFIE', 'VALIDE'].includes(verif.statusGlobal || verif.statut)) {
+    notifs.push({
+      id: 'verif-validated',
+      type: 'VERIFICATION_VALIDATED',
+      title: 'Dossier certifié ✓',
+      message: 'Toutes vos pièces justificatives ont été vérifiées. Votre badge Certifié est actif.',
+      link: '/candidate/verification',
+      createdAt: verif.updatedAt || now(),
+    });
+  }
+
+  for (const piece of verif.pieces || []) {
+    if (piece.status !== 'REJETE') continue;
+    notifs.push({
+      id: `piece-rejected-${piece.id}`,
+      type: 'VERIFICATION_REJECTED',
+      title: 'Document rejeté — action requise',
+      message: piece.commentaire
+        ? `"${piece.nomFichier}" rejeté : ${piece.commentaire}`
+        : `Le document "${piece.nomFichier}" n'a pas pu être validé. Veuillez déposer une version corrigée.`,
+      link: '/candidate/verification',
+      createdAt: piece.uploadedAt || now(),
+    });
+  }
+}
+
+async function addIncompleteProfile(notifs: RawNotif[]): Promise<void> {
+  const res = await client.get<any>('/candidates/me');
+  const prof = res.data || {};
+  const isComplete = prof.bio && prof.phone && prof.competences?.length >= 3 && prof.cvFileName;
+  if (isComplete) return;
+  notifs.push({
+    id: 'profile-incomplete',
+    type: 'PROFILE_INCOMPLETE',
+    title: 'Profil incomplet',
+    message: 'Complétez votre profil pour augmenter votre visibilité auprès des recruteurs.',
+    link: '/candidate/profile',
+    createdAt: now(),
+  });
+}
+
+/** Offre recommandée : la plus récente. */
+async function addRecommendedOffer(notifs: RawNotif[]): Promise<void> {
+  const res = await client.get<any>('/offers', { params: { limit: 1 } });
+  const offers = res.data?.content || res.data?.data || res.data || [];
+  if (!Array.isArray(offers) || offers.length === 0) return;
+  const offer = offers[0];
+  notifs.push({
+    id: `offer-rec-${offer.id}`,
+    type: 'OFFER_RECOMMENDED',
+    title: 'Nouvelle offre recommandée',
+    message: `"${offer.title}" chez ${offer.companyName || 'une entreprise partenaire'} correspond à votre profil.`,
+    link: `/candidate/offers/${offer.id}`,
+    createdAt: offer.createdAt || now(),
+  });
+}
+
 /** Construit les notifications à partir des données réelles du candidat ou company */
 async function buildFromData(): Promise<Notification[]> {
-  type RawNotif = Omit<Notification, 'read'>;
-  
   // Détecte le contexte (candidat ou company) depuis localStorage
   const role = getCurrentRole();
   const isCompany = role === 'COMPANY' || role === 'RECRUITER';
@@ -101,133 +219,13 @@ async function buildFromData(): Promise<Notification[]> {
   // ===== CANDIDAT =====
   const notifs: RawNotif[] = [];
 
-  // Candidatures
-  try {
-    const appsRes = await client.get<any[]>('/applications/me');
-    const apps = (appsRes.data || []).map((a: any) => ({
-      ...a,
-      status: a.status || a.statut,
-    }));
-
-    for (const app of apps) {
-      const offerTitle = app.offerTitle || "l'offre";
-      const company = app.companyName ? ` — ${app.companyName}` : '';
-      const dateStr = app.updatedAt || app.dateSoumission || new Date().toISOString();
-
-      if (app.status === 'ENTRETIEN') {
-        notifs.push({
-          id: `app-interview-${app.id}`,
-          type: 'INTERVIEW_SCHEDULED',
-          title: 'Entretien planifié',
-          message: `${app.companyName || 'Une entreprise'} vous invite à un entretien pour le poste "${offerTitle}".`,
-          link: '/candidate/applications',
-          createdAt: dateStr,
-        });
-      } else if (app.status === 'ACCEPTE') {
-        notifs.push({
-          id: `app-accepted-${app.id}`,
-          type: 'APPLICATION_ACCEPTED',
-          title: 'Candidature acceptée 🎉',
-          message: `Votre candidature pour "${offerTitle}"${company} a été acceptée.`,
-          link: '/candidate/applications',
-          createdAt: dateStr,
-        });
-      } else if (app.status === 'REFUSE') {
-        notifs.push({
-          id: `app-refused-${app.id}`,
-          type: 'APPLICATION_REFUSED',
-          title: 'Candidature non retenue',
-          message: `Votre candidature pour "${offerTitle}"${company} n'a pas été retenue.`,
-          link: '/candidate/applications',
-          createdAt: dateStr,
-        });
-      } else if (app.status === 'TRANSMIS') {
-        notifs.push({
-          id: `app-transmis-${app.id}`,
-          type: 'APPLICATION_STATUS',
-          title: 'Dossier transmis au recruteur',
-          message: `Votre dossier pour "${offerTitle}"${company} a été transmis à l'entreprise.`,
-          link: '/candidate/applications',
-          createdAt: dateStr,
-        });
-      }
+  for (const addNotifs of [addApplications, addVerification, addIncompleteProfile, addRecommendedOffer]) {
+    try {
+      await addNotifs(notifs);
+    } catch {
+      // Source indisponible : les notifications des autres sources restent affichées.
     }
-  } catch {}
-
-  // Vérification
-  try {
-    const verifRes = await client.get<any>('/verifications/me');
-    const verif = verifRes.data;
-    if (verif) {
-      const globalStatus = verif.statusGlobal || verif.statut;
-      const pieces = verif.pieces || [];
-
-      if (globalStatus === 'VERIFIE' || globalStatus === 'VALIDE') {
-        notifs.push({
-          id: 'verif-validated',
-          type: 'VERIFICATION_VALIDATED',
-          title: 'Dossier certifié ✓',
-          message: 'Toutes vos pièces justificatives ont été vérifiées. Votre badge Certifié est actif.',
-          link: '/candidate/verification',
-          createdAt: verif.updatedAt || new Date().toISOString(),
-        });
-      }
-
-      for (const piece of pieces) {
-        if (piece.status === 'REJETE') {
-          notifs.push({
-            id: `piece-rejected-${piece.id}`,
-            type: 'VERIFICATION_REJECTED',
-            title: 'Document rejeté — action requise',
-            message: piece.commentaire
-              ? `"${piece.nomFichier}" rejeté : ${piece.commentaire}`
-              : `Le document "${piece.nomFichier}" n'a pas pu être validé. Veuillez déposer une version corrigée.`,
-            link: '/candidate/verification',
-            createdAt: piece.uploadedAt || new Date().toISOString(),
-          });
-        }
-      }
-    }
-  } catch {}
-
-  // Profil incomplet
-  try {
-    const profRes = await client.get<any>('/candidates/me');
-    const prof = profRes.data || {};
-    const isIncomplete =
-      !prof.bio ||
-      !prof.phone ||
-      !(prof.competences?.length >= 3) ||
-      !prof.cvFileName;
-
-    if (isIncomplete) {
-      notifs.push({
-        id: 'profile-incomplete',
-        type: 'PROFILE_INCOMPLETE',
-        title: 'Profil incomplet',
-        message: 'Complétez votre profil pour augmenter votre visibilité auprès des recruteurs.',
-        link: '/candidate/profile',
-        createdAt: new Date().toISOString(),
-      });
-    }
-  } catch {}
-
-  // Offres recommandées (prend la plus récente)
-  try {
-    const offersRes = await client.get<any>('/offers', { params: { limit: 1 } });
-    const offers = offersRes.data?.content || offersRes.data?.data || offersRes.data || [];
-    if (Array.isArray(offers) && offers.length > 0) {
-      const offer = offers[0];
-      notifs.push({
-        id: `offer-rec-${offer.id}`,
-        type: 'OFFER_RECOMMENDED',
-        title: 'Nouvelle offre recommandée',
-        message: `"${offer.title}" chez ${offer.companyName || 'une entreprise partenaire'} correspond à votre profil.`,
-        link: `/candidate/offers/${offer.id}`,
-        createdAt: offer.createdAt || new Date().toISOString(),
-      });
-    }
-  } catch {}
+  }
 
   // Tri anti-chronologique
   notifs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());

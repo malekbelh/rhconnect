@@ -23,7 +23,7 @@ import com.rhconnect.repository.PasswordResetTokenRepository;
 import com.rhconnect.repository.RefreshTokenRepository;
 import com.rhconnect.repository.UserRepository;
 import com.rhconnect.security.JwtService;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
@@ -235,6 +235,7 @@ public class AuthService {
     }
 
     @Transactional
+    @Audit(action = "USER_CHANGE_EMAIL", entityType = "User")
     public void changeMyEmail(String newEmail, String password) {
         String userId = CurrentUserService.getCurrentUserId();
         if (userId == null || userId.isBlank()) {
@@ -268,6 +269,7 @@ public class AuthService {
     }
 
     @Transactional
+    @Audit(action = "USER_CHANGE_PASSWORD", entityType = "User")
     public void changeMyPassword(String currentPassword, String newPassword) {
         String userId = CurrentUserService.getCurrentUserId();
         if (userId == null || userId.isBlank()) {
@@ -293,6 +295,7 @@ public class AuthService {
     }
 
     @Transactional
+    @Audit(action = "USER_DELETE_SELF", entityType = "User")
     public void deleteMyAccount(String password) {
         String userId = CurrentUserService.getCurrentUserId();
         if (userId == null || userId.isBlank()) {
@@ -419,6 +422,12 @@ public class AuthService {
         if (!currentUserHasRole(Role.ADMIN, claims)) {
             throw new BusinessException("Seul un ADMIN peut se connecter en tant qu'un autre utilisateur", "INSUFFICIENT_PRIVILEGE", 403);
         }
+        // Pas d'impersonation imbriquée : la réponse contient les vrais jetons du compte courant,
+        // qui serait ici le compte imité (l'admin réel les obtiendrait sans trace d'impersonation).
+        if (CurrentUserService.getImpersonatorId() != null) {
+            throw new BusinessException("Terminez l'impersonation en cours avant d'en commencer une autre",
+                    "IMPERSONATION_IN_PROGRESS", 403);
+        }
         checkNotSelfOrThrow(targetUserId, "vous impersonner vous-même en tant que");
 
         User target = userRepository.findById(targetUserId)
@@ -432,7 +441,9 @@ public class AuthService {
                 .orElseThrow(() -> new EntityNotFoundException("User", currentId));
 
         List<String> targetRolesStr = target.getRoles().stream().map(Enum::name).collect(Collectors.toList());
-        String impersonatedAccessToken = JwtService.generateAccessToken(target.getId(), targetRolesStr, target.getEmail());
+        // Le jeton garde l'administrateur réel, à qui le journal d'audit attribue les actions.
+        String impersonatedAccessToken = JwtService.generateImpersonationToken(
+                target.getId(), targetRolesStr, target.getEmail(), current.getId(), current.getEmail());
 
         List<String> currentRolesStr = current.getRoles().stream().map(Enum::name).collect(Collectors.toList());
         String originalAccessToken = JwtService.generateAccessToken(current.getId(), currentRolesStr, current.getEmail());
@@ -446,6 +457,7 @@ public class AuthService {
         return result;
     }
 
+    @Audit(action = "USER_VIEW_SESSIONS", entityType = "User", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public List<Map<String, Object>> getUserSessions(String userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new EntityNotFoundException("User", userId));

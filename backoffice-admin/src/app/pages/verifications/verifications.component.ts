@@ -439,6 +439,7 @@ type RoleTypeFilter = 'ALL' | 'COMPANY' | 'CANDIDATE';
           <!-- Filtre par rôle & Barre de recherche -->
           <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center w-full md:w-auto">
             <select
+              aria-label="Filtrer les vérifications par type de compte"
               [(ngModel)]="roleTypeFilter"
               (ngModelChange)="applyFilters()"
               class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 focus:border-[#0F766E]"
@@ -590,7 +591,8 @@ type RoleTypeFilter = 'ALL' | 'COMPANY' | 'CANDIDATE';
             </div>
 
             <div class="flex items-center gap-4">
-              <select 
+              <select
+                aria-label="Nombre de dossiers par page"
                 [(ngModel)]="pageSize" 
                 (ngModelChange)="onPageSizeChange()"
                 class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none"
@@ -704,40 +706,29 @@ export class VerificationsComponent implements OnInit {
     const roleType = this.roleTypeFilter;
     const q = this.searchQuery.trim().toLowerCase();
 
-    this.filteredVerifications = this.allVerifications.filter((v) => {
-      // Filtre statut
-      if (tab === 'EN_ATTENTE') {
-        const isPending = v.statut !== 'VALIDE' && v.statut !== 'REJETE';
-        if (!isPending) return false;
-      } else if (tab === 'REJETE') {
-        if (v.statut !== 'REJETE') return false;
-      } else if (tab === 'VALIDE') {
-        if (v.statut !== 'VALIDE') return false;
-      }
-
-      // Filtre type (Entreprise vs Candidat)
-      if (roleType === 'COMPANY' && !this.isCompany(v)) {
-        return false;
-      } else if (roleType === 'CANDIDATE' && this.isCompany(v)) {
-        return false;
-      }
-
-      // Filtre recherche
-      if (q) {
-        const matchName = v.candidatName?.toLowerCase().includes(q);
-        const matchEmail = v.candidatEmail?.toLowerCase().includes(q);
-        const matchSiret = v.siret?.toLowerCase().includes(q);
-        const matchIndustry = v.industry?.toLowerCase().includes(q);
-        if (!matchName && !matchEmail && !matchSiret && !matchIndustry) {
-          return false;
-        }
-      }
-
-      return true;
-    });
+    this.filteredVerifications = this.allVerifications.filter(
+      (v) => this.matchesStatus(v, tab) && this.matchesRoleType(v, roleType) && this.matchesSearch(v, q)
+    );
 
     this.totalPages = Math.max(1, Math.ceil(this.filteredVerifications.length / this.pageSize));
     this.updatePagination();
+  }
+
+  private matchesStatus(v: AdminVerification, tab: StatusFilter): boolean {
+    if (tab === 'ALL') return true;
+    if (tab === 'EN_ATTENTE') return v.statut !== 'VALIDE' && v.statut !== 'REJETE';
+    return v.statut === tab;
+  }
+
+  private matchesRoleType(v: AdminVerification, roleType: string): boolean {
+    if (roleType === 'COMPANY') return this.isCompany(v);
+    if (roleType === 'CANDIDATE') return !this.isCompany(v);
+    return true;
+  }
+
+  private matchesSearch(v: AdminVerification, q: string): boolean {
+    if (!q) return true;
+    return [v.candidatName, v.candidatEmail, v.siret, v.industry].some((value) => value?.toLowerCase().includes(q));
   }
 
   updatePagination(): void {

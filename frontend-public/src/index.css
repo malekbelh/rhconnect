@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+/* Polices Google Fonts déplacées dans index.html (preconnect + chargement non bloquant display=swap)
+   pour éviter le blocage du premier affichage (FCP/LCP). */
 
 @tailwind base;
 @tailwind components;
@@ -9,6 +10,55 @@
   --rh-ink: #172A3A;
   --rh-signal: #0F766E;
   --rh-pending: #D4A72C;
+  /* Variables de contraste WCAG AA (ratio >= 4,5:1 pour texte normal). */
+  --rh-text-muted: #475569;        /* 6,98:1 sur #F3F6F7, 7,58:1 sur #FFFFFF, 6,41:1 sur #E7EDEF */
+  --rh-text-on-dark-muted: rgba(255, 255, 255, 0.74); /* >= 7,0:1 sur #172A3A et #253746 */
+  --rh-success-text: #047857;      /* 5,21:1 sur #ECFDF5, 5,48:1 sur #FFFFFF */
+  --rh-warning-text: #92400E;      /* 6,84:1 sur #FFFBEB, 8,60:1 sur #FFFFFF */
+  --rh-danger-text: #991B1B;       /* 6,80:1 sur #FEE2E2, 8,40:1 sur #FFFFFF */
+}
+
+/* Corrections centralisées de contraste (thème clair) pour préserver l'identité visuelle
+   tout en respectant WCAG AA (4,5:1) sur l'ensemble des pages frontend-public. */
+html:not(.dark) [class*="text-[#64748B]"],
+html:not(.dark) [class*="text-[#94A3B8]"],
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-500 {
+  color: var(--rh-text-muted) !important;
+}
+
+html:not(.dark) [class*="text-[#059669]"],
+html:not(.dark) .text-emerald-600 {
+  color: var(--rh-success-text) !important;
+}
+
+html:not(.dark) .text-amber-500:not([class*="bg-[#172A3A]"]),
+html:not(.dark) .text-amber-600:not([class*="bg-[#172A3A]"]) {
+  color: var(--rh-warning-text) !important;
+}
+
+/* Avatars texte ambre sur fond bleu nuit (#172A3A) : or clair (#FBBF24 = 8,80:1). */
+html:not(.dark) [class*="bg-[#172A3A]"].text-amber-500,
+html:not(.dark) [class*="bg-[#172A3A]"] .text-amber-500 {
+  color: #FBBF24 !important;
+}
+
+html:not(.dark) [class*="text-[#B94A48]"],
+html:not(.dark) .text-danger-500,
+html:not(.dark) .text-danger-600 {
+  color: var(--rh-danger-text) !important;
+}
+
+html:not(.dark) .site-footer .text-white\/45,
+html:not(.dark) .home-dark-section .text-white\/50,
+html:not(.dark) .home-dark-section .text-white\/60 {
+  color: var(--rh-text-on-dark-muted) !important;
+}
+
+aside .text-white\/30,
+aside .text-white\/40,
+aside .text-white\/50 {
+  color: var(--rh-text-on-dark-muted) !important;
 }
 
 .dark {

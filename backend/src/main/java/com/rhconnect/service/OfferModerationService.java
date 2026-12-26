@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.exception.BusinessException;
 import com.rhconnect.model.ModerationHistoryEntry;
 import com.rhconnect.model.Offer;
@@ -7,7 +8,7 @@ import com.rhconnect.model.enums.OfferStatus;
 import com.rhconnect.model.enums.Role;
 import com.rhconnect.repository.CompanyProfileRepository;
 import com.rhconnect.repository.OfferRepository;
-import com.rhconnect.service.util.CurrentUserService;
+import com.rhconnect.security.CurrentUserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -36,6 +37,7 @@ public class OfferModerationService {
      * Soumet une offre pour modération (DRAFT, REJECTED ou UNPUBLISHED → PENDING_MODERATION).
      * Seule l'entreprise propriétaire (ou un ADMIN) peut soumettre.
      */
+    @Audit(action = "OFFER_SUBMIT_MODERATION", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public Offer submitForModeration(String offerId) {
         Offer offer = findOffer(offerId);
         checkOwnership(offer);
@@ -69,6 +71,7 @@ public class OfferModerationService {
     }
 
     /** Approuve une offre en attente (PENDING_MODERATION → ACTIVE). */
+    @Audit(action = "OFFER_APPROVE", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public Offer approveOffer(String offerId, String approvalComment) {
         if (findOffer(offerId).getStatut() != OfferStatus.PENDING_MODERATION) {
             throw new BusinessException("Seules les offres en attente de modération peuvent être approuvées", "INVALID_STATUS");
@@ -78,6 +81,7 @@ public class OfferModerationService {
     }
 
     /** Rejette une offre en attente ou publiée (→ REJECTED). L'entreprise peut la corriger et la resoumettre. */
+    @Audit(action = "OFFER_REJECT", entityType = "Offer", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public Offer rejectOffer(String offerId, String rejectionReason) {
         if (rejectionReason == null || rejectionReason.isBlank()) {
             throw new BusinessException("La raison du rejet est obligatoire", "MISSING_REJECTION_REASON");

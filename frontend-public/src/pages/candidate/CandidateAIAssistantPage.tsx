@@ -17,6 +17,23 @@ import { useCandidateProfile } from '../../context/CandidateProfileContext';
 import type { Offer } from '../../types';
 import { TypeContrat } from '../../types';
 
+/* Lettres types proposées quand l'IA ne répond pas. */
+const describeOffer = (offer?: Offer) => ({
+  poste: offer?.title || 'ce poste',
+  entreprise: offer?.companyName || 'votre entreprise',
+  lieu: offer?.localisation || 'Tunisie',
+});
+
+const lettreModeDegrade = (offer?: Offer): string => {
+  const { poste, entreprise, lieu } = describeOffer(offer);
+  return `Madame, Monsieur,\n\nVivement intéressé(e) par le poste de ${poste} au sein de ${entreprise} (${lieu}),\n\nFort(e) de mon parcours et de mes compétences, je souhaite mettre mon expertise au service de vos projets.\n\nJe serais ravi(e) d'échanger lors d'un entretien.\n\nDans l'attente de votre retour, je vous prie d'agréer mes salutations distinguées.`;
+};
+
+const lettreHorsLigne = (offer?: Offer): string => {
+  const { poste, entreprise } = describeOffer(offer);
+  return `Madame, Monsieur,\n\nVivement intéressé(e) par le poste de ${poste} au sein de ${entreprise},\n\nMon parcours correspond aux exigences du poste. Je serais ravi(e) de mettre mon expertise à votre service.\n\nDans l'attente d'un échange, je vous prie d'agréer mes salutations distinguées.`;
+};
+
 type TabId = 'conseils' | 'lettre';
 
 interface ConseilsResult {
@@ -137,9 +154,7 @@ const CandidateAIAssistantPage: React.FC = () => {
       if (result.contenu && !isDegradedContent) {
         setLettreResult(result.contenu);
       } else {
-        setLettreResult(
-          `Madame, Monsieur,\n\nVivement intéressé(e) par le poste de ${found?.title || 'ce poste'} au sein de ${found?.companyName || 'votre entreprise'} (${found?.localisation || 'Tunisie'}),\n\nFort(e) de mon parcours et de mes compétences, je souhaite mettre mon expertise au service de vos projets.\n\nJe serais ravi(e) d'échanger lors d'un entretien.\n\nDans l'attente de votre retour, je vous prie d'agréer mes salutations distinguées.`
-        );
+        setLettreResult(lettreModeDegrade(found));
         setLettreError('IA_DEGRADED');
       }
     } catch (err: any) {
@@ -150,9 +165,7 @@ const CandidateAIAssistantPage: React.FC = () => {
         !err?.response;
       const found = allOffers.find((o) => o.id === selectedOfferId);
       if (isNetwork) {
-        setLettreResult(
-          `Madame, Monsieur,\n\nVivement intéressé(e) par le poste de ${found?.title || 'ce poste'} au sein de ${found?.companyName || 'votre entreprise'},\n\nMon parcours correspond aux exigences du poste. Je serais ravi(e) de mettre mon expertise à votre service.\n\nDans l'attente d'un échange, je vous prie d'agréer mes salutations distinguées.`
-        );
+        setLettreResult(lettreHorsLigne(found));
         setLettreError('IA_UNAVAILABLE');
       } else {
         setLettreError(err.message || 'Erreur lors de la rédaction assistée');
