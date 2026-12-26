@@ -45,6 +45,9 @@ Les colonnes « rejoué » et « après » sont donc mesurées le même jour, av
 `v0-baseline`, même si elle a été retirée ensuite, car l'historique Git la garde. Les faux positifs
 vérifiés (identifiants SonarQube, sélecteurs CSS, valeurs de test jetables) sont déclarés dans
 `.gitleaks.toml` et `.gitleaksignore`, avec leur raison. Le mot de passe de démonstration n'y est jamais exclu.
+Seule exception, pour la CI uniquement : `.github/gitleaks-historique-ci.ignore` contient les 2 empreintes
+exactes des copies historiques qui bloquaient la première PR `develop` → `main` (#54). La mesure S1 ne lit
+pas ce fichier : ces copies restent comptées.
 
 ## 2. Maintenabilité
 

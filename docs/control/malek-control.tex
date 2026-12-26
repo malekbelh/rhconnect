@@ -122,7 +122,15 @@ pas le faire.
 il a servi (postes de l'équipe, \textit{staging}). Depuis la mise en place du contrôle bloquant,
 \textbf{0}~secret a été ajouté. Les faux positifs vérifiés (identifiants SonarQube, sélecteurs CSS,
 valeurs de test) sont déclarés avec leur raison dans \code{.gitleaks.toml} et \code{.gitleaksignore} ;
-le mot de passe de démonstration n'y est jamais exclu.
+le mot de passe de démonstration n'y est jamais exclu, et la mesure S1 lit ces deux fichiers.
+
+\textbf{Seule exception, limitée à la CI.} La première PR de \code{develop} vers \code{main}
+(\no54) analyse tous les commits depuis \code{v0} et retrouvait deux de ces copies historiques
+(\code{run-chaima.sh}, 07/12 ; rapport de phase~2, 06/12). Le contrôle étant obligatoire, la mise en
+production était bloquée. Leurs deux empreintes exactes (commit, fichier, règle, ligne) sont
+déclarées dans \code{.github/gitleaks-historique-ci.ignore}, lu \textbf{seulement} par la CI. Ce
+n'est ni une règle ni un fichier entier : une nouvelle copie dans un autre commit reste bloquée. La
+mesure S1 ne lit pas ce fichier, donc les deux copies restent comptées (S1~=~4).
 
 \section*{5.M.3 --- Dérives trouvées par la re-mesure}
 \addcontentsline{toc}{section}{5.M.3 --- Dérives trouvées}

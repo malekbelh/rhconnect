@@ -1,0 +1,18 @@
+# Exceptions de Gitleaks lues SEULEMENT par la CI (.github/workflows/securite.yml).
+# Le script de mesure S1 (scripts/mesures/securite/securite-audit.sh) ne lit pas ce fichier :
+# ces deux copies restent comptées dans S1.
+#
+# Pourquoi : une PR vers main analyse tous les commits depuis v0-baseline. Elle retrouve
+# deux anciennes copies du mot de passe de démonstration, faites avant que le contrôle
+# Gitleaks devienne bloquant. Elles sont retirées du code depuis (PR #22 et #32), et le
+# mot de passe a été changé partout où il a servi. Ce ne sont pas de nouveaux secrets.
+#
+# Seules ces deux empreintes exactes sont exclues (commit, fichier, règle, ligne) :
+# une nouvelle copie, même identique, dans un autre commit reste bloquée.
+# Ajouté le 26/12/2026 pour la première PR develop -> main (#54), après accord de l'équipe.
+
+# 07/12/2026, script de mesure de la phase 2 (valeur par défaut de SEED_PASSWORD)
+3df569b42d47d4c467090afd234c8cb5287e3d6a:chaima-phase2/scripts/run-chaima.sh:rhconnect-valeur-par-defaut:11
+
+# 06/12/2026, rapport de mesure de la phase 2 (citation du code de v0)
+bcda9c73960b8798c74815ff1bc6c980383456ff:docs/mesures/v0/securite/mesure-confidentialite-integrite-v0.md:rhconnect-mot-de-passe-litteral:29
