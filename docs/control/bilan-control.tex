@@ -1,0 +1,193 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Control --- section 5.8, bilan commun
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 5 Control (bilan) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Control}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 5 : Control}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcommand{\amesurer}{\textcolor{orange}{\textit{à mesurer}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 5 --- Control}\\[3pt]
+{\large Bilan : seuils atteints, seuils manqués et suite}\\[3pt]
+{\normalsize Toute l'équipe --- section 5.8}
+\end{center}
+
+Ce bilan rassemble les quatre parties du chapitre Control. Toutes les valeurs « après » viennent du tag
+\code{v1-final} (commit \code{a1442b4}), mesuré le 26/12/2026. Le détail, les rapports et les commandes
+sont dans chaque partie. L'usage de l'IA est déclaré dans \code{docs/IA.md}.
+
+\section*{5.8.1 --- Résultat global}
+\addcontentsline{toc}{section}{5.8.1 --- Résultat global}
+
+Le tableau de bord suit 18~indicateurs. Treize sont mesurés à \code{v1-final} : \textbf{10~atteignent
+leur seuil} et \textbf{3~ne l'atteignent pas complètement}. Les cinq autres (U1 à U5) dépendent de la
+campagne d'usage.
+
+\smallskip
+% À mettre à jour avec les résultats de la campagne d'usage (U1 à U5).
+\begin{tabularx}{\textwidth}{@{}L c c c c@{}}\toprule
+\rowcolor{gris}\textbf{Domaine} & \textbf{Indicateurs} & \textbf{Atteints} & \textbf{Non atteints} & \textbf{À mesurer}\\\midrule
+Sécurité et responsabilité (S1 à S4) & 4 & 3 & 1 (S1) & 0\\
+Maintenabilité (M1 à M7) & 7 & 5 & 2 (M2, M6) & 0\\
+Applications web (W1, W2) & 2 & 2 & 0 & 0\\
+Qualité à l'utilisation (U1 à U5) & 5 & \amesurer{} & \amesurer{} & 5\\\midrule
+\textbf{Total} & \textbf{18} & \textbf{10} & \textbf{3} & \textbf{5}\\\bottomrule
+\end{tabularx}
+
+\section*{5.8.2 --- Seuils atteints}
+\addcontentsline{toc}{section}{5.8.2 --- Seuils atteints}
+
+\begin{tabularx}{\textwidth}{@{}L P{3.2cm} P{2.9cm} P{3.2cm} c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1})} & \\\midrule
+S2 : routes de statut couvertes & 0/3 & 3/3 & \textbf{3/3} & \okun\\
+S3 : endpoints sensibles audités & 26/62 & 62/62 & \textbf{62/62} & \okun\\
+S4 : scénarios d'impersonation réussis & 0/2 & 2/2 & \textbf{2/2} & \okun\\
+M1 : couverture, globale / nouveau code & 0\,\% / sans objet & $\geq$ 30\,\% / $\geq$ 80\,\% & \textbf{48,6\,\% / 89,0\,\%} & \okun\\
+M3 : cycles entre packages & 1 & 0 & \textbf{0} & \okun\\
+M4 : maintenabilité du nouveau code & sans objet & A & \textbf{A} & \okun\\
+M5 : duplication du nouveau code & sans objet & $\leq$ 3\,\% & \textbf{0,3\,\%} & \okun\\
+M7 : dette / duplication globales & A / 3,8\,\% & A / $\leq$ 3\,\% & \textbf{A / 2,9\,\%} & \okun\\
+W1 : performance de la page d'accueil & 83 & $\geq$ 90 & \textbf{100} & \okun\\
+W2 : violations d'accessibilité (axe-core) & 92 & en baisse & \textbf{0} & \okun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+Hors contrat, il ne reste aucune CVE critique non justifiée, et une fusion vers \code{main} publie et
+vérifie maintenant une version sans commande manuelle, en 9~min 03~s.
+
+\clearpage
+\section*{5.8.3 --- Seuils manqués}
+\addcontentsline{toc}{section}{5.8.3 --- Seuils manqués}
+
+\begin{tabularx}{\textwidth}{@{}P{3.0cm} P{3.1cm} L P{1.4cm}@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Résultat et seuil} & \textbf{Pourquoi} & \textbf{Détail}\\\midrule
+S1 : secrets ajoutés depuis \code{v0} & 4, seuil 0 \koun & Quatre copies du même mot de passe de démonstration, ajoutées avant le contrôle bloquant. Elles sont retirées du code, mais restent dans l'historique Git, que nous n'avons pas réécrit. & 5.M.2\\
+M2 : classes avec CBO $\leq$ 9 & 73,2\,\%, seuil 85\,\% \koun{} (75,5\,\% à \code{v0})\newline nouvelles classes $>$ 9~: 2, seuil~0~\koun & Indicateur en recul. Séparer les services d'administration a été essayé puis écarté : les plus grosses classes s'allègent, mais le pourcentage baisse encore. Les deux classes comptées comme nouvelles sont \code{AccountDataService} (16), vraiment nouvelle, et \code{CurrentUserService} (21), qui a seulement été déplacée. & 5.G.3\\
+M6 : méthodes trop complexes & total~: 16 sur 16 \okun\newline nouveau code~: 2, seuil~0~\koun & Deux méthodes de \code{ApplicationService}. La CI n'affichait que le total, donc l'écart n'a été vu qu'à la mesure finale. & 5.Y.3\\\bottomrule
+\end{tabularx}
+
+\smallskip
+Nous avons gardé \code{v1-final} et les seuils du contrat tels quels. Corriger après la mesure, ou changer
+un seuil pour l'atteindre, aurait rendu la comparaison avec \code{v0} sans valeur.
+
+\section*{5.8.4 --- Qualité à l'utilisation}
+\addcontentsline{toc}{section}{5.8.4 --- Qualité à l'utilisation}
+
+% À compléter par Chaima : valeurs U1 à U5, nombre de participants, puis une phrase de conclusion.
+\begin{tabularx}{\textwidth}{@{}L P{3.4cm} P{3.8cm} c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (essai, $n = 5$)} & \textbf{Seuil (provisoire)} & \textbf{Après}\\\midrule
+U1 : réussite sans aide & 55\,\% & $\geq$ 60\,\% & \amesurer{}\\
+U2 : passages bloqués ou aidés & 45\,\% & $\leq$ 20\,\% & \amesurer{}\\
+U3 : durée médiane par étape & 1,5 à 3,0~min & $\leq$ 3~min (A1 $\leq$ 2~min) & \amesurer{}\\
+U4 : score SUS & 77/100 & $\geq$ 68 & \amesurer{}\\
+U5 : confiance (données / comptes / saisies) & 3,60 / 3,20 / 4,20 & $\geq$ 4,0/5 chacun & \amesurer{}\\\bottomrule
+\end{tabularx}
+
+\smallskip
+Tant que ces valeurs manquent, nous pouvons dire que l'application est plus sûre, mieux testée et plus
+rapide, mais pas encore qu'elle est plus facile à utiliser.
+
+\section*{5.8.5 --- Ce qui est verrouillé et ce qui ne l'est pas}
+\addcontentsline{toc}{section}{5.8.5 --- Verrous}
+
+Dix contrôles sont obligatoires avant chaque fusion vers \code{develop} et \code{main}, y compris pour les
+administrateurs. Ils protègent les secrets, les CVE, les droits d'accès, l'audit, les cycles, la couverture
+et la duplication. Ils ont déjà bloqué de vraies PR (\no47, \no48 et \no54), pas seulement des
+démonstrations.
+
+Trois résultats peuvent encore reculer sans que la CI le bloque :
+\begin{itemize}
+\item \textbf{la complexité (M6)} : le total est affiché, mais ne bloque pas, et il est exactement au seuil ;
+\item \textbf{le couplage (M2)} : il est mesuré, mais aucun contrôle ne le compare au seuil ;
+\item \textbf{la performance et l'accessibilité (W1, W2)} : aucun contrôle des frontends ne tourne sur les PR.
+\end{itemize}
+Après chaque fusion dans \code{develop}, une analyse complète (\code{analyse.yml}) publie un rapport, avec le
+couplage et la performance des pages publiques. Elle informe l'équipe, mais ne bloque rien.
+
+\section*{5.8.6 --- Suite proposée}
+\addcontentsline{toc}{section}{5.8.6 --- Suite proposée}
+
+Par ordre de priorité, pour la version suivante :
+\begin{enumerate}[topsep=2pt,itemsep=2pt,leftmargin=1.6em]
+\item \textbf{Contrôler les frontends sur chaque PR} : compilation d'abord, puis performance et
+  accessibilité. C'est le plus grand manque actuel.
+\item \textbf{Découper les deux méthodes} de \code{ApplicationService}, puis bloquer M6 dans la CI.
+\item \textbf{Livrer plus souvent et par petits lots} : le délai médian de 4,6~jours vient du rythme des
+  fusions, pas du pipeline.
+\item \textbf{Installer un \textit{staging} permanent}, accessible aux participants des tests d'usage.
+\item \textbf{Revoir l'indicateur de couplage} avant le prochain contrat : le pourcentage de classes sous
+  le seuil pénalise le découpage en petites classes.
+\end{enumerate}
+
+\section*{5.8.7 --- Ce que nous retenons}
+\addcontentsline{toc}{section}{5.8.7 --- Ce que nous retenons}
+
+\begin{itemize}
+\item \textbf{Un seuil sans contrôle automatique dérive.} S1 et M6 ont été manqués à cause de changements
+  faits avant qu'un contrôle existe, ou sans contrôle adapté.
+\item \textbf{Un indicateur peut contredire une bonne idée.} Séparer les services améliorait la conception,
+  mais dégradait M2. Il faut lire le chiffre avec ce qu'il mesure.
+\item \textbf{Re-mesurer sert à trouver des problèmes}, pas seulement à confirmer : des CVE
+  critiques ont été publiées en cours de projet, sans aucun changement de notre code.
+\end{itemize}
+
+\end{document}

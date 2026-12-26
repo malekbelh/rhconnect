@@ -451,6 +451,13 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   `pom.xml` utilise la version 0.8.13. Corrigé dans le chapitre.
 - **Décision humaine** : les parties de Ghaya reprises par Malek sont signées « Ghaya + Malek ».
 
+### Yosr : phase 5, bilan commun du chapitre Control (5.8), branche `docs/control-bilan`
+
+- **Tâche demandée** : préparer le brouillon du bilan commun à partir des quatre parties Control.
+- **Produit par l'IA** : `docs/control/bilan-control.tex` (seuils atteints, seuils manqués, verrous, suite).
+- **Vérifié** : valeurs reprises du tableau de bord et des quatre parties ; document compilé en PDF.
+- **Reste à faire** : U1 à U5 (« à mesurer ») et relecture par toute l'équipe.
+
 ### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
 
 - **Contexte** : les tâches de phase 4 de Ghaya ont été faites par Malek, avec
