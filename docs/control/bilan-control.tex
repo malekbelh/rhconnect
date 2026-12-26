@@ -121,7 +121,7 @@ vérifie maintenant une version sans commande manuelle, en 9~min 03~s.
 \begin{tabularx}{\textwidth}{@{}P{3.0cm} P{3.1cm} L P{1.4cm}@{}}\toprule
 \rowcolor{gris}\textbf{Indicateur} & \textbf{Résultat et seuil} & \textbf{Pourquoi} & \textbf{Détail}\\\midrule
 S1 : secrets ajoutés depuis \code{v0} & 4, seuil 0 \koun & Quatre copies du même mot de passe de démonstration, ajoutées avant le contrôle bloquant. Elles sont retirées du code, mais restent dans l'historique Git, que nous n'avons pas réécrit. & 5.M.2\\
-M2 : classes avec CBO $\leq$ 9 & 73,2\,\%, seuil 85\,\% \koun{} (75,5\,\% à \code{v0}) & Indicateur en recul. Séparer les services d'administration a été essayé puis écarté : les plus grosses classes s'allègent, mais le pourcentage baisse encore. & 5.G.3\\
+M2 : classes avec CBO $\leq$ 9 & 73,2\,\%, seuil 85\,\% \koun{} (75,5\,\% à \code{v0})\newline nouvelles classes $>$ 9~: 2, seuil~0~\koun & Indicateur en recul. Séparer les services d'administration a été essayé puis écarté : les plus grosses classes s'allègent, mais le pourcentage baisse encore. Les deux classes comptées comme nouvelles sont \code{AccountDataService} (16), vraiment nouvelle, et \code{CurrentUserService} (21), qui a seulement été déplacée. & 5.G.3\\
 M6 : méthodes trop complexes & total~: 16 sur 16 \okun\newline nouveau code~: 2, seuil~0~\koun & Deux méthodes de \code{ApplicationService}. La CI n'affichait que le total, donc l'écart n'a été vu qu'à la mesure finale. & 5.Y.3\\\bottomrule
 \end{tabularx}
 
