@@ -142,12 +142,13 @@ mesure S1 ne lit pas ce fichier, donc les deux copies restent comptées (S1~=~4)
 \textbf{Limites de la mesure.}
 \begin{itemize}
 \item \code{git grep} et les règles du projet ne cherchent que la valeur connue. Chaima a signalé une
-  \textbf{seconde variante}, sous forme d'empreintes bcrypt, dans les premiers scripts de seed
-  (\code{02-seed-tunisia-data.js} et \code{seed-db.js}, dans \code{backend/scripts/}). Elle date de l'import
-  initial (\code{2106a26}), donc de \code{v0-baseline} : ce n'est pas un ajout, et elle n'est pas en
-  clair. Elle n'est donc comptée ni dans S1 ni dans le « 0 en clair ». Elle a été retirée du code par
-  la PR \no22 (\code{d5c54b2}) et changée sur les postes. Les règles de mesure de \code{v1-final} ne
-  sont pas modifiées après coup.
+  \textbf{seconde variante} dans les premiers scripts de seed (\code{backend/scripts/}). Elle date de
+  l'import initial (\code{2106a26}), donc de \code{v0-baseline} : ce n'est pas un ajout, et elle
+  n'entre pas dans S1. Elle était en empreintes bcrypt, mais aussi en clair dans trois scripts
+  (\code{02-seed-tunisia-data.js}, \code{seed-db.js} et \code{generate-bcrypt-hash.js}) ; \code{git grep}
+  ne cherchait que la première valeur. Il n'en reste aucune à \code{v1-final} : elle a été retirée du
+  code par la PR \no22 (\code{d5c54b2}) et changée sur les postes. Les règles de mesure de
+  \code{v1-final} ne sont pas modifiées après coup.
 \item L'analyse de l'arborescence de \code{v1-final} signale 4~autres éléments, vérifiés un par un
   sans afficher les valeurs : une valeur d'exemple commentée, un libellé d'interface, le compte
   \code{admin:admin} du SonarQube jetable de la chaîne d'analyse et une valeur générique d'un script de
