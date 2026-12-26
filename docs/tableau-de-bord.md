@@ -91,12 +91,13 @@ Détail, preuves et limites : [`mesures/v1/dora-v1.md`](mesures/v1/dora-v1.md).
 
 | Verrou | Où | Indicateurs protégés |
 |---|---|---|
-| Branche `main` protégée : 7 contrôles obligatoires, 1 approbation, administrateurs inclus | réglages GitHub | tous |
+| Branche `main` protégée : 10 contrôles obligatoires, 1 approbation, administrateurs inclus | réglages GitHub | tous |
+| Branche `develop` protégée (26/12) : 10 contrôles obligatoires, administrateurs inclus | réglages GitHub | tous |
 | Gitleaks (règles du projet) sur chaque PR, bloquant | `.github/workflows/securite.yml` | S1 |
 | Tests négatifs des 3 routes, dans « Tests unitaires » obligatoire | `ApplicationStatusRoutesSecurityTest` | S2 |
 | Trivy CRITICAL + vérification des exceptions, npm audit critical, bloquants | `.github/workflows/securite.yml` | complément sécurité |
 | Quality Gate SonarQube du contrat | `.github/workflows/ci.yml` (Yosr) : bloquant sur chaque PR, code global et code ajouté par la PR | M1, M4–M7 |
-| ArchUnit / M1 / M2b en CI | Ghaya *(en cours)* | S3, S4, M3 |
+| Audit des endpoints (M1), `ImpersonationAuditIT` (M2b) et ArchUnit (cycles), obligatoires | CI (Ghaya + Malek) | S3, S4, M3 |
 
 ## 6. Pré-mesure Sécurité (23/12/2026) — essai de la chaîne avant `v1-final`
 

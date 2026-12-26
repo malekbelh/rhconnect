@@ -1,0 +1,235 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Control --- partie de Yosr Ben Abroug
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 5 Control (Yosr) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Control}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 5 : Control}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 5 --- Control}\\[3pt]
+{\large Testabilité, analysabilité et livraison : re-mesure, écarts et verrous}\\[3pt]
+{\normalsize Yosr Ben Abroug --- indicateurs M1, M4 à M7 et DORA}
+\end{center}
+
+La phase Control vérifie que les améliorations de la phase~4 tiennent quand on re-mesure, que les
+écarts restants sont expliqués, et que des verrous empêchent le retour en arrière. Toutes les valeurs
+« après » de cette partie viennent du tag \code{v1-final}. L'usage de l'IA pour ce travail est
+déclaré dans \code{docs/IA.md}.
+
+\section*{5.Y.1 --- Protocole de re-mesure}
+\addcontentsline{toc}{section}{5.Y.1 --- Protocole de re-mesure}
+
+Comparer l'avant et l'après n'a de sens que si la mesure est la même. Trois règles ont été suivies :
+\begin{itemize}
+\item \textbf{Une version figée.} Le travail de la phase~4 a été fusionné dans \code{main} (PR \no54),
+  puis le tag \code{v1-final} a été posé le 26/12/2026 sur le commit \code{a1442b4}, une fois la CI et
+  le déploiement verts. Le code mesuré ne peut plus changer.
+\item \textbf{Les mêmes outils.} L'analyse tourne dans le même conteneur (\code{infra/analyse/}), avec
+  les mêmes versions qu'à \code{v0} : SonarQube 10.7.0 (profil « Sonar way ») et SonarScanner 6.2.1.4610.
+\item \textbf{Un nouveau code bien défini.} C'est toute ligne ajoutée ou modifiée depuis
+  \code{v0-baseline}, comme le prévoit le contrat qualité.
+\end{itemize}
+
+La mesure a été lancée sur GitHub Actions à partir du tag, le jour même (run \code{51950098577}) :
+
+\smallskip
+\noindent\code{gh workflow run analyse.yml -{}-ref v1-final}
+
+\smallskip
+Les rapports bruts sont dans \code{docs/mesures/v1/}. Le dossier \code{docs/mesures/v0/} n'est jamais
+réécrit.
+
+\section*{5.Y.2 --- Testabilité et analysabilité : avant et après}
+\addcontentsline{toc}{section}{5.Y.2 --- Testabilité et analysabilité}
+
+\begin{tabularx}{\textwidth}{@{}L P{2.6cm} P{2.4cm} P{2.6cm} c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil (ferme)} & \textbf{Après (\code{v1})} & \\\midrule
+M1 : couverture de lignes du backend & 0\,\% & $\geq$ 30\,\% & \textbf{48,6\,\%} & \okun\\
+M1 : couverture du nouveau code & sans objet & $\geq$ 80\,\% & \textbf{89,0\,\%} & \okun\\
+M4 : note de maintenabilité du nouveau code & sans objet & A & \textbf{A} & \okun\\
+M5 : duplication du nouveau code & sans objet & $\leq$ 3\,\% & \textbf{0,3\,\%} & \okun\\
+M6 : méthodes trop complexes ($>$ 15), total & 33 & $\leq$ 16 & \textbf{16} & \okun\\
+M6 : méthodes trop complexes, nouveau code & sans objet & 0 & \textbf{2} & \koun\\
+M7 : dette technique & 0,4\,\%, note A & note A & \textbf{0,3\,\%, note A} & \okun\\
+M7 : duplication globale & 3,8\,\% & $\leq$ 3\,\% & \textbf{2,9\,\%} & \okun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~seuil atteint \quad \koun~seuil non atteint (écart expliqué en 5.Y.3).}
+
+\textbf{Ce qui explique ces résultats.}
+\begin{itemize}
+\item \textbf{Couverture (Y2).} À \code{v0}, les tests étaient désactivés dans le \code{pom.xml}. Ils sont
+  réactivés, et des tests unitaires et d'intégration couvrent les services les plus risqués. Les
+  derniers (PR \no53) portent sur les règles d'accès : lecture d'un CV, modération d'une offre,
+  suppression d'un compte. Neuf de ces règles ont été cassées volontairement dans une copie du
+  projet : les tests ont détecté les neuf.
+\item \textbf{Duplication (Y4).} Les pages de notifications du candidat et de l'entreprise, presque
+  identiques, partagent maintenant le même module (PR \no42).
+\item \textbf{Complexité (Y4).} Quinze fonctions des deux frontends ont été découpées sans changement de
+  comportement (PR \no52).
+\end{itemize}
+
+La baisse ne vient pas d'une suppression de code : le projet garde le même nombre de lignes
+(39\,177 à \code{v0}, 39\,252 à \code{v1}), alors que les \textit{code smells} passent de 714 à 527.
+
+\section*{5.Y.3 --- Écart : 2 méthodes trop complexes dans le nouveau code}
+\addcontentsline{toc}{section}{5.Y.3 --- Écart sur M6}
+
+\textbf{Constat.} Le total demandé est atteint (16), mais le contrat demande aussi 0~méthode au-dessus
+de 15 dans le nouveau code. Il y en a deux, dans \code{ApplicationService} :
+
+\begin{tabularx}{\textwidth}{@{}P{3.4cm} P{2.6cm} P{1.6cm} L@{}}\toprule
+\rowcolor{gris}\textbf{Méthode} & \textbf{Avant} & \textbf{Après} & \textbf{Ce qui a changé}\\\midrule
+\code{submitApplication} & sous le seuil & 16 & deux contrôles ajoutés : offre publiée, offre non expirée\\
+\code{toResponse} & 36 & 38 & méthode déjà trop complexe à \code{v0}, modifiée depuis\\\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Cause.} Ces changements datent du 01/12, avant la réduction de complexité. Le pipeline affichait
+seulement le \textbf{total} de méthodes complexes, pas celles du nouveau code : l'écart n'a été vu
+qu'à la mesure finale, en comparant les 16~méthodes une à une avec celles de \code{v0}.
+
+\textbf{Décision.} Garder \code{v1-final} et déclarer l'écart. Corriger après la mesure aurait obligé à
+déplacer le tag et à refaire toutes les mesures de l'équipe. Les deux contrôles ajoutés à
+\code{submitApplication} corrigent un défaut : ils doivent rester.
+
+\textbf{Action prévue.} Découper les deux méthodes dans la version suivante (le total passerait à~14) et
+faire échouer la CI quand une PR ajoute une méthode au-dessus de~15.
+
+\section*{5.Y.4 --- Livraison : indicateurs DORA}
+\addcontentsline{toc}{section}{5.Y.4 --- Indicateurs DORA}
+
+\begin{tabularx}{\textwidth}{@{}P{5.0cm} P{3.0cm} L@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Après (\code{v1})}\\\midrule
+Fréquence de déploiement (définition de \code{v0}) & 0 & \textbf{0}\\
+Livraisons automatiques depuis \code{main} & 0, aucun mécanisme & \textbf{1} (version 1.0.2, le 26/12)\\
+Délai du commit à l'image publiée & non mesurable & médiane de \textbf{4,6~jours} (114~commits)\\
+Délai de la fusion à l'image publiée & non mesurable & \textbf{9~min 03~s}\\
+Déploiements problématiques & non applicable & livraisons automatiques : \textbf{0 sur 1}\\
+Temps de rétablissement & non mesurable & pipeline : médiane de \textbf{3~h~24} (3~incidents)\\\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Pourquoi deux chiffres pour la fréquence.} À \code{v0}, un déploiement veut dire : une version
+accessible à des utilisateurs extérieurs à l'équipe. Notre \textit{staging} est créé sur la machine de
+GitHub puis supprimé, et aucun déploiement n'a été fait sur le PC du test utilisateurs. Avec cette
+définition, la valeur reste donc~0. Écrire~1 changerait la définition entre l'avant et l'après. Mais
+écrire seulement~0 cacherait le progrès réel : une fusion vers \code{main} publie, démarre et vérifie
+maintenant une version sans commande manuelle.
+
+\textbf{Pourquoi 4,6~jours.} Le pipeline est rapide, mais tout a été livré en une seule fois :
+\code{main} n'avait rien reçu entre le 01/12 et le 26/12. Le frein est le rythme des fusions.
+
+\textbf{Incidents.} Les trois incidents ont été détectés par le pipeline sur \code{develop}, pas en
+production : deux CVE critiques publiées pendant la phase~4 (3~h~07 et 3~h~24) et un build du
+frontend cassé (26~h~05). Le détail et les preuves sont dans \code{docs/mesures/v1/dora-v1.md}.
+
+\clearpage
+\section*{5.Y.5 --- Verrous : ce qui empêche le retour en arrière}
+\addcontentsline{toc}{section}{5.Y.5 --- Verrous}
+
+\begin{tabularx}{\textwidth}{@{}P{4.7cm} L P{2.1cm} P{1.9cm}@{}}\toprule
+\rowcolor{gris}\textbf{Verrou} & \textbf{Ce qu'il bloque} & \textbf{Indicateurs} & \textbf{Partie}\\\midrule
+Quality Gate SonarQube (PR \no49) & vers \code{develop}, une PR dont le code ajouté a moins de 80\,\% de couverture, plus de 3\,\% de duplication ou une note inférieure à~A ; partout, un code global hors contrat & M1, M4, M5, M7 & Yosr\\
+Tests unitaires et d'intégration & un comportement cassé & M1, S2, S4 & toutes\\
+Gitleaks, Trivy, npm audit & un nouveau secret, une CVE critique non justifiée & S1, CVE & Malek\\
+Audit des endpoints, ArchUnit & un endpoint sensible sans audit, un cycle entre packages & S3, M3 & Ghaya + Malek\\
+\code{main} et \code{develop} protégées & une fusion avec un des 10~contrôles obligatoires au rouge & tous & Malek\\
+Déploiement après une CI verte seulement & la publication d'une version non vérifiée & DORA & Yosr\\\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Preuves que ces verrous bloquent :}
+\begin{itemize}
+\item \textbf{PR \no27, démonstration :} la protection contre les scripts est retirée volontairement, le test
+  \code{XssSanitizerTest} échoue (run \code{50648643078}). PR fermée sans fusion.
+\item \textbf{PR \no50, démonstration :} du code sans test donne 0\,\% de couverture sur le code ajouté, le
+  Quality Gate échoue (run \code{51779216384}). PR fermée sans fusion.
+\item \textbf{PR \no47 et \no48, cas réels :} le code ajouté n'était couvert qu'à 78,6\,\%, le Quality Gate a refusé
+  les deux PR (runs \code{51865224102} et \code{51865960872}). Des tests ont été ajoutés avant la fusion.
+\item \textbf{PR \no54, cas réel :} la mise en production a été arrêtée par Gitleaks, puis débloquée par une
+  exception limitée et documentée (PR \no55).
+\end{itemize}
+
+\textbf{Ce qui n'est pas verrouillé.} Le nombre de méthodes trop complexes (M6) est affiché mais ne
+bloque pas : ce n'est pas une métrique de SonarQube. C'est pourquoi l'écart de 5.Y.3 n'a pas été
+signalé plus tôt.
+De plus, SonarQube ignore la couverture et la duplication d'une PR de moins de 20~lignes.
+
+\section*{5.Y.6 --- Limites et suite}
+\addcontentsline{toc}{section}{5.Y.6 --- Limites et suite}
+
+\begin{itemize}
+\item La couverture ne concerne que le backend Java, et 51,4\,\% de ses lignes ne sont pas couvertes :
+  surtout du code antérieur à \code{v0}. Les frontends n'ont pas de tests automatiques mesurés.
+\item La couverture de \code{v0} avait été mesurée sur un poste local, avec une autre version de JaCoCo
+  (0.8.14, contre 0.8.13 dans le \code{pom.xml}). Cela ne change pas le 0\,\%, car aucun test ne tournait.
+\item M6 est exactement au seuil : une seule méthode complexe de plus le ferait dépasser.
+\item Hors contrat, SonarQube signale encore 26~bugs (29 à \code{v0}) et garde la note de fiabilité~E.
+\item Une seule livraison depuis \code{main} : le taux de 0 sur 1 ne permet pas de conclure.
+\end{itemize}
+
+\textbf{Pour la version suivante :} découper les deux méthodes de 5.Y.3 et bloquer M6 dans la CI ;
+fusionner vers \code{main} plus souvent, par petits lots ; installer le \textit{staging} sur une machine
+accessible aux utilisateurs du test.
+
+\end{document}

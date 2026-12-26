@@ -431,6 +431,17 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 - **Décision humaine** : garder `v1-final` et déclarer cet écart, au lieu de corriger puis de
   refaire le tag ; donner deux chiffres pour la fréquence de déploiement, avec l'explication.
 
+### Yosr : phase 5, chapitre Control, branche `docs/control-yosr`
+
+- **Tâche demandée** : rédiger la partie de Yosr du chapitre Control (M1, M4 à M7, DORA, verrous).
+- **Produit par l'IA** : `docs/control/yosr-control.tex`, plan du chapitre et liste des verrous du
+  tableau de bord.
+- **Vérifié** : valeurs reprises des rapports de `docs/mesures/v1/` ; chaque preuve de blocage relue
+  dans le journal du run cité ; document compilé en PDF.
+- **Erreur de l'IA rattrapée** : la synthèse automatique affiche JaCoCo 0.8.12, alors que le
+  `pom.xml` utilise la version 0.8.13. Corrigé dans le chapitre.
+- **Décision humaine** : les parties de Ghaya reprises par Malek sont signées « Ghaya + Malek ».
+
 ### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
 
 - **Contexte** : les tâches de phase 4 de Ghaya ont été faites par Malek, avec
