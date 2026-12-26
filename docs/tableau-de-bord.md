@@ -24,8 +24,8 @@ Statut : ✅ seuil atteint · ⚠️ amélioré mais seuil non atteint · ❌ no
 |---|---|---|---|---|---|---|---|
 | S1 | Confidentialité | Secrets ajoutés après `v0-baseline` (Gitleaks, règles du projet) | Malek | 0 alerte Gitleaks (règles par défaut), mais mot de passe de démo en dur dans **5 emplacements** (non détecté par les règles par défaut) | **0** (FERME) | **4** dans l'historique (187 commits), toutes antérieures au contrôle bloquant ; **0** fichier du code actuel avec le mot de passe en clair (5 à `v0` rejoué) | ❌ (écart expliqué) |
 | S2 | Intégrité | Routes de statut couvertes par un test HTTP négatif + tests service | Malek | **0/3** (faille : `CANDIDATE` autorisé sur `PUT /api/applications/{id}`) | **3/3** (FERME) | **3/3** | ✅ |
-| S3 | Responsabilité | M1 : endpoints sensibles audités | Ghaya | **26/62** (41,9 %) | **62/62** (FERME) | **62/62** | ✅ |
-| S4 | Responsabilité | M2b : scénarios d'impersonation S1 et S2 réussis | Ghaya | **0/2** | **2/2** (FERME) | **2/2** | ✅ |
+| S3 | Responsabilité | M1 : endpoints sensibles audités | Ghaya + Malek | **26/62** (41,9 %) | **62/62** (FERME) | **62/62** | ✅ |
+| S4 | Responsabilité | M2b : scénarios d'impersonation S1 et S2 réussis | Ghaya + Malek | **0/2** | **2/2** (FERME) | **2/2** | ✅ |
 
 Rapports : [`v1/securite/securite-contrat-v1.md`](mesures/v1/securite/securite-contrat-v1.md),
 [`v0-rejoue/securite/securite-contrat-v0-rejoue.md`](mesures/v0-rejoue/securite/securite-contrat-v0-rejoue.md),
@@ -67,8 +67,8 @@ le « 0 en clair » ; elle doit aussi être changée. L'analyse de l'arborescenc
 | # | Sous-caract. | Indicateur | Resp. | Avant (`v0`) | Seuil | Après (`v1`) | Statut |
 |---|---|---|---|---|---|---|---|
 | M1 | Testabilité | Couverture de lignes Java du backend (JaCoCo) | Yosr | **0 %** (tests désactivés, `<skip>true</skip>`) | global **≥ 30 %** ; nouveau code **≥ 80 %** (FERME) | global **48,6 %** ; nouveau code **89,0 %** | ✅ |
-| M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | **73,2 %** (134/183) ; 2 classes au nom nouveau > 9 : `AccountDataService` (16, ajoutée par `Fixversion0`) et `CurrentUserService` (21, déplacée de `service.util`, 17 à `v0`) | ❌ (écart expliqué) |
-| M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya | **1** (`audit` ↔ `service`) | **0** (FERME) | **0** | ✅ |
+| M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya + Malek | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | **73,2 %** (134/183) ; 2 classes au nom nouveau > 9 : `AccountDataService` (16, ajoutée par `Fixversion0`) et `CurrentUserService` (21, déplacée de `service.util`, 17 à `v0`) | ❌ (écart expliqué) |
+| M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya + Malek | **1** (`audit` ↔ `service`) | **0** (FERME) | **0** | ✅ |
 
 Rapports : [`v1/modularite/`](mesures/v1/modularite/) (CBO, cycles). M2 : la séparation des services
 d'administration a été essayée puis écartée, car elle fait reculer cet indicateur (CKJM compte le couplage
@@ -114,9 +114,9 @@ Détail, preuves et limites : [`mesures/v1/dora-v1.md`](mesures/v1/dora-v1.md).
 | Tests négatifs des 3 routes, dans « Tests unitaires » obligatoire | `ApplicationStatusRoutesSecurityTest` | S2 |
 | Trivy CRITICAL + vérification des exceptions, npm audit critical, bloquants | `.github/workflows/securite.yml` | complément sécurité |
 | Quality Gate SonarQube du contrat | `.github/workflows/ci.yml` (Yosr) : bloquant sur chaque PR, code global et code ajouté par la PR | M1, M4–M7 |
-| `ArchitectureTest` (aucun cycle) dans « Tests unitaires », obligatoire | `backend/src/test/.../architecture/` | M3 |
-| `ImpersonationAuditIT` et `AuditJournalIT` dans « Tests d'intégration », obligatoire | `backend/src/test/.../it/` | S3, S4 |
-| « Audit des endpoints (M1) » : refuse un endpoint sensible sans audit, obligatoire | `.github/workflows/ci.yml` | S3 |
+| `ArchitectureTest` (aucun cycle) dans « Tests unitaires », obligatoire | `backend/src/test/.../architecture/` (Ghaya + Malek) | M3 |
+| `ImpersonationAuditIT` et `AuditJournalIT` dans « Tests d'intégration », obligatoire | `backend/src/test/.../it/` (Ghaya + Malek) | S3, S4 |
+| « Audit des endpoints (M1) » : refuse un endpoint sensible sans audit, obligatoire | `.github/workflows/ci.yml` (Ghaya + Malek) | S3 |
 
 ## 6. Pré-mesure Sécurité (23/12/2026) — essai de la chaîne avant `v1-final`
 
