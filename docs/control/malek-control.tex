@@ -150,14 +150,14 @@ Gitleaks (règles du projet), bloquant sur chaque PR & un nouveau secret, y comp
 \code{ApplicationStatus\-Routes\-Security\-Test} dans « Tests unitaires » & le retour du rôle \code{CANDIDATE} sur une route de statut & S2\\
 Trivy CRITICAL, avec vérification des exceptions & une CVE critique non justifiée ; une justification devenue fausse & CVE\\
 npm audit critical (3~projets) & une dépendance npm critique & npm\\
-\code{main} : 9~contrôles obligatoires, 1~approbation, administrateurs inclus & une fusion sans revue ou avec un contrôle rouge & tous\\
-\code{develop} protégée (26/12) : 9~contrôles obligatoires, ni \textit{force push} ni suppression & une fusion vers \code{develop} avec un contrôle rouge & tous\\\bottomrule
+\code{main} : 10~contrôles obligatoires, 1~approbation, administrateurs inclus & une fusion sans revue ou avec un contrôle rouge & tous\\
+\code{develop} protégée (26/12) : 10~contrôles obligatoires, administrateurs inclus, sans \textit{force push} ni suppression & une fusion vers \code{develop} avec un contrôle rouge & tous\\\bottomrule
 \end{tabularx}
 
 \smallskip
-Les 9~contrôles sont : build, tests unitaires, tests d'intégration, Gitleaks, Trivy, npm audit des
-3~projets et Quality Gate SonarQube. Le contrôle « Audit des endpoints (M1) » de Ghaya sera ajouté
-aux contrôles obligatoires de \code{main} une fois sa PR fusionnée.
+Les 10~contrôles sont : build, tests unitaires, tests d'intégration, Gitleaks, Trivy, npm audit des
+3~projets, Quality Gate SonarQube et « Audit des endpoints (M1) » de Ghaya (ajouté le 26/12, après
+la fusion de la PR \no47).
 
 \textbf{Preuves que les verrous bloquent} (phase~4) : un faux secret et l'ancien \code{pom.xml}
 (13~CVE) sont refusés par la CI ; en remettant le rôle \code{CANDIDATE} sur \code{PUT}, le test passe
@@ -182,8 +182,6 @@ Le dossier \code{docs/mesures/v0/} n'est jamais réécrit : il contient les rapp
 \begin{itemize}
 \item Après la pose de \code{v1-final} : lancer les deux mesures ci-dessus, remplacer les valeurs
   « pré-mesure » de 5.M.1 et remplir \code{docs/tableau-de-bord.md}.
-\item Ajouter « Audit des endpoints (M1) » aux contrôles obligatoires de \code{main} après la fusion
-  de la PR de Ghaya.
 \end{itemize}
 
 \end{document}

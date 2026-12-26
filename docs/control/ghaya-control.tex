@@ -74,7 +74,7 @@
 \noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small
 \textbf{Brouillon.} Les valeurs « après » définitives viennent de la re-mesure de \code{v1-final},
 avec les mêmes scripts qu'en phase~2. Les valeurs données ici ont été mesurées sur les branches des
-PR \no45 à \no48 ; elles sont marquées comme telles. La PR \no47 (M1) n'est pas encore fusionnée.}}
+PR \no45 à \no48 ; elles sont marquées comme telles. Les quatre PR sont fusionnées dans \code{develop}.}}
 
 \medskip
 La phase Control vérifie que les améliorations de la phase~4 tiennent quand on re-mesure, que les
@@ -88,7 +88,7 @@ pour ce travail est déclaré dans \code{docs/IA.md}.
 \rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Pré-mesure puis \code{v1-final}} & \\\midrule
 M3 : cycles entre packages (ArchUnit) & 1 (\code{audit} $\leftrightarrow$ \code{service}) & 0 (ferme) & \textbf{0} (PR \no45, fusionnée) ; \amesurer & \okun\\
 S4 (M2b) : scénarios d'impersonation réussis & 0/2 & 2/2 (ferme) & \textbf{2/2} (PR \no46, fusionnée) ; \amesurer & \okun\\
-S3 (M1) : endpoints sensibles audités & 26/62 (41,9\,\%) & 62/62 (ferme) & \textbf{62/62} sur la branche de la PR \no47 ; \amesurer & \okun\\
+S3 (M1) : endpoints sensibles audités & 26/62 (41,9\,\%) & 62/62 (ferme) & \textbf{62/62} (PR \no47, fusionnée) ; \amesurer & \okun\\
 M2 : classes avec CBO $\leq$ 9 (CKJM) & 75,5\,\% (139/184) & $\geq$ 85\,\%, 0~nouvelle classe $>$ 9 & \textbf{73,2\,\%} (134/183) avant l'expérience de 5.G.3 ; \amesurer & \koun\\\bottomrule
 \end{tabularx}
 
@@ -106,8 +106,8 @@ S3 (M1) & Les 62~endpoints sensibles écrivent dans le journal d'audit (PR \no47
 \end{tabularx}
 
 \smallskip
-Le contrôle « Audit des endpoints (M1) » sera ajouté aux contrôles obligatoires de \code{main} et
-\code{develop} une fois la PR \no47 fusionnée.
+Depuis la fusion de la PR \no47 (26/12), le contrôle « Audit des endpoints (M1) » est obligatoire sur
+\code{main} et sur \code{develop}.
 
 \textbf{Preuve que les tests servent.} Avec l'ancienne version de l'aspect d'audit, le nouveau test
 \code{modifier\_son\_profil\_est\_journalise\_sans\_les\_donnees\_personnelles} échoue : il détecte
@@ -157,10 +157,9 @@ vont dans \code{docs/mesures/v1/} ; \code{docs/mesures/v0/} n'est jamais réécr
 \addcontentsline{toc}{section}{5.G.5 --- Reste à faire}
 
 \begin{itemize}
-\item Après la fusion des PR \no47 et \no48 et la pose de \code{v1-final} : lancer les scripts,
+\item Après la pose de \code{v1-final} : lancer les scripts,
   remplacer les valeurs « pré-mesure » de 5.G.1 et remplir \code{docs/tableau-de-bord.md}.
 \item Re-mesurer M2 (CKJM) sur \code{v1-final} et compter les nouvelles classes avec CBO $>$ 9.
-\item Ajouter « Audit des endpoints (M1) » aux contrôles obligatoires de \code{main} et \code{develop}.
 \end{itemize}
 
 \end{document}
