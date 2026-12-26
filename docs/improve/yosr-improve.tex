@@ -153,7 +153,7 @@ Backend complet & 0\,\% & \textbf{48,6\,\%}\\
 \code{CandidateService} & 0\,\% & 83,2\,\%\\
 \code{ApplicationService} & 0\,\% & 82,9\,\%\\
 \code{OfferService} & 0\,\% & 80,6\,\%\\
-\code{VerificationService} & 0\,\% & 65,2\,\%\\\bottomrule
+\code{VerificationService} & 0\,\% & 65,3\,\%\\\bottomrule
 \end{tabularx}
 
 \smallskip
@@ -219,7 +219,8 @@ méthodes d'\code{ApplicationService} viennent du nouveau code, alors que la cib
 
 \textbf{Résultat.} La fusion de la PR \no54, le 26/12/2026, a déclenché la première livraison automatique :
 version \textbf{1.0.2}, images publiées 9~min~03~s après la fusion, quatre vérifications réussies (run
-\code{51949349693}).
+\code{51949349693}). GitHub affiche le commit \code{ec48970} pour ce run, car il montre la branche par
+défaut ; le journal prouve que la version publiée est bien \code{a1442b4}, le commit de \code{v1-final}.
 
 \textbf{Limite.} Ce \textit{staging} est créé sur la machine de GitHub puis supprimé. Il prouve que la version
 démarre, mais aucun utilisateur extérieur n'y accède. Le même script peut servir sur le PC du test
