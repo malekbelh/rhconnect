@@ -124,8 +124,9 @@ pas le faire.
 \code{v0-baseline} et les anciennes branches gardent le mot de passe : ce sont les copies comptées par S1.
 
 \textbf{Mesure compensatoire.} Le mot de passe est donc considéré comme connu et doit être changé partout
-où il a servi, c'est-à-dire sur les postes de l'équipe ; \aconfirmer{vérification des postes à faire avant le
-rendu}. Le \textit{staging} n'est pas concerné : il est temporaire et n'a pas de compte de démonstration. Depuis la mise en place du contrôle bloquant,
+où il a servi, c'est-à-dire sur les postes de l'équipe. Les quatre membres ont vérifié leur poste le
+26/12 : ni ce mot de passe ni sa seconde variante ne servent encore, que ce soit dans les fichiers
+\code{.env} ou pour les comptes de démonstration de la base locale. Le \textit{staging} n'est pas concerné : il est temporaire et n'a pas de compte de démonstration. Depuis la mise en place du contrôle bloquant,
 \textbf{0}~secret a été ajouté. Les faux positifs vérifiés (identifiants SonarQube, sélecteurs CSS,
 valeurs de test) sont déclarés avec leur raison dans \code{.gitleaks.toml} et \code{.gitleaksignore} ;
 le mot de passe de démonstration n'y est jamais exclu, et la mesure S1 lit ces deux fichiers.
@@ -141,9 +142,12 @@ mesure S1 ne lit pas ce fichier, donc les deux copies restent comptées (S1~=~4)
 \textbf{Limites de la mesure.}
 \begin{itemize}
 \item \code{git grep} et les règles du projet ne cherchent que la valeur connue. Chaima a signalé une
-  \textbf{seconde variante} dans les premiers scripts de seed : elle n'est comptée ni dans S1 ni dans le
-  « 0 en clair ». Elle doit être changée elle aussi. Les règles de mesure de \code{v1-final} ne sont pas
-  modifiées après coup.
+  \textbf{seconde variante}, sous forme d'empreintes bcrypt, dans les premiers scripts de seed
+  (\code{02-seed-tunisia-data.js} et \code{seed-db.js}, dans \code{backend/scripts/}). Elle date de l'import
+  initial (\code{2106a26}), donc de \code{v0-baseline} : ce n'est pas un ajout, et elle n'est pas en
+  clair. Elle n'est donc comptée ni dans S1 ni dans le « 0 en clair ». Elle a été retirée du code par
+  la PR \no22 (\code{d5c54b2}) et changée sur les postes. Les règles de mesure de \code{v1-final} ne
+  sont pas modifiées après coup.
 \item L'analyse de l'arborescence de \code{v1-final} signale 4~autres éléments, vérifiés un par un
   sans afficher les valeurs : une valeur d'exemple commentée, un libellé d'interface, le compte
   \code{admin:admin} du SonarQube jetable de la chaîne d'analyse et une valeur générique d'un script de
@@ -201,13 +205,5 @@ appelé par la chaîne d'analyse :
   \code{NOUVEAU\_CODE\_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1}.
 \end{itemize}
 Le dossier \code{docs/mesures/v0/} n'est jamais réécrit : il contient les rapports de la phase~2.
-
-\section*{5.M.6 --- Reste à faire}
-\addcontentsline{toc}{section}{5.M.6 --- Reste à faire}
-
-\begin{itemize}
-\item Vérifier que le mot de passe de démonstration et sa seconde variante sont changés sur les postes
-  de l'équipe, puis retirer la mention « à faire » de 5.M.2.
-\end{itemize}
 
 \end{document}

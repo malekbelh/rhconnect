@@ -56,10 +56,11 @@ pas ce fichier : ces copies restent comptées.
 **S1, ce que veut dire « 0 en clair » :** il s'agit du **code actuel** (fichiers suivis à `v1-final`, même
 `git grep` qu'en phase 2), **pas de l'historique**. L'historique garde les 4 copies comptées par S1, comme
 `v0-baseline` et les anciennes branches. Le mot de passe doit donc être considéré comme connu et changé partout
-où il a servi : sur les postes de l'équipe (*à vérifier*). Le *staging* n'est pas concerné : il est temporaire et
+où il a servi : sur les postes de l'équipe (vérifiés par les quatre membres le 26/12). Le *staging* n'est pas concerné : il est temporaire et
 n'a pas de compte de démonstration. **Limite de la mesure :** `git grep` et les règles du projet ne cherchent que la valeur connue.
-Une seconde variante, signalée par Chaima dans les premiers scripts de seed, n'est comptée ni dans S1 ni dans
-le « 0 en clair » ; elle doit aussi être changée. L'analyse de l'arborescence de `v1-final` signale par ailleurs
+Une seconde variante (empreintes bcrypt), signalée par Chaima dans les premiers scripts de seed, n'est comptée ni dans S1 ni dans
+le « 0 en clair » : elle date de l'import initial (`2106a26`, déjà dans `v0-baseline`) et n'est pas en clair. Elle a été retirée
+du code (PR #22, `d5c54b2`) et changée sur les postes. L'analyse de l'arborescence de `v1-final` signale par ailleurs
 4 faux positifs, vérifiés un par un : une valeur d'exemple commentée, un libellé d'interface, le compte
 `admin:admin` du SonarQube jetable de la chaîne d'analyse et une valeur générique d'un script de test.
 
