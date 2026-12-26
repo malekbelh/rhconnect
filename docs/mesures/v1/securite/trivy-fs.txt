@@ -1,0 +1,309 @@
+
+backend/pom.xml (pom)
+=====================
+Total: 30 (UNKNOWN: 0, LOW: 0, MEDIUM: 15, HIGH: 9, CRITICAL: 6)
+
+┌────────────────────────────────────────────────────┬─────────────────────┬──────────┬──────────┬───────────────────┬───────────────────────────────┬──────────────────────────────────────────────────────────────┐
+│                      Library                       │    Vulnerability    │ Severity │  Status  │ Installed Version │         Fixed Version         │                            Title                             │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┼──────────┼───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ com.fasterxml.jackson.core:jackson-core            │ CVE-2026-89407      │ HIGH     │ fixed    │ 2.21.4            │ 2.18.11, 2.21.7, 2.22.3       │ com.fasterxml.jackson/jackson-core:                          │
+│                                                    │                     │          │          │                   │                               │ tools.jackson.core/jackson-core: Jackson-core: Denial of     │
+│                                                    │                     │          │          │                   │                               │ Service via regular expression backtracking                  │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-89407                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-89425      │          │          │                   │ 2.21.7, 2.22.3, 2.18.11       │ com.fasterxml.jackson.core/jackson-core: Jackson-core:       │
+│                                                    │                     │          │          │                   │                               │ Denial of Service via unbounded StringBuilder growth during  │
+│                                                    │                     │          │          │                   │                               │ malformed token...                                           │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-89425                   │
+├────────────────────────────────────────────────────┼─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ com.fasterxml.jackson.core:jackson-databind        │ CVE-2026-68497      │          │          │                   │ 2.18.10, 2.21.6, 2.22.2       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                     │          │          │                   │                               │ tools.jackson.core/jackson-databind: jackson-databind: CPU   │
+│                                                    │                     │          │          │                   │                               │ Denial of Service via unbounded numeric parsing              │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-68497                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-91776      │          │          │                   │ 2.18.11, 2.21.7, 2.22.3       │ jackson-databind: com.fasterxml.jackson/jackson-core:        │
+│                                                    │                     │          │          │                   │                               │ jackson-databind: Denial of Service via unbounded cache      │
+│                                                    │                     │          │          │                   │                               │ growth in TypeDeserializerBase...                            │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-91776                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-91777      │          │          │                   │ 2.21.7, 2.18.11, 2.22.3       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                     │          │          │                   │                               │ tools.jackson.core:jackson-databind: Jackson-databind:       │
+│                                                    │                     │          │          │                   │                               │ Denial of Service via quadratic forward-reference completion │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-91777                   │
+│                                                    ├─────────────────────┼──────────┤          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-19032      │ MEDIUM   │          │                   │ 2.18.10, 2.21.6, 2.22.2       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                     │          │          │                   │                               │ tools.jackson.core/jackson-databind: Jackson-databind:       │
+│                                                    │                     │          │          │                   │                               │ Uncontrolled URI scheme resolution in Path deserialization   │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-19032                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-54515      │          │          │                   │ 3.1.4, 2.18.9, 2.21.5, 2.22.1 │ jackson-databind: jackson-databind: Ignored properties can   │
+│                                                    │                     │          │          │                   │                               │ be unexpectedly modified                                     │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-54515                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-59889      │          │          │                   │ 2.21.5, 2.18.9, 2.22.1        │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                     │          │          │                   │                               │ Jackson-databind: Privilege escalation via improper handling │
+│                                                    │                     │          │          │                   │                               │ of @JsonUnwrapped properties                                 │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59889                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-77310      │          │          │                   │ 2.18.9, 2.21.5, 2.22.1        │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                     │          │          │                   │                               │ jackson-databind: Server-Side Request Forgery and internal   │
+│                                                    │                     │          │          │                   │                               │ host enumeration via eager DNS...                            │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-77310                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-83557      │          │          │                   │ 2.18.10, 2.21.6, 2.22.2       │ com.fasterxml.jackson.core/jackson-databind:                 │
+│                                                    │                     │          │          │                   │                               │ tools.jackson.core/jackson-databind: jackson-databind: Path  │
+│                                                    │                     │          │          │                   │                               │ traversal via incomplete type validation                     │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-83557                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ GHSA-mhm7-754m-9p8w │          │          │                   │ 2.18.9, 2.21.5                │ jackson-databind: `@JsonView` bypass for creator properties  │
+│                                                    │                     │          │          │                   │                               │ with `@JsonTypeInfo(include=As.EXTERNAL_PROPERTY)`           │
+│                                                    │                     │          │          │                   │                               │ https://github.com/advisories/GHSA-mhm7-754m-9p8w            │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┼──────────┼───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ io.jsonwebtoken:jjwt-impl                          │ CVE-2026-142242     │ HIGH     │ affected │ 0.12.5            │                               │ JWT vulnerable to memory exhaustion through unbounded JWE    │
+│                                                    │                     │          │          │                   │                               │ decompression                                                │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-142242                  │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┼──────────┼───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ io.projectreactor:reactor-core                     │ CVE-2026-47857      │ MEDIUM   │ fixed    │ 3.7.19            │ 3.8.7                         │ io.projectreactor/reactor-core: Reactor Core: Denial of      │
+│                                                    │                     │          │          │                   │                               │ Service via Flux.windowTimeout operator with                 │
+│                                                    │                     │          │          │                   │                               │ fairBackpressure                                             │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47857                   │
+│                                                    ├─────────────────────┤          │          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-47863      │          │          │                   │                               │ io.projectreactor/reactor-core: Reactor Core: Denial of      │
+│                                                    │                     │          │          │                   │                               │ Service in bufferTimeout operator                            │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47863                   │
+├────────────────────────────────────────────────────┼─────────────────────┤          │          ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.commons:commons-lang3                   │ CVE-2025-48924      │          │          │ 3.17.0            │ 3.18.0                        │ commons-lang/commons-lang: org.apache.commons/commons-lang3: │
+│                                                    │                     │          │          │                   │                               │ Uncontrolled Recursion vulnerability in Apache Commons Lang  │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2025-48924                   │
+├────────────────────────────────────────────────────┼─────────────────────┤          │          ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.logging.log4j:log4j-api                 │ CVE-2026-49844      │          │          │ 2.24.3            │ 2.25.5, 2.26.1                │ org.apache.logging.log4j/log4j-api: Apache Log4j API:        │
+│                                                    │                     │          │          │                   │                               │ Malformed JSON output due to improper encoding of...         │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-49844                   │
+├────────────────────────────────────────────────────┼─────────────────────┤          │          ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.json:json                                      │ CVE-2026-59171      │          │          │ 20250107          │ 20260719                      │ org.json/json: JSON-java: Denial of Service via excessively  │
+│                                                    │                     │          │          │                   │                               │ long numeric input                                           │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59171                   │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┼──────────┼───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.boot:spring-boot-autoconfigure │ CVE-2026-59414      │ CRITICAL │ affected │ 3.5.16            │                               │ spring-boot: Possible authorization bypass due to mismatched │
+│                                                    │                     │          │          │                   │                               │ path normalization                                           │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59414                   │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┼──────────┼───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.security:spring-security-core  │ CVE-2026-59276      │ MEDIUM   │ fixed    │ 6.5.11            │ 7.1.1, 7.0.7                  │ org.springframework.security/spring-security-core: Spring    │
+│                                                    │                     │          │          │                   │                               │ Security: Information disclosure via timing attack in        │
+│                                                    │                     │          │          │                   │                               │ sensitive value comparison...                                │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59276                   │
+├────────────────────────────────────────────────────┼─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework.security:spring-security-web   │ CVE-2026-59273      │          │          │                   │ 7.1.3, 7.0.9                  │ Spring Security ELRequestMatcher permits code execution      │
+│                                                    │                     │          │          │                   │                               │ through unrestricted SpEL evaluation                         │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59273                   │
+│                                                    ├─────────────────────┤          │          │                   ├───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-59276      │          │          │                   │ 7.1.1, 7.0.7                  │ org.springframework.security/spring-security-core: Spring    │
+│                                                    │                     │          │          │                   │                               │ Security: Information disclosure via timing attack in        │
+│                                                    │                     │          │          │                   │                               │ sensitive value comparison...                                │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59276                   │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┤          ├───────────────────┼───────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-beans                   │ CVE-2026-59282      │ HIGH     │          │ 6.2.19            │ 7.0.9                         │ org.springframework:spring-beans: Spring Framework: Denial   │
+│                                                    │                     │          │          │                   │                               │ of Service via unbounded list growth in data...              │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59282                   │
+├────────────────────────────────────────────────────┼─────────────────────┤          │          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-web                     │ CVE-2026-47889      │          │          │                   │                               │ org.springframework/spring-webflux:                          │
+│                                                    │                     │          │          │                   │                               │ org.eclipse.jetty/jetty-core: Spring Framework: Missing      │
+│                                                    │                     │          │          │                   │                               │ SameSite attribute in WebFlux cookies on Jetty...            │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47889                   │
+│                                                    ├─────────────────────┼──────────┤          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-59281      │ MEDIUM   │          │                   │                               │ org.springframework/spring-webmvc:                           │
+│                                                    │                     │          │          │                   │                               │ org.springframework/spring-webflux: Spring Framework:        │
+│                                                    │                     │          │          │                   │                               │ Cross-site Scripting in MVC and WebFlux applications         │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59281                   │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┤          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-webflux                 │ CVE-2026-47890      │ CRITICAL │          │                   │                               │ org.springframework/spring-webmvc:                           │
+│                                                    │                     │          │          │                   │                               │ org.springframework/spring-webflux: Spring Framework: Stream │
+│                                                    │                     │          │          │                   │                               │ corruption in Server-Sent Events (SSE) with view...          │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47890                   │
+│                                                    ├─────────────────────┤          │          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-47892      │          │          │                   │                               │ org.springframework/spring-webflux: Spring Framework: Header │
+│                                                    │                     │          │          │                   │                               │ Predicate Bypass in WebFlux Functional Endpoints             │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47892                   │
+│                                                    ├─────────────────────┼──────────┤          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-47893      │ HIGH     │          │                   │                               │ org.springframework/spring-webflux: Spring WebFlux:          │
+│                                                    │                     │          │          │                   │                               │ Information Disclosure via Request Headers in Exception      │
+│                                                    │                     │          │          │                   │                               │ Reasons                                                      │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47893                   │
+├────────────────────────────────────────────────────┼─────────────────────┼──────────┤          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│ org.springframework:spring-webmvc                  │ CVE-2026-47884      │ CRITICAL │          │                   │                               │ org.springframework/spring-webmvc: Spring Framework: Remote  │
+│                                                    │                     │          │          │                   │                               │ Code Execution via improper path limitation in XsltView...   │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47884                   │
+│                                                    ├─────────────────────┤          │          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-47890      │          │          │                   │                               │ org.springframework/spring-webmvc:                           │
+│                                                    │                     │          │          │                   │                               │ org.springframework/spring-webflux: Spring Framework: Stream │
+│                                                    │                     │          │          │                   │                               │ corruption in Server-Sent Events (SSE) with view...          │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-47890                   │
+│                                                    ├─────────────────────┤          │          │                   │                               ├──────────────────────────────────────────────────────────────┤
+│                                                    │ CVE-2026-59313      │          │          │                   │                               │ org.springframework/spring-webmvc: Spring MVC: Stream        │
+│                                                    │                     │          │          │                   │                               │ corruption via Server-Sent Events (SSE)                      │
+│                                                    │                     │          │          │                   │                               │ https://avd.aquasec.com/nvd/cve-2026-59313                   │
+└────────────────────────────────────────────────────┴─────────────────────┴──────────┴──────────┴───────────────────┴───────────────────────────────┴──────────────────────────────────────────────────────────────┘
+
+backoffice-admin/package-lock.json (npm)
+========================================
+Total: 25 (UNKNOWN: 0, LOW: 0, MEDIUM: 8, HIGH: 17, CRITICAL: 0)
+
+┌───────────────────┬─────────────────┬──────────┬────────┬───────────────────┬─────────────────────────────────────────┬──────────────────────────────────────────────────────────────┐
+│      Library      │  Vulnerability  │ Severity │ Status │ Installed Version │              Fixed Version              │                            Title                             │
+├───────────────────┼─────────────────┼──────────┼────────┼───────────────────┼─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ @angular/common   │ CVE-2025-66035  │ HIGH     │ fixed  │ 17.3.12           │ 21.0.1, 20.3.14, 19.2.16                │ angular: Angular HTTP Client Has XSRF Token Leakage via      │
+│                   │                 │          │        │                   │                                         │ Protocol-Relative URLs                                       │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2025-66035                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-50170  │          │        │                   │ 22.0.0-rc.2, 20.3.22, 19.2.23, 21.2.15  │ @angular/common: Information Leak via Default Caching of     │
+│                   │                 │          │        │                   │                                         │ Credentialed Requests in HttpTransferCache                   │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-50170                   │
+│                   ├─────────────────┤          │        │                   │                                         ├──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-50171  │          │        │                   │                                         │ @angular/common: Angular @angular/common: Denial of Service  │
+│                   │                 │          │        │                   │                                         │ via malformed digitsInfo parameter                           │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-50171                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-54266  │          │        │                   │ 22.0.1, 21.2.17, 20.3.25                │ @angular/common: Weak 32-Bit Cache Key Hashing in            │
+│                   │                 │          │        │                   │                                         │ `HttpTransferCache` Leading to Cross-Request Data...         │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-54266                   │
+│                   ├─────────────────┤          │        │                   │                                         ├──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-54268  │          │        │                   │                                         │ @angular/common: Angular @angular/common: Denial of Service  │
+│                   │                 │          │        │                   │                                         │ via crafted date format string                               │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-54268                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-68945  │          │        │                   │ 22.0.2, 21.2.19, 20.3.27                │ @angular/common: Angular: Cross-Request Response Reuse and   │
+│                   │                 │          │        │                   │                                         │ State Poisoning in HttpTransferCache                         │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-68945                   │
+│                   ├─────────────────┼──────────┤        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-111753 │ MEDIUM   │        │                   │ 21.0.3, 20.3.34                         │ @angular/common: @angular/common: Cross-Site Request Forgery │
+│                   │                 │          │        │                   │                                         │ token leakage via URL parsing discrepancy                    │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-111753                  │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-88059  │          │        │                   │ 22.1.1, 21.2.20, 20.3.28                │ Angular: Angular: Information Leak via HttpTransferCache     │
+│                   │                 │          │        │                   │                                         │ Bypass                                                       │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-88059                   │
+├───────────────────┼─────────────────┼──────────┤        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ @angular/compiler │ CVE-2025-66412  │ HIGH     │        │                   │ 21.0.2, 20.3.15, 19.2.17                │ angular: Angular Stored XSS Vulnerability via SVG Animation, │
+│                   │                 │          │        │                   │                                         │ SVG URL and MathML...                                        │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2025-66412                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-22610  │          │        │                   │ 21.1.0-rc.0, 21.0.7, 20.3.16, 19.2.18   │ angular: Angular: Cross-site scripting vulnerability in      │
+│                   │                 │          │        │                   │                                         │ Template Compiler                                            │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-22610                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-32635  │          │        │                   │ 22.0.0-next.3, 21.2.4, 20.3.18, 19.2.20 │ @angular/core: @angular/compiler: Angular has XSS in i18n    │
+│                   │                 │          │        │                   │                                         │ attribute bindings                                           │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-32635                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-69151  │          │        │                   │ 22.0.1, 21.2.19, 20.3.27                │ @angular/compiler: @angular/core: Angular: Cross-Site        │
+│                   │                 │          │        │                   │                                         │ Scripting via internationalization event handlers            │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-69151                   │
+│                   ├─────────────────┼──────────┤        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-50557  │ MEDIUM   │        │                   │ 21.2.15, 22.0.0-rc.2, 20.3.22, 19.2.22  │ @angular/compiler: @angular/core: Angular: Template and      │
+│                   │                 │          │        │                   │                                         │ Attribute Namespace Sanitization Bypass (XSS)                │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-50557                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-54265  │          │        │                   │ 22.0.1, 21.2.17, 20.3.25                │ @angular/compiler: Angular: Two-Way Property Binding         │
+│                   │                 │          │        │                   │                                         │ Sanitization Bypass (XSS)                                    │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-54265                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-88057  │          │        │                   │ 22.1.0, 21.2.20, 20.3.28                │ @angular/core: @angular/compiler: Angular: Arbitrary code    │
+│                   │                 │          │        │                   │                                         │ execution via sanitization bypass in host bindings...        │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-88057                   │
+├───────────────────┼─────────────────┼──────────┤        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ @angular/core     │ CVE-2026-22610  │ HIGH     │        │                   │ 21.1.0-rc.0, 21.0.7, 20.3.16, 19.2.18   │ angular: Angular: Cross-site scripting vulnerability in      │
+│                   │                 │          │        │                   │                                         │ Template Compiler                                            │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-22610                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-27970  │          │        │                   │ 21.2.0, 21.1.6, 20.3.17, 19.2.19        │ @angular/core: Angular: Cross-site scripting via compromised │
+│                   │                 │          │        │                   │                                         │ translation files                                            │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-27970                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-32635  │          │        │                   │ 22.0.0-next.3, 21.2.4, 20.3.18, 19.2.20 │ @angular/core: @angular/compiler: Angular has XSS in i18n    │
+│                   │                 │          │        │                   │                                         │ attribute bindings                                           │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-32635                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-54267  │          │        │                   │ 22.0.1, 21.2.17, 20.3.25                │ @angular/core: Angular Client Hydration DOM Clobbering &     │
+│                   │                 │          │        │                   │                                         │ Response-Cache Poisoning                                     │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-54267                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-69151  │          │        │                   │ 22.0.1, 21.2.19, 20.3.27                │ @angular/compiler: @angular/core: Angular: Cross-Site        │
+│                   │                 │          │        │                   │                                         │ Scripting via internationalization event handlers            │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-69151                   │
+│                   ├─────────────────┼──────────┤        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-50557  │ MEDIUM   │        │                   │ 21.2.15, 22.0.0-rc.2, 20.3.22, 19.2.22  │ @angular/compiler: @angular/core: Angular: Template and      │
+│                   │                 │          │        │                   │                                         │ Attribute Namespace Sanitization Bypass (XSS)                │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-50557                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-52725  │          │        │                   │ 21.2.15, 22.0.0-rc.2, 19.2.23, 20.3.22  │ @angular/core: @angular/core: Cross-Site Scripting (XSS) via │
+│                   │                 │          │        │                   │                                         │ dynamic component creation bypass                            │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-52725                   │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-88057  │          │        │                   │ 22.1.0, 21.2.20, 20.3.28                │ @angular/core: @angular/compiler: Angular: Arbitrary code    │
+│                   │                 │          │        │                   │                                         │ execution via sanitization bypass in host bindings...        │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-88057                   │
+├───────────────────┼─────────────────┼──────────┤        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│ @angular/router   │ CVE-2026-101896 │ HIGH     │        │                   │ 22.2.0, 21.2.24, 20.3.32                │ @angular/router: @angular/router: Denial of Service via      │
+│                   │                 │          │        │                   │                                         │ numeric matrix parameters during Server-Side Rendering...    │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-101896                  │
+│                   ├─────────────────┤          │        │                   ├─────────────────────────────────────────┼──────────────────────────────────────────────────────────────┤
+│                   │ CVE-2026-111752 │          │        │                   │ 22.2.1, 21.2.25, 20.3.33                │ @angular/router: @angular/router: Denial of Service via      │
+│                   │                 │          │        │                   │                                         │ improper route outlet matching in Server-Side...             │
+│                   │                 │          │        │                   │                                         │ https://avd.aquasec.com/nvd/cve-2026-111752                  │
+└───────────────────┴─────────────────┴──────────┴────────┴───────────────────┴─────────────────────────────────────────┴──────────────────────────────────────────────────────────────┘
+
+frontend-public/package-lock.json (npm)
+=======================================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+┌─────────┬─────────────────┬──────────┬────────┬───────────────────┬────────────────┬───────────────────────────────────────────────────────┐
+│ Library │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version  │                         Title                         │
+├─────────┼─────────────────┼──────────┼────────┼───────────────────┼────────────────┼───────────────────────────────────────────────────────┤
+│ axios   │ CVE-2026-144616 │ MEDIUM   │ fixed  │ 1.21.1            │ 0.36.0, 1.22.0 │ Axios before 0.36.0 and 1.x before 1.22.0 contains an │
+│         │                 │          │        │                   │                │ allowAbsoluteUrl ...                                  │
+│         │                 │          │        │                   │                │ https://avd.aquasec.com/nvd/cve-2026-144616           │
+└─────────┴─────────────────┴──────────┴────────┴───────────────────┴────────────────┴───────────────────────────────────────────────────────┘
+
+infra/analyse/Dockerfile (dockerfile)
+=====================================
+Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+Failures: 2 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds-0002
+────────────────────────────────────────
+
+
+DS-0026 (LOW): Add HEALTHCHECK instruction in your Dockerfile
+════════════════════════════════════════
+You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.
+
+See https://avd.aquasec.com/misconfig/ds-0026
+────────────────────────────────────────
+
+
+
+scripts/mesures/web/Dockerfile (dockerfile)
+===========================================
+Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+Failures: 2 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+DS-0002 (HIGH): Specify at least 1 USER command in Dockerfile with non-root user as argument
+════════════════════════════════════════
+Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.
+
+See https://avd.aquasec.com/misconfig/ds-0002
+────────────────────────────────────────
+
+
+DS-0026 (LOW): Add HEALTHCHECK instruction in your Dockerfile
+════════════════════════════════════════
+You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.
+
+See https://avd.aquasec.com/misconfig/ds-0026
+────────────────────────────────────────
+
+

@@ -20,6 +20,15 @@ function Resolve-RepoPath([string]$Path) {
     return [System.IO.Path]::GetFullPath((Join-Path $repoRoot $Path))
 }
 
+# Chemin relatif au dépôt, avec des /, pour le citer dans le rapport.
+function Get-RepoRelativePath([string]$FullPath) {
+    $root = [System.IO.Path]::GetFullPath($repoRoot).TrimEnd('\', '/')
+    if ($FullPath.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $FullPath.Substring($root.Length).TrimStart('\', '/').Replace('\', '/')
+    }
+    return $FullPath.Replace('\', '/')
+}
+
 $outputPath = Resolve-RepoPath $Output
 $csvPath = Resolve-RepoPath $CsvOutput
 $temporaryDirectory = Join-Path $env:TEMP "rhconnect-ckjm-$PID"
@@ -191,7 +200,7 @@ try {
         ('- **Valeur exacte :** {0} classes conformes sur {1} (CBO <= 9), soit **{2} %**; {3} classes depassent le seuil.' -f $passed, $records.Count, $percentage, $aboveThreshold.Count),
         ('- **Distribution :** moyenne {0}; mediane {1}; maximum {2}.' -f $averageText, $medianText, $maximum),
         ('- **Interpretation :** le seuil provisoire de CBO <= 9 par classe est {0}.' -f $(if ($aboveThreshold.Count -eq 0) { 'respecte' } else { 'non respecte' })),
-        '- **Valeurs detaillees :** `docs/mesures/v0/modularite/cbo/cbo-ckjm-v0.csv` contient le CBO exact de chaque classe mesuree.',
+        ('- **Valeurs detaillees :** `{0}` contient le CBO exact de chaque classe mesuree.' -f (Get-RepoRelativePath $csvPath)),
         '',
         '## Classes au-dessus du seuil',
         '',

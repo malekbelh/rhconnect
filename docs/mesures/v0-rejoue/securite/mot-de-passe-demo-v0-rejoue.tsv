@@ -1,0 +1,6 @@
+fichier	occurrences	categorie
+QUICK_START.txt	7	doc
+backend/scripts/seed-test-accounts.js	8	script
+backend/src/main/java/com/rhconnect/seeder/DatabaseSeeder.java	2	code
+frontend-public/src/pages/candidate/ProfilePage.tsx	1	code
+test-api.ps1	1	script

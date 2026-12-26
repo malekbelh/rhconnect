@@ -1,0 +1,18 @@
+{
+  "ref": "v0-baseline",
+  "commit": "2106a2643b73131429f26b3bb826d80cd95fee56",
+  "date": "2026-12-26T12:57:39Z",
+  "confidentialite": {
+    "nouveaux_secrets": 0,
+    "commits_analyses": 0,
+    "fichiers_mdp_demo_hors_tests": 5
+  },
+  "integrite": {
+    "routes_couvertes": 0,
+    "routes_total": 3
+  },
+  "trivy_critiques": {
+    "acceptees": 0,
+    "non_acceptees": 16
+  }
+}

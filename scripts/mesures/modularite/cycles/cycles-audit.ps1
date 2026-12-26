@@ -20,6 +20,15 @@ function Resolve-RepoPath([string]$Path) {
     return [System.IO.Path]::GetFullPath((Join-Path $repoRoot $Path))
 }
 
+# Chemin relatif au dépôt, avec des /, pour le citer dans le rapport.
+function Get-RepoRelativePath([string]$FullPath) {
+    $root = [System.IO.Path]::GetFullPath($repoRoot).TrimEnd('\', '/')
+    if ($FullPath.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $FullPath.Substring($root.Length).TrimStart('\', '/').Replace('\', '/')
+    }
+    return $FullPath.Replace('\', '/')
+}
+
 $outputPath = Resolve-RepoPath $Output
 $resultsPath = Resolve-RepoPath $Results
 $testSource = Join-Path $PSScriptRoot 'CyclesAuditBaselineTest.java'
@@ -153,7 +162,7 @@ try {
         ('- **Valeur exacte :** **{0} {1} inter-packages**.' -f $cycleCount, $cycleLabel),
         '- **Seuil :** 0 cycle inter-packages (**provisoire**, a confirmer).',
         ('- **Interpretation :** {0}' -f $interpretation),
-        ('- **Preuve brute :** `docs/mesures/v0/modularite/cycles/cycles-archunit-junit-v0.txt` (resume JUnit : {0}).' -f $testSummary.Line.Trim()),
+        ('- **Preuve brute :** `{0}` (resume JUnit : {1}).' -f (Get-RepoRelativePath $resultsPath), $testSummary.Line.Trim()),
         '',
         '## Cycles detectes',
         ''
