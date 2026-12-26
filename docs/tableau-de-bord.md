@@ -35,7 +35,7 @@ Complément (hors contrat, contrôles DevSecOps de la phase 4) — Malek :
 
 | Indicateur | Avant (`v0`, mesuré le 23/11) | Avant (`v0` rejoué le jour de `v1`, dans `docs/mesures/v0-rejoue/`) | Après (`v1`) |
 |---|---|---|---|
-| CVE CRITICAL Trivy (dépendances) | **13** (76 HIGH) | **16** (75 HIGH), dont 0 acceptée | **5** (23 HIGH), **toutes acceptées** et justifiées dans `.trivyignore.yaml` ; 0 non justifiée |
+| CVE CRITICAL Trivy (dépendances) | **13** (69 HIGH) | **16** (75 HIGH), dont 0 acceptée | **5** (23 HIGH), **toutes acceptées** et justifiées dans `.trivyignore.yaml` ; 0 non justifiée |
 | npm audit `backoffice-admin` | **4** CRITICAL, 24 HIGH | **7** CRITICAL, 34 HIGH | **0** CRITICAL, 25 HIGH |
 | npm audit `frontend-public` | 0 CRITICAL, 4 HIGH | **1** CRITICAL, 5 HIGH | **0** CRITICAL, 0 HIGH |
 | npm audit `backend` (script de seed) | 0 CRITICAL | **1** CRITICAL | **0** CRITICAL |
@@ -56,7 +56,8 @@ pas ce fichier : ces copies restent comptées.
 **S1, ce que veut dire « 0 en clair » :** il s'agit du **code actuel** (fichiers suivis à `v1-final`, même
 `git grep` qu'en phase 2), **pas de l'historique**. L'historique garde les 4 copies comptées par S1, comme
 `v0-baseline` et les anciennes branches. Le mot de passe doit donc être considéré comme connu et changé partout
-où il a servi. **Limite de la mesure :** `git grep` et les règles du projet ne cherchent que la valeur connue.
+où il a servi : sur les postes de l'équipe (*à vérifier*). Le *staging* n'est pas concerné : il est temporaire et
+n'a pas de compte de démonstration. **Limite de la mesure :** `git grep` et les règles du projet ne cherchent que la valeur connue.
 Une seconde variante, signalée par Chaima dans les premiers scripts de seed, n'est comptée ni dans S1 ni dans
 le « 0 en clair » ; elle doit aussi être changée. L'analyse de l'arborescence de `v1-final` signale par ailleurs
 4 faux positifs, vérifiés un par un : une valeur d'exemple commentée, un libellé d'interface, le compte
@@ -69,14 +70,14 @@ le « 0 en clair » ; elle doit aussi être changée. L'analyse de l'arborescenc
 | M1 | Testabilité | Couverture de lignes Java du backend (JaCoCo) | Yosr | **0 %** (tests désactivés, `<skip>true</skip>`) | global **≥ 30 %** ; nouveau code **≥ 80 %** (FERME) | global **48,6 %** ; nouveau code **89,0 %** | ✅ |
 | M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya + Malek | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | **73,2 %** (134/183) ; 2 classes au nom nouveau > 9 : `AccountDataService` (16, ajoutée par `Fixversion0`) et `CurrentUserService` (21, déplacée de `service.util`, 17 à `v0`) | ❌ (écart expliqué) |
 | M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya + Malek | **1** (`audit` ↔ `service`) | **0** (FERME) | **0** | ✅ |
-
-Rapports : [`v1/modularite/`](mesures/v1/modularite/) (CBO, cycles). M2 : la séparation des services
-d'administration a été essayée puis écartée, car elle fait reculer cet indicateur (CKJM compte le couplage
-dans les deux sens) ; voir [`experiences/separation-admin/`](mesures/experiences/separation-admin/README.md).
 | M4 | Analysabilité | Maintainability Rating du nouveau code (SonarQube) | Yosr | sans objet (pas de nouveau code) | **A** (FERME) | **A** | ✅ |
 | M5 | Analysabilité | Duplication sur le nouveau code | Yosr | sans objet | **≤ 3 %** (FERME) | **0,3 %** | ✅ |
 | M6 | Analysabilité | Méthodes avec complexité cognitive > 15 (S3776) | Yosr | **33** | **≤ 16** sur l'existant, 0 sur le nouveau code (FERME) | **16** au total, dont **2** dans le nouveau code (`ApplicationService`) | ⚠️ total atteint, nouveau code non atteint |
 | M7 | Analysabilité | Dette technique / duplication globales | Yosr | **0,4 %** (note A) / **3,8 %** | A / **≤ 3 %** (FERME) | **0,3 %** (note A) / **2,9 %** | ✅ |
+
+Rapports : [`v1/modularite/`](mesures/v1/modularite/) (CBO, cycles). M2 : la séparation des services
+d'administration a été essayée puis écartée, car elle fait reculer cet indicateur (CKJM compte le couplage
+dans les deux sens) ; voir [`experiences/separation-admin/`](mesures/experiences/separation-admin/README.md).
 
 ## 3. Qualité à l'utilisation et applications web — Chaima
 
@@ -137,7 +138,7 @@ Le contrôle sur `v0-baseline` redonne les valeurs de la phase 2 : la chaîne me
 `v0-baseline` (pas une nouvelle valeur) : valeur par défaut dans `application.properties` et `DatabaseSeeder`
 (01/12), citation dans le rapport de phase 2 (06/12), script `run-chaima.sh` (07/12). Toutes sont **antérieures**
 au contrôle Gitleaks bloquant de la CI et **retirées** du code depuis (PR #22, #32 ; C2 = 0). Elles restent dans
-l'historique : d'où le changement du mot de passe de démonstration partout où il a servi (postes, *staging*).
+l'historique : d'où le changement du mot de passe de démonstration sur les postes de l'équipe (le *staging*, temporaire, n'a pas de compte de démonstration).
 Depuis la mise en place du contrôle bloquant, **0** secret ajouté.
 
 **La re-mesure a trouvé et corrigé 2 dérives** (rôle de la phase Control) : une CVE critique publiée après

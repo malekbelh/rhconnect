@@ -124,8 +124,8 @@ pas le faire.
 \code{v0-baseline} et les anciennes branches gardent le mot de passe : ce sont les copies comptées par S1.
 
 \textbf{Mesure compensatoire.} Le mot de passe est donc considéré comme connu et doit être changé partout
-où il a servi (postes de l'équipe, \textit{staging}) ; \aconfirmer{changement sur le \textit{staging} à
-confirmer par Yosr avant le rendu}. Depuis la mise en place du contrôle bloquant,
+où il a servi, c'est-à-dire sur les postes de l'équipe ; \aconfirmer{vérification des postes à faire avant le
+rendu}. Le \textit{staging} n'est pas concerné : il est temporaire et n'a pas de compte de démonstration. Depuis la mise en place du contrôle bloquant,
 \textbf{0}~secret a été ajouté. Les faux positifs vérifiés (identifiants SonarQube, sélecteurs CSS,
 valeurs de test) sont déclarés avec leur raison dans \code{.gitleaks.toml} et \code{.gitleaksignore} ;
 le mot de passe de démonstration n'y est jamais exclu, et la mesure S1 lit ces deux fichiers.
@@ -206,8 +206,8 @@ Le dossier \code{docs/mesures/v0/} n'est jamais réécrit : il contient les rapp
 \addcontentsline{toc}{section}{5.M.6 --- Reste à faire}
 
 \begin{itemize}
-\item Changer le mot de passe de démonstration et sa seconde variante sur le \textit{staging} et les
-  postes de l'équipe, puis retirer la mention « à confirmer » de 5.M.2.
+\item Vérifier que le mot de passe de démonstration et sa seconde variante sont changés sur les postes
+  de l'équipe, puis retirer la mention « à faire » de 5.M.2.
 \end{itemize}
 
 \end{document}
