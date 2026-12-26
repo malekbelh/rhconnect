@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.dto.request.UpdateCompanyRequest;
 import com.rhconnect.dto.response.CompanyProfileResponse;
 import com.rhconnect.exception.BusinessException;
@@ -31,6 +32,7 @@ public class CompanyService {
         return toResponse(profile);
     }
 
+    @Audit(action = "COMPANY_UPDATE_PROFILE", entityType = "CompanyProfile")
     public CompanyProfileResponse updateMyProfile(UpdateCompanyRequest request) {
         String userId = CurrentUserService.getCurrentUserId();
         CompanyProfile profile = companyProfileRepository.findByUserId(userId)
@@ -48,6 +50,7 @@ public class CompanyService {
         return toResponse(companyProfileRepository.save(profile));
     }
 
+    @Audit(action = "COMPANY_UPLOAD_LOGO", entityType = "CompanyProfile")
     public CompanyProfileResponse uploadLogo(MultipartFile file) throws IOException {
         String userId = CurrentUserService.getCurrentUserId();
         CompanyProfile profile = companyProfileRepository.findByUserId(userId)

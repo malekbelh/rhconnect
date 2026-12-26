@@ -235,6 +235,7 @@ public class AuthService {
     }
 
     @Transactional
+    @Audit(action = "USER_CHANGE_EMAIL", entityType = "User")
     public void changeMyEmail(String newEmail, String password) {
         String userId = CurrentUserService.getCurrentUserId();
         if (userId == null || userId.isBlank()) {
@@ -268,6 +269,7 @@ public class AuthService {
     }
 
     @Transactional
+    @Audit(action = "USER_CHANGE_PASSWORD", entityType = "User")
     public void changeMyPassword(String currentPassword, String newPassword) {
         String userId = CurrentUserService.getCurrentUserId();
         if (userId == null || userId.isBlank()) {
@@ -293,6 +295,7 @@ public class AuthService {
     }
 
     @Transactional
+    @Audit(action = "USER_DELETE_SELF", entityType = "User")
     public void deleteMyAccount(String password) {
         String userId = CurrentUserService.getCurrentUserId();
         if (userId == null || userId.isBlank()) {
@@ -454,6 +457,7 @@ public class AuthService {
         return result;
     }
 
+    @Audit(action = "USER_VIEW_SESSIONS", entityType = "User", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public List<Map<String, Object>> getUserSessions(String userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new EntityNotFoundException("User", userId));

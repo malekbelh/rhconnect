@@ -1,5 +1,6 @@
 package com.rhconnect.service;
 
+import com.rhconnect.audit.Audit;
 import com.rhconnect.model.SystemSettings;
 import com.rhconnect.repository.SystemSettingsRepository;
 import lombok.RequiredArgsConstructor;
@@ -51,6 +52,7 @@ public class SystemSettingsService {
     /**
      * Met à jour partiellement les settings via un Map de champs.
      */
+    @Audit(action = "SETTINGS_UPDATE", entityType = "SystemSettings")
     public SystemSettings patchSettings(Map<String, Object> patches, String updatedBy) {
         SystemSettings settings = getSettings();
 
@@ -77,6 +79,7 @@ public class SystemSettingsService {
     }
 
     /** Ajoute une valeur à un référentiel (jobCategories, skillsReferential, etc.) */
+    @Audit(action = "SETTINGS_REFERENTIAL_ADD", entityType = "SystemSettings", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public SystemSettings addToReferential(String referential, String value) {
         SystemSettings settings = getSettings();
         List<String> list = getReferentialList(settings, referential);
@@ -87,6 +90,7 @@ public class SystemSettingsService {
     }
 
     /** Supprime une valeur d'un référentiel */
+    @Audit(action = "SETTINGS_REFERENTIAL_REMOVE", entityType = "SystemSettings", captureEntityIdFromArg = true, entityIdArgIndex = 0)
     public SystemSettings removeFromReferential(String referential, String value) {
         SystemSettings settings = getSettings();
         List<String> list = getReferentialList(settings, referential);

@@ -1,7 +1,12 @@
 param(
     [string]$Output = 'docs\mesures\v0\modularite\cycles\cycles-archunit-v0.md',
-    [string]$Results = 'docs\mesures\v0\modularite\cycles\cycles-archunit-junit-v0.txt'
+    [string]$Results = 'docs\mesures\v0\modularite\cycles\cycles-archunit-junit-v0.txt',
+    [string]$Ref = 'v0-baseline'
 )
+# Hors v0-baseline, la sortie doit etre donnee : le rapport v0 de la phase 2 ne doit pas etre ecrase.
+if ($Ref -ne 'v0-baseline' -and -not $PSBoundParameters.ContainsKey('Output')) {
+    throw "-Output est obligatoire quand -Ref n'est pas v0-baseline."
+}
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (& git -C $PSScriptRoot rev-parse --show-toplevel).Trim()
@@ -26,7 +31,7 @@ $pomWritten = $false
 $archUnitVersion = '1.4.1'
 
 try {
-    $baselineSnapshot = New-BaselineSnapshot -RepositoryRoot $repoRoot -Name 'cycles'
+    $baselineSnapshot = New-BaselineSnapshot -RepositoryRoot $repoRoot -Name 'cycles' -Ref $Ref
     $sourcePath = $baselineSnapshot.SourcePath
     $commit = $baselineSnapshot.Commit
     $tree = $baselineSnapshot.Tree
@@ -53,8 +58,10 @@ try {
     $pomText = Get-Content -LiteralPath $originalPom -Raw
     $skipMarker = '<skip>true</skip>'
     $dependenciesMarker = '</dependencies>'
-    if ([regex]::Matches($pomText, [regex]::Escape($skipMarker)).Count -ne 1) {
-        throw 'Expected exactly one Surefire skip=true setting in the frozen POM.'
+    # v0-baseline desactive Surefire (<skip>true</skip>) : on le reactive dans le POM temporaire.
+    # Depuis la phase 4 les tests sont actifs (<skip>${skipUTs}</skip>) : rien a remplacer.
+    if ([regex]::Matches($pomText, [regex]::Escape($skipMarker)).Count -gt 1) {
+        throw 'Expected at most one Surefire skip=true setting in the POM.'
     }
     if ([regex]::Matches($pomText, [regex]::Escape($dependenciesMarker)).Count -ne 1) {
         throw 'Expected exactly one dependencies section in the frozen POM.'
@@ -135,9 +142,9 @@ try {
         "Le seuil de zero cycle n est pas respecte : ArchUnit signale $cycleCount $cycleLabel inter-packages."
     }
     $report = @(
-        '# Cycles entre packages - v0-baseline',
+        ('# Cycles entre packages - {0}' -f $Ref),
         '',
-        ('- **Reference mesuree :** tag `v0-baseline`, commit `{0}`, tree `{1}`.' -f $commit, $tree),
+        ('- **Reference mesuree :** `{2}`, commit `{0}`, tree `{1}`.' -f $commit, $tree, $Ref),
         '- **Famille :** Maintenabilite - Modularite (dependances entre packages).',
         ('- **Outil :** ArchUnit {0}, regle `slices().should().beFreeOfCycles()`; JUnit 5.' -f $archUnitVersion),
         '- **Perimetre :** classes compilees sous `target/classes`; 13 packages directs de `com.rhconnect`, sous-packages regroupes dans leur package parent; package racine exclu par le pattern `com.rhconnect.(*)..`.',

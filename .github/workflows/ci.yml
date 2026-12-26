@@ -46,6 +46,26 @@ jobs:
           path: backend/target/rhconnect-backend-*.jar
           retention-days: 1
 
+  # Responsabilité (M1) : les 62 endpoints sensibles du contrat doivent garder @Audit
+  # ou auditService.logAsUser(...). Même script que la mesure v0, sur le commit testé.
+  audit-endpoints:
+    name: Audit des endpoints (M1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refuser un endpoint sensible sans audit
+        run: |
+          node scripts/mesures/responsabilite/m1-endpoints-sensibles/m1-audit.js \
+            --ref HEAD --output "$RUNNER_TEMP/m1.md" --seuil 62
+          cat "$RUNNER_TEMP/m1.md" >> "$GITHUB_STEP_SUMMARY"
+
   tests-unitaires:
     name: Tests unitaires (Surefire)
     needs: build

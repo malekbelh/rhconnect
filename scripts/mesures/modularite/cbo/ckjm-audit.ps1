@@ -1,7 +1,12 @@
 param(
     [string]$Output = 'docs\mesures\v0\modularite\cbo\cbo-ckjm-v0.md',
-    [string]$CsvOutput = 'docs\mesures\v0\modularite\cbo\cbo-ckjm-v0.csv'
+    [string]$CsvOutput = 'docs\mesures\v0\modularite\cbo\cbo-ckjm-v0.csv',
+    [string]$Ref = 'v0-baseline'
 )
+# Hors v0-baseline, la sortie doit etre donnee : le rapport v0 de la phase 2 ne doit pas etre ecrase.
+if ($Ref -ne 'v0-baseline' -and -not $PSBoundParameters.ContainsKey('Output')) {
+    throw "-Output est obligatoire quand -Ref n'est pas v0-baseline."
+}
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (& git -C $PSScriptRoot rev-parse --show-toplevel).Trim()
@@ -29,7 +34,7 @@ $baselineSnapshot = $null
 $sourcePath = $null
 
 try {
-    $baselineSnapshot = New-BaselineSnapshot -RepositoryRoot $repoRoot -Name 'cbo'
+    $baselineSnapshot = New-BaselineSnapshot -RepositoryRoot $repoRoot -Name 'cbo' -Ref $Ref
     $sourcePath = $baselineSnapshot.SourcePath
     $backendPath = Join-Path $sourcePath 'backend'
     $commit = $baselineSnapshot.Commit
@@ -112,23 +117,25 @@ try {
     if ($classFiles.Count -eq 0) { throw "No compiled com.rhconnect classes found under $classesRoot" }
     [System.IO.File]::WriteAllLines(
         $classListFile,
-        [string[]]@($classFiles | ForEach-Object { $_.FullName }),
+        # Barres obliques : chemins identiques sous Windows et Linux pour CKJM.
+        [string[]]@($classFiles | ForEach-Object { $_.FullName.Replace([char]92, [char]47) }),
         (New-Object System.Text.UTF8Encoding($false)))
 
-    $javaClasspath = "$ckjmClasspath;$backendClasspath;$(Join-Path $backendPath 'target\classes')"
+    $sep = [System.IO.Path]::PathSeparator   # ';' sous Windows, ':' sous Linux (conteneur d'analyse)
+    $javaClasspath = "$ckjmClasspath$sep$backendClasspath$sep$(Join-Path $backendPath 'target\classes')"
     Write-Output "Measuring $($classFiles.Count) compiled com.rhconnect classes..."
-    $previousOutputEncoding = $OutputEncoding
-    try {
-        $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-        Get-Content -LiteralPath $classListFile |
-            & java '-Duser.language=en' '-Duser.country=US' -cp $javaClasspath gr.spinellis.ckjm.MetricsFilter *> $toolOutputFile
-        $javaExit = $LASTEXITCODE
-    }
-    finally {
-        $OutputEncoding = $previousOutputEncoding
-    }
+    # La liste est donnee a java comme entree standard (fichier), sans pipeline PowerShell :
+    # Windows PowerShell 5.1 ajoutait un BOM au debut du flux, le premier chemin devenait
+    # introuvable (183 resultats pour 184 classes). stderr (avertissements CKJM) est garde a part.
+    $toolErrorFile = Join-Path $temporaryDirectory 'ckjm-errors.txt'
+    $process = Start-Process -FilePath 'java' -NoNewWindow -PassThru `
+        -ArgumentList @('-Duser.language=en', '-Duser.country=US', '-cp', $javaClasspath, 'gr.spinellis.ckjm.MetricsFilter') `
+        -RedirectStandardInput $classListFile -RedirectStandardOutput $toolOutputFile -RedirectStandardError $toolErrorFile
+    $null = $process.Handle   # sans cela, ExitCode peut rester vide sous Windows PowerShell 5.1
+    $process.WaitForExit()
+    $javaExit = $process.ExitCode
     if ($javaExit -ne 0) {
-        Get-Content -LiteralPath $toolOutputFile | Select-Object -Last 30
+        Get-Content -LiteralPath $toolOutputFile, $toolErrorFile | Select-Object -Last 30
         throw 'CKJM Extended execution failed.'
     }
 
@@ -142,7 +149,12 @@ try {
         }
     }
     if ($records.Count -ne $classFiles.Count) {
-        throw "Expected one CKJM result for each of $($classFiles.Count) class files; received $($records.Count)."
+        $measured = @($records | ForEach-Object { $_.Class })
+        $missing = @($classFiles | ForEach-Object {
+            $relative = $_.FullName.Substring($classesRoot.Length + 1).Replace('.class', '')
+            'com.rhconnect.' + $relative.Replace([char]92, [char]46).Replace([char]47, [char]46)
+        } | Where-Object { $measured -notcontains $_ })
+        throw "Expected one CKJM result for each of $($classFiles.Count) class files; received $($records.Count). Missing: $($missing -join ', ')"
     }
 
     $aboveThreshold = @($records | Where-Object { $_.CBO -gt 9 } | Sort-Object -Property @{ Expression = 'CBO'; Descending = $true }, Class)
@@ -167,9 +179,9 @@ try {
         $csvRows += ('{0},{1},{2}' -f $record.Class, $record.CBO, ($record.CBO -le 9).ToString().ToLowerInvariant())
     }
     $report = @(
-        '# CBO - Couplage entre classes (v0-baseline)',
+        ('# CBO - Couplage entre classes ({0})' -f $Ref),
         '',
-        ('- **Reference mesuree :** tag `v0-baseline`, commit `{0}`, tree `{1}`.' -f $commit, $tree),
+        ('- **Reference mesuree :** `{2}`, commit `{0}`, tree `{1}`.' -f $commit, $tree, $Ref),
         '- **Famille :** Maintenabilite - Modularite (couplage).',
         '- **Preparation :** le tag est extrait dans un dossier temporaire avec `git archive`; le worktree Git du clone reste inchange.',
         '- **Outil :** CKJM Extended 2.11, analyse du bytecode compile; Java 17, Maven 3.10.2.',
