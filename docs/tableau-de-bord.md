@@ -86,13 +86,15 @@ Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging*
 
 | # | Indicateur | Avant | Seuil (PROVISOIRE) | Après | Statut |
 |---|---|---|---|---|---|
-| U1 | Réussite globale sans aide (A1–A4, B1–B4) | **55 %** (11/20) | **≥ 60 %** (cible 75 %) | — | — |
-| U2 | Passages bloqués ou aidés | **45 %** | **≤ 20 %** | — | — |
-| U3 | Durée médiane par étape | 1,5 – 3,0 min | **≤ 3 min** (A1 ≤ 2 min) | — | — |
-| U4 | Score SUS | **77/100** | **≥ 68** (cible 75) | — | — |
-| U5 | Confiance : données protégées / comptes vérifiés / saisies conservées | 3,60 / **3,20** / 4,20 | **≥ 4,0/5** chacun | — | — |
-| W1 | Lighthouse Performance, page la plus basse (`public-accueil`) | **83** | **≥ 90** | — | — |
-| W2 | Violations axe-core (Jeu 2, 33 pages) | **92** violations / 359 nœuds | en baisse | — | — |
+| U1 | Réussite globale sans aide (A1–A4, B1–B4) | **55 %** (11/20) | **≥ 60 %** (cible 75 %) | à mesurer | — |
+| U2 | Passages bloqués ou aidés | **45 %** | **≤ 20 %** | à mesurer | — |
+| U3 | Durée médiane par étape | 1,5 – 3,0 min | **≤ 3 min** (A1 ≤ 2 min) | à mesurer | — |
+| U4 | Score SUS | **77/100** | **≥ 68** (cible 75) | à mesurer | — |
+| U5 | Confiance : données protégées / comptes vérifiés / saisies conservées | 3,60 / **3,20** / 4,20 | **≥ 4,0/5** chacun | à mesurer | — |
+| W1 | Lighthouse Performance, page la plus basse (`public-accueil`) | **83** | **≥ 90** | **100** (médiane Jeu 1, 3 runs ; min. **93** sur Jeu 2, `candidat-dashboard` **95** vs 72) | ✅ |
+| W2 | Violations axe-core (Jeu 2, 33 pages) | **92** violations / 359 nœuds | en baisse | **0** violation / **0** nœud (33/33 pages) | ✅ |
+
+Rapports web (`v1-final`, `a1442b4`, 26/12/2026) : [`v1/lighthouse/`](mesures/v1/lighthouse/), [`v1/lighthouse-v1.csv`](mesures/v1/lighthouse-v1.csv), [`v1/axe-v1.json`](mesures/v1/axe-v1.json). U1–U5 : `docs/usage-staging/reponses-staging.csv` non encore collecté.
 
 ## 4. Livraison (DORA) — Yosr
 

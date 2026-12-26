@@ -1,0 +1,271 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Improve --- partie de Chaima Hizaoui
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 4 Improve (Chaima) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Improve}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 4 : Improve}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 4 --- Improve}\\[3pt]
+{\large Applications web, performance, accessibilité et préparation de l'usage sur staging}\\[3pt]
+{\normalsize Chaima Hizaoui --- lignes 15, 16, 17 et 18 du plan d'action}
+\end{center}
+
+Cette partie reprend les quatre lignes du plan d'action (chapitre Analyze, section~3.4) dont
+Chaima est responsable. Chaque ligne part d'un défaut mesuré en phase~2 sur \code{v0-baseline}
+(\code{2106a26}), explique sa cause, détaille les corrections apportées (PR et commits réels) et
+présente les vérifications et limites. Ces actions alimentent les caractéristiques
+\textbf{Efficacité des performances}, \textbf{Compatibilité / Accessibilité} et
+\textbf{Qualité à l'utilisation} du modèle ISO~25010 retenu en phase~1. L'usage de l'IA pour ce
+travail est déclaré dans \code{docs/IA.md}.
+
+\section*{4.C.1 --- Vue d'ensemble : avant et après}
+\addcontentsline{toc}{section}{4.C.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}c P{3.3cm} P{3.5cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Ligne} & \textbf{Défaut} & \textbf{Avant (v0)} & \textbf{Après (phase 4)} & \textbf{Cible}\\\midrule
+15 & Build \code{tsc}, erreurs console, accessibilité et SEO & \code{tsc} KO ; BP~96 (19/33) ; 92~violations \code{axe-core} (359~nœuds) ; SEO~82 & \code{tsc} vert ; BP~100 sur 32/33 pages ; 0~violation \code{axe-core} (33/33) ; A11y~100 ; SEO~100 (public) (PR \no30, \no35) & \okun\\
+16 & Chargement lent & Perf~83 (\code{public-accueil}) et 72 (\code{candidat-dashboard}), LCP~2\,524~ms, bundle~693~kB & Perf~99 (\code{public-accueil} à froid, médiane) et 100 (\code{candidat-dashboard}, LCP~534~ms), chunk principal~278,25~kB (PR \no34, \no40) & \okun\\
+17 & Parcours bloqués et confiance faible & 0/6 sur B2--B4, 1/3 sur A3 ; confiance vérification~3,20/5 & Travail préparé sur \code{feature/donnees-staging} (seed et message RNE), \textbf{non fusionné} dans \code{develop} ni livré en \code{v1-final} & \koun\\
+18 & Usage non validé sur staging & Collecte exploratoire \code{n = 5} (55\,\% réussite, 45\,\% blocages, SUS~77) & Protocole, consentement, grille U5 et script \code{calc-usage-staging.mjs} livrés (PR \no36, \no44) ; campagne \code{n = 15} non exécutée & \partiel\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~cible atteinte \quad \partiel~préparation livrée, mesure restante \quad \koun~non livré dans \code{develop}/\code{v1-final}.}
+
+\section*{4.C.2 --- Ligne 15 : build, erreurs console, accessibilité et SEO}
+\addcontentsline{toc}{section}{4.C.2 --- Build, console, accessibilité et SEO}
+
+\textbf{Problème en v0.} Sur \code{v0-baseline} (\code{docs/mesures/v0/}), \code{npm run build}
+(\code{tsc \&\& vite build}) échouait sur \code{frontend-public}
+(\code{frontend-public-build.status = ECHEC}). Côté navigateur (Jeu~2, 33~pages), Lighthouse
+donnait \code{Bonnes pratiques = 96} sur 19/33~pages (\code{errors-in-console}),
+\code{axe-core 4.14.1} relevait 92~violations (359~nœuds impactés) avec un score d'accessibilité de
+78 à 95, et le SEO plafonnait à 82/100 sur 33/33~pages (\code{meta-description} et
+\code{robots-txt} absents).
+
+\textbf{Causes.}
+\begin{itemize}
+\item Deux imports inutilisés (\code{ShieldAlert}, \code{ShieldCheck}) dans
+  \code{CreateOfferPage.tsx} faisaient échouer \code{tsc}.
+\item \code{notifications.api.ts} appelait \code{GET /api/company/contacts} (HTTP~500 sur
+  11/11~pages entreprise) ; côté admin, \code{AdminNotificationService} interrogeait les endpoints
+  de notifications sans session valide (8/9~pages admin).
+\item Les contrastes Tailwind (\code{color-contrast}, 268~nœuds sur 33/33~pages), les champs
+  \code{<select>} et \code{<input>} sans nom accessible (\code{select-name} sur 15/33~pages,
+  \code{label}), la cloche de notifications (\code{label-content-name-mismatch} sur 9/9~pages
+  candidat), des rôles ARIA (\code{aria-allowed-role} sur 8/9~pages admin) et la hiérarchie des
+  titres (\code{heading-order} sur 15/33~pages) n'étaient pas conformes WCAG~AA.
+\end{itemize}
+
+\textbf{Corrections (PR \no30 et \no35).}
+\begin{itemize}
+\item \textbf{PR \no30 (\code{fix/build-console}, merge \code{56db843})} : après vérification que la
+  PR~\no2 (\code{9c53b5c}) avait déjà retiré les imports de \code{CreateOfferPage.tsx} et l'appel à
+  \code{/company/contacts} et ajouté le gestionnaire \code{NoResourceFoundException} (404), ajout de
+  \code{GlobalExceptionHandlerTest.java} (commit \code{2af04b7}, 3~tests vérifiant le retour
+  HTTP~404 JSON) et injection de \code{AuthService} + gardes défensives dans
+  \code{admin-notification.service.ts} (commit \code{13529b0}).
+\item \textbf{PR \no35 (\code{fix/accessibilite}, merge \code{8a0e8de})} : correction centralisée
+  des contrastes WCAG~AA ($\geq 4{,}5:1$) dans les thèmes et layouts des deux applications
+  (\code{c8b44c2}), ajout des \code{aria-label}/\code{htmlFor}, nom accessible natif via
+  \code{sr-only} et nettoyage ARIA (\code{c399f17}), correction de l'ordre des titres et du titre
+  vide (\code{f1e0875}), ajout de \code{<meta name="description">} et \code{robots.txt}
+  (\code{158e274}), puis résolution des résidus \code{select-name} et contraste (\code{1c1a820}).
+\end{itemize}
+
+\textbf{Vérification.} Sur la PR~\no30 (\code{LH\_RUNS=3}, consigné dans \code{docs/IA.md}), les
+11~pages entreprise passent à \code{BP = 100} et les notifications admin ne génèrent plus d'erreur
+console. Sur la PR~\no35 (\code{docs/mesures/c2/lighthouse-c2-final.csv} et
+\code{docs/mesures/c2/axe-c2-final.json}), les 33~pages obtiennent \code{A11y = 100} et
+\textbf{0~violation \code{axe-core} (0~nœud)} ; le SEO atteint \code{100} sur les 4~pages publiques.
+
+\textbf{Limites.}
+\begin{itemize}
+\item \code{admin-applications} reste à \code{BP = 96} à cause de 9~requêtes
+  \code{GET /api/candidates/\{id\}/photo} en HTTP~404 (candidats sans photo en base locale,
+  relevé dans \code{errors-in-console}, hors périmètre C1/C2).
+\item \code{axe-core} à 0~violation ne prouve pas une accessibilité complète : un audit
+  automatisé ne vérifie ni la navigation complète au clavier, ni la lecture par lecteur d'écran,
+  ni la pertinence sémantique des libellés.
+\item Les 29~routes authentifiées ou d'administration restent à \code{SEO = 63} volontairement :
+  \code{robots.txt} interdit leur indexation (\code{Disallow: /candidate/}, \code{/company/},
+  \code{/}).
+\item Aucun job de la CI GitHub (\code{.github/workflows/ci.yml}) n'exécute \code{tsc},
+  \code{vite build}, \code{ng build}, Lighthouse ou \code{axe-core}.
+\end{itemize}
+
+\section*{4.C.3 --- Ligne 16 : chargement lent}
+\addcontentsline{toc}{section}{4.C.3 --- Chargement lent}
+
+\textbf{Problème en v0.} En phase~2 (\code{docs/mesures/v0/}), deux vues étaient sous le seuil de
+performance ($\geq 90$) : \code{candidat-dashboard} (Jeu~2 : Perf~\textbf{72},
+\code{FCP = LCP = 2\,524~ms}, \code{SI = 2\,635~ms}) et \code{public-accueil} (Jeu~1 à froid :
+Perf~médiane~\textbf{83} [73--92], \code{SI} jusqu'à 12\,040~ms), avec un bundle JavaScript
+principal de \textbf{693~kB} (693\,369~octets).
+
+\textbf{Causes.} \code{App.tsx} importait statiquement toutes les pages et \code{AppLayout} dans
+un seul bundle ; \code{frontend-public/src/index.css} contenait un \code{@import url(...)}
+Google Fonts bloquant le rendu (2\,109~ms sur \code{candidat-dashboard}) ; \code{DashboardCandidat.tsx}
+bloquait le premier affichage avec un spinner plein écran et déclenchait un double appel profil.
+
+\textbf{Corrections (PR \no34 et \no40).}
+\begin{itemize}
+\item \textbf{PR \no34 (\code{perf/chargement}, merge \code{23062d5})} : découpage des routes et
+  d'\code{AppLayout} via \code{React.lazy} et \code{Suspense} dans \code{App.tsx}
+  (\code{04442e1}) ; remplacement de l'import CSS Google Fonts par \code{preconnect} et chargement
+  asynchrone dans \code{index.html} (\code{784a63b}) ; rendu immédiat de l'en-tête et des cartes
+  dans \code{DashboardCandidat.tsx}, mémoïsation, suppression du double fetch et extraction paresseuse
+  d'\code{AIConseilsModal.tsx} (\code{a3db94a}).
+\item \textbf{PR \no40 (\code{fix/dashboard-build}, merge \code{4f62605})} : suppression d'une modale
+  IA rendue en double dans \code{DashboardCandidat.tsx} (commit \code{56afa78}).
+\end{itemize}
+
+\textbf{Vérification.} Après \code{npm run build} sur \code{frontend-public}, le chunk principal
+passe de 693~kB à \textbf{278,25~kB} (\code{DashboardCandidat} : 27,33~kB ;
+\code{AIConseilsModal} : 2,30~kB). Sur \code{docs/mesures/c3/lighthouse-c3-public.csv} et
+\code{docs/mesures/c3/lighthouse-c3-candidat.csv} (\code{LH\_RUNS=3}), toutes les pages publiques
+(4/4) et candidat (9/9) atteignent \textbf{Perf = 100} ; \code{candidat-dashboard} passe de 72 à
+\textbf{100} (\code{FCP = 367~ms}, \code{LCP = 534~ms}). À froid sur \code{public-accueil} (3~runs),
+la médiane passe de 83 à \textbf{99} (\code{LCP = 836~ms}).
+
+\textbf{Limites.} Les polices restent chargées depuis Google Fonts (pas d'auto-hébergement npm pour
+ne pas modifier \code{package-lock.json}). La mesure intermédiaire C3 n'a couvert que les rôles
+\code{public} et \code{candidat} ; les 4~rôles complets sont re-mesurés en phase~5 sur
+\code{v1-final}.
+
+\section*{4.C.4 --- Ligne 17 : parcours bloqués et confiance faible}
+\addcontentsline{toc}{section}{4.C.4 --- Parcours bloqués et données staging}
+
+\textbf{Problème en v0.} L'essai exploratoire (\code{docs/mesures/v0/usage-v0.md}, \code{n = 5})
+montrait \textbf{0/6} de réussite sur \code{B2--B4} (côté entreprise), \textbf{1/3} sur \code{A3}
+(recherche d'offre PFE), et une note de confiance de \textbf{3,20/5} sur la vérification des
+comptes et des offres.
+
+\textbf{Causes.} Aucun jeu de données métier n'était amorcé pour les tests sur staging (offre PFE
+active avec score de matching suffisant, entreprise validée RNE, candidature vérifiée), et le
+verrou RNE dans \code{CreateOfferPage.tsx} bloquait la création d'offre sans message explicite sur
+l'état de validation.
+
+\textbf{Travail préparé (non livré).} Sur la branche \code{feature/donnees-staging} (commits
+\code{baeb30a}, \code{5dd0e7d}, \code{81b131a}), un script rejouable \code{scripts/seed-staging.mjs}
+(lisant \code{SEED\_PASSWORD}) et une clarification du message de blocage RNE
+(\code{OfferService.java}, \code{CompanyOffersPage.tsx}, \code{CreateOfferPage.tsx},
+\code{types/index.ts}) ont été préparés.
+
+\textbf{Limites (élément non livré).} La branche \code{feature/donnees-staging} \textbf{n'a pas été
+fusionnée dans \code{develop}} et est \textbf{absente de \code{v1-final}} (\code{a1442b4}) :
+\code{scripts/seed-staging.mjs} n'existe ni dans \code{develop} ni dans \code{v1-final}. Cette
+ligne reste donc non livrée à l'issue de la phase~4 et explique pourquoi le staging n'a pas reçu
+ces données de test automatisées.
+
+\section*{4.C.5 --- Ligne 18 : campagne d'usage sur staging}
+\addcontentsline{toc}{section}{4.C.5 --- Campagne d'usage sur staging}
+
+\textbf{Problème en v0.} L'évaluation initiale reposait sur un échantillon exploratoire restreint
+(\code{n = 5}, 55\,\% de réussite, 45\,\% de blocages, SUS~77/100, 3~cellules vides pour R1 dans
+\code{docs/questionnaire/reponses.xlsx}), biaisé par l'absence de données et non représentatif d'un
+environnement staging déployé.
+
+\textbf{Corrections (PR \no36 et \no44).}
+\begin{itemize}
+\item \textbf{PR \no36 (\code{docs/usage-staging}, merge \code{1c94814})} : création du protocole
+  séparé pour \code{n = 15} participants (\code{docs/usage-staging/protocole.md}), de la fiche de
+  résultats vierge (\code{fiche-resultats-modele.md}), du tableau de dépouillement vierge
+  (\code{tableau-depouillement-staging.md}), du modèle CSV (\code{reponses-staging-modele.csv}) et
+  du script \code{scripts/calc-usage-staging.mjs} (calcul SUS, réussite, blocages, durées médianes,
+  rejet des cellules vides).
+\item \textbf{PR \no44 (\code{feature/control-chaima}, merge \code{1e4673f})} : ajout de la feuille
+  de consentement (\code{docs/usage-staging/consentement.md}) et intégration des 3~questions de
+  confiance U5 dans le protocole, le modèle CSV et \code{calc-usage-staging.mjs}.
+\end{itemize}
+
+\textbf{Vérification.} Le script \code{calc-usage-staging.mjs} a été vérifié sur le modèle vide
+(refus avec code de sortie~1) et sur un jeu synthétique temporaire hors dépôt (exactitude de la
+formule SUS de Brooke et des taux de réussite/blocage).
+
+\textbf{Limites.} Aucune session réelle avec les 15~participants sur staging n'a encore été saisie :
+le fichier \code{docs/usage-staging/reponses-staging.csv} n'existe pas dans le dépôt, et la
+campagne formelle reste à exécuter.
+
+\section*{4.C.6 --- Démonstration en soutenance}
+\addcontentsline{toc}{section}{4.C.6 --- Démonstration}
+
+\begin{tabularx}{\textwidth}{@{}P{4.5cm} L@{}}\toprule
+\rowcolor{gris}\textbf{Montrer} & \textbf{Comment}\\\midrule
+Build \code{tsc} et tests 404 & \code{cd frontend-public \&\& npx tsc -{}-noEmit \&\& npm run build} ; \code{cd backend \&\& mvn test -Dtest=GlobalExceptionHandlerTest}\\
+Mesure web reproductible & \code{RUN\_JEU1=true LH\_RUNS=1 scripts/analyse-chaima.sh v1-final docs/mesures/v1}\\
+Calcul d'usage staging & \code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv} (après saisie des sessions)\\\bottomrule
+\end{tabularx}
+
+\section*{4.C.7 --- Reste à faire}
+\addcontentsline{toc}{section}{4.C.7 --- Reste à faire}
+
+\begin{itemize}
+\item Fusionner ou finaliser le seed staging et la clarification RNE (\code{feature/donnees-staging},
+  ligne~17).
+\item Exécuter la campagne formelle auprès de 15~participants sur staging et consigner les réponses
+  dans \code{docs/usage-staging/reponses-staging.csv} (ligne~18).
+\item Ajouter un job de build frontend (\code{tsc}, \code{vite build}, \code{ng build}) dans
+  \code{.github/workflows/ci.yml} pour verrouiller la constructibilité en CI.
+\end{itemize}
+
+\end{document}

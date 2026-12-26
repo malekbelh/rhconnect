@@ -1,0 +1,198 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Control --- partie de Chaima Hizaoui
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 5 Control (Chaima) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Control}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 5 : Control}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+\newcommand{\amesurer}{\textcolor{orange}{\textit{à mesurer}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 5 --- Control}\\[3pt]
+{\large Applications web et qualité à l'utilisation : re-mesure, écarts et verrous}\\[3pt]
+{\normalsize Chaima Hizaoui --- section 5.5, indicateurs U1 à U5, W1 et W2}
+\end{center}
+
+\noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small
+\textbf{Mesure finale.} Les valeurs web « après » (W1, W2) viennent de la re-mesure du tag
+\code{v1-final} (commit \code{a1442b4}) le 26/12/2026 (même jour que les autres mesures
+\code{v1-final} de \code{docs/mesures/v1/}), avec les mêmes outils et réglages qu'en phase~2.
+Rapports : \code{docs/mesures/v1/lighthouse/}, \code{docs/mesures/v1/lighthouse-v1.csv} et
+\code{docs/mesures/v1/axe-v1.json}. Les indicateurs d'usage U1 à U5 restent \amesurer{}.}}
+
+\medskip
+L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
+
+\section*{5.C.1 --- Avant et après}
+\addcontentsline{toc}{section}{5.C.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}P{4.2cm} P{2.8cm} P{2.8cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1-final})} & \textbf{Statut}\\\midrule
+U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & \amesurer{} & \amesurer{}\\
+U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & \amesurer{} & \amesurer{}\\
+U3 : durée médiane par étape & 1,5 -- 3,0~min & $\leq 3$~min (A1 $\leq 2$~min) & \amesurer{} & \amesurer{}\\
+U4 : score SUS & 77/100 & $\geq 68$ (cible 75) & \amesurer{} & \amesurer{}\\
+U5 : confiance (données / comptes vérifiés / saisies) & 3,60 / 3,20 / 4,20 & $\geq 4{,}0/5$ chacun & \amesurer{} & \amesurer{}\\
+W1 : Lighthouse Performance, page la plus basse (\code{public-accueil}, Jeu~1) & 83 & $\geq 90$ & \textbf{100} (médiane Jeu~1 ; min.~93 sur Jeu~2, \code{candidat-dashboard}~95) & \okun\\
+W2 : violations \code{axe-core} (Jeu~2, 33~pages) & 92~violations / 359~nœuds & en baisse & \textbf{0}~violation / \textbf{0}~nœud (33/33~pages) & \okun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~seuil atteint \quad \amesurer{}~campagne staging (\code{n = 15}) non exécutée. Complément hors tableau : build \code{tsc} de \code{frontend-public} = \code{OK} (\code{frontend-public-build.status}, vs \code{ECHEC} en \code{v0}) ; Accessibilité Lighthouse = \textbf{100} sur 33/33~pages ; Bonnes pratiques = \textbf{100} sur 32/33~pages (\code{admin-applications} = 96) ; SEO = \textbf{100} sur 4/4~pages publiques (63 sur 29~routes en \code{Disallow}).}
+
+\section*{5.C.2 --- Re-mesure}
+\addcontentsline{toc}{section}{5.C.2 --- Re-mesure}
+
+\textbf{Mesures web (W1, W2).}
+\begin{itemize}
+\item \textbf{Outils et versions} : \code{lighthouse@12.2.1}, \code{axe-core@4.14.1},
+  \code{puppeteer@24.43.1}, \code{serve@14.2.4} dans le conteneur Docker
+  \code{scripts/mesures/web/} (\code{node:22.14.0-bookworm}, Chromium headless, profil
+  \code{desktop} 1350$\times$940).
+\item \textbf{Commande exacte} :\\
+  \code{RUN\_JEU1=true LH\_RUNS=1 scripts/analyse-chaima.sh v1-final docs/mesures/v1}
+\item \textbf{Date et révision} : 26/12/2026 sur le tag \code{v1-final} (commit \code{a1442b4}),
+  le même jour que les autres mesures \code{v1-final} de \code{docs/mesures/v1/} (sécurité, M1--M7,
+  DORA, datées du 26/12/2026 dans \code{docs/mesures/v1/meta.json}).
+\item \textbf{Rapports produits} :
+  \begin{itemize}
+  \item Jeu~1 (W1, 4~pages publiques $\times$ 3~runs) : \code{docs/mesures/v1/lighthouse/}
+    (\code{public-accueil} : 100 / 100 / 99, médiane \textbf{100}, FCP~472~ms, LCP~809~ms,
+    SI~717~ms ; \code{public-connexion}, \code{public-inscription} et \code{admin-connexion} :
+    100 / 100 / 100) ;
+  \item Jeu~2 (33~pages) : \code{docs/mesures/v1/lighthouse-v1.csv},
+    \code{docs/mesures/v1/lighthouse-v1.json}, \code{docs/mesures/v1/lighthouse-html/} ;
+  \item W2 (\code{axe-core}, 33~pages) : \code{docs/mesures/v1/axe-v1.json} ;
+  \item Build \code{frontend-public} : \code{docs/mesures/v1/frontend-public-build.status}
+    (\code{OK}).
+  \end{itemize}
+\end{itemize}
+
+\textbf{Mesures d'usage (U1 à U5).} Les indicateurs U1 à U5 doivent être calculés avec
+\code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv} selon le
+protocole \code{docs/usage-staging/protocole.md}. Aucun fichier \code{reponses-staging.csv} issu de
+sessions réelles n'existant encore dans \code{docs/usage-staging/}, ces cinq indicateurs restent
+marqués \amesurer{}.
+
+\section*{5.C.3 --- Analyse des écarts}
+\addcontentsline{toc}{section}{5.C.3 --- Analyse des écarts}
+
+\begin{itemize}
+\item \textbf{W1 (Performance 83 $\rightarrow$ 100 en Jeu~1 ; 72 $\rightarrow$ 95 sur
+  \code{candidat-dashboard} en Jeu~2)} : s'explique par le découpage du bundle avec
+  \code{React.lazy} et \code{Suspense} dans \code{App.tsx}, le chargement asynchrone de Google
+  Fonts dans \code{index.html} et l'allègement du rendu initial de \code{DashboardCandidat.tsx}
+  (PR~\no34 et \no40). Sur les 33~pages du Jeu~2, la Performance est comprise entre \textbf{93}
+  (\code{entreprise-nouvelle-offre}, LCP~1\,240~ms) et \textbf{100}, toutes au-dessus du seuil
+  $\geq 90$.
+\item \textbf{W2 (\code{axe-core} 92~violations / 359~nœuds $\rightarrow$ 0 / 0)} : s'explique
+  par la correction centralisée des contrastes WCAG~AA, l'ajout des noms accessibles
+  (\code{select-name}, \code{label}, \code{sr-only}), le nettoyage ARIA et la correction de
+  l'ordre des titres (PR~\no35). L'accessibilité Lighthouse passe à \textbf{100} sur les 33~pages.
+\item \textbf{Bonnes pratiques et SEO (complément)} : la suppression de l'appel à
+  \code{/api/company/contacts} (PR~\no2) et le garde-fou de session dans
+  \code{AdminNotificationService} (PR~\no30) ramènent \code{Bonnes pratiques} à \textbf{100} sur
+  32/33~pages ; seule \code{admin-applications} reste à \textbf{96} à cause de requêtes HTTP~404
+  sur les photos de candidats absentes en base de test. Le SEO atteint \textbf{100} sur les
+  4~pages publiques grâce à \code{<meta name="description">} et \code{robots.txt} (PR~\no35).
+\item \textbf{U1 à U5 (\amesurer{})} : la campagne formelle de 15~participants sur staging n'a pas
+  encore été réalisée, et la branche \code{feature/donnees-staging} (seed staging et clarification
+  RNE) n'a pas été fusionnée dans \code{develop} ni intégrée à \code{v1-final}.
+\end{itemize}
+
+\section*{5.C.4 --- Verrou : ce qui existe en CI et ce qui manque}
+\addcontentsline{toc}{section}{5.C.4 --- Verrous}
+
+\begin{tabularx}{\textwidth}{@{}P{5.4cm} L P{2.2cm}@{}}\toprule
+\rowcolor{gris}\textbf{Verrou réel dans la CI} & \textbf{Ce qu'il bloque} & \textbf{Indicateur}\\\midrule
+\code{GlobalExceptionHandlerTest} dans « Tests unitaires (Surefire) » (\code{.github/workflows/ci.yml}) & une régression renvoyant HTTP~500 au lieu de 404 sur une route inexistante & Bonnes pratiques (API 404)\\
+\textbf{Aucun verrou frontend en CI} (\code{.github/workflows/ci.yml}) & \code{tsc}, \code{vite build}, \code{ng build}, Lighthouse et \code{axe-core} ne sont pas exécutés sur les PR & \code{tsc}, W1, W2\\\bottomrule
+\end{tabularx}
+
+\smallskip
+En l'état actuel de \code{.github/workflows/ci.yml} (vérifié sur \code{v1-final}), le pipeline ne
+bloque que le backend (build Maven, tests unitaires, tests d'intégration, audit M1, Quality Gate
+SonarQube) et la sécurité (\code{securite.yml}). Une régression sur \code{tsc}, la performance
+(W1) ou l'accessibilité (W2) n'est donc pas bloquée automatiquement en CI ; elle n'est détectée que
+par une re-mesure manuelle via \code{scripts/analyse-chaima.sh}.
+
+\section*{5.C.5 --- Limites et reste à faire}
+\addcontentsline{toc}{section}{5.C.5 --- Limites et reste à faire}
+
+\begin{itemize}
+\item Réaliser la campagne formelle d'usage sur staging (\code{n = 15}), remplir
+  \code{docs/usage-staging/reponses-staging.csv} et exécuter
+  \code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv} pour remplacer
+  les mentions \amesurer{} de U1 à U5 (en indiquant « échantillon incomplet (\code{n}/15) » si
+  \code{n < 15}).
+\item Finaliser et fusionner le seed staging et la clarification RNE (\code{feature/donnees-staging},
+  absents de \code{v1-final}).
+\item \code{axe-core} à 0~violation (\code{docs/mesures/v1/axe-v1.json}) ne prouve pas une
+  accessibilité complète : les tests automatisés ne couvrent pas les contrôles manuels (parcours
+  au clavier, lecteur d'écran, cohérence sémantique).
+\item Aucun verrou CI sur les frontends : \code{.github/workflows/ci.yml} n'exécute ni \code{tsc},
+  ni \code{vite build}, ni \code{ng build}, ni Lighthouse, ni \code{axe-core} ; un job frontend
+  reste à ajouter pour verrouiller W1, W2 et le build TypeScript sur chaque PR.
+\item \code{admin-applications} reste à \code{BP = 96} : l'audit \code{errors-in-console} du
+  rapport \code{docs/mesures/v1/lighthouse-html/admin-applications.html} relève 9~erreurs
+  réseau HTTP~404 sur \code{GET /api/candidates/\{id\}/photo}.
+\end{itemize}
+
+\end{document}
