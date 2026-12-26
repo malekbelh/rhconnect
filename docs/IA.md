@@ -135,7 +135,7 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 
 - **Tâche demandée** : couvrir à 80 % au moins le code du backend ajouté depuis v0
   (56,9 % avant cette branche).
-- **Produit par l'IA** : 9 classes de tests unitaires sur la modération des offres, la
+- **Produit par l'IA** : 10 classes de tests unitaires sur la modération des offres, la
   suppression des données d'un compte, l'accès aux CV, les analyses IA, le filtre JWT,
   la limitation de débit, le nettoyage des saisies, les codes d'erreur et les emails.
   Le code de l'application n'est pas modifié.
