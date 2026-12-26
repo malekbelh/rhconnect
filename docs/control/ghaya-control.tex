@@ -1,0 +1,165 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Control --- partie de Ghaya Ammari
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 5 Control (Ghaya) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Control}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 5 : Control}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Mise en évidence des valeurs encore à mesurer sur v1-final.
+\newcommand{\amesurer}{\textcolor{orange}{\textit{à compléter après \code{v1-final}}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 5 --- Control}\\[3pt]
+{\large Responsabilité et modularité : re-mesure, écarts et verrous}\\[3pt]
+{\normalsize Ghaya Ammari --- indicateurs S3 (M1), S4 (M2b), M2 (couplage) et M3 (cycles)}
+\end{center}
+
+\noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small
+\textbf{Brouillon.} Les valeurs « après » définitives viennent de la re-mesure de \code{v1-final},
+avec les mêmes scripts qu'en phase~2. Les valeurs données ici ont été mesurées sur les branches des
+PR \no45 à \no48 ; elles sont marquées comme telles. Les quatre PR sont fusionnées dans \code{develop}.}}
+
+\medskip
+La phase Control vérifie que les améliorations de la phase~4 tiennent quand on re-mesure, que les
+écarts restants sont expliqués, et que des tests empêchent le retour en arrière. L'usage de l'IA
+pour ce travail est déclaré dans \code{docs/IA.md}.
+
+\section*{5.G.1 --- Avant et après}
+\addcontentsline{toc}{section}{5.G.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}P{3.3cm} P{2.6cm} P{2.6cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Pré-mesure puis \code{v1-final}} & \\\midrule
+M3 : cycles entre packages (ArchUnit) & 1 (\code{audit} $\leftrightarrow$ \code{service}) & 0 (ferme) & \textbf{0} (PR \no45, fusionnée) ; \amesurer & \okun\\
+S4 (M2b) : scénarios d'impersonation réussis & 0/2 & 2/2 (ferme) & \textbf{2/2} (PR \no46, fusionnée) ; \amesurer & \okun\\
+S3 (M1) : endpoints sensibles audités & 26/62 (41,9\,\%) & 62/62 (ferme) & \textbf{62/62} (PR \no47, fusionnée) ; \amesurer & \okun\\
+M2 : classes avec CBO $\leq$ 9 (CKJM) & 75,5\,\% (139/184) & $\geq$ 85\,\%, 0~nouvelle classe $>$ 9 & \textbf{73,2\,\%} (134/183) avant l'expérience de 5.G.3 ; \amesurer & \koun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~seuil atteint \quad \koun~seuil non atteint (écart expliqué en 5.G.3).}
+
+\section*{5.G.2 --- Ce qui a été corrigé, et ce qui le garde}
+\addcontentsline{toc}{section}{5.G.2 --- Corrections et verrous}
+
+\begin{tabularx}{\textwidth}{@{}P{2.2cm} L P{5.2cm}@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Correction (phase~4)} & \textbf{Verrou en CI}\\\midrule
+M3 & Le cycle \code{audit} $\leftrightarrow$ \code{service} est supprimé (PR \no45). & \code{ArchitectureTest} (règle ArchUnit \code{aucun\_cycle\_entre\_packages}), dans « Tests unitaires », obligatoire sur \code{main} et \code{develop}.\\
+S4 (M2b) & Pendant une impersonation, l'action est attribuée à l'administrateur réel (PR \no46). & \code{ImpersonationAuditIT}, dans « Tests d'intégration », obligatoire.\\
+S3 (M1) & Les 62~endpoints sensibles écrivent dans le journal d'audit (PR \no47). Les valeurs personnelles et les mots de passe sont masqués (\code{[REDACTED]}) après la revue de Yosr. & Contrôle « Audit des endpoints (M1) » : refuse un endpoint sensible sans audit. \code{AuditJournalIT} vérifie que les données personnelles n'arrivent pas dans \code{audit\_logs}.\\\bottomrule
+\end{tabularx}
+
+\smallskip
+Depuis la fusion de la PR \no47 (26/12), le contrôle « Audit des endpoints (M1) » est obligatoire sur
+\code{main} et sur \code{develop}.
+
+\textbf{Preuve que les tests servent.} Avec l'ancienne version de l'aspect d'audit, le nouveau test
+\code{modifier\_son\_profil\_est\_journalise\_sans\_les\_donnees\_personnelles} échoue : il détecte
+bien la fuite signalée par la revue.
+
+\section*{5.G.3 --- Écart : M2 (couplage) n'atteint pas le seuil}
+\addcontentsline{toc}{section}{5.G.3 --- Écart sur M2}
+
+\textbf{Constat.} Avant l'expérience, 73,2\,\% des classes ont un CBO $\leq$ 9 (134/183), contre
+75,5\,\% à \code{v0}. Les quatre classes les plus couplées sont les services \code{Auth} (54),
+\code{Offer} (48), \code{Application} (43) et \code{Verification} (36).
+
+\textbf{Expérience (branche \code{refactor/services-admin}, non fusionnée).} Les fonctions
+d'administration des 4~services ont été séparées dans 4~services, 4~mappers et 4~contrôleurs, avec
+les mêmes routes. Tous les tests passent (101~unitaires, 17~d'intégration) et M1 reste à 62/62.
+
+\begin{tabularx}{\textwidth}{@{}L c c@{}}\toprule
+\rowcolor{gris}\textbf{Mesure CKJM} & \textbf{Avant} & \textbf{Après séparation}\\\midrule
+CBO des 4 services (Auth / Offer / Application / Verification) & 54 / 48 / 43 / 36 & 46 / 38 / 41 / 27\\
+CBO maximal & 54 & 46\\
+Classes avec CBO $\leq$ 9 & 73,2\,\% (134/183) & 68,9\,\% (135/196)\\
+CBO moyen & 8,17 & 9,04\\\bottomrule
+\end{tabularx}
+
+\textbf{Lecture.} Les classes les plus couplées baissent, mais l'indicateur M2 recule. CKJM compte le
+couplage dans les deux sens : chaque nouvelle classe ajoute des dépendances aux classes qu'elle
+utilise. Quatre classes non modifiées passent ainsi au-dessus de 9 (\code{OfferResponse} 8 $\rightarrow$ 11,
+\code{UserResponse} 8 $\rightarrow$ 11, \code{Application} 9 $\rightarrow$ 11,
+\code{ApplicationRepository} 9 $\rightarrow$ 13).
+
+\textbf{Décision.} Ne pas fusionner : la séparation améliore la conception mais dégrade
+l'indicateur du contrat. Les données sont dans \code{docs/mesures/experiences/separation-admin/}.
+
+\textbf{Leçon pour le contrat.} Le pourcentage de classes avec CBO $\leq$ 9 pénalise le découpage en
+petites classes. Le CBO maximal ou le nombre de dépendances sortantes (\textit{fan-out}) suivrait
+mieux l'effort de découplage. Nous le signalons sans changer le seuil a posteriori.
+
+\section*{5.G.4 --- Comment re-mesurer}
+\addcontentsline{toc}{section}{5.G.4 --- Re-mesure}
+
+Les scripts de la phase~2 mesurent n'importe quelle révision (PR \no48) :
+\code{cycles-audit.ps1} (M3), \code{m2b-audit.ps1} (S4) et \code{m1-audit.js} (S3), dans
+\code{scripts/mesures/}. Sous Windows, les lancer depuis PowerShell. Les résultats de \code{v1-final}
+vont dans \code{docs/mesures/v1/} ; \code{docs/mesures/v0/} n'est jamais réécrit.
+
+\section*{5.G.5 --- Reste à faire}
+\addcontentsline{toc}{section}{5.G.5 --- Reste à faire}
+
+\begin{itemize}
+\item Après la pose de \code{v1-final} : lancer les scripts,
+  remplacer les valeurs « pré-mesure » de 5.G.1 et remplir \code{docs/tableau-de-bord.md}.
+\item Re-mesurer M2 (CKJM) sur \code{v1-final} et compter les nouvelles classes avec CBO $>$ 9.
+\end{itemize}
+
+\end{document}
