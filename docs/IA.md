@@ -131,6 +131,21 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 - **Point à surveiller** : les tests d'intégration demandent Docker en local
   (Docker Desktop démarré).
 
+### Yosr : Y2 (suite), couverture du nouveau code (plan, ligne 9), branche `test/couverture-nouveau-code`
+
+- **Tâche demandée** : couvrir à 80 % au moins le code du backend ajouté depuis v0
+  (56,9 % avant cette branche).
+- **Produit par l'IA** : 9 classes de tests unitaires sur la modération des offres, la
+  suppression des données d'un compte, l'accès aux CV, les analyses IA, le filtre JWT,
+  la limitation de débit, le nettoyage des saisies, les codes d'erreur et les emails.
+  Le code de l'application n'est pas modifié.
+- **Vérifié** : 197 tests unitaires passent. Couverture du code ajouté : 85,5 %
+  (lignes et branches, comme SonarQube), calculée en local à partir du rapport JaCoCo.
+  Neuf règles ont été cassées volontairement dans une copie du projet : les tests ont
+  détecté les neuf.
+- **Point à surveiller** : `AuditService` n'est couvert que par les tests
+  d'intégration, qui demandent Docker et tournent dans la CI.
+
 ### Yosr : Y3, analyse de qualité dans la CI (plan, ligne 12), branche `ci/analyse`
 
 - **Tâche demandée** : rejouer dans la CI les mesures de la phase 2
