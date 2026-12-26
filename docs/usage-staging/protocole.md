@@ -123,4 +123,5 @@ Répondre à **toutes** les affirmations de **1 (Pas du tout d'accord)** à **5 
 ## 7. Limites
 
 - La consigne A2 a été précisée (trois compétences et un CV) et elle est la même pour tous les participants de la campagne. Si U1 augmente par rapport à l'état initial, cette hausse ne pourra pas être attribuée uniquement aux améliorations de l'application.
-- La remise en état entre deux participants ne supprime aucune donnée : les offres créées en B2 et les comptes créés en A1 restent présents dans la base MongoDB locale `rhconnect_campagne` tout au long de la campagne.
+- La remise en état entre deux participants ne supprime aucune donnée : les offres créées en B2 et les comptes créés en A1 restent présents dans la base MongoDB locale `rhconnect_campagne` tout au long de la campagne. Les offres créées en B2 s'accumulant, la recherche A3 peut donc afficher davantage d'offres aux derniers participants.
+- Le script local `reset-entre-sessions.mjs` utilisé entre deux sessions (et le fichier `.env.staging-campagne` contenant `SEED_PASSWORD`) sont rangés hors du dossier du dépôt ; cette remise en état automatisée n'est donc pas directement rejouable par une autre personne depuis le seul dépôt.
