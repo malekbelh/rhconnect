@@ -22,13 +22,17 @@ jobs:
           fetch-depth: 0
       # Seuls les nouveaux commits sont analysés : l'ancien mot de passe de
       # démonstration reste dans l'historique et bloquerait toutes les PR.
+      # .gitleaksignore (racine) reste lu automatiquement. Le fichier
+      # .github/gitleaks-historique-ci.ignore ajoute 2 empreintes exactes,
+      # pour la CI seulement (voir sa justification) ; la mesure S1 ne le lit pas.
       - name: Analyser les nouveaux commits
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 \
-            git /repo --config /repo/.gitleaks.toml --log-opts="$BASE..$HEAD" --redact --verbose
+            git /repo --config /repo/.gitleaks.toml --log-opts="$BASE..$HEAD" --redact --verbose \
+            --gitleaks-ignore-path /repo/.github/gitleaks-historique-ci.ignore
 
   dependances-backend:
     name: Dependances Java (Trivy)
