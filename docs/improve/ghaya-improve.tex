@@ -1,0 +1,246 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Improve --- partie de Ghaya Ammari, réalisée par Malek Belhouchet
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 4 Improve (Ghaya + Malek) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Improve}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 4 : Improve}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 4 --- Improve}\\[3pt]
+{\large Responsabilité et modularité : cycle, impersonation, audit et couplage}\\[3pt]
+{\normalsize Ghaya Ammari + Malek Belhouchet --- lignes 5, 6, 7 et 8 du plan d'action}
+\end{center}
+
+Cette partie reprend les quatre lignes du plan d'action (chapitre Analyze, section~3.4) dont
+Ghaya est responsable. Les corrections ont été faites par Malek, avec l'accord de Ghaya et de
+Yosr, en quatre PR fusionnées dans l'ordre (\no45 à \no48). Chaque ligne part d'un défaut mesuré
+en phase~2 et se termine par une valeur après correction et par une preuve. Ces actions
+alimentent les sous-caractéristiques \textbf{Responsabilité} (Sécurité) et \textbf{Modularité}
+(Maintenabilité) du modèle ISO~25010. Les valeurs « après » sont celles du tag \code{v1-final} ;
+les écarts sont analysés dans le chapitre Control (5.G).
+
+\section*{4.G.1 --- Vue d'ensemble : avant et après}
+\addcontentsline{toc}{section}{4.G.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}c P{3.4cm} P{3.0cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Ligne} & \textbf{Défaut} & \textbf{Avant (v0)} & \textbf{Après (v1)} & \textbf{Cible}\\\midrule
+5 & Cycle entre packages & 1~cycle \code{audit} $\leftrightarrow$ \code{service} & 0~cycle ; test ArchUnit obligatoire en CI (PR \no45) & \okun\\
+6 & Impersonation mal attribuée & M2b : 0/2 & 2/2 : l'action est attribuée à l'administrateur réel (PR \no46) & \okun\\
+7 & Endpoints sensibles non audités & M1 : 26/62 & 62/62 ; contrôle « Audit des endpoints (M1) » obligatoire en CI (PR \no47) & \okun\\
+8 & Couplage excessif & 75,5\,\% de classes à CBO $\leq$ 9 (139/184) & 73,2\,\% (134/183) ; séparation essayée, mesurée, puis écartée (PR \no48) & \koun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~cible atteinte \quad \koun~cible non atteinte (voir 4.G.5 et le chapitre Control).}
+
+\textbf{Ordre suivi.} D'abord le cycle (ligne~5), car le déplacement de \code{CurrentUserService}
+touche les mêmes fichiers que l'audit. Puis l'impersonation (ligne~6) et l'audit des endpoints
+(ligne~7), qui modifient tous deux le journal d'audit. Le couplage (ligne~8) vient en dernier,
+avec les scripts de mesure capables de le vérifier sur n'importe quelle révision.
+
+\section*{4.G.2 --- Ligne 5 : supprimer le cycle entre packages (manœuvres 4.2 et 4.3)}
+\addcontentsline{toc}{section}{4.G.2 --- Cycle entre packages}
+
+\textbf{Défaut.} Le package \code{audit} utilisait \code{CurrentUserService}, rangé dans
+\code{service.util}, et les services utilisaient l'aspect d'audit : un cycle
+\code{audit} $\leftrightarrow$ \code{service}.
+
+\textbf{Action (PR \no45, \code{refactor:}).} \code{CurrentUserService} passe de
+\code{service/util} à \code{security/} (\code{git mv}, imports mis à jour). Cette classe lit
+l'utilisateur connecté : elle appartient à la sécurité, pas aux services métier.
+
+\textbf{Verrou.} Un nouveau test ArchUnit, \code{ArchitectureTest}, interdit tout cycle entre les
+packages \code{com.rhconnect.*}. Il tourne dans « Tests unitaires », contrôle obligatoire sur
+\code{main} et \code{develop}.
+
+\textbf{Preuve que le test sert.} Une dépendance \code{audit} $\rightarrow$ \code{service} ajoutée
+exprès fait échouer \code{ArchitectureTest}. Le script de mesure de Ghaya donne \textbf{0}~cycle,
+contre 1 à \code{v0}.
+
+\section*{4.G.3 --- Ligne 6 : attribuer l'impersonation à l'administrateur réel (manœuvre 4.2)}
+\addcontentsline{toc}{section}{4.G.3 --- Impersonation}
+
+\textbf{Défaut.} Quand un administrateur agissait « en tant que » un utilisateur, le journal
+d'audit attribuait l'action au compte imité. L'administrateur réel n'apparaissait nulle part :
+les deux scénarios de M2b échouaient (0/2).
+
+\textbf{Action (PR \no46, \code{fix:}).}
+\begin{itemize}
+\item le jeton d'impersonation garde l'administrateur réel (\code{impersonatorId},
+  \code{impersonatorEmail}) ;
+\item \code{AuditService} attribue l'action à l'administrateur réel ; le compte imité est
+  enregistré dans deux nouveaux champs (\code{impersonatedUserId}, \code{impersonatedUserEmail}) ;
+\item \code{JwtAuthFilter} refuse un jeton d'impersonation si l'administrateur réel n'est plus un
+  administrateur actif.
+\end{itemize}
+
+\textbf{Faille trouvée et corrigée.} L'impersonation imbriquée (imiter un compte pendant qu'on en
+imite déjà un) permettait d'obtenir les vrais jetons d'un autre compte, sans aucune trace. Elle est
+maintenant refusée (403).
+
+\textbf{Preuve.} \code{ImpersonationAuditIT} : 5~tests sur l'application complète (scénarios S1, S2
+et S3, impersonation imbriquée refusée, administrateur désactivé refusé). Sans la correction, S1
+et S2 échouent : l'action est attribuée au compte imité. M2b passe de 0/2 à \textbf{2/2}.
+
+\section*{4.G.4 --- Ligne 7 : auditer les 62 endpoints sensibles (manœuvres 4.2 et 4.3)}
+\addcontentsline{toc}{section}{4.G.4 --- Audit des endpoints}
+
+\textbf{Défaut.} Seuls 26 des 62~endpoints sensibles écrivaient dans le journal d'audit (M1 :
+41,9\,\%).
+
+\textbf{Action (PR \no47, \code{feat:}).} L'annotation \code{@Audit} est ajoutée sur 35~méthodes de
+service, qui couvrent les 36~endpoints manquants (11~lectures, 25~écritures). Le script
+\code{m1-audit.js} accepte maintenant une révision, un fichier de sortie et un seuil.
+
+\textbf{Faille trouvée et corrigée (CWE-532).} Depuis \code{v0}, la réinitialisation d'un mot de
+passe par un administrateur écrivait le nouveau mot de passe \textbf{en clair} dans le journal
+d'audit. L'aspect d'audit masque maintenant tout paramètre nommé comme un secret (mot de passe,
+jeton, code à usage unique). Après la revue de Yosr, les données personnelles sont aussi
+masquées (\code{[REDACTED]}).
+
+\textbf{Verrou.} Un nouveau contrôle de la CI, « Audit des endpoints (M1) », échoue sous 62/62. Il
+est obligatoire sur \code{main} et sur \code{develop} depuis le 26/12.
+
+\textbf{Preuve.} \code{AuditJournalIT} vérifie que le changement de mot de passe est journalisé et
+masqué, que la réinitialisation par un administrateur est masquée, que la liste des
+vérifications est journalisée et que la modification d'un profil ne recopie pas les données
+personnelles. Avec l'ancien masquage, les mots de passe de test apparaissent en
+clair et le test échoue. Le Quality Gate a d'abord refusé cette PR : le code ajouté n'était couvert
+qu'à 78,6\,\%. Des tests ont été ajoutés avant la fusion. Le script M1 redonne bien 26/62 sur
+\code{v0-baseline} et donne \textbf{62/62} sur \code{v1-final}.
+
+\section*{4.G.5 --- Ligne 8 : couplage, une expérience mesurée puis écartée (manœuvre 4.2)}
+\addcontentsline{toc}{section}{4.G.5 --- Couplage}
+
+\textbf{Défaut.} 75,5\,\% des classes avaient un CBO $\leq$ 9 (139/184) ; le contrat demande
+85\,\%. Les quatre services les plus couplés sont \code{AuthService} (54), \code{OfferService}
+(48), \code{ApplicationService} (43) et \code{VerificationService} (36).
+
+\textbf{Action essayée.} Le plan prévoyait de sortir la partie administration de ces quatre
+services. Elle a été faite sur la branche \code{refactor/services-admin} (commit \code{49f2053}) :
+chaque service est coupé en trois classes (le service, un service \code{Admin*} et un
+\code{*ResponseMapper}), et les routes d'administration passent dans quatre contrôleurs
+\code{Admin*}, avec les mêmes routes, les mêmes droits et le même audit. Les 101~tests unitaires
+et les 17~tests d'intégration passent, et M1 reste à 62/62.
+
+\begin{tabularx}{\textwidth}{@{}L c c@{}}\toprule
+\rowcolor{gris}\textbf{Mesure CKJM} & \textbf{Avant} & \textbf{Après séparation}\\\midrule
+CBO des 4 services (Auth / Offer / Application / Verification) & 54 / 48 / 43 / 36 & 46 / 38 / 41 / 27\\
+CBO maximal du projet & 54 & 46\\
+Classes avec CBO $\leq$ 9 & 73,2\,\% (134/183) & 68,9\,\% (135/196)\\
+CBO moyen & 8,17 & 9,04\\\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Pourquoi l'indicateur recule.} CKJM compte le couplage dans les deux sens : une classe est
+couplée aux classes qu'elle utilise, mais aussi à celles qui l'utilisent. Chaque nouvelle classe
+utilise les modèles, les dépôts et les DTO : la plupart dépassent le seuil, et quatre classes non
+modifiées passent au-dessus de 9 (\code{OfferResponse}, \code{UserResponse}, \code{Application},
+\code{ApplicationRepository}).
+
+\textbf{Décision : ne pas fusionner.} La séparation améliore la conception des gros services,
+mais fait reculer l'indicateur du contrat sous sa valeur de \code{v0}, au prix d'un gros
+déplacement de code en fin de projet. Les valeurs classe par classe sont dans
+\code{docs/mesures/experiences/separation-admin/}.
+
+\textbf{Résultat à \code{v1-final}.} 73,2\,\% (134/183), un peu moins qu'à \code{v0}. Deux classes
+au nom nouveau dépassent 9 : \code{AccountDataService}, ajoutée par le commit \code{Fixversion0},
+et \code{CurrentUserService}, dont le nom complet a changé avec son déplacement (ligne~5).
+L'écart est analysé dans le chapitre Control (5.G.3).
+
+\section*{4.G.6 --- Des scripts qui mesurent toute révision (PR \no48)}
+\addcontentsline{toc}{section}{4.G.6 --- Scripts de mesure}
+
+\textbf{Problème.} Les scripts de mesure de Ghaya (\code{ckjm-audit.ps1}, \code{cycles-audit.ps1},
+\code{m2b-audit.ps1}) ne savaient mesurer que \code{v0}.
+
+\textbf{Action.} Ils acceptent maintenant une révision (\code{-Ref}). Hors \code{v0}, un fichier de
+sortie est obligatoire, pour ne jamais écraser \code{docs/mesures/v0/}. La chaîne d'analyse les
+lance pour n'importe quelle révision.
+
+\textbf{Problème rencontré.} Sous PowerShell~5.1, il manquait une classe sur 184 dans le résultat de
+CKJM, à cause du caractère invisible (BOM) que PowerShell ajoutait à la liste des classes. La liste
+est maintenant transmise directement au programme, et le script redonne exactement les valeurs de
+Ghaya à \code{v0} (139/184).
+
+\section*{4.G.7 --- Démonstration en soutenance}
+\addcontentsline{toc}{section}{4.G.7 --- Démonstration}
+
+\begin{tabularx}{\textwidth}{@{}P{4.5cm} L@{}}\toprule
+\rowcolor{gris}\textbf{Montrer} & \textbf{Comment}\\\midrule
+L'absence de cycle & dans \code{backend/} : \code{mvn test -Dtest=ArchitectureTest}\\
+L'impersonation tracée & \code{mvn verify -Dit.test=ImpersonationAuditIT} : 5~tests verts\\
+Le journal masqué & \code{mvn verify -Dit.test=AuditJournalIT} : aucun mot de passe en clair\\
+L'audit des 62 endpoints & GitHub, \emph{Actions}, \emph{CI} : le contrôle « Audit des endpoints (M1) » à 62/62\\
+L'expérience sur le couplage & \code{docs/mesures/experiences/separation-admin/README.md}\\\bottomrule
+\end{tabularx}
+
+\section*{4.G.8 --- Reste à faire}
+\addcontentsline{toc}{section}{4.G.8 --- Reste à faire}
+
+\begin{itemize}
+\item réduire le couplage autrement que par le découpage, par exemple en retirant des dépendances
+  inutiles des quatre gros services (ligne~8) ;
+\item proposer un indicateur qui récompense le découplage (CBO maximal ou dépendances sortantes),
+  sans changer le seuil du contrat a posteriori (ligne~8).
+\end{itemize}
+
+\end{document}
