@@ -167,11 +167,15 @@ marqués \amesurer{}.
 \end{tabularx}
 
 \smallskip
-En l'état actuel de \code{.github/workflows/ci.yml} (vérifié sur \code{v1-final}), le pipeline ne
-bloque que le backend (build Maven, tests unitaires, tests d'intégration, audit M1, Quality Gate
-SonarQube) et la sécurité (\code{securite.yml}). Une régression sur \code{tsc}, la performance
-(W1) ou l'accessibilité (W2) n'est donc pas bloquée automatiquement en CI ; elle n'est détectée que
-par une re-mesure manuelle via \code{scripts/analyse-chaima.sh}.
+En l'état actuel de \code{.github/workflows/ci.yml} (vérifié sur \code{v1-final}), le pipeline
+de PR ne bloque que le backend (build Maven, tests unitaires, tests d'intégration, audit M1,
+Quality Gate SonarQube) et la sécurité (\code{securite.yml}). Il n'y a donc \textbf{aucun verrou
+frontend sur les PR} (\code{tsc}, \code{vite build}, \code{ng build}, Lighthouse, \code{axe-core}).
+En revanche, après une fusion vers \code{main}, \code{.github/workflows/deploiement.yml} (job
+\code{images}) construit les images Docker de \code{frontend-public} et \code{backoffice-admin} :
+un échec de build bloque la publication des images et la livraison vers le staging, mais ce
+workflow n'exécute ni Lighthouse ni \code{axe-core}. Une régression sur W1 ou W2 n'est donc
+détectée que par une re-mesure manuelle via \code{scripts/analyse-chaima.sh}.
 
 \section*{5.C.5 --- Limites et reste à faire}
 \addcontentsline{toc}{section}{5.C.5 --- Limites et reste à faire}
@@ -184,12 +188,19 @@ par une re-mesure manuelle via \code{scripts/analyse-chaima.sh}.
   \code{n < 15}).
 \item Finaliser et fusionner le seed staging et la clarification RNE (\code{feature/donnees-staging},
   absents de \code{v1-final}).
+\item \textbf{Version de Chrome entre \code{v0} et \code{v1}} : en Jeu~1 (W1), \code{v0} et
+  \code{v1} utilisent la même version (\code{HeadlessChrome/156.0.0.0}) ; en Jeu~2 (33~pages, W2),
+  \code{v0} a été mesuré sous WSL2 avec \code{HeadlessChrome/158.0.0.0}, contre
+  \code{HeadlessChrome/156.0.0.0} pour \code{v1} dans le conteneur Docker \code{scripts/mesures/web/}.
 \item \code{axe-core} à 0~violation (\code{docs/mesures/v1/axe-v1.json}) ne prouve pas une
   accessibilité complète : les tests automatisés ne couvrent pas les contrôles manuels (parcours
   au clavier, lecteur d'écran, cohérence sémantique).
-\item Aucun verrou CI sur les frontends : \code{.github/workflows/ci.yml} n'exécute ni \code{tsc},
-  ni \code{vite build}, ni \code{ng build}, ni Lighthouse, ni \code{axe-core} ; un job frontend
-  reste à ajouter pour verrouiller W1, W2 et le build TypeScript sur chaque PR.
+\item Aucun verrou CI sur les PR pour les frontends : \code{.github/workflows/ci.yml} n'exécute ni
+  \code{tsc}, ni \code{vite build}, ni \code{ng build}, ni Lighthouse, ni \code{axe-core}. Seul
+  \code{.github/workflows/deploiement.yml} construit les images Docker des frontends après fusion
+  vers \code{main} (bloquant la livraison en cas d'échec de build, sans vérifier Lighthouse ni
+  \code{axe-core}). Un job frontend reste à ajouter dans \code{ci.yml} pour verrouiller W1, W2 et
+  \code{tsc} dès la PR.
 \item \code{admin-applications} reste à \code{BP = 96} : l'audit \code{errors-in-console} du
   rapport \code{docs/mesures/v1/lighthouse-html/admin-applications.html} relève 9~erreurs
   réseau HTTP~404 sur \code{GET /api/candidates/\{id\}/photo}.

@@ -149,8 +149,11 @@ console. Sur la PR~\no35 (\code{docs/mesures/c2/lighthouse-c2-final.csv} et
 \item Les 29~routes authentifiées ou d'administration restent à \code{SEO = 63} volontairement :
   \code{robots.txt} interdit leur indexation (\code{Disallow: /candidate/}, \code{/company/},
   \code{/}).
-\item Aucun job de la CI GitHub (\code{.github/workflows/ci.yml}) n'exécute \code{tsc},
-  \code{vite build}, \code{ng build}, Lighthouse ou \code{axe-core}.
+\item Aucun job de la CI sur les PR (\code{.github/workflows/ci.yml}) n'exécute \code{tsc},
+  \code{vite build}, \code{ng build}, Lighthouse ou \code{axe-core} ; seul
+  \code{.github/workflows/deploiement.yml} construit les images Docker des frontends après fusion
+  vers \code{main} (bloquant la livraison si le build échoue, sans vérifier Lighthouse ni
+  \code{axe-core}).
 \end{itemize}
 
 \section*{4.C.3 --- Ligne 16 : chargement lent}
