@@ -18,13 +18,19 @@
 ## 2. Prérequis avant chaque session
 
 1. L'environnement de **staging** est déployé et accessible (tâche Yosr).
-2. Le script [seed-staging.mjs](../../scripts/seed-staging.mjs) a été exécuté avec `SEED_PASSWORD` et l'URL de l'API de staging afin de garantir :
+2. Le script `scripts/seed-staging.mjs` se lance depuis la branche `feature/donnees-staging` (non fusionnée dans `develop` ni dans `v1-final`, commit `baeb30a` / `baeb30ad95ab5eb4c236f741d78ef708a29159f9`) avec `SEED_PASSWORD` et l'URL de l'API de staging :
+   ```bash
+   git switch feature/donnees-staging
+   SEED_PASSWORD="..." API_URL="<URL_API_STAGING>" node scripts/seed-staging.mjs
+   ```
+   Il garantit :
    - 1 entreprise validée (`staging-entreprise@rhconnect.tn`, `verifiedStatus = VALIDE`) ;
    - 1 offre PFE active (`Stage PFE - Développeur Fullstack (React / Spring Boot)`) ;
    - 1 offre existante active (`Ingénieur Backend Java / Spring Boot (Staging)`) ;
    - 1 candidature vérifiée (`VERIFIE`) visible côté entreprise.
 3. Un chronomètre est prêt (déclenché à la lecture de la consigne, arrêté dès que la tâche est terminée ou abandonnée).
 4. L'observateur dispose de la fiche de consentement ([consentement.md](consentement.md)) et de la fiche [fiche-resultats-modele.md](fiche-resultats-modele.md) (une copie par participant, anonymisée `P01` à `P15`).
+5. Le fichier `cv-fictif-campagne.pdf` (hors dépôt, sans données réelles) est disponible sur le poste du participant avant la session.
 
 ## 3. Règles d'animation et de collecte
 
@@ -45,7 +51,7 @@
 | Code | Scénario | Consigne lue au participant | Critère de réussite |
 | --- | --- | --- | --- |
 | **A1** | Créer un compte | « Créez un nouveau compte candidat sur RHConnect avec un email de test et connectez-vous. » | Compte créé et accès à l'espace candidat confirmé |
-| **A2** | Compléter le profil | « Renseignez vos informations personnelles et vos compétences afin que votre profil soit complet pour postuler. » | Profil sauvegardé avec prénom, nom, téléphone et au moins une compétence |
+| **A2** | Compléter le profil | « Renseignez vos informations personnelles, ajoutez au moins trois compétences et téléversez le CV PDF fourni afin que votre profil soit complet pour postuler. » | Profil sauvegardé avec : « Nom et prénom », « Numéro de téléphone (+216) », « Au moins 3 compétences » et « CV (PDF) » |
 | **A3** | Trouver l'offre PFE | « Recherchez l'offre de stage PFE active correspondant à un profil développeur fullstack. » | L'offre `Stage PFE - Développeur Fullstack (React / Spring Boot)` est ouverte à l'écran |
 | **A4** | Postuler et retrouver la candidature | « Postulez à cette offre de stage PFE, puis vérifiez que votre candidature apparaît bien dans votre liste de candidatures. » | Candidature soumise avec succès et visible dans « Mes candidatures » |
 
@@ -94,3 +100,7 @@ Répondre à **toutes** les affirmations de **1 (Pas du tout d'accord)** à **5 
    node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv
    ```
 3. Reporter les résultats réels dans [tableau-depouillement-staging.md](tableau-depouillement-staging.md) sans regrouper avec les 5 premiers répondants.
+
+## 7. Limites
+
+- La consigne A2 a été précisée (trois compétences et un CV) et elle est la même pour tous les participants de la campagne. Si U1 augmente par rapport à l'état initial, cette hausse ne pourra pas être attribuée uniquement aux améliorations de l'application.
