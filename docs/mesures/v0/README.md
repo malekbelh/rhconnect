@@ -32,7 +32,7 @@ docker compose -f infra/analyse/compose.yaml run --build --rm analyse
 
 Cette commande produit les rapports des mesures generales et de M1, M2b, CBO et cycles sous `docs/mesures/v0/`. Le script [`analyse.sh`](../../../scripts/analyse.sh) ajoute le nettoyage des services Compose a la fin de l'execution.
 
-Les runners de Ghaya restent actuellement epingles a `v0-baseline`; le pipeline les signale comme non rejoues pour une autre valeur de `REF`. Leur parametrage pour `v1-final` devra etre fait avant de les inclure dans la re-mesure de phase 5.
+Depuis la phase 4, les quatre runners acceptent une autre revision (`--ref` pour M1, `-Ref` pour M2b, CBO et cycles) ; le commit et l'arbre ne sont verifies que pour `v0-baseline`, et un fichier de sortie est alors obligatoire pour ne pas ecraser ces rapports. Le pipeline les lance pour toute valeur de `REF`, par exemple `scripts/analyse.sh v1-final docs/mesures/v1` (rapports suffixes `-v1`).
 
 ## Relancer un runner individuellement
 

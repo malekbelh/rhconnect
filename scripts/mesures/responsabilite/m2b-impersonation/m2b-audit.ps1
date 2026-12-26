@@ -1,8 +1,13 @@
 ﻿param(
     [string]$Output = 'docs\mesures\v0\responsabilite\m2b-impersonation\m2b-impersonation-v0.md',
     [int]$MongoPort = 27018,
-    [string]$MongoUri = ''
+    [string]$MongoUri = '',
+    [string]$Ref = 'v0-baseline'
 )
+# Hors v0-baseline, la sortie doit etre donnee : le rapport v0 de la phase 2 ne doit pas etre ecrase.
+if ($Ref -ne 'v0-baseline' -and -not $PSBoundParameters.ContainsKey('Output')) {
+    throw "-Output est obligatoire quand -Ref n'est pas v0-baseline."
+}
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (& git -C $PSScriptRoot rev-parse --show-toplevel).Trim()
@@ -29,7 +34,7 @@ $pomWritten = $false
 $previousMongoUri = $env:MONGO_URI
 
 try {
-    $baselineSnapshot = New-BaselineSnapshot -RepositoryRoot $repoRoot -Name 'm2b'
+    $baselineSnapshot = New-BaselineSnapshot -RepositoryRoot $repoRoot -Name 'm2b' -Ref $Ref
     $sourcePath = $baselineSnapshot.SourcePath
     $commit = $baselineSnapshot.Commit
     $tree = $baselineSnapshot.Tree
@@ -83,8 +88,10 @@ try {
 
     $pomText = Get-Content -LiteralPath $originalPom -Raw
     $skipMarker = '<skip>true</skip>'
-    if ([regex]::Matches($pomText, [regex]::Escape($skipMarker)).Count -ne 1) {
-        throw 'Expected exactly one Surefire skip=true setting in the frozen POM.'
+    # v0-baseline desactive Surefire (<skip>true</skip>) : on le reactive dans le POM temporaire.
+    # Depuis la phase 4 les tests sont actifs (<skip>${skipUTs}</skip>) : rien a remplacer.
+    if ([regex]::Matches($pomText, [regex]::Escape($skipMarker)).Count -gt 1) {
+        throw 'Expected at most one Surefire skip=true setting in the POM.'
     }
 
     New-Item -ItemType Directory -Force -Path (Split-Path $testTarget -Parent) | Out-Null
@@ -152,9 +159,9 @@ try {
         $warningNote = '- **Avertissement observe :** XssSanitizationAspect signale InaccessibleObjectException sous Java 17 pendant les requetes; les trois requetes ont repondu HTTP 200 et les journaux ont ete persistes.'
     }
     $report = @(
-        '# M2b - Attribution des journaux sous impersonation (v0-baseline)',
+        ('# M2b - Attribution des journaux sous impersonation ({0})' -f $Ref),
         '',
-        ('- **Reference mesuree :** tag v0-baseline, commit {0} (tree {1}).' -f $commit, $tree),
+        ('- **Reference mesuree :** {2}, commit {0} (tree {1}).' -f $commit, $tree, $Ref),
         '- **Famille de metriques (section 2.2) :** mesure complementaire par test d''integration de securite, hors des trois familles listees dans le sujet (ISO 5055, orientees objet, applications web).',
         '- **Caracteristique / sous-caracteristique ISO/IEC 25010 :** Securite - Responsabilite (accountability).',
         '- **Outil :** JUnit 5, Spring Boot Test + MockMvc, Maven 3.10.2, Java 17.0.21.1, MongoDB 7.0.14.',
