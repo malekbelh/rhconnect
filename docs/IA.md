@@ -418,6 +418,19 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   marge. La valeur réelle est dans le rapport SonarQube de la PR. `NavbarAuth.tsx`
   compte parmi elles et n'est utilisé nulle part.
 
+### Yosr : phase 5, mesures finales sur `v1-final` (M1, M4 à M7, DORA), branche `docs/mesures-yosr-v1`
+
+- **Tâche demandée** : lancer la mesure finale sur le tag, calculer les indicateurs DORA et
+  remplir les lignes de Yosr dans le tableau de bord.
+- **Produit par l'IA** : lancement de l'analyse sur GitHub Actions, calcul des délais et des
+  temps de rétablissement, rédaction de `dora-v1.md` et `testabilite-analysabilite-v1.md`.
+- **Vérifié** : les valeurs viennent des rapports bruts de `docs/mesures/v1/` ; les 16 méthodes
+  trop complexes ont été comparées une à une avec celles de v0.
+- **Erreur de l'IA rattrapée** : elle suivait seulement le total de M6 (16, seuil atteint). La
+  comparaison avec v0 a montré 2 méthodes dans le nouveau code, alors que le contrat en demande 0.
+- **Décision humaine** : garder `v1-final` et déclarer cet écart, au lieu de corriger puis de
+  refaire le tag ; donner deux chiffres pour la fréquence de déploiement, avec l'explication.
+
 ### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
 
 - **Contexte** : les tâches de phase 4 de Ghaya ont été faites par Malek, avec

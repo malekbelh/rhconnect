@@ -2,8 +2,8 @@
 
 | | Avant (phase 2) | `v0` rejoué le jour de `v1` | Après |
 |---|---|---|---|
-| **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v0-baseline` | tag `v1-final` *(à poser par Yosr quand tout est fusionné)* |
-| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | `docs/mesures/v0-rejoue/` *(à produire)* | `docs/mesures/v1/` *(à produire)* |
+| **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v0-baseline` | tag `v1-final` (commit `a1442b4`, posé le 26/12/2026) |
+| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | `docs/mesures/v0-rejoue/` *(à produire)* | `docs/mesures/v1/` : [M1, M4 à M7](mesures/v1/testabilite-analysabilite-v1.md) et [DORA](mesures/v1/dora-v1.md) faits ; autres parties *à produire* |
 | **Commande** | déjà faite, **ne pas relancer** | `ETAPES=securite scripts/analyse.sh v0-baseline docs/mesures/v0-rejoue` | `NOUVEAU_CODE_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1` |
 
 ⚠️ **Ne jamais relancer une mesure dans `docs/mesures/v0/`** : ce dossier contient les rapports de la phase 2,
@@ -53,13 +53,13 @@ pas ce fichier : ces copies restent comptées.
 
 | # | Sous-caract. | Indicateur | Resp. | Avant (`v0`) | Seuil | Après (`v1`) | Statut |
 |---|---|---|---|---|---|---|---|
-| M1 | Testabilité | Couverture de lignes Java du backend (JaCoCo) | Yosr | **0 %** (tests désactivés, `<skip>true</skip>`) | global **≥ 30 %** ; nouveau code **≥ 80 %** (FERME) | — | — |
+| M1 | Testabilité | Couverture de lignes Java du backend (JaCoCo) | Yosr | **0 %** (tests désactivés, `<skip>true</skip>`) | global **≥ 30 %** ; nouveau code **≥ 80 %** (FERME) | global **48,6 %** ; nouveau code **89,0 %** | ✅ |
 | M2 | Modularité | Classes avec CBO ≤ 9 (CKJM Extended) | Ghaya | **75,5 %** (139/184) | **≥ 85 %**, 0 nouvelle classe > 9 (FERME) | — | — |
 | M3 | Modularité | Cycles entre packages (ArchUnit) | Ghaya | **1** (`audit` ↔ `service`) | **0** (FERME) | — | — |
-| M4 | Analysabilité | Maintainability Rating du nouveau code (SonarQube) | Yosr | sans objet (pas de nouveau code) | **A** (FERME) | — | — |
-| M5 | Analysabilité | Duplication sur le nouveau code | Yosr | sans objet | **≤ 3 %** (FERME) | — | — |
-| M6 | Analysabilité | Méthodes avec complexité cognitive > 15 (S3776) | Yosr | **33** | **≤ 16** sur l'existant, 0 sur le nouveau code (FERME) | — | — |
-| M7 | Analysabilité | Dette technique / duplication globales | Yosr | **0,4 %** (note A) / **3,8 %** | A / **≤ 3 %** (FERME) | — | — |
+| M4 | Analysabilité | Maintainability Rating du nouveau code (SonarQube) | Yosr | sans objet (pas de nouveau code) | **A** (FERME) | **A** | ✅ |
+| M5 | Analysabilité | Duplication sur le nouveau code | Yosr | sans objet | **≤ 3 %** (FERME) | **0,3 %** | ✅ |
+| M6 | Analysabilité | Méthodes avec complexité cognitive > 15 (S3776) | Yosr | **33** | **≤ 16** sur l'existant, 0 sur le nouveau code (FERME) | **16** au total, dont **2** dans le nouveau code (`ApplicationService`) | ⚠️ total atteint, nouveau code non atteint |
+| M7 | Analysabilité | Dette technique / duplication globales | Yosr | **0,4 %** (note A) / **3,8 %** | A / **≤ 3 %** (FERME) | **0,3 %** (note A) / **2,9 %** | ✅ |
 
 ## 3. Qualité à l'utilisation et applications web — Chaima
 
@@ -80,10 +80,12 @@ Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging*
 
 | Indicateur | Avant (`v0`) | Après (*staging*) |
 |---|---|---|
-| Fréquence de déploiement | 0 déploiement | — |
-| Délai de mise en production (lead time) | non mesurable | — |
-| Taux d'échec des changements | sans objet | — |
-| Temps de restauration (MTTR) | non mesurable | — |
+| Fréquence de déploiement | 0 déploiement | **0** au sens de v0 (staging temporaire, sans utilisateur extérieur) ; **1** livraison automatique depuis `main` (version 1.0.2) |
+| Délai de mise en production (lead time) | non mesurable | médiane **4,6 jours** (114 commits) ; de la fusion dans `main` à l'image publiée : **9 min 03 s** |
+| Taux d'échec des changements | sans objet | sans objet au sens de v0 ; livraisons automatiques : **0 sur 1** |
+| Temps de restauration (MTTR) | non mesurable | aucun incident de production ; incidents du pipeline : médiane **3 h 24** (3 incidents) |
+
+Détail, preuves et limites : [`mesures/v1/dora-v1.md`](mesures/v1/dora-v1.md).
 
 ## 5. Verrous en place (ce qui empêche le retour en arrière)
 
