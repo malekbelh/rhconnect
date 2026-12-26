@@ -51,7 +51,7 @@
 | Code | Scénario | Consigne lue au participant | Critère de réussite |
 | --- | --- | --- | --- |
 | **A1** | Créer un compte | « Créez un nouveau compte candidat sur RHConnect avec un email de test et connectez-vous. » | Compte créé et accès à l'espace candidat confirmé |
-| **A2** | Compléter le profil | « Renseignez vos informations personnelles, ajoutez au moins trois compétences et téléversez le CV PDF fourni afin que votre profil soit complet pour postuler. » | Profil sauvegardé avec : « Nom et prénom », « Numéro de téléphone (+216) », « Au moins 3 compétences » et « CV (PDF) » |
+| **A2** | Compléter le profil | « Renseignez vos informations personnelles (téléphone : +216 20 000 100), ajoutez au moins trois compétences et téléversez le CV PDF fourni afin que votre profil soit complet pour postuler. » | Profil sauvegardé avec prénom, nom, téléphone fictif fourni, au moins trois compétences et CV PDF fourni |
 | **A3** | Trouver l'offre PFE | « Recherchez l'offre de stage PFE active correspondant à un profil développeur fullstack. » | L'offre `Stage PFE - Développeur Fullstack (React / Spring Boot)` est ouverte à l'écran |
 | **A4** | Postuler et retrouver la candidature | « Postulez à cette offre de stage PFE, puis vérifiez que votre candidature apparaît bien dans votre liste de candidatures. » | Candidature soumise avec succès et visible dans « Mes candidatures » |
 
