@@ -79,17 +79,16 @@ sont dans chaque partie. L'usage de l'IA est déclaré dans \code{docs/IA.md}.
 \addcontentsline{toc}{section}{5.8.1 --- Résultat global}
 
 Le tableau de bord suit 18~indicateurs. Treize sont mesurés à \code{v1-final} : \textbf{10~atteignent
-leur seuil} et \textbf{3~ne l'atteignent pas complètement}. Les cinq autres (U1 à U5) dépendent de la
-campagne d'usage.
+leur seuil} et \textbf{3~ne l'atteignent pas complètement}. Les cinq autres (U1 à U5) sont mesurés
+sur 5~participants réels (échantillon incomplet, 5/15) et présentés sans verdict (section~5.8.4).
 
 \smallskip
-% À mettre à jour avec les résultats de la campagne d'usage (U1 à U5).
 \begin{tabularx}{\textwidth}{@{}L c c c c@{}}\toprule
-\rowcolor{gris}\textbf{Domaine} & \textbf{Indicateurs} & \textbf{Atteints} & \textbf{Non atteints} & \textbf{À mesurer}\\\midrule
+\rowcolor{gris}\textbf{Domaine} & \textbf{Indicateurs} & \textbf{Atteints} & \textbf{Non atteints} & \textbf{Sans verdict}\\\midrule
 Sécurité et responsabilité (S1 à S4) & 4 & 3 & 1 (S1) & 0\\
 Maintenabilité (M1 à M7) & 7 & 5 & 2 (M2, M6) & 0\\
 Applications web (W1, W2) & 2 & 2 & 0 & 0\\
-Qualité à l'utilisation (U1 à U5) & 5 & \amesurer{} & \amesurer{} & 5\\\midrule
+Qualité à l'utilisation (U1 à U5) & 5 & --- & --- & 5 ($n = 5$)\\\midrule
 \textbf{Total} & \textbf{18} & \textbf{10} & \textbf{3} & \textbf{5}\\\bottomrule
 \end{tabularx}
 
@@ -131,6 +130,8 @@ un seuil pour l'atteindre, aurait rendu la comparaison avec \code{v0} sans valeu
 
 \section*{5.8.4 --- Qualité à l'utilisation}
 \addcontentsline{toc}{section}{5.8.4 --- Qualité à l'utilisation}
+
+La campagne a été réduite à 5~participants réels et complétée par une inspection assistée par IA ; les indicateurs sont présentés avec leur nature et sans verdict sur les seuils à \code{n = 15}.
 
 \begin{tabularx}{\textwidth}{@{}L P{3.0cm} P{3.4cm} P{3.0cm} c@{}}\toprule
 \rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (essai, $n = 5$)} & \textbf{Seuil (provisoire)} & \textbf{Après ($n = 5$)} & \textbf{Statut}\\\midrule

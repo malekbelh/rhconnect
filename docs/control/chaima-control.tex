@@ -87,17 +87,17 @@ L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
 
 \begin{tabularx}{\textwidth}{@{}P{4.2cm} P{2.8cm} P{2.8cm} L c@{}}\toprule
 \rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1-final}, \code{n = 5})} & \textbf{Statut}\\\midrule
-U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & 100\,\% (20/20) & échantillon incomplet (5/15)\\
-U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & 0\,\% (0/20) & échantillon incomplet (5/15)\\
-U3 : durée médiane par étape & 1,5 -- 3,0~min & $\leq 3$~min (A1 $\leq 2$~min) & 60~s (1~min) globale (méd.~des 11~chronométrées~: 40~s) & échantillon incomplet (5/15)\\
-U4 : score SUS & 77/100 & $\geq 68$ (cible 75) & 94,5/100 (médiane 95) & échantillon incomplet (5/15)\\
-U5 : confiance (données / comptes vérifiés / saisies) & 3,60 / 3,20 / 4,20 & $\geq 4{,}0/5$ chacun & 3,6 / 4,8 / 5,0 & échantillon incomplet (5/15)\\
+U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & 100\,\% (20/20) & 5/15\\
+U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & 0\,\% (0/20) & 5/15\\
+U3 : durée médiane par étape & 1,5 -- 3,0~min & $\leq 3$~min (A1 $\leq 2$~min) & 60~s (11~chronométrées~: 40~s) & 5/15\\
+U4 : score SUS & 77/100 & $\geq 68$ (cible 75) & 94,5/100 (médiane 95) & 5/15\\
+U5 : confiance (données / comptes vérifiés / saisies) & 3,60 / 3,20 / 4,20 & $\geq 4{,}0/5$ chacun & 3,6 / 4,8 / 5,0 & 5/15\\
 W1 : Lighthouse Performance, page la plus basse (\code{public-accueil}, Jeu~1) & 83 & $\geq 90$ & \textbf{100} (médiane Jeu~1 ; min.~93 sur Jeu~2, \code{candidat-dashboard}~95) & \okun\\
 W2 : violations \code{axe-core} (Jeu~2, 33~pages) & 92~violations / 359~nœuds & en baisse & \textbf{0}~violation / \textbf{0}~nœud (33/33~pages) & \okun\\\bottomrule
 \end{tabularx}
 
 \smallskip
-{\footnotesize \okun~seuil atteint \quad U1 à U5 : \code{n = 5}, échantillon incomplet (5/15), aucun verdict. Complément hors tableau : build \code{tsc} de \code{frontend-public} = \code{OK} (\code{frontend-public-build.status}, vs \code{ECHEC} en \code{v0}) ; Accessibilité Lighthouse = \textbf{100} sur 33/33~pages ; Bonnes pratiques = \textbf{100} sur 32/33~pages (\code{admin-applications} = 96) ; SEO = \textbf{100} sur 4/4~pages publiques (63 sur 29~routes en \code{Disallow}).}
+{\footnotesize \okun~seuil atteint \quad 5/15~: U1 à U5 mesurés sur \code{n = 5}, échantillon incomplet, aucun verdict. Complément hors tableau : build \code{tsc} de \code{frontend-public} = \code{OK} (\code{frontend-public-build.status}, vs \code{ECHEC} en \code{v0}) ; Accessibilité Lighthouse = \textbf{100} sur 33/33~pages ; Bonnes pratiques = \textbf{100} sur 32/33~pages (\code{admin-applications} = 96) ; SEO = \textbf{100} sur 4/4~pages publiques (63 sur 29~routes en \code{Disallow}).}
 
 \section*{5.C.2 --- Re-mesure}
 \addcontentsline{toc}{section}{5.C.2 --- Re-mesure}
@@ -127,9 +127,9 @@ W2 : violations \code{axe-core} (Jeu~2, 33~pages) & 92~violations / 359~nœuds &
   \end{itemize}
 \end{itemize}
 
-\textbf{Mesures d'usage (U1 à U5).} Les indicateurs U1 à U5 sont calculés avec
-\code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv} selon le
-protocole \code{docs/usage-staging/protocole.md}. À la date du 27/12/2026, \textbf{5~participants
+\textbf{Mesures d'usage (U1 à U5).} La campagne a été réduite à 5~participants réels et complétée par une inspection assistée par IA ; les indicateurs sont présentés avec leur nature et sans verdict sur les seuils à \code{n = 15}. Les indicateurs U1 à U5 sont calculés par le script
+\code{scripts/calc-usage-staging.mjs} sur le fichier \code{docs/usage-staging/reponses-staging.csv},
+selon le protocole \code{docs/usage-staging/protocole.md}. À la date du 27/12/2026, \textbf{5~participants
 réels} ont été collectés (\code{P01} à \code{P05}, 3~candidats et 2~entreprises, 20~exécutions
 d'étapes, 0~cellule obligatoire vide) : l'effectif reste \textbf{échantillon incomplet (5/15)} et
 aucun verdict n'est prononcé. Détail des durées :
