@@ -32,7 +32,7 @@
 | Étape | n | Réussite sans aide | Blocages | Durée médiane | Verdict durée (≤ 3 min) | Aisance moyenne (1–7) | Blocage / constat principal observé |
 | --- | ---: | ---: | ---: | ---: | :---: | ---: | --- |
 | **A1** — créer un compte | 3 | 2/3 (67 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 6,33 / 7 | P03 : mot de passe refusé (« Validation échouée »), aidé par l'observatrice pour le symbole ; essais refusés non comptés dans la durée (2e passage) |
-| **A2** — compléter le profil | 3 | 3/3 (100 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 7 / 7 | P03 : compétences perdues au changement d'onglet sans enregistrement préalable (enregistrées plus tard, juste avant la candidature) |
+| **A2** — compléter le profil | 3 | 3/3 (100 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 7 / 7 | P03 : compétences perdues, sans avertissement, en quittant la page Profil sans enregistrer (enregistrées plus tard, juste avant la candidature) |
 | **A3** — trouver l'offre PFE | 3 | 3/3 (100 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 7 / 7 | RAS |
 | **A4** — postuler et retrouver la candidature | 3 | 3/3 (100 %) | 0/3 (0 %) | 46 s (0,77 min) | échantillon incomplet (5/15) | 6,67 / 7 | RAS |
 | **B1** — se connecter et vérifier l'entreprise | 2 | 2/2 (100 %) | 0/2 (0 %) | 42,5 s (0,71 min) | échantillon incomplet (5/15) | 7 / 7 | RAS |
@@ -61,7 +61,7 @@
 - **Constats relevés sur `P03`** :
   - Précision de l'observatrice : la réussite et le blocage de A2 à A4 viennent de la 1re session (même résultat au 2e passage) ; en A1, la personne a été aidée pour le symbole du mot de passe, d'où réussi = NON (aisance 5). Cette aide est un **écart au protocole**, qui prévoit qu'aucune aide n'est donnée pendant les tâches. U2 = 5 % compte ce passage aidé ; le script `calc-usage-staging.mjs` n'affiche que les blocages (0 %). Les durées de P03 viennent toutes du 2e passage.
   1. **A1 (mot de passe)** : le message « Validation échouée » refuse le symbole choisi ; la personne a été aidée pour le symbole (passage aidé), et les essais refusés ne sont pas comptés dans la durée du second passage.
-  2. **A2 (compétences)** : les compétences sélectionnées sont perdues si l'utilisateur change d'onglet sans enregistrer au préalable (suggestion du participant : enregistrement automatique au changement d'onglet).
+  2. **A2 (compétences)** : les compétences sélectionnées sont perdues, sans avertissement, si l'utilisateur quitte la page Profil sans enregistrer (suggestion du participant : enregistrement automatique avant de quitter la page).
 - **Suggestions libres** : « plus d'offres » (`P01`), enregistrement automatique des compétences (`P03`).
 - **Points forts relevés** : parcours jugé fluide, clair et cohérent (`P01`, `P02`, `P03`, `P04`).
 - **Inspection assistée par IA** (complément, sans participant) : voir [`inspection-ia.md`](inspection-ia.md).
