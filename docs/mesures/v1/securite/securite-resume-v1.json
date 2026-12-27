@@ -1,0 +1,18 @@
+{
+  "ref": "v1-final",
+  "commit": "a1442b433f86e4075f2400d99bf99ea0eb3f6777",
+  "date": "2026-12-26T12:59:52Z",
+  "confidentialite": {
+    "nouveaux_secrets": 4,
+    "commits_analyses": 187,
+    "fichiers_mdp_demo_hors_tests": 0
+  },
+  "integrite": {
+    "routes_couvertes": 3,
+    "routes_total": 3
+  },
+  "trivy_critiques": {
+    "acceptees": 5,
+    "non_acceptees": 0
+  }
+}

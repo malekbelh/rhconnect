@@ -1,0 +1,327 @@
+{
+  "sonar": {
+    "reliability_rating": "5.0",
+    "reliability_remediation_effort": "205",
+    "duplicated_lines_density": "2.9",
+    "statements": "7727",
+    "security_rating": "1.0",
+    "comment_lines_density": "3.3",
+    "violations": "553",
+    "files": "231",
+    "coverage": "45.7",
+    "bugs": "26",
+    "duplicated_lines": "1270",
+    "lines": "44502",
+    "complexity": "5373",
+    "functions": "1990",
+    "info_violations": "3",
+    "critical_violations": "120",
+    "security_review_rating": "5.0",
+    "ncloc": "39252",
+    "cognitive_complexity": "3269",
+    "sqale_rating": "1.0",
+    "blocker_violations": "1",
+    "sqale_debt_ratio": "0.3",
+    "classes": "154",
+    "major_violations": "199",
+    "security_hotspots": "19",
+    "line_coverage": "48.6",
+    "duplicated_blocks": "46",
+    "minor_violations": "230",
+    "vulnerabilities": "0",
+    "sqale_index": "3781",
+    "code_smells": "527"
+  },
+  "qualityGate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "sqale_rating",
+        "comparator": "GT",
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "errorThreshold": "80",
+        "actualValue": "89.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "coverage",
+        "comparator": "LT",
+        "errorThreshold": "30",
+        "actualValue": "45.7"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "actualValue": "0.32797"
+      },
+      {
+        "status": "OK",
+        "metricKey": "duplicated_lines_density",
+        "comparator": "GT",
+        "errorThreshold": "3",
+        "actualValue": "2.9"
+      }
+    ],
+    "ignoredConditions": false,
+    "period": {
+      "mode": "PREVIOUS_VERSION",
+      "date": "2026-11-20T15:31:25+0000",
+      "parameter": "v0-baseline"
+    },
+    "caycStatus": "non-compliant"
+  },
+  "s3776": 16,
+  "pareto": {
+    "total": 553,
+    "regles": 75,
+    "regles80": 23,
+    "top": [
+      {
+        "rule": "java:S1192",
+        "count": 85,
+        "severity": "CRITICAL",
+        "type": "CODE_SMELL",
+        "msg": "Define a constant instead of duplicating this literal \"statut\" 3 times."
+      },
+      {
+        "rule": "typescript:S6606",
+        "count": 66,
+        "severity": "MINOR",
+        "type": "CODE_SMELL",
+        "msg": "Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator."
+      },
+      {
+        "rule": "typescript:S6853",
+        "count": 48,
+        "severity": "MINOR",
+        "type": "CODE_SMELL",
+        "msg": "A form label must be associated with a control."
+      },
+      {
+        "rule": "java:S5738",
+        "count": 33,
+        "severity": "MAJOR",
+        "type": "CODE_SMELL",
+        "msg": "Remove this call to a deprecated method, it has been marked for removal."
+      },
+      {
+        "rule": "typescript:S3358",
+        "count": 32,
+        "severity": "MAJOR",
+        "type": "CODE_SMELL",
+        "msg": "Extract this nested ternary operation into an independent statement."
+      },
+      {
+        "rule": "typescript:S6479",
+        "count": 17,
+        "severity": "MAJOR",
+        "type": "CODE_SMELL",
+        "msg": "Do not use Array index in keys"
+      },
+      {
+        "rule": "java:S3776",
+        "count": 15,
+        "severity": "CRITICAL",
+        "type": "CODE_SMELL",
+        "msg": "Refactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed."
+      },
+      {
+        "rule": "java:S1854",
+        "count": 15,
+        "severity": "MAJOR",
+        "type": "CODE_SMELL",
+        "msg": "Remove this useless assignment to local variable \"base64Cv\"."
+      },
+      {
+        "rule": "java:S1481",
+        "count": 15,
+        "severity": "MINOR",
+        "type": "CODE_SMELL",
+        "msg": "Remove this unused \"base64Cv\" local variable."
+      },
+      {
+        "rule": "typescript:S1082",
+        "count": 14,
+        "severity": "MINOR",
+        "type": "BUG",
+        "msg": "Visible, non-interactive elements with click handlers must have at least one keyboard listener."
+      },
+      {
+        "rule": "typescript:S6848",
+        "count": 14,
+        "severity": "MINOR",
+        "type": "CODE_SMELL",
+        "msg": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element."
+      },
+      {
+        "rule": "typescript:S6582",
+        "count": 14,
+        "severity": "MINOR",
+        "type": "CODE_SMELL",
+        "msg": "Prefer using an optional chain expression instead, as it's more concise and easier to read."
+      },
+      {
+        "rule": "typescript:S2933",
+        "count": 11,
+        "severity": "MAJOR",
+        "type": "CODE_SMELL",
+        "msg": "Member 'http: HttpClient' is never reassigned; mark it as `readonly`."
+      },
+      {
+        "rule": "typescript:S4325",
+        "count": 10,
+        "severity": "MINOR",
+        "type": "CODE_SMELL",
+        "msg": "This assertion is unnecessary since it does not change the type of the expression."
+      },
+      {
+        "rule": "java:S6204",
+        "count": 8,
+        "severity": "MAJOR",
+        "type": "CODE_SMELL",
+        "msg": "Replace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()' and ensure that the list is unmodified."
+      }
+    ]
+  },
+  "fichiers": [
+    {
+      "path": "backend/src/main/java/com/rhconnect/config/MongoIndexConfig.java",
+      "debt": 518,
+      "smells": 37,
+      "cx": 9,
+      "ncloc": 128
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/service/ApplicationService.java",
+      "debt": 203,
+      "smells": 21,
+      "cx": 220,
+      "ncloc": 708
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/seeder/DatabaseSeeder.java",
+      "debt": 158,
+      "smells": 32,
+      "cx": 19,
+      "ncloc": 634
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/ai/provider/OllamaAIProvider.java",
+      "debt": 146,
+      "smells": 16,
+      "cx": 68,
+      "ncloc": 232
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/service/AuthService.java",
+      "debt": 145,
+      "smells": 18,
+      "cx": 113,
+      "ncloc": 563
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/service/OfferService.java",
+      "debt": 136,
+      "smells": 15,
+      "cx": 204,
+      "ncloc": 679
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/service/StatsService.java",
+      "debt": 136,
+      "smells": 13,
+      "cx": 71,
+      "ncloc": 285
+    },
+    {
+      "path": "backend/src/main/java/com/rhconnect/service/VerificationService.java",
+      "debt": 136,
+      "smells": 9,
+      "cx": 160,
+      "ncloc": 580
+    },
+    {
+      "path": "frontend-public/src/pages/candidate/ProfilePage.tsx",
+      "debt": 96,
+      "smells": 20,
+      "cx": 195,
+      "ncloc": 1205
+    },
+    {
+      "path": "backoffice-admin/src/app/pages/offers/offers.component.ts",
+      "debt": 95,
+      "smells": 19,
+      "cx": 173,
+      "ncloc": 1654
+    }
+  ],
+  "ck": {
+    "classes": 131,
+    "cbo": {
+      "moyenne": 8.85,
+      "mediane": 7,
+      "max": 44
+    },
+    "dit": {
+      "moyenne": 1.07,
+      "mediane": 1,
+      "max": 4
+    },
+    "noc": {
+      "moyenne": 0,
+      "mediane": 0,
+      "max": 0
+    },
+    "wmc": {
+      "moyenne": 13.31,
+      "mediane": 3,
+      "max": 185
+    },
+    "rfc": {
+      "moyenne": 16.78,
+      "mediane": 1,
+      "max": 195
+    },
+    "lcom": {
+      "moyenne": 8.47,
+      "mediane": 0,
+      "max": 321
+    },
+    "lcom*": {
+      "moyenne": 0.27,
+      "mediane": 0,
+      "max": 0.8830645
+    },
+    "loc": {
+      "moyenne": 44.69,
+      "mediane": 17,
+      "max": 490
+    }
+  },
+  "couverture": 48.61,
+  "trivy": {
+    "CRITICAL": 6,
+    "HIGH": 26,
+    "MEDIUM": 24,
+    "LOW": 0,
+    "UNKNOWN": 0,
+    "secrets": 0,
+    "misconfig": 4
+  }
+}

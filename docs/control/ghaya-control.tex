@@ -60,8 +60,6 @@
 
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-% Mise en évidence des valeurs encore à mesurer sur v1-final.
-\newcommand{\amesurer}{\textcolor{orange}{\textit{à compléter après \code{v1-final}}}}
 
 \begin{document}
 
@@ -72,9 +70,10 @@
 \end{center}
 
 \noindent\colorbox{gris}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small
-\textbf{Brouillon.} Les valeurs « après » définitives viennent de la re-mesure de \code{v1-final},
-avec les mêmes scripts qu'en phase~2. Les valeurs données ici ont été mesurées sur les branches des
-PR \no45 à \no48 ; elles sont marquées comme telles. Les quatre PR sont fusionnées dans \code{develop}.}}
+\textbf{Mesure finale.} Les valeurs « après » viennent de la re-mesure du tag \code{v1-final}
+(commit \code{a1442b4}) le 26/12/2026, par l'étape « ghaya » de la chaîne d'analyse, avec les mêmes
+scripts qu'en phase~2. Rapports : \code{docs/mesures/v1/responsabilite/} et
+\code{docs/mesures/v1/modularite/}.}}
 
 \medskip
 La phase Control vérifie que les améliorations de la phase~4 tiennent quand on re-mesure, que les
@@ -85,11 +84,11 @@ pour ce travail est déclaré dans \code{docs/IA.md}.
 \addcontentsline{toc}{section}{5.G.1 --- Avant et après}
 
 \begin{tabularx}{\textwidth}{@{}P{3.3cm} P{2.6cm} P{2.6cm} L c@{}}\toprule
-\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Pré-mesure puis \code{v1-final}} & \\\midrule
-M3 : cycles entre packages (ArchUnit) & 1 (\code{audit} $\leftrightarrow$ \code{service}) & 0 (ferme) & \textbf{0} (PR \no45, fusionnée) ; \amesurer & \okun\\
-S4 (M2b) : scénarios d'impersonation réussis & 0/2 & 2/2 (ferme) & \textbf{2/2} (PR \no46, fusionnée) ; \amesurer & \okun\\
-S3 (M1) : endpoints sensibles audités & 26/62 (41,9\,\%) & 62/62 (ferme) & \textbf{62/62} (PR \no47, fusionnée) ; \amesurer & \okun\\
-M2 : classes avec CBO $\leq$ 9 (CKJM) & 75,5\,\% (139/184) & $\geq$ 85\,\%, 0~nouvelle classe $>$ 9 & \textbf{73,2\,\%} (134/183) avant l'expérience de 5.G.3 ; \amesurer & \koun\\\bottomrule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1-final})} & \\\midrule
+M3 : cycles entre packages (ArchUnit) & 1 (\code{audit} $\leftrightarrow$ \code{service}) & 0 (ferme) & \textbf{0} (PR \no45) & \okun\\
+S4 (M2b) : scénarios d'impersonation réussis & 0/2 & 2/2 (ferme) & \textbf{2/2} (PR \no46) & \okun\\
+S3 (M1) : endpoints sensibles audités & 26/62 (41,9\,\%) & 62/62 (ferme) & \textbf{62/62} (PR \no47) & \okun\\
+M2 : classes avec CBO $\leq$ 9 (CKJM) & 75,5\,\% (139/184) & $\geq$ 85\,\%, 0~nouvelle classe $>$ 9 & \textbf{73,2\,\%} (134/183) ; 2~classes au nom nouveau $>$ 9 (5.G.3) & \koun\\\bottomrule
 \end{tabularx}
 
 \smallskip
@@ -116,9 +115,19 @@ bien la fuite signalée par la revue.
 \section*{5.G.3 --- Écart : M2 (couplage) n'atteint pas le seuil}
 \addcontentsline{toc}{section}{5.G.3 --- Écart sur M2}
 
-\textbf{Constat.} Avant l'expérience, 73,2\,\% des classes ont un CBO $\leq$ 9 (134/183), contre
+\textbf{Constat.} À \code{v1-final}, 73,2\,\% des classes ont un CBO $\leq$ 9 (134/183), contre
 75,5\,\% à \code{v0}. Les quatre classes les plus couplées sont les services \code{Auth} (54),
 \code{Offer} (48), \code{Application} (43) et \code{Verification} (36).
+
+\textbf{Nouvelles classes au-dessus de 9.} CKJM en compte deux, alors que le contrat en demande 0 :
+\begin{itemize}
+\item \code{AccountDataService} (CBO~16) est vraiment nouvelle : elle a été ajoutée par le commit
+  \code{Fixversion0}, entre \code{v0-baseline} et la première version de \code{main}. Elle supprime
+  toutes les données d'un compte, donc elle dépend de 8~dépôts et du stockage des fichiers.
+\item \code{CurrentUserService} (CBO~21) n'est pas une nouvelle classe : elle a été déplacée de
+  \code{service.util} vers \code{security} par la PR \no45, pour supprimer le cycle. Son nom complet a
+  changé, d'où son comptage. Son CBO passe de 17 à 21.
+\end{itemize}
 
 \textbf{Expérience (branche \code{refactor/services-admin}, non fusionnée).} Les fonctions
 d'administration des 4~services ont été séparées dans 4~services, 4~mappers et 4~contrôleurs, avec
@@ -149,17 +158,15 @@ mieux l'effort de découplage. Nous le signalons sans changer le seuil a posteri
 \addcontentsline{toc}{section}{5.G.4 --- Re-mesure}
 
 Les scripts de la phase~2 mesurent n'importe quelle révision (PR \no48) :
-\code{cycles-audit.ps1} (M3), \code{m2b-audit.ps1} (S4) et \code{m1-audit.js} (S3), dans
-\code{scripts/mesures/}. Sous Windows, les lancer depuis PowerShell. Les résultats de \code{v1-final}
-vont dans \code{docs/mesures/v1/} ; \code{docs/mesures/v0/} n'est jamais réécrit.
+\code{cycles-audit.ps1} (M3), \code{m2b-audit.ps1} (S4), \code{ckjm-audit.ps1} (M2) et
+\code{m1-audit.js} (S3), dans \code{scripts/mesures/}. La chaîne d'analyse les lance tous :\\
+\code{NOUVEAU\_CODE\_DEPUIS=v0-baseline ETAPES=ghaya scripts/analyse.sh v1-final docs/mesures/v1}.\\
+\code{docs/mesures/v0/} n'est jamais réécrit.
 
-\section*{5.G.5 --- Reste à faire}
-\addcontentsline{toc}{section}{5.G.5 --- Reste à faire}
-
-\begin{itemize}
-\item Après la pose de \code{v1-final} : lancer les scripts,
-  remplacer les valeurs « pré-mesure » de 5.G.1 et remplir \code{docs/tableau-de-bord.md}.
-\item Re-mesurer M2 (CKJM) sur \code{v1-final} et compter les nouvelles classes avec CBO $>$ 9.
-\end{itemize}
+\textbf{Défaut trouvé pendant la re-mesure.} Trois scripts avaient leurs textes écrits pour \code{v0}
+seulement : le premier rapport M2b de \code{v1} affichait « seuil non atteint » et « S1 et S2
+échouent » alors que la mesure donnait 2/2, et les rapports CBO et cycles citaient les fichiers de preuve
+de \code{v0}. Les scripts écrivent maintenant l'interprétation d'après le résultat et citent la preuve de
+la révision mesurée ; la mesure a été relancée. Pour \code{v0}, ils produisent le même texte qu'avant.
 
 \end{document}

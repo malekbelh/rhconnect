@@ -362,6 +362,15 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   `main`, protégée par une relecture. Le site public appelle l'API sur le port
   8080, fixé à la construction de l'image.
 
+### Yosr : chapitre Improve, partie de Yosr (Y1 à Y5), branche `docs/improve-yosr`
+
+- **Tâche demandée** : rédiger la partie de Yosr du chapitre Improve (plan, lignes 9 à 12 et 14).
+- **Produit par l'IA** : `docs/improve/yosr-improve.tex`, avec le modèle de la partie de Malek.
+- **Vérifié** : valeurs « après » reprises des rapports de `docs/mesures/v1/` ; actions relues dans les
+  PR citées ; document compilé en PDF.
+- **Écarts avec le plan, déclarés dans le texte** : la duplication a été réduite dans les pages de
+  notifications et la complexité dans les frontends, alors que le plan visait des classes Java.
+
 ### Yosr : Y4, duplication des pages de notifications (plan, ligne 11), branche `refactor/complexite`
 
 - **Tâche demandée** : réduire la duplication globale (3,7 %, seuil du contrat
@@ -418,6 +427,38 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
   marge. La valeur réelle est dans le rapport SonarQube de la PR. `NavbarAuth.tsx`
   compte parmi elles et n'est utilisé nulle part.
 
+### Yosr : phase 5, mesures finales sur `v1-final` (M1, M4 à M7, DORA), branche `docs/mesures-yosr-v1`
+
+- **Tâche demandée** : lancer la mesure finale sur le tag, calculer les indicateurs DORA et
+  remplir les lignes de Yosr dans le tableau de bord.
+- **Produit par l'IA** : lancement de l'analyse sur GitHub Actions, calcul des délais et des
+  temps de rétablissement, rédaction de `dora-v1.md` et `testabilite-analysabilite-v1.md`.
+- **Vérifié** : les valeurs viennent des rapports bruts de `docs/mesures/v1/` ; les 16 méthodes
+  trop complexes ont été comparées une à une avec celles de v0.
+- **Erreur de l'IA rattrapée** : elle suivait seulement le total de M6 (16, seuil atteint). La
+  comparaison avec v0 a montré 2 méthodes dans le nouveau code, alors que le contrat en demande 0.
+- **Décision humaine** : garder `v1-final` et déclarer cet écart, au lieu de corriger puis de
+  refaire le tag ; donner deux chiffres pour la fréquence de déploiement, avec l'explication.
+
+### Yosr : phase 5, chapitre Control, branche `docs/control-yosr`
+
+- **Tâche demandée** : rédiger la partie de Yosr du chapitre Control (M1, M4 à M7, DORA, verrous).
+- **Produit par l'IA** : `docs/control/yosr-control.tex`, plan du chapitre et liste des verrous du
+  tableau de bord.
+- **Vérifié** : valeurs reprises des rapports de `docs/mesures/v1/` ; chaque preuve de blocage relue
+  dans le journal du run cité ; document compilé en PDF.
+- **Erreur de l'IA rattrapée** : la synthèse automatique affiche JaCoCo 0.8.12, alors que le
+  `pom.xml` utilise la version 0.8.13. Corrigé dans le chapitre.
+- **Décision humaine** : les parties de Ghaya reprises par Malek sont signées « Ghaya + Malek ».
+
+### Yosr : phase 5, bilan commun du chapitre Control (5.8), branche `docs/control-bilan`
+
+- **Tâche demandée** : préparer le brouillon du bilan commun à partir des quatre parties Control.
+- **Produit par l'IA** : `docs/control/bilan-control.tex` (seuils atteints, seuils manqués, verrous, suite).
+- **Vérifié** : valeurs reprises du tableau de bord et des quatre parties ; document compilé en PDF.
+- **Complété ensuite** : U1 à U5, avec les résultats de la campagne (PR #69 et #70).
+- **Reste à faire** : relecture par toute l'équipe.
+
 ### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
 
 - **Contexte** : les tâches de phase 4 de Ghaya ont été faites par Malek, avec
@@ -461,6 +502,27 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 - **Décision humaine** : ne pas fusionner la séparation admin. Elle améliore les
   4 services, mais fait reculer l'indicateur suivi (73,2 % → 68,9 %, sous v0).
   Les mesures sont dans `docs/mesures/experiences/separation-admin/`.
+
+### Malek : phase 5, mesures finales sur `v1-final` (sécurité, et partie de Ghaya), branche `docs/mesures-v1-malek-ghaya`
+
+- **Tâche demandée** : mesurer la sécurité sur `v1-final` et rejouer `v0` le même jour, mesurer
+  la partie de Ghaya (M1, M2b, CBO, cycles), puis remplir le tableau de bord et les deux chapitres Control.
+- **Outil** : Claude Code (modèle Claude Opus 5.5), dans VS Code. L'IA a lancé la chaîne
+  d'analyse (`ETAPES=securite`, puis `ETAPES=ghaya`) et rédigé les textes ; Malek a validé chaque étape.
+- **Vérifié** : `v0` rejoué redonne les valeurs de la phase 2 (5 fichiers, 0/3) ; le `meta.json`
+  pointe sur `a1442b4` ; aucun rapport ne contient le mot de passe en clair (toutes les valeurs de
+  Gitleaks sont `REDACTED`, et une recherche par empreinte ne trouve aucune valeur) ; les 4
+  trouvailles de l'arborescence de `v1` ont été comparées au mot de passe par empreinte, sans les afficher.
+- **Erreurs rattrapées** :
+  - Le premier rapport M2b de `v1` disait « seuil non atteint » et « S1 et S2 échouent » avec un
+    résultat de 2/2 : les textes des scripts M2b, CBO et cycles étaient écrits pour `v0`. Les
+    scripts ont été corrigés, sans changer leur texte pour `v0`, et la mesure a été relancée.
+  - Une première vérification rapide du mot de passe dans les arborescences donnait 0 même pour
+    `v0-baseline` : elle ne marchait pas et n'a pas été utilisée. Les valeurs viennent du script de mesure.
+  - La première mesure a échoué sans le signaler clairement, car Docker Desktop était arrêté.
+- **Relevé par l'équipe** : Chaima a signalé une seconde variante du mot de passe, que la mesure
+  ne cherche pas, et demandé de préciser que « 0 en clair » concerne le code actuel. Les deux points
+  sont écrits dans le tableau de bord et dans le chapitre Control.
 
 ## Analyse critique
 

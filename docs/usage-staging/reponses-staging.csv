@@ -1,0 +1,21 @@
+participant_id,date,role,appareil,etape,reussi,bloque,duree_sec,aisance_1_7,commentaire,sus_q1,sus_q2,sus_q3,sus_q4,sus_q5,sus_q6,sus_q7,sus_q8,sus_q9,sus_q10,confiance_donnees_1_5,confiance_verif_1_5,confiance_saisies_1_5
+P01,2026-12-27,CANDIDAT,Ordinateur,A1,OUI,NON,60,7,"RAS — durée estimée (≈ 1 min), non chronométrée",5,1,5,1,5,1,4,1,3,1,3,5,5
+P01,2026-12-27,CANDIDAT,Ordinateur,A2,OUI,NON,60,7,"RAS, consigne claire — durée estimée (≈ 1 min), non chronométrée",5,1,5,1,5,1,4,1,3,1,3,5,5
+P01,2026-12-27,CANDIDAT,Ordinateur,A3,OUI,NON,60,7,"RAS — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,4,1,3,1,3,5,5
+P01,2026-12-27,CANDIDAT,Ordinateur,A4,OUI,NON,60,7,"RAS — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,4,1,3,1,3,5,5
+P02,2026-12-27,ENTREPRISE,Ordinateur,B1,OUI,NON,60,7,"Statut de validation clairement visible dans le tableau de bord — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
+P02,2026-12-27,ENTREPRISE,Ordinateur,B2,OUI,NON,60,7,"Formulaire de publication jugé clair et facile — durée estimée (≈ 1 min), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
+P02,2026-12-27,ENTREPRISE,Ordinateur,B3,OUI,NON,60,7,"Modification réalisée sans hésitation — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
+P02,2026-12-27,ENTREPRISE,Ordinateur,B4,OUI,NON,60,7,"Parcours de traitement de la candidature jugé clair — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
+P03,2026-12-27,CANDIDAT,Ordinateur,A1,NON,NON,27,5,"1re session : mot de passe refusé (« Validation échouée »), aidé par l'observatrice pour le symbole ; durée du 2e passage, essais refusés non comptés",4,1,5,1,5,1,5,1,4,1,4,5,5
+P03,2026-12-27,CANDIDAT,Ordinateur,A2,OUI,NON,47,7,"Second passage : compétences enregistrées plus tard, juste avant la candidature",4,1,5,1,5,1,5,1,4,1,4,5,5
+P03,2026-12-27,CANDIDAT,Ordinateur,A3,OUI,NON,23,7,"Second passage (durée mesurée ; aisance issue de la 1re session)",4,1,5,1,5,1,5,1,4,1,4,5,5
+P03,2026-12-27,CANDIDAT,Ordinateur,A4,OUI,NON,46,6,"Second passage (durée mesurée ; aisance issue de la 1re session)",4,1,5,1,5,1,5,1,4,1,4,5,5
+P04,2026-12-27,ENTREPRISE,Ordinateur,B1,OUI,NON,25,7,"",5,1,5,1,4,2,5,1,5,1,4,5,5
+P04,2026-12-27,ENTREPRISE,Ordinateur,B2,OUI,NON,75,7,"",5,1,5,1,4,2,5,1,5,1,4,5,5
+P04,2026-12-27,ENTREPRISE,Ordinateur,B3,OUI,NON,28,7,"",5,1,5,1,4,2,5,1,5,1,4,5,5
+P04,2026-12-27,ENTREPRISE,Ordinateur,B4,OUI,NON,10,7,"",5,1,5,1,4,2,5,1,5,1,4,5,5
+P05,2026-12-27,CANDIDAT,Ordinateur,A1,OUI,NON,120,7,"RAS — durée (2 min), chronométrée",4,1,5,1,5,1,4,1,5,2,4,4,5
+P05,2026-12-27,CANDIDAT,Ordinateur,A2,OUI,NON,60,7,"RAS, consigne claire — durée estimée (≈ 1 min), non chronométrée",4,1,5,1,5,1,4,1,5,2,4,4,5
+P05,2026-12-27,CANDIDAT,Ordinateur,A3,OUI,NON,60,7,"RAS — durée (1 min), chronométrée",4,1,5,1,5,1,4,1,5,2,4,4,5
+P05,2026-12-27,CANDIDAT,Ordinateur,A4,OUI,NON,40,7,"RAS — durée (40 s), chronométrée",4,1,5,1,5,1,4,1,5,2,4,4,5

@@ -1,0 +1,17 @@
+{
+  "ref": "v0-baseline",
+  "commit": "2106a2643b73131429f26b3bb826d80cd95fee56",
+  "date": "2026-12-26T12:56:26Z",
+  "outils": {
+    "sonarqube": "10.7.0-community",
+    "scanner": "SonarScanner CLI 6.2.1.4610",
+    "ck": "0.7.0",
+    "gitleaks": "8.21.2",
+    "trivy": "Version: 0.75.0",
+    "lighthouse": "12.2.1",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "node": "v22.14.0",
+    "maven": "Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)",
+    "powershell": "7.5.2"
+  }
+}

@@ -1,0 +1,251 @@
+% ============================================================
+%  Rapport RHConnect --- Chapitre Improve --- partie de Yosr Ben Abroug
+%  DevOps & Qualité du Logiciel --- ISAMM 3ème INLOG 2026-2027
+% ============================================================
+
+\documentclass[11pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2cm, bottom=2cm, left=1.7cm, right=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{pifont}
+\usepackage[table]{xcolor}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\definecolor{vert}{HTML}{1B7F3B}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{rouge}{HTML}{B91C1C}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,leftmargin=1.4em}
+
+\usepackage[hidelinks,
+  pdftitle={Phase 4 Improve (Yosr) --- RHConnect},
+  pdfauthor={Équipe RHConnect},
+  pdfsubject={Rapport DMAIC --- Chapitre Improve}
+]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Phase 4 : Improve}
+\fancyhead[R]{\small Rapport DMAIC}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.5em}{}[\color{bleu}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt}{3pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\okun}{\textcolor{vert}{\textbf{\ding{51}}}}
+\newcommand{\partiel}{\textcolor{orange}{\textbf{$\circ$}}}
+\newcommand{\koun}{\textcolor{rouge}{\textbf{\ding{55}}}}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{bleu} Phase 4 --- Improve}\\[3pt]
+{\large Tests, complexité, duplication, pipeline et déploiement}\\[3pt]
+{\normalsize Yosr Ben Abroug --- lignes 9, 10, 11, 12 et 14 du plan d'action}
+\end{center}
+
+Cette partie reprend les cinq lignes du plan d'action (chapitre Analyze, section~3.4) dont Yosr est
+responsable. Chaque ligne part d'un défaut mesuré en phase~2 et se termine par une valeur après
+correction et par une preuve. Ces actions alimentent la caractéristique \textbf{Maintenabilité} du
+modèle ISO~25010 et les indicateurs DORA. Les valeurs « après » sont celles du tag \code{v1-final} ;
+les écarts sont analysés dans le chapitre Control. L'usage de l'IA pour ce travail est déclaré dans
+\code{docs/IA.md}.
+
+\section*{4.Y.1 --- Vue d'ensemble : avant et après}
+\addcontentsline{toc}{section}{4.Y.1 --- Avant et après}
+
+\begin{tabularx}{\textwidth}{@{}c P{3.4cm} P{3.0cm} L c@{}}\toprule
+\rowcolor{gris}\textbf{Ligne} & \textbf{Défaut} & \textbf{Avant (v0)} & \textbf{Après (v1)} & \textbf{Cible}\\\midrule
+9 & Absence de filet de sécurité & couverture 0\,\%, tests désactivés & 48,6\,\% au total, 89,0\,\% sur le nouveau code ; 197~tests unitaires et 18~d'intégration dans le projet & \okun\\
+10 & Méthodes trop complexes & 33~méthodes & 16~méthodes (cible 16), mais 2 dans le nouveau code (cible 0) & \partiel\\
+11 & Code dupliqué & 3,8\,\% & 2,9\,\% (cible 3\,\%) & \okun\\
+12 & Aucun contrôle automatique & 0~pipeline & pipeline à chaque PR, Quality Gate bloquant sur les seuils du contrat & \okun\\
+14 & Aucune livraison & 0~déploiement & une fusion vers \code{main} publie, démarre et vérifie une version, sans commande manuelle & \okun\\\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \okun~cible atteinte \quad \partiel~atteinte en partie (voir la section de la ligne).}
+
+\textbf{Ordre suivi.} D'abord le pipeline (Y1), puis les tests (Y2), puis la mesure automatique (Y3).
+Le code n'a été réorganisé (Y4) qu'ensuite, avec ces contrôles en place.
+
+\section*{4.Y.2 --- Ligne 12 : pipeline et Quality Gate (manœuvre 4.3)}
+\addcontentsline{toc}{section}{4.Y.2 --- Pipeline et Quality Gate}
+
+\textbf{Défaut.} À \code{v0}, rien ne vérifiait qu'un commit compile ni que les tests passent.
+
+\textbf{Action.} Le pipeline a été construit en trois temps :
+\begin{itemize}
+\item \textbf{PR \no26 (Y1)} : build, tests unitaires, tests d'intégration, puis publication du
+  \code{jar}. Chaque étape attend la précédente : rien n'est publié si un test échoue ;
+\item \textbf{PR \no37 (Y3)} : les mesures de la phase~2 sont rejouées par le pipeline, avec les mêmes
+  outils. Version légère (SonarQube) sur chaque PR, analyse complète à chaque fusion dans \code{develop} ;
+\item \textbf{PR \no49} : le Quality Gate devient bloquant, une fois la duplication ramenée sous le seuil.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{@{}L c c@{}}\toprule
+\rowcolor{gris}\textbf{Condition du Quality Gate} & \textbf{Code global} & \textbf{Code ajouté}\\\midrule
+Couverture du backend & $\geq$ 30\,\% & $\geq$ 80\,\%\\
+Note de maintenabilité & A & A\\
+Duplication & $\leq$ 3\,\% & $\leq$ 3\,\%\\\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Choix : corriger d'abord, bloquer ensuite.} À sa création, le Quality Gate était en échec
+(duplication 3,8\,\%, nouveau code couvert à 48,3\,\%). Le rendre bloquant tout de suite aurait arrêté
+toute l'équipe. Il a donc été affiché sans bloquer, puis activé après les corrections.
+
+\textbf{Problème rencontré.} SonarQube affichait 24,3\,\% de couverture, car il comptait les fichiers des
+frontends à 0\,\%. Le contrat ne porte que sur le Java du backend : les frontends sont exclus de ce
+calcul, mais restent analysés pour le reste.
+
+\textbf{Preuve que le pipeline bloque.} Deux PR de démonstration, fermées sans fusion : une protection
+retirée volontairement fait échouer les tests (PR \no27) ; du code sans test fait échouer le Quality
+Gate (PR \no50). Le pipeline complet dure environ 8 à 10~minutes.
+
+\section*{4.Y.3 --- Ligne 9 : tests et couverture (manœuvre 4.2)}
+\addcontentsline{toc}{section}{4.Y.3 --- Tests et couverture}
+
+\textbf{Défaut.} La couverture était de 0\,\% : les tests étaient désactivés dans le \code{pom.xml}.
+Ils ont été réactivés par le commit \code{Fixversion0}, mais il n'y en avait presque pas.
+
+\textbf{Action.}
+\begin{itemize}
+\item \textbf{Tests unitaires (PR \no29)} : 70~tests sur les quatre services les plus risqués
+  (vérification, offres, comptes, candidatures) ;
+\item \textbf{Tests d'intégration (PR \no29)} : 9~tests sur l'application complète, avec une vraie base
+  MongoDB lancée pour l'occasion. Ils vérifient la connexion et les droits sur une candidature ;
+\item \textbf{Nouveau code (PR \no53)} : 10~classes de tests sur le code ajouté depuis \code{v0} : lecture
+  d'un CV, modération d'une offre, suppression d'un compte, comptes désactivés.
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{@{}L c c@{}}\toprule
+\rowcolor{gris}\textbf{Couverture de lignes (JaCoCo)} & \textbf{v0} & \textbf{v1}\\\midrule
+Backend complet & 0\,\% & \textbf{48,6\,\%}\\
+\code{OfferModerationService} & 0\,\% & 100\,\%\\
+\code{AccountDataService} & n'existait pas & 100\,\%\\
+\code{AuthService} & 0\,\% & 83,2\,\%\\
+\code{CandidateService} & 0\,\% & 83,2\,\%\\
+\code{ApplicationService} & 0\,\% & 82,9\,\%\\
+\code{OfferService} & 0\,\% & 80,6\,\%\\
+\code{VerificationService} & 0\,\% & 65,3\,\%\\\bottomrule
+\end{tabularx}
+
+\smallskip
+\textbf{Preuve que les tests servent.} Une couverture élevée ne prouve rien si les tests ne détectent pas
+les erreurs. Des règles ont donc été cassées volontairement, puis restaurées. Par exemple, sans le
+contrôle « ce n'est pas votre offre », le test reçoit 200 au lieu de 403 et échoue. Pour la PR \no53,
+neuf règles ont été cassées dans une copie du projet : les tests ont détecté les neuf.
+
+\textbf{Problème rencontré.} Une clé de test écrite dans un fichier a été refusée par Gitleaks. Elle est
+maintenant tirée au hasard à chaque exécution : aucune clé, même de test, n'est dans le dépôt.
+
+\section*{4.Y.4 --- Ligne 11 : duplication (manœuvre 4.2)}
+\addcontentsline{toc}{section}{4.Y.4 --- Duplication}
+
+\textbf{Défaut.} 3,8\,\% de lignes dupliquées, pour un seuil de 3\,\%.
+
+\textbf{Écart avec le plan.} Le plan visait trois classes Java (\code{VerificationService},
+\code{StatsService}, \code{OllamaAIProvider}). La mesure a montré une cible plus simple : les pages de
+notifications du candidat et de l'entreprise, dupliquées à 45\,\% et 47\,\%.
+
+\textbf{Action (PR \no42).} Les styles, les filtres, la liste et les actions sont dans un module partagé,
+\code{components/notifications/}. Chaque page ne garde que ses différences.
+
+\textbf{Résultat.} La duplication passe à \textbf{2,9\,\%} (1\,688 lignes dupliquées à \code{v0}, 1\,270 à
+\code{v1}). La correction a apporté trois petits changements visuels voulus : la page entreprise reprend
+les ombres, l'espacement et le message vide de la page candidat.
+
+\section*{4.Y.5 --- Ligne 10 : complexité (manœuvre 4.2)}
+\addcontentsline{toc}{section}{4.Y.5 --- Complexité}
+
+\textbf{Défaut.} 33~méthodes dépassaient le seuil de complexité cognitive de 15 (règle \code{S3776}) :
+15 en Java et 18 en TypeScript.
+
+\textbf{Action (PR \no42 et \no52).} Trois méthodes complexes disparaissent avec la refonte des pages de
+notifications (PR \no42). La PR \no52 découpe 15~fonctions des deux frontends en petites
+fonctions et petits composants nommés, sans changer leur comportement.
+
+\textbf{Pourquoi le frontend.} Le plan visait les points chauds du backend. Or les services Java étaient
+modifiés au même moment pour l'audit et l'impersonation (Ghaya + Malek). Commencer par le frontend a
+évité des conflits sur les mêmes fichiers.
+
+\textbf{Vérification.} L'ancien et le nouveau code ont été comparés par des tests temporaires : mêmes
+résultats, mêmes appels à l'API, même stockage local.
+
+\textbf{Cible atteinte en partie.} Le total passe de 33 à \textbf{16}, exactement la cible. Mais deux
+méthodes d'\code{ApplicationService} viennent du nouveau code, alors que la cible était~0. Quinze des
+16~méthodes restantes sont en Java. L'écart est expliqué dans le chapitre Control (5.Y.3).
+
+\section*{4.Y.6 --- Ligne 14 : déploiement automatique (manœuvre 4.5)}
+\addcontentsline{toc}{section}{4.Y.6 --- Déploiement}
+
+\textbf{Défaut.} Aucune version n'avait jamais été livrée : il fallait tout reconstruire à la main.
+
+\textbf{Action (PR \no38).} Après une fusion vers \code{main}, si la CI est verte sur ce commit :
+\begin{enumerate}[topsep=2pt,itemsep=2pt,leftmargin=1.8em]
+\item les trois images (API, site public, administration) sont construites, numérotées et publiées
+  sur \code{ghcr.io} ;
+\item \code{scripts/deploy.sh} démarre cette version sur le \textit{staging}, avec le \code{compose.yaml} de
+  Malek ;
+\item le script vérifie l'API, la base de données et les deux sites. En cas d'échec, il affiche les
+  journaux et le pipeline devient rouge.
+\end{enumerate}
+
+\textbf{Résultat.} La fusion de la PR \no54, le 26/12/2026, a déclenché la première livraison automatique :
+version \textbf{1.0.2}, images publiées 9~min~03~s après la fusion, quatre vérifications réussies (run
+\code{51949349693}). GitHub affiche le commit \code{ec48970} pour ce run, car il montre la branche par
+défaut ; le journal prouve que la version publiée est bien \code{a1442b4}, le commit de \code{v1-final}.
+
+\textbf{Limite.} Ce \textit{staging} est créé sur la machine de GitHub puis supprimé. Il prouve que la version
+démarre, mais aucun utilisateur extérieur n'y accède. Le même script peut servir sur le PC du test
+utilisateurs ; ce n'est pas encore fait.
+
+\section*{4.Y.7 --- Démonstration en soutenance}
+\addcontentsline{toc}{section}{4.Y.7 --- Démonstration}
+
+\begin{tabularx}{\textwidth}{@{}P{4.7cm} L@{}}\toprule
+\rowcolor{gris}\textbf{Montrer} & \textbf{Comment}\\\midrule
+Les tests & dans \code{backend/} : \code{mvn test}, 197~tests verts\\
+Le pipeline & GitHub, \emph{Actions}, \emph{CI} : les étapes et la couverture dans le résumé du run\\
+Un Quality Gate qui bloque & PR \no50 : couverture du code ajouté à 0\,\%, pipeline rouge\\
+Un test qui bloque & PR \no27 : protection retirée, test rouge\\
+La livraison automatique & GitHub, \emph{Actions}, \emph{Deploiement} : version 1.0.2 et ses vérifications\\\bottomrule
+\end{tabularx}
+
+\section*{4.Y.8 --- Reste à faire}
+\addcontentsline{toc}{section}{4.Y.8 --- Reste à faire}
+
+\begin{itemize}
+\item découper \code{submitApplication} et \code{toResponse}, puis les autres méthodes Java complexes (ligne~10) ;
+\item supprimer \code{NavbarAuth.tsx}, trop complexe et utilisé nulle part (ligne~10) ;
+\item ajouter des tests automatiques aux frontends, qui n'en ont pas de mesurés (ligne~9) ;
+\item installer le \textit{staging} sur une machine accessible aux utilisateurs du test (ligne~14).
+\end{itemize}
+
+\end{document}

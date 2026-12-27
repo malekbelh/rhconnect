@@ -1,11 +1,11 @@
-# Protocole d'évaluation d'usage sur staging (n = 15 participants) — Tâche C5
+# Protocole d'évaluation d'usage — Campagne finale (n = 15 participants) — Tâche C5
 
-> **Séparation des campagnes** : ce protocole concerne uniquement la campagne finale de **15 participants sur l'environnement de staging** (ligne 18 du plan d'action).
+> **Séparation des campagnes** : ce protocole concerne uniquement la campagne finale de **15 participants** (ligne 18 du plan d'action), exécutée en local depuis les sources `v1-final` (`a1442b4`) sans Docker.
 > Ses résultats doivent **rester strictement séparés** de la collecte exploratoire initiale de 5 répondants ([tableau-depouillement.md](../questionnaire/tableau-depouillement.md) et `docs/questionnaire/reponses.xlsx`).
 
 ## 1. Objectifs et seuils cibles
 
-| Indicateur | Valeur v0 (exploratoire, n = 5) | Cible C5 (staging, n = 15) |
+| Indicateur | Valeur v0 (exploratoire, n = 5) | Cible C5 (campagne finale, n = 15) |
 | --- | ---: | ---: |
 | Taux de réussite global (étapes réalisées sans aide) | 11/20 (55 %) | **≥ 60 %** |
 | Taux de blocage global | 9/20 (45 %) | **≤ 20 %** |
@@ -17,14 +17,39 @@
 
 ## 2. Prérequis avant chaque session
 
-1. L'environnement de **staging** est déployé et accessible (tâche Yosr).
-2. Le script [seed-staging.mjs](../../scripts/seed-staging.mjs) a été exécuté avec `SEED_PASSWORD` et l'URL de l'API de staging afin de garantir :
+1. L'application est lancée **en local sans Docker** sur le poste de test, depuis les sources **`v1-final` (commit `a1442b4`)** sans modification de code :
+   - interface web : `http://localhost:5173` ;
+   - API REST : `http://localhost:8080/api` ;
+   - base de données MongoDB locale : `rhconnect_campagne`.
+2. Le script `scripts/seed-staging.mjs` (branche `feature/donnees-staging`, non fusionnée dans `develop` ni dans `v1-final`) se lance depuis une copie séparée (`git worktree`), **sans changer la branche de l'application**. La version de référence utilisée pour la campagne correspond au commit `f595887` (`f595887e40ec3fa687ae434a33facabc8fb5feb7`) :
+   ```bash
+   git worktree add ../seed-staging feature/donnees-staging
+   cd ../seed-staging
+   SEED_PASSWORD="<mot-de-passe>" API_URL="http://localhost:8080/api" SEED_ADMIN_EMAIL="<email-admin>" node scripts/seed-staging.mjs
+   ```
+   Variables utilisées (aucune valeur secrète n'est stockée dans le dépôt) :
+   - `SEED_PASSWORD` *(obligatoire)* : mot de passe utilisé pour les comptes de test du script ;
+   - `API_URL` *(optionnelle, défaut `http://localhost:8080/api`)* : URL de l'API locale ;
+   - `SEED_ADMIN_EMAIL` *(optionnelle, défaut `admin@rhconnect.tn`)* : compte administrateur utilisé pour valider l'entreprise et réinitialiser les statuts.
+
+   Il garantit :
    - 1 entreprise validée (`staging-entreprise@rhconnect.tn`, `verifiedStatus = VALIDE`) ;
    - 1 offre PFE active (`Stage PFE - Développeur Fullstack (React / Spring Boot)`) ;
    - 1 offre existante active (`Ingénieur Backend Java / Spring Boot (Staging)`) ;
    - 1 candidature vérifiée (`VERIFIE`) visible côté entreprise.
 3. Un chronomètre est prêt (déclenché à la lecture de la consigne, arrêté dès que la tâche est terminée ou abandonnée).
 4. L'observateur dispose de la fiche de consentement ([consentement.md](consentement.md)) et de la fiche [fiche-resultats-modele.md](fiche-resultats-modele.md) (une copie par participant, anonymisée `P01` à `P15`).
+5. Le fichier `cv.pdf` (hors dépôt, sans données réelles) est disponible sur le poste du participant avant la session.
+
+### Remise en état entre deux participants
+
+1. Déconnecter le compte précédent du navigateur (ou ouvrir une nouvelle fenêtre de navigation privée) afin qu'aucune session ne reste active.
+2. Après chaque session **B** (et **avant** de relancer `seed-staging.mjs`), restaurer le titre et la description d'origine de l'offre « Ingénieur Backend Java / Spring Boot (Staging) », puis relancer `seed-staging.mjs`. En pratique, cette étape est exécutée via le script local **`reset-entre-sessions.mjs` (hors dépôt)**, qui ne supprime aucune donnée :
+   - lit `SEED_PASSWORD` depuis le fichier local `.env.staging-campagne` (hors dépôt, jamais affiché) ;
+   - se connecte à `http://localhost:8080/api` avec le compte entreprise de référence (`staging-entreprise@rhconnect.tn`) ;
+   - envoie une mise à jour (`PUT /offers/{id}`) sur l'identifiant de l'offre dans `rhconnect_campagne` (qui dépend de la base et est surchargeable par `EXISTING_OFFER_ID`) pour restaurer son titre, sa description et ses champs d'origine (`competencesRequises`, `niveauExperience`, `typeContrat`, `localisation`, `salaireMin`, `salaireMax`, `matchingTags`, `dateExpiration` à +90 jours) ;
+   - relance ensuite `seed-staging.mjs` (copie locale identique au commit `f595887`) sur `http://localhost:8080/api`, qui vérifie que l'entreprise reste validée (`VALIDE`), que les deux offres de référence sont actives (`ACTIVE`) et remet la candidature de référence sur cette offre au statut `VERIFIE` (notamment après le scénario B4).
+3. Pour le parcours candidat, chaque participant utilise une adresse email de test distincte lors de l'inscription (A1). Les offres créées en B2 et les comptes créés en A1 ne sont pas supprimés et restent dans la base `rhconnect_campagne` (voir section 7).
 
 ## 3. Règles d'animation et de collecte
 
@@ -45,7 +70,7 @@
 | Code | Scénario | Consigne lue au participant | Critère de réussite |
 | --- | --- | --- | --- |
 | **A1** | Créer un compte | « Créez un nouveau compte candidat sur RHConnect avec un email de test et connectez-vous. » | Compte créé et accès à l'espace candidat confirmé |
-| **A2** | Compléter le profil | « Renseignez vos informations personnelles et vos compétences afin que votre profil soit complet pour postuler. » | Profil sauvegardé avec prénom, nom, téléphone et au moins une compétence |
+| **A2** | Compléter le profil | « Renseignez vos informations personnelles (téléphone : +216 20 000 100), ajoutez au moins trois compétences et téléversez le CV PDF fourni afin que votre profil soit complet pour postuler. » | Profil sauvegardé avec prénom, nom, téléphone fictif fourni, au moins trois compétences et CV PDF fourni |
 | **A3** | Trouver l'offre PFE | « Recherchez l'offre de stage PFE active correspondant à un profil développeur fullstack. » | L'offre `Stage PFE - Développeur Fullstack (React / Spring Boot)` est ouverte à l'écran |
 | **A4** | Postuler et retrouver la candidature | « Postulez à cette offre de stage PFE, puis vérifiez que votre candidature apparaît bien dans votre liste de candidatures. » | Candidature soumise avec succès et visible dans « Mes candidatures » |
 
@@ -94,3 +119,9 @@ Répondre à **toutes** les affirmations de **1 (Pas du tout d'accord)** à **5 
    node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv
    ```
 3. Reporter les résultats réels dans [tableau-depouillement-staging.md](tableau-depouillement-staging.md) sans regrouper avec les 5 premiers répondants.
+
+## 7. Limites
+
+- La consigne A2 a été précisée (trois compétences et un CV) et elle est la même pour tous les participants de la campagne. Si U1 augmente par rapport à l'état initial, cette hausse ne pourra pas être attribuée uniquement aux améliorations de l'application.
+- La remise en état entre deux participants ne supprime aucune donnée : les offres créées en B2 et les comptes créés en A1 restent présents dans la base MongoDB locale `rhconnect_campagne` tout au long de la campagne. Les offres créées en B2 s'accumulant, la recherche A3 peut donc afficher davantage d'offres aux derniers participants.
+- Le script local `reset-entre-sessions.mjs` utilisé entre deux sessions (et le fichier `.env.staging-campagne` contenant `SEED_PASSWORD`) sont rangés hors du dossier du dépôt ; cette remise en état automatisée n'est donc pas directement rejouable par une autre personne depuis le seul dépôt.
