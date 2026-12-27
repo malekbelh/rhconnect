@@ -2,7 +2,7 @@
 
 > **Ce document ne contient pas de résultats de participants** : pas de SUS, pas de confiance, pas de durée humaine.
 > Il complète la campagne réelle (`n = 5`, [`tableau-depouillement-staging.md`](tableau-depouillement-staging.md)).
-> Les **gravités sont proposées** par l'inspection et doivent être **validées par deux membres de l'équipe**.
+> Les **gravités sont proposées** par l'inspection et doivent être **validées par deux membres de l'équipe** (état en section 6).
 
 ## 1. Méthode
 
@@ -11,6 +11,14 @@
 - **Environnement** : sources `v1-final` (`a1442b4`), base MongoDB locale séparée, données de `seed-staging.mjs` (version `f595887` de `feature/donnees-staging`), consignes du [protocole](protocole.md).
 
 Les indicateurs sont notés U1ʹ à U3ʹ pour ne pas être confondus avec U1 à U3 mesurés sur les participants.
+
+**Échelle de gravité** :
+
+| Gravité | Définition |
+| :---: | --- |
+| 1 | Mineur : gêne légère, sans effet sur la réussite de la tâche. |
+| 2 | Friction sans blocage : l'utilisateur hésite ou fait un détour, mais termine la tâche. |
+| 3 | Majeur : bloque la tâche, ou fait croire à tort qu'une saisie est refusée ou perdue. |
 
 ## 2. U1ʹ — Achèvement des tâches par l'agent
 
@@ -21,7 +29,7 @@ Les indicateurs sont notés U1ʹ à U3ʹ pour ne pas être confondus avec U1 à 
 | Gravité proposée | Tâche | Problème | Vérification |
 | :---: | --- | --- | --- |
 | 3 | A1 | Mot de passe refusé (« Validation échouée ») alors que l'indicateur affiche « Excellente » et tous les critères cochés : le serveur n'accepte que `@ $ ! % * ? &`, l'indicateur accepte tout symbole (`#`, `-`, `_`…). | Code : `RegisterRequest.java` (regex) et `PasswordStrength.tsx` (`/[^A-Za-z0-9]/`). **Confirmé par un participant réel** (`P03`, aidé pour le symbole). |
-| 3 | A2 | Taux de complétion contradictoire : tableau de bord à 25 % listant les compétences et le CV comme manquants, page Profil à 35 %, puis 50 % après reconnexion. | Captures de l'agent |
+| 3 | A2 | Taux de complétion contradictoire : le tableau de bord signale comme manquantes des données déjà enregistrées (compétences, CV) et les pourcentages ne concordent pas entre les pages. | Captures de l'agent : tableau de bord à 25 %, page Profil à 35 %, puis 50 % après reconnexion. **Revérifié par une membre de l'équipe** : tableau de bord figé à 13 %, avec des valeurs différentes de celles de l'agent ; les pourcentages varient donc selon les données et la session, mais l'incohérence est la même. |
 
 ### Autres problèmes (gravité proposée 2)
 
@@ -62,8 +70,16 @@ L'inspection a aussi relevé des textes qui révélaient le test. Ils ont été 
 
 « (Staging) » reste dans le titre de l'offre Java et dans l'email du compte entreprise, car les consignes B1 et B3 les citent.
 
-## 6. Limites
+## 6. Validation des gravités
+
+| Problèmes | Validation | Date |
+| --- | --- | --- |
+| Gravité 3 (A1 mot de passe, A2 taux de complétion) | **Validée par deux membres** de l'équipe | 27/12/2026 |
+| Gravité 2 | En cours de vérification (une validation sur deux) | — |
+| Gravité 1 | En cours de vérification (une validation sur deux) | — |
+
+## 7. Limites
 
 - Un agent IA n'est pas un utilisateur : il ne donne ni score SUS, ni confiance, ni durée humaine. Ces résultats ne remplacent pas U1 à U5.
-- Les gravités sont proposées par l'inspection et restent à valider par deux membres de l'équipe.
+- Les gravités 2 et 1 restent à valider par une deuxième membre de l'équipe (section 6).
 - Les temps KLM supposent un expert qui connaît déjà le chemin.
