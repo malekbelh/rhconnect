@@ -21,7 +21,7 @@
    - interface web : `http://localhost:5173` ;
    - API REST : `http://localhost:8080/api` ;
    - base de données MongoDB locale : `rhconnect_campagne`.
-2. Le script `scripts/seed-staging.mjs` (branche `feature/donnees-staging`, non fusionnée dans `develop` ni dans `v1-final`) se lance depuis une copie séparée (`git worktree`), **sans changer la branche de l'application**. Ce fichier n'a pas changé depuis le commit `baeb30a` (`baeb30ad95ab5eb4c236f741d78ef708a29159f9`) :
+2. Le script `scripts/seed-staging.mjs` (branche `feature/donnees-staging`, non fusionnée dans `develop` ni dans `v1-final`) se lance depuis une copie séparée (`git worktree`), **sans changer la branche de l'application**. La version de référence utilisée pour la campagne correspond au commit `f595887` (`f595887e40ec3fa687ae434a33facabc8fb5feb7`) :
    ```bash
    git worktree add ../seed-staging feature/donnees-staging
    cd ../seed-staging
@@ -39,7 +39,7 @@
    - 1 candidature vérifiée (`VERIFIE`) visible côté entreprise.
 3. Un chronomètre est prêt (déclenché à la lecture de la consigne, arrêté dès que la tâche est terminée ou abandonnée).
 4. L'observateur dispose de la fiche de consentement ([consentement.md](consentement.md)) et de la fiche [fiche-resultats-modele.md](fiche-resultats-modele.md) (une copie par participant, anonymisée `P01` à `P15`).
-5. Le fichier `cv-fictif-campagne.pdf` (hors dépôt, sans données réelles) est disponible sur le poste du participant avant la session.
+5. Le fichier `cv.pdf` (hors dépôt, sans données réelles) est disponible sur le poste du participant avant la session.
 
 ### Remise en état entre deux participants
 
@@ -47,8 +47,8 @@
 2. Après chaque session **B** (et **avant** de relancer `seed-staging.mjs`), restaurer le titre et la description d'origine de l'offre « Ingénieur Backend Java / Spring Boot (Staging) », puis relancer `seed-staging.mjs`. En pratique, cette étape est exécutée via le script local **`reset-entre-sessions.mjs` (hors dépôt)**, qui ne supprime aucune donnée :
    - lit `SEED_PASSWORD` depuis le fichier local `.env.staging-campagne` (hors dépôt, jamais affiché) ;
    - se connecte à `http://localhost:8080/api` avec le compte entreprise de référence (`staging-entreprise@rhconnect.tn`) ;
-   - envoie une mise à jour (`PUT /offers/{id}`) sur l'identifiant fixe de l'offre dans `rhconnect_campagne` (surchargeable par `EXISTING_OFFER_ID`) pour restaurer son titre, sa description et ses champs d'origine (`competencesRequises`, `niveauExperience`, `typeContrat`, `localisation`, `salaireMin`, `salaireMax`, `matchingTags`, `dateExpiration` à +90 jours) ;
-   - relance ensuite `seed-staging.mjs` (copie locale identique au commit `baeb30a`) sur `http://localhost:8080/api`, qui vérifie que l'entreprise reste validée (`VALIDE`), que les deux offres de référence sont actives (`ACTIVE`) et remet la candidature de référence sur cette offre au statut `VERIFIE` (notamment après le scénario B4).
+   - envoie une mise à jour (`PUT /offers/{id}`) sur l'identifiant de l'offre dans `rhconnect_campagne` (qui dépend de la base et est surchargeable par `EXISTING_OFFER_ID`) pour restaurer son titre, sa description et ses champs d'origine (`competencesRequises`, `niveauExperience`, `typeContrat`, `localisation`, `salaireMin`, `salaireMax`, `matchingTags`, `dateExpiration` à +90 jours) ;
+   - relance ensuite `seed-staging.mjs` (copie locale identique au commit `f595887`) sur `http://localhost:8080/api`, qui vérifie que l'entreprise reste validée (`VALIDE`), que les deux offres de référence sont actives (`ACTIVE`) et remet la candidature de référence sur cette offre au statut `VERIFIE` (notamment après le scénario B4).
 3. Pour le parcours candidat, chaque participant utilise une adresse email de test distincte lors de l'inscription (A1). Les offres créées en B2 et les comptes créés en A1 ne sont pas supprimés et restent dans la base `rhconnect_campagne` (voir section 7).
 
 ## 3. Règles d'animation et de collecte
