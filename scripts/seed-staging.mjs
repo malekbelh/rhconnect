@@ -35,14 +35,13 @@ const COMPANY_EMAIL = 'staging-entreprise@rhconnect.tn';
 const CANDIDATE_EMAIL = 'staging-candidat@rhconnect.tn';
 
 const COMPANY_PROFILE = {
-  companyName: 'StagingTech Tunisie',
+  companyName: 'Nexora Solutions',
   siret: '12345678901234',
   sector: 'Technologies de l\'information',
   size: '50-200',
   description: 'Éditeur tunisien de solutions web et mobiles pour les entreprises.',
   address: 'Tunis, Tunisie',
   phone: '+216 71 000 100',
-  website: 'https://stagingtech.example.tn',
 };
 
 const CANDIDATE_PROFILE = {
