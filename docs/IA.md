@@ -456,7 +456,8 @@ rejeté, et pourquoi. L'analyse critique est complétée au fil du projet.
 - **Tâche demandée** : préparer le brouillon du bilan commun à partir des quatre parties Control.
 - **Produit par l'IA** : `docs/control/bilan-control.tex` (seuils atteints, seuils manqués, verrous, suite).
 - **Vérifié** : valeurs reprises du tableau de bord et des quatre parties ; document compilé en PDF.
-- **Reste à faire** : U1 à U5 (« à mesurer ») et relecture par toute l'équipe.
+- **Complété ensuite** : U1 à U5, avec les résultats de la campagne (PR #69 et #70).
+- **Reste à faire** : relecture par toute l'équipe.
 
 ### Malek, pour Ghaya : plan Improve de Ghaya (cycle, M2b, M1, couplage), PR #45 à #48
 

@@ -3,7 +3,7 @@
 | | Avant (phase 2) | `v0` rejoué le jour de `v1` | Après |
 |---|---|---|---|
 | **Révision** | tag `v0-baseline` (commit `2106a26`) | tag `v0-baseline` | tag `v1-final` (commit `a1442b4`, posé le 26/12/2026) |
-| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | [`docs/mesures/v0-rejoue/`](mesures/v0-rejoue/resume.md) (sécurité) | [`docs/mesures/v1/`](mesures/v1/resume.md) : [M1, M4 à M7](mesures/v1/testabilite-analysabilite-v1.md), [DORA](mesures/v1/dora-v1.md), sécurité, responsabilité et modularité faits ; web et usage *à produire* |
+| **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | [`docs/mesures/v0-rejoue/`](mesures/v0-rejoue/resume.md) (sécurité) | [`docs/mesures/v1/`](mesures/v1/resume.md) : [M1, M4 à M7](mesures/v1/testabilite-analysabilite-v1.md), [DORA](mesures/v1/dora-v1.md), sécurité, responsabilité et modularité, [web](mesures/v1/lighthouse-v1.csv) ; usage : [`usage-staging/`](usage-staging/tableau-depouillement-staging.md) |
 | **Commande** | déjà faite, **ne pas relancer** | `ETAPES=securite scripts/analyse.sh v0-baseline docs/mesures/v0-rejoue` | `NOUVEAU_CODE_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1` |
 
 ⚠️ **Ne jamais relancer une mesure dans `docs/mesures/v0/`** : ce dossier contient les rapports de la phase 2,
@@ -84,7 +84,7 @@ dans les deux sens) ; voir [`experiences/separation-admin/`](mesures/experiences
 
 ## 3. Qualité à l'utilisation et applications web — Chaima
 
-Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging* (protocole dans
+Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne en local sur `v1-final` (protocole dans
 [`usage-staging/protocole.md`](usage-staging/protocole.md)).
 
 | # | Indicateur | Avant | Seuil (PROVISOIRE) | Après (`n = 5`) | Statut |
