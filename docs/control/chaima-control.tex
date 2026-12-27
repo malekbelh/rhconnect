@@ -127,7 +127,7 @@ W2 : violations \code{axe-core} (Jeu~2, 33~pages) & 92~violations / 359~nœuds &
   \end{itemize}
 \end{itemize}
 
-\textbf{Mesures d'usage (U1 à U5).} La campagne a été réduite à 5~participants réels et complétée par une inspection assistée par IA ; les indicateurs sont présentés avec leur nature et sans verdict sur les seuils à \code{n = 15}. Les indicateurs U1 à U5 sont calculés par le script
+\textbf{Mesures d'usage (U1 à U5).} La campagne a été réduite à 5~participants réels et complétée par une inspection assistée par IA ; les indicateurs sont présentés avec leur nature et sans verdict sur les seuils à \code{n = 15}. Le rapport d'inspection se trouve dans \code{docs/usage-staging/inspection-ia.md}. Les indicateurs U1 à U5 sont calculés par le script
 \code{scripts/calc-usage-staging.mjs} sur le fichier \code{docs/usage-staging/reponses-staging.csv},
 selon le protocole \code{docs/usage-staging/protocole.md}. À la date du 27/12/2026, \textbf{5~participants
 réels} ont été collectés (\code{P01} à \code{P05}, 3~candidats et 2~entreprises, 20~exécutions
@@ -178,7 +178,7 @@ Scores SUS individuels : \code{P01}~92,5 ; \code{P02}~97,5 ; \code{P03}~95,0 ; \
   (1)~en A1, des essais précédents ont été interrompus par le message «~Validation échouée~»
   (symbole du mot de passe refusé), temps non compté lors du second passage ; (2)~en A2, les
   compétences sélectionnées sont perdues si l'utilisateur change d'onglet sans enregistrer au
-  préalable (suggestion~: enregistrement automatique au changement d'onglet). La réussite et le blocage de A2 à A4 viennent de la 1\iere{} session (même résultat au 2\ieme{} passage) ; en A1, l'observatrice a aidé \code{P03} pour le symbole du mot de passe, d'où réussi~=~NON.
+  préalable (suggestion~: enregistrement automatique au changement d'onglet). La réussite et le blocage de A2 à A4 viennent de la 1\iere{} session (même résultat au 2\ieme{} passage) ; en A1, l'observatrice a aidé \code{P03} pour le symbole du mot de passe, d'où réussi~=~NON. Cette aide est un \textbf{écart au protocole}, qui prévoit qu'aucune aide n'est donnée pendant les tâches. U2~=~5\,\% compte ce passage aidé ; le script \code{calc-usage-staging.mjs} n'affiche que les blocages (0\,\%).
 \end{itemize}
 
 \section*{5.C.4 --- Verrou : ce qui existe en CI et ce qui manque}

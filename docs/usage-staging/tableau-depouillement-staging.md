@@ -59,9 +59,10 @@
   - **Chronométrées au 2e passage (4/20)** : `P03` (A1 : 27 s, A2 : 47 s, A3 : 23 s, A4 : 46 s). Les durées du second passage peuvent être plus courtes qu'à la première utilisation ; l'aisance, le SUS et la confiance de `P03` proviennent de la 1re session.
   - **Médiane** : résultat global conservé à **60 s** (20 durées) ; la médiane des **11 durées chronométrées** (2e passage de `P03` compris : `10, 23, 25, 27, 28, 40, 46, 47, 60, 75, 120`) est de **40 s**.
 - **Constats relevés sur `P03`** :
-  - Précision de l'observatrice : la réussite et le blocage de A2 à A4 viennent de la 1re session (même résultat au 2e passage) ; en A1, la personne a été aidée pour le symbole du mot de passe, d'où réussi = NON (aisance 5). Les durées viennent toutes du 2e passage.
+  - Précision de l'observatrice : la réussite et le blocage de A2 à A4 viennent de la 1re session (même résultat au 2e passage) ; en A1, la personne a été aidée pour le symbole du mot de passe, d'où réussi = NON (aisance 5). Cette aide est un **écart au protocole**, qui prévoit qu'aucune aide n'est donnée pendant les tâches. U2 = 5 % compte ce passage aidé ; le script `calc-usage-staging.mjs` n'affiche que les blocages (0 %). Les durées de P03 viennent toutes du 2e passage.
   1. **A1 (mot de passe)** : le message « Validation échouée » refuse le symbole choisi ; la personne a été aidée pour le symbole (passage aidé), et les essais refusés ne sont pas comptés dans la durée du second passage.
   2. **A2 (compétences)** : les compétences sélectionnées sont perdues si l'utilisateur change d'onglet sans enregistrer au préalable (suggestion du participant : enregistrement automatique au changement d'onglet).
 - **Suggestions libres** : « plus d'offres » (`P01`), enregistrement automatique des compétences (`P03`).
 - **Points forts relevés** : parcours jugé fluide, clair et cohérent (`P01`, `P02`, `P03`, `P04`).
+- **Inspection assistée par IA** (complément, sans participant) : voir [`inspection-ia.md`](inspection-ia.md).
 - **Décision / verdict** : **aucun verdict** — `échantillon incomplet (5/15)`.
