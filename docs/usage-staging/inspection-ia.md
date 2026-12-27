@@ -2,7 +2,7 @@
 
 > **Ce document ne contient pas de résultats de participants** : pas de SUS, pas de confiance, pas de durée humaine.
 > Il complète la campagne réelle (`n = 5`, [`tableau-depouillement-staging.md`](tableau-depouillement-staging.md)).
-> Les **gravités sont proposées** par l'inspection et doivent être **validées par deux membres de l'équipe** (état en section 6).
+> Les gravités ont été proposées par l'inspection, puis **validées par deux membres de l'équipe** (section 6).
 
 ## 1. Méthode
 
@@ -30,7 +30,7 @@ Les indicateurs sont notés U1ʹ à U3ʹ pour ne pas être confondus avec U1 à 
 | :---: | --- | --- | --- |
 | 3 | A1 | Mot de passe refusé (« Validation échouée ») alors que l'indicateur affiche « Excellente » et tous les critères cochés : le serveur n'accepte que `@ $ ! % * ? &`, l'indicateur accepte tout symbole (`#`, `-`, `_`…). | Code : `RegisterRequest.java` (regex) et `PasswordStrength.tsx` (`/[^A-Za-z0-9]/`). **Confirmé par un participant réel** (`P03`, aidé pour le symbole). |
 | 3 | A2 | Taux de complétion contradictoire : le tableau de bord signale comme manquantes des données déjà enregistrées (compétences, CV) et les pourcentages ne concordent pas entre les pages. | Captures de l'agent : tableau de bord à 25 %, page Profil à 35 %, puis 50 % après reconnexion. **Revérifié par une membre de l'équipe** : tableau de bord figé à 13 %, avec des valeurs différentes de celles de l'agent ; les pourcentages varient donc selon les données et la session, mais l'incohérence est la même. |
-| 3 | A2 | Perte des compétences sélectionnées, sans avertissement, quand l'utilisateur change d'onglet sans avoir enregistré. | **Constaté par un participant réel** (`P03`, campagne du 27/12) ; ce problème ne vient pas de l'inspection. Gravité 3 proposée lors de la validation (la saisie est réellement perdue). |
+| 3 | A2 | Perte des compétences sélectionnées, sans avertissement, quand l'utilisateur quitte la page Profil sans avoir enregistré. | **Constaté par un participant réel** (`P03`, campagne du 27/12) ; ce problème ne vient pas de l'inspection. Gravité 3 proposée lors de la validation (la saisie est réellement perdue). *Code* : les compétences sont gardées dans l'état de la page (`ProfilePage.tsx` l.173), donc changer d'onglet ne les perd pas ; mais rien ne prévient l'utilisateur quand il quitte la page (aucun `beforeunload`). |
 
 ### Autres problèmes (gravité 2)
 
@@ -77,13 +77,12 @@ L'inspection a aussi relevé des textes qui révélaient le test. Ils ont été 
 
 | Problèmes | Validation | Date |
 | --- | --- | --- |
-| Gravité 3 : A1 mot de passe, A2 taux de complétion | **Validée par deux membres** de l'équipe | 27/12/2026 |
-| Gravité 3 : A2 perte des compétences (constat de `P03`) | Proposée lors de la validation par une membre ; **à confirmer par une deuxième** | 27/12/2026 |
-| Gravité 2 : B1, B2, B4, A1 session, A2 boutons, A3, A4 | **Validée par deux membres** de l'équipe | 27/12/2026 |
-| Gravité 1 : divers | **Validée par deux membres** de l'équipe | 27/12/2026 |
+| Gravité 3 : A1 mot de passe, A2 taux de complétion | **Validée** par Yosr Ben Abroug et Chaima Hizaoui | 27/12/2026 |
+| Gravité 3 : A2 perte des compétences (constat de `P03`) | **Validée** par Yosr Ben Abroug et Chaima Hizaoui | 27/12/2026 |
+| Gravité 2 : B1, B2, B4, A1 session, A2 boutons, A3, A4 | **Validée** par Yosr Ben Abroug et Chaima Hizaoui | 27/12/2026 |
+| Gravité 1 : divers | **Validée** par Yosr Ben Abroug et Chaima Hizaoui | 27/12/2026 |
 
 ## 7. Limites
 
 - Un agent IA n'est pas un utilisateur : il ne donne ni score SUS, ni confiance, ni durée humaine. Ces résultats ne remplacent pas U1 à U5.
-- La gravité 3 de la perte des compétences (A2) reste à confirmer par une deuxième membre (section 6).
 - Les temps KLM supposent un expert qui connaît déjà le chemin.
