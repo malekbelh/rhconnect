@@ -87,17 +87,17 @@ dans les deux sens) ; voir [`experiences/separation-admin/`](mesures/experiences
 Avant : essai exploratoire `n = 5` (04/12/2026). Après : campagne sur *staging* (protocole dans
 [`usage-staging/protocole.md`](usage-staging/protocole.md)).
 
-| # | Indicateur | Avant | Seuil (PROVISOIRE) | Après | Statut |
+| # | Indicateur | Avant | Seuil (PROVISOIRE) | Après (`n = 5`) | Statut |
 |---|---|---|---|---|---|
-| U1 | Réussite globale sans aide (A1–A4, B1–B4) | **55 %** (11/20) | **≥ 60 %** (cible 75 %) | à mesurer | — |
-| U2 | Passages bloqués ou aidés | **45 %** | **≤ 20 %** | à mesurer | — |
-| U3 | Durée médiane par étape | 1,5 – 3,0 min | **≤ 3 min** (A1 ≤ 2 min) | à mesurer | — |
-| U4 | Score SUS | **77/100** | **≥ 68** (cible 75) | à mesurer | — |
-| U5 | Confiance : données protégées / comptes vérifiés / saisies conservées | 3,60 / **3,20** / 4,20 | **≥ 4,0/5** chacun | à mesurer | — |
+| U1 | Réussite globale sans aide (A1–A4, B1–B4) | **55 %** (11/20) | **≥ 60 %** (cible 75 %) | **100 %** (20/20) | échantillon incomplet (5/15) |
+| U2 | Passages bloqués ou aidés | **45 %** | **≤ 20 %** | **0 %** (0/20) | échantillon incomplet (5/15) |
+| U3 | Durée médiane par étape | 1,5 – 3,0 min | **≤ 3 min** (A1 ≤ 2 min) | **60 s** (1 min) globale (médiane des 11 chronométrées : **40 s**) | échantillon incomplet (5/15) |
+| U4 | Score SUS | **77/100** | **≥ 68** (cible 75) | **94,5/100** (médiane **95**) | échantillon incomplet (5/15) |
+| U5 | Confiance : données protégées / comptes vérifiés / saisies conservées | 3,60 / **3,20** / 4,20 | **≥ 4,0/5** chacun | **3,6 / 4,8 / 5,0** | échantillon incomplet (5/15) |
 | W1 | Lighthouse Performance, page la plus basse (`public-accueil`) | **83** | **≥ 90** | **100** (médiane Jeu 1, 3 runs ; min. **93** sur Jeu 2, `candidat-dashboard` **95** vs 72) | ✅ |
 | W2 | Violations axe-core (Jeu 2, 33 pages) | **92** violations / 359 nœuds | en baisse | **0** violation / **0** nœud (33/33 pages) | ✅ |
 
-Rapports web (`v1-final`, `a1442b4`, 26/12/2026) : [`v1/lighthouse/`](mesures/v1/lighthouse/), [`v1/lighthouse-v1.csv`](mesures/v1/lighthouse-v1.csv), [`v1/axe-v1.json`](mesures/v1/axe-v1.json). U1–U5 : `docs/usage-staging/reponses-staging.csv` non encore collecté.
+Rapports web (`v1-final`, `a1442b4`, 26/12/2026) : [`v1/lighthouse/`](mesures/v1/lighthouse/), [`v1/lighthouse-v1.csv`](mesures/v1/lighthouse-v1.csv), [`v1/axe-v1.json`](mesures/v1/axe-v1.json). U1–U5 : `n = 5` — **échantillon incomplet (5/15)**, aucun verdict ([`usage-staging/reponses-staging.csv`](usage-staging/reponses-staging.csv), [`usage-staging/tableau-depouillement-staging.md`](usage-staging/tableau-depouillement-staging.md)). Durées : 9/20 estimées à 60 s (`P01`, `P02`, `P05` A2), 7/20 chronométrées au 1er passage (`P04`, `P05` A1/A3/A4), 4/20 chronométrées au 2e passage (`P03`) ; médiane globale **60 s**, médiane des 11 chronométrées **40 s** (2e passage de `P03` compris). Constats `P03` : en A1, essais précédents interrompus par « Validation échouée » (symbole du mot de passe refusé, temps non compté) ; en A2, compétences perdues au changement d'onglet sans enregistrement préalable. La fiche P03 ne précise pas si la réussite et le blocage viennent de la 1re session ou du 2e passage ; les valeurs U1 et U2 sont à confirmer.
 
 ## 4. Livraison (DORA) — Yosr
 

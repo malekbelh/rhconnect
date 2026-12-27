@@ -75,7 +75,9 @@
 \code{v1-final} (commit \code{a1442b4}) le 26/12/2026 (même jour que les autres mesures
 \code{v1-final} de \code{docs/mesures/v1/}), avec les mêmes outils et réglages qu'en phase~2.
 Rapports : \code{docs/mesures/v1/lighthouse/}, \code{docs/mesures/v1/lighthouse-v1.csv} et
-\code{docs/mesures/v1/axe-v1.json}. Les indicateurs d'usage U1 à U5 restent \amesurer{}.}}
+\code{docs/mesures/v1/axe-v1.json}. Les indicateurs d'usage U1 à U5 reposent sur
+\code{docs/usage-staging/reponses-staging.csv} (\code{n = 5}, \textbf{échantillon incomplet (5/15)},
+aucun verdict).}}
 
 \medskip
 L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
@@ -84,18 +86,18 @@ L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
 \addcontentsline{toc}{section}{5.C.1 --- Avant et après}
 
 \begin{tabularx}{\textwidth}{@{}P{4.2cm} P{2.8cm} P{2.8cm} L c@{}}\toprule
-\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1-final})} & \textbf{Statut}\\\midrule
-U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & \amesurer{} & \amesurer{}\\
-U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & \amesurer{} & \amesurer{}\\
-U3 : durée médiane par étape & 1,5 -- 3,0~min & $\leq 3$~min (A1 $\leq 2$~min) & \amesurer{} & \amesurer{}\\
-U4 : score SUS & 77/100 & $\geq 68$ (cible 75) & \amesurer{} & \amesurer{}\\
-U5 : confiance (données / comptes vérifiés / saisies) & 3,60 / 3,20 / 4,20 & $\geq 4{,}0/5$ chacun & \amesurer{} & \amesurer{}\\
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1-final}, \code{n = 5})} & \textbf{Statut}\\\midrule
+U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & 100\,\% (20/20) & échantillon incomplet (5/15)\\
+U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & 0\,\% (0/20) & échantillon incomplet (5/15)\\
+U3 : durée médiane par étape & 1,5 -- 3,0~min & $\leq 3$~min (A1 $\leq 2$~min) & 60~s (1~min) globale (méd.~des 11~chronométrées~: 40~s) & échantillon incomplet (5/15)\\
+U4 : score SUS & 77/100 & $\geq 68$ (cible 75) & 94,5/100 (médiane 95) & échantillon incomplet (5/15)\\
+U5 : confiance (données / comptes vérifiés / saisies) & 3,60 / 3,20 / 4,20 & $\geq 4{,}0/5$ chacun & 3,6 / 4,8 / 5,0 & échantillon incomplet (5/15)\\
 W1 : Lighthouse Performance, page la plus basse (\code{public-accueil}, Jeu~1) & 83 & $\geq 90$ & \textbf{100} (médiane Jeu~1 ; min.~93 sur Jeu~2, \code{candidat-dashboard}~95) & \okun\\
 W2 : violations \code{axe-core} (Jeu~2, 33~pages) & 92~violations / 359~nœuds & en baisse & \textbf{0}~violation / \textbf{0}~nœud (33/33~pages) & \okun\\\bottomrule
 \end{tabularx}
 
 \smallskip
-{\footnotesize \okun~seuil atteint \quad \amesurer{}~campagne staging (\code{n = 15}) non exécutée. Complément hors tableau : build \code{tsc} de \code{frontend-public} = \code{OK} (\code{frontend-public-build.status}, vs \code{ECHEC} en \code{v0}) ; Accessibilité Lighthouse = \textbf{100} sur 33/33~pages ; Bonnes pratiques = \textbf{100} sur 32/33~pages (\code{admin-applications} = 96) ; SEO = \textbf{100} sur 4/4~pages publiques (63 sur 29~routes en \code{Disallow}).}
+{\footnotesize \okun~seuil atteint \quad U1 à U5 : \code{n = 5}, échantillon incomplet (5/15), aucun verdict. Complément hors tableau : build \code{tsc} de \code{frontend-public} = \code{OK} (\code{frontend-public-build.status}, vs \code{ECHEC} en \code{v0}) ; Accessibilité Lighthouse = \textbf{100} sur 33/33~pages ; Bonnes pratiques = \textbf{100} sur 32/33~pages (\code{admin-applications} = 96) ; SEO = \textbf{100} sur 4/4~pages publiques (63 sur 29~routes en \code{Disallow}).}
 
 \section*{5.C.2 --- Re-mesure}
 \addcontentsline{toc}{section}{5.C.2 --- Re-mesure}
@@ -125,11 +127,28 @@ W2 : violations \code{axe-core} (Jeu~2, 33~pages) & 92~violations / 359~nœuds &
   \end{itemize}
 \end{itemize}
 
-\textbf{Mesures d'usage (U1 à U5).} Les indicateurs U1 à U5 doivent être calculés avec
+\textbf{Mesures d'usage (U1 à U5).} Les indicateurs U1 à U5 sont calculés avec
 \code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv} selon le
-protocole \code{docs/usage-staging/protocole.md}. Aucun fichier \code{reponses-staging.csv} issu de
-sessions réelles n'existant encore dans \code{docs/usage-staging/}, ces cinq indicateurs restent
-marqués \amesurer{}.
+protocole \code{docs/usage-staging/protocole.md}. À la date du 27/12/2026, \textbf{5~participants
+réels} ont été collectés (\code{P01} à \code{P05}, 3~candidats et 2~entreprises, 20~exécutions
+d'étapes, 0~cellule obligatoire vide) : l'effectif reste \textbf{échantillon incomplet (5/15)} et
+aucun verdict n'est prononcé. Détail des durées :
+\begin{itemize}
+\item \textbf{Estimées (9/20)} : \code{P01} (A1--A4, 60~s = borne haute non chronométrée),
+  \code{P02} (B1--B4, 60~s = borne haute non chronométrée) et \code{P05} A2 (60~s $\approx$ 1~min).
+\item \textbf{Chronométrées au 1\ier{} passage (7/20)} : \code{P04} (B1~:~25~s, B2~:~75~s,
+  B3~:~28~s, B4~:~10~s) et \code{P05} (A1~:~120~s, A3~:~60~s, A4~:~40~s).
+\item \textbf{Chronométrées au 2\ieme{} passage (4/20)} : \code{P03} (A1~:~27~s, A2~:~47~s,
+  A3~:~23~s, A4~:~46~s), mesurées lors d'un second passage le 27/12 (12:04--12:09) car celles de la
+  première session étaient estimées ; elles peuvent donc être plus courtes qu'à la première
+  utilisation. Les autres valeurs de \code{P03} (aisance, SUS, confiance) proviennent de la
+  première session.
+\end{itemize}
+Médiane globale conservée~: \textbf{60~s} (dont 9~durées sur~20 estimées à 60~s) ; médiane des
+11~durées chronométrées (2\ieme{} passage de \code{P03} compris)~: \textbf{40~s}.
+Médianes par étape : A1~60~s, A2~60~s, A3~60~s, A4~46~s, B1~42,5~s, B2~67,5~s, B3~44~s, B4~35~s.
+Scores SUS individuels : \code{P01}~92,5 ; \code{P02}~97,5 ; \code{P03}~95,0 ; \code{P04}~95,0 ;
+\code{P05}~92,5.
 
 \section*{5.C.3 --- Analyse des écarts}
 \addcontentsline{toc}{section}{5.C.3 --- Analyse des écarts}
@@ -152,9 +171,16 @@ marqués \amesurer{}.
   32/33~pages ; seule \code{admin-applications} reste à \textbf{96} à cause de requêtes HTTP~404
   sur les photos de candidats absentes en base de test. Le SEO atteint \textbf{100} sur les
   4~pages publiques grâce à \code{<meta name="description">} et \code{robots.txt} (PR~\no35).
-\item \textbf{U1 à U5 (\amesurer{})} : la campagne formelle de 15~participants sur staging n'a pas
-  encore été réalisée, et la branche \code{feature/donnees-staging} (seed staging et clarification
-  RNE) n'a pas été fusionnée dans \code{develop} ni intégrée à \code{v1-final}.
+\item \textbf{U1 à U5 (\code{n = 5}, échantillon incomplet (5/15))} : les 5~premières sessions
+  réelles donnent U1~=~100\,\% (20/20), U2~=~0\,\% (0/20), U3~=~60~s (médiane globale),
+  U4~=~94,5/100 (médiane 95) et U5~=~3,6 / 4,8 / 5,0. Aucun verdict n'est prononcé tant que
+  l'effectif n'atteint pas \code{n = 15}. Deux constats qualitatifs ont été relevés sur \code{P03} :
+  (1)~en A1, des essais précédents ont été interrompus par le message «~Validation échouée~»
+  (symbole du mot de passe refusé), temps non compté lors du second passage ; (2)~en A2, les
+  compétences sélectionnées sont perdues si l'utilisateur change d'onglet sans enregistrer au
+  préalable (suggestion~: enregistrement automatique au changement d'onglet). La fiche \code{P03}
+  ne précise pas si la réussite et le blocage viennent de la 1\iere{} session ou du 2\ieme{}
+  passage ; les valeurs U1 et U2 sont à confirmer.
 \end{itemize}
 
 \section*{5.C.4 --- Verrou : ce qui existe en CI et ce qui manque}
@@ -181,11 +207,10 @@ détectée que par une re-mesure manuelle via \code{scripts/analyse-chaima.sh}.
 \addcontentsline{toc}{section}{5.C.5 --- Limites et reste à faire}
 
 \begin{itemize}
-\item Réaliser la campagne formelle d'usage sur staging (\code{n = 15}), remplir
-  \code{docs/usage-staging/reponses-staging.csv} et exécuter
-  \code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv} pour remplacer
-  les mentions \amesurer{} de U1 à U5 (en indiquant « échantillon incomplet (\code{n}/15) » si
-  \code{n < 15}).
+\item Compléter la campagne formelle d'usage (\code{n = 5} collectés à ce stade, \textbf{échantillon
+  incomplet (5/15)}) dans \code{docs/usage-staging/reponses-staging.csv} et relancer
+  \code{node scripts/calc-usage-staging.mjs docs/usage-staging/reponses-staging.csv}. Aucun verdict
+  n'est prononcé avant \code{n = 15}.
 \item Finaliser et fusionner le seed staging et la clarification RNE (\code{feature/donnees-staging},
   absents de \code{v1-final}).
 \item \textbf{Version de Chrome entre \code{v0} et \code{v1}} : en Jeu~1 (W1), \code{v0} et
