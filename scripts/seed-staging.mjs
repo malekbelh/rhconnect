@@ -39,7 +39,7 @@ const COMPANY_PROFILE = {
   siret: '12345678901234',
   sector: 'Technologies de l\'information',
   size: '50-200',
-  description: 'Entreprise de démonstration validée pour les tests d\'usage staging RHConnect.',
+  description: 'Éditeur tunisien de solutions web et mobiles pour les entreprises.',
   address: 'Tunis, Tunisie',
   phone: '+216 71 000 100',
   website: 'https://stagingtech.example.tn',
@@ -47,10 +47,10 @@ const COMPANY_PROFILE = {
 
 const CANDIDATE_PROFILE = {
   firstName: 'Sami',
-  lastName: 'Staging',
+  lastName: 'Ben Ali',
   phone: '+216 20 000 100',
   address: 'Tunis, Tunisie',
-  bio: 'Profil candidat de référence utilisé pour la candidature vérifiée de staging.',
+  bio: 'Développeur Java / React, à la recherche d\'un poste backend à Tunis.',
   competences: ['Java', 'Spring Boot', 'React', 'TypeScript'],
   matchingTags: [],
 };
@@ -67,8 +67,8 @@ const TODAY_ISO = new Date().toISOString().slice(0, 10);
 const PFE_OFFER = {
   title: 'Stage PFE - Développeur Fullstack (React / Spring Boot)',
   description:
-    'Offre de stage PFE active de référence pour le parcours candidat (A3/A4). ' +
-    'Conception et évolution d\'un module web React/TypeScript et d\'une API REST Spring Boot.',
+    'Rejoignez notre équipe produit pour un stage PFE de 6 mois. ' +
+    'Vous concevrez et ferez évoluer un module web React/TypeScript et une API REST Spring Boot.',
   competencesRequises: ['React', 'Java', 'Spring Boot'],
   niveauExperience: 'DEBUTANT',
   typeContrat: 'STAGE',
@@ -84,8 +84,8 @@ const PFE_OFFER = {
 const EXISTING_OFFER = {
   title: 'Ingénieur Backend Java / Spring Boot (Staging)',
   description:
-    'Offre active existante rattachée à l\'entreprise validée pour permettre la modification (B3) ' +
-    'et la consultation d\'une candidature vérifiée (B4).',
+    'Nous recherchons un ingénieur backend pour développer et maintenir nos API Java / Spring Boot ' +
+    'et nos bases de données MongoDB.',
   competencesRequises: ['Java', 'Spring Boot', 'MongoDB'],
   niveauExperience: 'JUNIOR',
   typeContrat: 'CDI',
@@ -322,7 +322,7 @@ async function main() {
       token: candidateAccount.token,
       body: {
         offerId: existingOffer.id,
-        lettreMotivation: 'Candidature de référence de staging pour vérifier le parcours entreprise B4.',
+        lettreMotivation: 'Bonjour, ce poste d\'ingénieur backend m\'intéresse beaucoup. Mon expérience en Java, Spring Boot et MongoDB correspond à vos besoins. Je reste disponible pour un entretien.',
       },
     });
     if (!createAppRes.ok) {
