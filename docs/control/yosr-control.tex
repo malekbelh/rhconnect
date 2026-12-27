@@ -192,7 +192,7 @@ frontend cassé (26~h~05). Le détail et les preuves sont dans \code{docs/mesure
 Quality Gate SonarQube (PR \no49) & vers \code{develop}, une PR dont le code ajouté a moins de 80\,\% de couverture, plus de 3\,\% de duplication ou une note inférieure à~A ; partout, un code global hors contrat & M1, M4, M5, M7 & Yosr\\
 Tests unitaires et d'intégration & un comportement cassé & M1, S2, S4 & toutes\\
 Gitleaks, Trivy, npm audit & un nouveau secret, une CVE critique non justifiée & S1, CVE & Malek\\
-Audit des endpoints, ArchUnit & un endpoint sensible sans audit, un cycle entre packages & S3, M3 & Ghaya + Malek\\
+Audit des endpoints, ArchUnit & un endpoint sensible sans audit, un cycle entre packages & S3, M3 & Ghaya\\
 \code{main} et \code{develop} protégées & une fusion avec un des 10~contrôles obligatoires au rouge & tous & Malek\\
 Déploiement après une CI verte seulement & la publication d'une version non vérifiée & DORA & Yosr\\\bottomrule
 \end{tabularx}

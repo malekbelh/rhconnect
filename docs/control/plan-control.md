@@ -9,7 +9,7 @@ Chacune écrit sa partie dans `docs/control/<prenom>-control.tex`, avec le même
 |---|---|---|
 | 5.1 | Protocole de re-mesure : même version, même jour, mêmes outils | Yosr |
 | 5.2 | Sécurité : Confidentialité et Intégrité (S1, S2) | Malek |
-| 5.3 | Responsabilité et Modularité (S3, S4, M2, M3) | Ghaya + Malek |
+| 5.3 | Responsabilité et Modularité (S3, S4, M2, M3) | Ghaya |
 | 5.4 | Testabilité et Analysabilité (M1, M4 à M7) | Yosr |
 | 5.5 | Applications web et qualité à l'utilisation (U1 à U5, W1, W2) | Chaima |
 | 5.6 | Livraison : indicateurs DORA | Yosr |
@@ -18,7 +18,7 @@ Chacune écrit sa partie dans `docs/control/<prenom>-control.tex`, avec le même
 
 ## Structure de chaque partie (5.2 à 5.6)
 
-Numéroter les sous-sections avec l'initiale : 5.M.1 (Malek), 5.G.1 (Ghaya + Malek), 5.Y.1 (Yosr), etc.
+Numéroter les sous-sections avec l'initiale : 5.M.1 (Malek), 5.G.1 (Ghaya), 5.Y.1 (Yosr), etc.
 
 1. **Avant et après** : tableau à cinq colonnes, Indicateur | Avant (`v0`) | Seuil | Après (`v1`) | Statut.
 2. **Re-mesure** : outil, version, commande, date, et chemin du rapport dans `docs/mesures/v1/`.
