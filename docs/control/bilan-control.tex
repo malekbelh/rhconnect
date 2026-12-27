@@ -132,19 +132,28 @@ un seuil pour l'atteindre, aurait rendu la comparaison avec \code{v0} sans valeu
 \section*{5.8.4 --- Qualité à l'utilisation}
 \addcontentsline{toc}{section}{5.8.4 --- Qualité à l'utilisation}
 
-% À compléter par Chaima : valeurs U1 à U5, nombre de participants, puis une phrase de conclusion.
-\begin{tabularx}{\textwidth}{@{}L P{3.4cm} P{3.8cm} c@{}}\toprule
-\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (essai, $n = 5$)} & \textbf{Seuil (provisoire)} & \textbf{Après}\\\midrule
-U1 : réussite sans aide & 55\,\% & $\geq$ 60\,\% & \amesurer{}\\
-U2 : passages bloqués ou aidés & 45\,\% & $\leq$ 20\,\% & \amesurer{}\\
-U3 : durée médiane par étape & 1,5 à 3,0~min & $\leq$ 3~min (A1 $\leq$ 2~min) & \amesurer{}\\
-U4 : score SUS & 77/100 & $\geq$ 68 & \amesurer{}\\
-U5 : confiance (données / comptes / saisies) & 3,60 / 3,20 / 4,20 & $\geq$ 4,0/5 chacun & \amesurer{}\\\bottomrule
+\begin{tabularx}{\textwidth}{@{}L P{3.0cm} P{3.4cm} P{3.0cm} c@{}}\toprule
+\rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (essai, $n = 5$)} & \textbf{Seuil (provisoire)} & \textbf{Après ($n = 5$)} & \textbf{Statut}\\\midrule
+U1 : réussite sans aide & 55\,\% & $\geq$ 60\,\% & 100\,\% (20/20) & incomplet (5/15)\\
+U2 : passages bloqués ou aidés & 45\,\% & $\leq$ 20\,\% & 0\,\% (0/20) & incomplet (5/15)\\
+U3 : durée médiane par étape & 1,5 à 3,0~min & $\leq$ 3~min (A1 $\leq$ 2~min) & 60~s (méd.~11~chrono.~: 40~s) & incomplet (5/15)\\
+U4 : score SUS & 77/100 & $\geq$ 68 & 94,5/100 (méd.~95) & incomplet (5/15)\\
+U5 : confiance (données / comptes / saisies) & 3,60 / 3,20 / 4,20 & $\geq$ 4,0/5 chacun & 3,6 / 4,8 / 5,0 & incomplet (5/15)\\\bottomrule
 \end{tabularx}
 
 \smallskip
-Tant que ces valeurs manquent, nous pouvons dire que l'application est plus sûre, mieux testée et plus
-rapide, mais pas encore qu'elle est plus facile à utiliser.
+Résultats issus de \code{docs/usage-staging/reponses-staging.csv} (\code{n = 5},
+\textbf{échantillon incomplet (5/15)} ; \textbf{aucun verdict}). Sur les 20~durées, 9~sont estimées à 60~s
+(\code{P01}, \code{P02}, \code{P05}~A2), 7~chronométrées au 1\ier{} passage (\code{P04},
+\code{P05}~A1/A3/A4) et 4~chronométrées au 2\ieme{} passage (\code{P03}, 27/12 12:04--12:09) ;
+la médiane globale est conservée à \textbf{60~s} et la médiane des 11~durées chronométrées
+(2\ieme{} passage de \code{P03} compris) est de \textbf{40~s}.
+Deux constats relevés sur \code{P03} : message «~Validation échouée~» sur le symbole du mot de
+passe en A1 (temps non compté au 2\ieme{} passage) et perte des compétences sélectionnées en A2
+lors d'un changement d'onglet sans enregistrement préalable. La fiche \code{P03} ne précise pas si
+la réussite et le blocage viennent de la 1\iere{} session ou du 2\ieme{} passage ; les valeurs U1
+et U2 sont à confirmer. Tant que l'échantillon n'atteint pas
+\code{n = 15}, aucun verdict n'est prononcé sur l'amélioration de la facilité d'utilisation.
 
 \section*{5.8.5 --- Ce qui est verrouillé et ce qui ne l'est pas}
 \addcontentsline{toc}{section}{5.8.5 --- Verrous}
