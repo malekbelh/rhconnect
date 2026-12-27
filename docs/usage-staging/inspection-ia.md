@@ -26,22 +26,25 @@ Les indicateurs sont notés U1ʹ à U3ʹ pour ne pas être confondus avec U1 à 
 
 ## 3. U2ʹ — Points de rupture
 
-| Gravité proposée | Tâche | Problème | Vérification |
+| Gravité | Tâche | Problème | Vérification |
 | :---: | --- | --- | --- |
 | 3 | A1 | Mot de passe refusé (« Validation échouée ») alors que l'indicateur affiche « Excellente » et tous les critères cochés : le serveur n'accepte que `@ $ ! % * ? &`, l'indicateur accepte tout symbole (`#`, `-`, `_`…). | Code : `RegisterRequest.java` (regex) et `PasswordStrength.tsx` (`/[^A-Za-z0-9]/`). **Confirmé par un participant réel** (`P03`, aidé pour le symbole). |
 | 3 | A2 | Taux de complétion contradictoire : le tableau de bord signale comme manquantes des données déjà enregistrées (compétences, CV) et les pourcentages ne concordent pas entre les pages. | Captures de l'agent : tableau de bord à 25 %, page Profil à 35 %, puis 50 % après reconnexion. **Revérifié par une membre de l'équipe** : tableau de bord figé à 13 %, avec des valeurs différentes de celles de l'agent ; les pourcentages varient donc selon les données et la session, mais l'incohérence est la même. |
+| 3 | A2 | Perte des compétences sélectionnées, sans avertissement, quand l'utilisateur change d'onglet sans avoir enregistré. | **Constaté par un participant réel** (`P03`, campagne du 27/12) ; ce problème ne vient pas de l'inspection. Gravité 3 proposée lors de la validation (la saisie est réellement perdue). |
 
-### Autres problèmes (gravité proposée 2)
+### Autres problèmes (gravité 2)
 
-- **B1** : compteurs du tableau de bord à 0 alors qu'une candidature existe.
-- **B2** : « 3 offres publiées » et « Publié le … » affichés pour une offre en attente de modération.
-- **B4** : « Planifier entretien » change le statut sans demander de date, sans confirmation ni message ; le CV du candidat n'est pas consultable.
-- **A1** : la session ouverte n'est pas signalée en revenant sur le site public.
-- **A2** : deux boutons d'enregistrement concurrents ; le bouton de retrait du fichier n'a pas de nom accessible.
-- **A3** : une recherche à plusieurs mots (« PFE fullstack ») ne trouve aucune offre.
-- **A4** : « CANDIDATURE CERTIFIÉE » / « profil certifié » affichés alors que le profil est en cours de vérification.
+« Reproduit » : revu dans le navigateur par une membre de l'équipe, avec captures. « Code » : cause trouvée dans les sources `v1-final`.
 
-### Gravité proposée 1
+- **B1** : compteurs du tableau de bord à 0 alors qu'une candidature existe. *Code* : `DashboardCompany.tsx` l.173 additionne `applicationCount`, que le backend n'envoie jamais.
+- **B2** : « 3 offres publiées » et « Publié le … » affichés pour une offre en attente de modération. *Code* : `DashboardCompany.tsx` l.171 affiche `offers.length` (toutes les offres) sous le libellé « Publiées ».
+- **B4** : « Planifier entretien » change le statut sans demander de date, sans confirmation ni message ; le CV du candidat n'est pas consultable. *Code* : `CompanyApplicationsPage.tsx` l.117–133 et l.454 (changement de statut direct, seul un message d'erreur est prévu ; aucun lien vers le CV).
+- **A1** : la session ouverte n'est pas signalée en revenant sur le site public. *Reproduit*.
+- **A2** : deux boutons d'enregistrement concurrents ; le bouton de retrait du fichier n'a pas de nom accessible. *Reproduit*. (La perte des compétences, liée à l'enregistrement, est classée à part en gravité 3.)
+- **A3** : une recherche à plusieurs mots (« PFE fullstack ») ne trouve aucune offre ; « PFE » seul en trouve deux. *Reproduit* ; *code* : `OfferService.java` l.77–80 cherche la phrase exacte (`Pattern.quote`).
+- **A4** : « CANDIDATURE CERTIFIÉE » / « profil certifié » affichés alors que le profil est en cours de vérification. *Reproduit*.
+
+### Gravité 1
 
 Exemples gris qui ressemblent à des valeurs saisies, codes bruts affichés (« DEBUTANT », « STAGE »), titre tronqué, formulaires de création et de modification d'offre différents, badge « 0% » sans explication, boutons sans libellé.
 
@@ -74,12 +77,13 @@ L'inspection a aussi relevé des textes qui révélaient le test. Ils ont été 
 
 | Problèmes | Validation | Date |
 | --- | --- | --- |
-| Gravité 3 (A1 mot de passe, A2 taux de complétion) | **Validée par deux membres** de l'équipe | 27/12/2026 |
-| Gravité 2 | En cours de vérification (une validation sur deux) | — |
-| Gravité 1 | En cours de vérification (une validation sur deux) | — |
+| Gravité 3 : A1 mot de passe, A2 taux de complétion | **Validée par deux membres** de l'équipe | 27/12/2026 |
+| Gravité 3 : A2 perte des compétences (constat de `P03`) | Proposée lors de la validation par une membre ; **à confirmer par une deuxième** | 27/12/2026 |
+| Gravité 2 : B1, B2, B4, A1 session, A2 boutons, A3, A4 | **Validée par deux membres** de l'équipe | 27/12/2026 |
+| Gravité 1 : divers | **Validée par deux membres** de l'équipe | 27/12/2026 |
 
 ## 7. Limites
 
 - Un agent IA n'est pas un utilisateur : il ne donne ni score SUS, ni confiance, ni durée humaine. Ces résultats ne remplacent pas U1 à U5.
-- Les gravités 2 et 1 restent à valider par une deuxième membre de l'équipe (section 6).
+- La gravité 3 de la perte des compétences (A2) reste à confirmer par une deuxième membre (section 6).
 - Les temps KLM supposent un expert qui connaît déjà le chemin.
