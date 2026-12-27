@@ -85,7 +85,7 @@ travail est déclaré dans \code{docs/IA.md}.
 15 & Build \code{tsc}, erreurs console, accessibilité et SEO & \code{tsc} KO ; BP~96 (19/33) ; 92~violations \code{axe-core} (359~nœuds) ; SEO~82 & \code{tsc} vert ; BP~100 sur 32/33 pages ; 0~violation \code{axe-core} (33/33) ; A11y~100 ; SEO~100 (public) (PR \no30, \no35) & \okun\\
 16 & Chargement lent & Perf~83 (\code{public-accueil}) et 72 (\code{candidat-dashboard}), LCP~2\,524~ms, bundle~693~kB & Perf~99 (\code{public-accueil} à froid, médiane) et 100 (\code{candidat-dashboard}, LCP~534~ms), chunk principal~278,25~kB (PR \no34, \no40) & \okun\\
 17 & Parcours bloqués et confiance faible & 0/6 sur B2--B4, 1/3 sur A3 ; confiance vérification~3,20/5 & Travail préparé sur \code{feature/donnees-staging} (seed et message RNE), \textbf{non fusionné} dans \code{develop} ni livré en \code{v1-final} & \koun\\
-18 & Usage non validé sur staging & Collecte exploratoire \code{n = 5} (55\,\% réussite, 45\,\% blocages, SUS~77) & Protocole, consentement, grille U5 et script \code{calc-usage-staging.mjs} livrés (PR \no36, \no44) ; collecte réelle \code{n = 5} (\textbf{échantillon incomplet (5/15)}) : U1~100\,\%, U2~0\,\%, U3~60~s, U4~94,5, U5~3,6/4,8/5,0 (aucun verdict) & \partiel\\\bottomrule
+18 & Usage non validé sur staging & Collecte exploratoire \code{n = 5} (55\,\% réussite, 45\,\% blocages, SUS~77) & Protocole, consentement, grille U5 et script \code{calc-usage-staging.mjs} livrés (PR \no36, \no44) ; collecte réelle \code{n = 5} (\textbf{échantillon incomplet (5/15)}) : U1~95\,\%, U2~5\,\%, U3~60~s, U4~94,5, U5~3,6/4,8/5,0 (aucun verdict) & \partiel\\\bottomrule
 \end{tabularx}
 
 \smallskip
@@ -253,9 +253,7 @@ aucun verdict n'est prononcé. Sur les 20~étapes, 9~durées sont estimées à 6
 conservée à \textbf{60~s} et la médiane des 11~durées chronométrées (2\ieme{} passage de
 \code{P03} compris) est de \textbf{40~s}. Deux constats ont été relevés
 sur \code{P03} : refus d'un symbole de mot de passe en A1 («~Validation échouée~») et perte des
-compétences sélectionnées au changement d'onglet sans enregistrement en A2. La fiche \code{P03} ne
-précise pas si la réussite et le blocage viennent de la 1\iere{} session ou du 2\ieme{} passage ;
-les valeurs U1 et U2 sont à confirmer. La consigne A2 a été
+compétences sélectionnées au changement d'onglet sans enregistrement en A2. La réussite et le blocage de A2 à A4 viennent de la 1\iere{} session (même résultat au 2\ieme{} passage) ; en A1, l'observatrice a aidé \code{P03} pour le symbole du mot de passe, d'où réussi~=~NON. La consigne A2 a été
 précisée (téléphone fictif fourni, trois compétences et un CV PDF) et diffère de l'essai
 exploratoire « avant » : si U1 augmente, une partie de cette hausse pourra venir de cette consigne
 plus précise. De plus, pour la campagne locale, l'application est lancée depuis les sources

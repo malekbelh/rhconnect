@@ -87,8 +87,8 @@ L'usage de l'IA pour ce travail est déclaré dans \code{docs/IA.md}.
 
 \begin{tabularx}{\textwidth}{@{}P{4.2cm} P{2.8cm} P{2.8cm} L c@{}}\toprule
 \rowcolor{gris}\textbf{Indicateur} & \textbf{Avant (\code{v0})} & \textbf{Seuil} & \textbf{Après (\code{v1-final}, \code{n = 5})} & \textbf{Statut}\\\midrule
-U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & 100\,\% (20/20) & 5/15\\
-U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & 0\,\% (0/20) & 5/15\\
+U1 : réussite globale sans aide (A1--A4, B1--B4) & 55\,\% (11/20) & $\geq 60\,\%$ (cible 75\,\%) & 95\,\% (19/20) & 5/15\\
+U2 : passages bloqués ou aidés & 45\,\% & $\leq 20\,\%$ & 5\,\% (1/20, aidé) & 5/15\\
 U3 : durée médiane par étape & 1,5 -- 3,0~min & $\leq 3$~min (A1 $\leq 2$~min) & 60~s (11~chronométrées~: 40~s) & 5/15\\
 U4 : score SUS & 77/100 & $\geq 68$ (cible 75) & 94,5/100 (médiane 95) & 5/15\\
 U5 : confiance (données / comptes vérifiés / saisies) & 3,60 / 3,20 / 4,20 & $\geq 4{,}0/5$ chacun & 3,6 / 4,8 / 5,0 & 5/15\\
@@ -172,15 +172,13 @@ Scores SUS individuels : \code{P01}~92,5 ; \code{P02}~97,5 ; \code{P03}~95,0 ; \
   sur les photos de candidats absentes en base de test. Le SEO atteint \textbf{100} sur les
   4~pages publiques grâce à \code{<meta name="description">} et \code{robots.txt} (PR~\no35).
 \item \textbf{U1 à U5 (\code{n = 5}, échantillon incomplet (5/15))} : les 5~premières sessions
-  réelles donnent U1~=~100\,\% (20/20), U2~=~0\,\% (0/20), U3~=~60~s (médiane globale),
+  réelles donnent U1~=~95\,\% (19/20), U2~=~5\,\% (1/20, un passage aidé, aucun bloqué), U3~=~60~s (médiane globale),
   U4~=~94,5/100 (médiane 95) et U5~=~3,6 / 4,8 / 5,0. Aucun verdict n'est prononcé tant que
   l'effectif n'atteint pas \code{n = 15}. Deux constats qualitatifs ont été relevés sur \code{P03} :
   (1)~en A1, des essais précédents ont été interrompus par le message «~Validation échouée~»
   (symbole du mot de passe refusé), temps non compté lors du second passage ; (2)~en A2, les
   compétences sélectionnées sont perdues si l'utilisateur change d'onglet sans enregistrer au
-  préalable (suggestion~: enregistrement automatique au changement d'onglet). La fiche \code{P03}
-  ne précise pas si la réussite et le blocage viennent de la 1\iere{} session ou du 2\ieme{}
-  passage ; les valeurs U1 et U2 sont à confirmer.
+  préalable (suggestion~: enregistrement automatique au changement d'onglet). La réussite et le blocage de A2 à A4 viennent de la 1\iere{} session (même résultat au 2\ieme{} passage) ; en A1, l'observatrice a aidé \code{P03} pour le symbole du mot de passe, d'où réussi~=~NON.
 \end{itemize}
 
 \section*{5.C.4 --- Verrou : ce qui existe en CI et ce qui manque}

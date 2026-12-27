@@ -7,7 +7,7 @@ P02,2026-12-27,ENTREPRISE,Ordinateur,B1,OUI,NON,60,7,"Statut de validation clair
 P02,2026-12-27,ENTREPRISE,Ordinateur,B2,OUI,NON,60,7,"Formulaire de publication jugé clair et facile — durée estimée (≈ 1 min), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
 P02,2026-12-27,ENTREPRISE,Ordinateur,B3,OUI,NON,60,7,"Modification réalisée sans hésitation — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
 P02,2026-12-27,ENTREPRISE,Ordinateur,B4,OUI,NON,60,7,"Parcours de traitement de la candidature jugé clair — durée estimée (moins d'1 min ; 60 s = borne haute), non chronométrée",5,1,5,1,5,1,5,1,4,1,3,5,5
-P03,2026-12-27,CANDIDAT,Ordinateur,A1,OUI,NON,27,7,"Second passage : essais précédents interrompus par « Validation échouée » (symbole du mot de passe refusé), temps non compté",4,1,5,1,5,1,5,1,4,1,4,5,5
+P03,2026-12-27,CANDIDAT,Ordinateur,A1,NON,NON,27,5,"1re session : mot de passe refusé (« Validation échouée »), aidé par l'observatrice pour le symbole ; durée du 2e passage, essais refusés non comptés",4,1,5,1,5,1,5,1,4,1,4,5,5
 P03,2026-12-27,CANDIDAT,Ordinateur,A2,OUI,NON,47,7,"Second passage : compétences enregistrées plus tard, juste avant la candidature",4,1,5,1,5,1,5,1,4,1,4,5,5
 P03,2026-12-27,CANDIDAT,Ordinateur,A3,OUI,NON,23,7,"Second passage (durée mesurée ; aisance issue de la 1re session)",4,1,5,1,5,1,5,1,4,1,4,5,5
 P03,2026-12-27,CANDIDAT,Ordinateur,A4,OUI,NON,46,6,"Second passage (durée mesurée ; aisance issue de la 1re session)",4,1,5,1,5,1,5,1,4,1,4,5,5

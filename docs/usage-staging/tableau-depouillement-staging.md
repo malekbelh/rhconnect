@@ -16,8 +16,8 @@
 
 | Indicateur | v0 (exploratoire, n = 5) | Cible C5 | Résultat campagne (`n = 5`) | Statut |
 | --- | ---: | ---: | ---: | :---: |
-| Taux de réussite global (U1) | 11/20 (55 %) | ≥ 60 % | **20/20 (100 %)** | échantillon incomplet (5/15) |
-| Taux de blocage global (U2) | 9/20 (45 %) | ≤ 20 % | **0/20 (0 %)** | échantillon incomplet (5/15) |
+| Taux de réussite global (U1) | 11/20 (55 %) | ≥ 60 % | **19/20 (95 %)** | échantillon incomplet (5/15) |
+| Passages bloqués ou aidés (U2) | 9/20 (45 %) | ≤ 20 % | **1/20 (5 %)** : 1 aidé (P03 A1), 0 bloqué | échantillon incomplet (5/15) |
 | Durée médiane globale / par étape (U3) | 2,0–3,0 min (moy. : 1,5–3,33 min) | ≤ 3 min (180 s) / étape | **60 s (1 min)** globale (médiane des 11 chronométrées : **40 s**) | échantillon incomplet (5/15) |
 | Score SUS moyen (U4) | 77,0 / 100 | ≥ 68 / 100 | **94,5 / 100** | échantillon incomplet (5/15) |
 | Score SUS médian | 75,0 / 100 | ≥ 68 / 100 | **95,0 / 100** | échantillon incomplet (5/15) |
@@ -31,7 +31,7 @@
 
 | Étape | n | Réussite sans aide | Blocages | Durée médiane | Verdict durée (≤ 3 min) | Aisance moyenne (1–7) | Blocage / constat principal observé |
 | --- | ---: | ---: | ---: | ---: | :---: | ---: | --- |
-| **A1** — créer un compte | 3 | 3/3 (100 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 7 / 7 | P03 : essais précédents interrompus par « Validation échouée » (symbole du mot de passe refusé), temps non compté (2e passage) |
+| **A1** — créer un compte | 3 | 2/3 (67 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 6,33 / 7 | P03 : mot de passe refusé (« Validation échouée »), aidé par l'observatrice pour le symbole ; essais refusés non comptés dans la durée (2e passage) |
 | **A2** — compléter le profil | 3 | 3/3 (100 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 7 / 7 | P03 : compétences perdues au changement d'onglet sans enregistrement préalable (enregistrées plus tard, juste avant la candidature) |
 | **A3** — trouver l'offre PFE | 3 | 3/3 (100 %) | 0/3 (0 %) | 60 s (1 min) | échantillon incomplet (5/15) | 7 / 7 | RAS |
 | **A4** — postuler et retrouver la candidature | 3 | 3/3 (100 %) | 0/3 (0 %) | 46 s (0,77 min) | échantillon incomplet (5/15) | 6,67 / 7 | RAS |
@@ -59,8 +59,8 @@
   - **Chronométrées au 2e passage (4/20)** : `P03` (A1 : 27 s, A2 : 47 s, A3 : 23 s, A4 : 46 s). Les durées du second passage peuvent être plus courtes qu'à la première utilisation ; l'aisance, le SUS et la confiance de `P03` proviennent de la 1re session.
   - **Médiane** : résultat global conservé à **60 s** (20 durées) ; la médiane des **11 durées chronométrées** (2e passage de `P03` compris : `10, 23, 25, 27, 28, 40, 46, 47, 60, 75, 120`) est de **40 s**.
 - **Constats relevés sur `P03`** :
-  - *Réserve* : La fiche P03 ne précise pas si la réussite et le blocage viennent de la 1re session ou du 2e passage ; les valeurs U1 et U2 sont à confirmer.
-  1. **A1 (mot de passe)** : essais précédents interrompus par le message « Validation échouée » (symbole du mot de passe refusé), temps non compté lors du second passage.
+  - Précision de l'observatrice : la réussite et le blocage de A2 à A4 viennent de la 1re session (même résultat au 2e passage) ; en A1, la personne a été aidée pour le symbole du mot de passe, d'où réussi = NON (aisance 5). Les durées viennent toutes du 2e passage.
+  1. **A1 (mot de passe)** : le message « Validation échouée » refuse le symbole choisi ; la personne a été aidée pour le symbole (passage aidé), et les essais refusés ne sont pas comptés dans la durée du second passage.
   2. **A2 (compétences)** : les compétences sélectionnées sont perdues si l'utilisateur change d'onglet sans enregistrer au préalable (suggestion du participant : enregistrement automatique au changement d'onglet).
 - **Suggestions libres** : « plus d'offres » (`P01`), enregistrement automatique des compétences (`P03`).
 - **Points forts relevés** : parcours jugé fluide, clair et cohérent (`P01`, `P02`, `P03`, `P04`).
