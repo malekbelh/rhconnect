@@ -137,6 +137,10 @@ rouge et la PR ne peut pas être fusionnée.
 Preuves : la PR #50 (code sans test, couverture du code ajouté à 0 %) a été refusée ; les PR #47 et #48
 (code ajouté couvert à 78,6 %) ont été bloquées jusqu'à l'ajout de tests.
 
+| Pipeline vert (PR #74) | Pipeline rouge (PR #50, Quality Gate) |
+|---|---|
+| ![Pipeline vert](docs/captures/pipeline-vert.png) | ![Pipeline rouge](docs/captures/pipeline-rouge.png) |
+
 ## Ce qui empêche la qualité de se dégrader
 
 | Verrou | Ce qu'il bloque |
