@@ -251,15 +251,18 @@ L'application dans Docker & \code{cp .env.example .env}, remplir \code{JWT\_SECR
 La protection de \code{main} & GitHub, \emph{Settings}, \emph{Branches} : les 7~contrôles obligatoires\\\bottomrule
 \end{tabularx}
 
-\section*{4.M.8 --- Reste à faire}
-\addcontentsline{toc}{section}{4.M.8 --- Reste à faire}
+\section*{4.M.8 --- Points ouverts, traités en phase~5}
+\addcontentsline{toc}{section}{4.M.8 --- Points ouverts traités}
 
+Les quatre points restés ouverts à la fin de la phase~4 ont été traités pendant la phase~5 :
 \begin{itemize}
-\item changer les comptes qui utilisent encore l'ancien mot de passe (ligne~3) ;
-\item recompter les CVE hautes (ligne~4) ;
-\item faire le parcours complet de Docker dans le navigateur, sur un poste où le port 8080
-  est libre (ligne~13) ;
-\item voir la protection de \code{main} bloquer une vraie PR (ligne~1).
+\item ancien mot de passe (ligne~3) : les 4~membres ont vérifié leur poste le 26/12 ; il n'est plus
+  utilisé nulle part (PR \no64, voir 5.M.2) ;
+\item CVE hautes (ligne~4) : recomptées le 26/12 avec Trivy, de 75 (\code{v0} rejoué le même jour)
+  à 23 (\code{v1-final}), voir le tableau de bord ;
+\item parcours Docker complet dans le navigateur (ligne~13) : fait, port 8080 libéré ;
+\item protection de \code{main} (ligne~1) : la PR \no71 est restée bloquée (« approbation requise »)
+  jusqu'à son approbation, puis a été fusionnée.
 \end{itemize}
 
 \end{document}
