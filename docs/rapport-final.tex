@@ -1,0 +1,244 @@
+% ============================================================
+%  Rapport DMAIC final --- RHConnect
+%  Modèle du rapport : page de garde, sommaire, introduction et conclusion.
+%  Chaque ligne \chapitre{fichier}{titre} est remplacée par le contenu du
+%  chapitre correspondant (docs/<fichier>.tex), sans modifier son texte.
+%
+%  Construction : node scripts/rapport-final.mjs  ->  docs/rapport-final.pdf
+% ============================================================
+\documentclass[10pt,a4paper,french]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=1.6cm, bottom=1.6cm, left=1.4cm, right=1.4cm, headsep=0.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\usepackage{enumitem}
+\usepackage[hidelinks,
+  pdftitle={Rapport DMAIC --- RHConnect},
+  pdfauthor={Yosr Ben Abroug, Chaima Hizaoui, Ghaya Ammari, Malek Belhouchet},
+  pdfsubject={Projet de fin de module DevOps et Qualité du Logiciel}
+]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleu}{\textbf{RHConnect}} --- Rapport DMAIC}
+\fancyhead[R]{\small ISAMM --- 3\textsuperscript{e} INLOG --- 2026--2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{13pt}
+
+% Macros et mises en forme reprises des chapitres (générées).
+%%PREAMBULES%%
+
+\providecommand{\code}[1]{\texttt{#1}}
+\definecolor{bleu}{HTML}{0F4C81}
+\definecolor{gris}{HTML}{EEF3F8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,leftmargin=1.4em}
+% Les longs chemins en \code ne doivent pas sortir de la marge.
+\sloppy
+% Dans le rapport assemblé, un chemin peut se couper après chaque « / ».
+\usepackage{xstring}
+\let\codeOrigine\code
+\renewcommand{\code}[1]{\saveexpandmode\noexpandarg\StrSubstitute{#1}{/}{/\allowbreak}[\codeCoupe]\restoreexpandmode\codeOrigine{\codeCoupe}}
+
+% Titre de phase : entrée de sommaire et bandeau.
+\newcommand{\phase}[1]{%
+  \par\vspace{10pt}\phantomsection\addcontentsline{toc}{section}{#1}%
+  {\color{bleu}\rule{\linewidth}{1.2pt}}\\[-2pt]
+  {\Large\bfseries\color{bleu}#1}\par\vspace{2pt}}
+% Avant et après chaque chapitre inséré.
+\newcommand{\debutChapitre}{\par\vspace{6pt}\setcounter{section}{0}%
+  \renewcommand{\thesection}{\arabic{section}}}
+\newcommand{\finChapitre}{\par\vspace{4pt}{\color{bleu!40}\rule{\linewidth}{0.4pt}}\par}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Page de garde
+% ------------------------------------------------------------
+\begin{titlepage}
+\centering
+{\large Institut Supérieur des Arts Multimédias --- Université de la Manouba}\\[4pt]
+{\normalsize 3\textsuperscript{e} année Ingénierie du Logiciel (INLOG) --- Année universitaire 2026--2027}
+
+\vspace{3cm}
+{\color{bleu}\rule{\linewidth}{0.8pt}}\\[10pt]
+{\Huge\bfseries\color{bleu} RHConnect}\\[10pt]
+{\LARGE Industrialisation et amélioration mesurée de la qualité}\\[8pt]
+{\large Rapport DMAIC --- Projet de fin de module}\\[4pt]
+{\large DevOps \& IaC \quad$\times$\quad Qualité du Logiciel}\\[6pt]
+{\color{bleu}\rule{\linewidth}{0.8pt}}
+
+\vspace{2.2cm}
+\begin{tabular}{@{}ll@{}}
+\textbf{Équipe} & Yosr Ben Abroug (cheffe de projet)\\
+ & Chaima Hizaoui\\
+ & Ghaya Ammari\\
+ & Malek Belhouchet\\[8pt]
+\textbf{Enseignants} & Dr.~Marouen Kachroudi (DevOps \& IaC)\\
+ & Dr.~Sana Ben Abdallah Ben Lamine (Qualité du Logiciel)\\[8pt]
+\textbf{Dépôt} & \url{https://github.com/malekbelh/rhconnect}\\
+\textbf{Tags} & \code{v0-baseline} (état zéro) --- \code{v1-final} (re-mesure)\\
+\end{tabular}
+
+\vfill
+{\small Normes de référence : ISO/IEC 25010:2023 (qualité du produit et à l'utilisation),
+ISO/IEC 5055 (qualité du code source), indicateurs DORA.}
+\end{titlepage}
+
+% ------------------------------------------------------------
+% Sommaire
+% ------------------------------------------------------------
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------
+% Introduction
+% ------------------------------------------------------------
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+\section*{Introduction}
+
+\textbf{RHConnect} est une plateforme de recrutement : des candidats créent leur profil et
+postulent à des offres, des entreprises vérifiées (RNE) publient des offres et traitent les
+candidatures, et des administrateurs modèrent la plateforme. L'application comprend un backend
+Spring Boot, un site public React (\code{frontend-public}), un back-office Angular
+(\code{backoffice-admin}) et une base MongoDB.
+
+Le projet ne lui ajoute \textbf{aucune fonctionnalité}. Il l'industrialise et mesure, avant et
+après, l'effet de cette industrialisation sur sa qualité. Il suit la démarche DMAIC : chaque
+phase traite ensemble le volet Qualité du Logiciel et le volet DevOps \& IaC.
+
+\begin{itemize}
+\item \textbf{Define} : questionnaire auprès de 5~répondants, modèle ISO/IEC 25010 (Sécurité et
+  Maintenabilité pour le produit ; Efficacité, Efficience et Satisfaction pour l'usage), audit
+  DevOps de l'existant et contrat de qualité versionné (\code{docs/contrat-qualite.md}).
+\item \textbf{Measure} : état zéro mesuré sur le tag \code{v0-baseline} (ISO 5055 avec
+  SonarQube, métriques orientées objet avec CKJM Extended, métriques web avec Lighthouse et
+  axe-core, indicateurs DORA), avec des mesures scriptées et conteneurisées.
+\item \textbf{Analyze} : Pareto des défauts, diagrammes d'Ishikawa, points chauds et plan
+  d'action en 18~lignes, chacune avec sa métrique témoin, sa cible et son responsable.
+\item \textbf{Improve} : workflow Git avec revues de PR, tests, CI en étapes, Docker et Compose,
+  déploiement continu vers un staging, IaC et contrôles DevSecOps, chacun relié à un défaut mesuré.
+\item \textbf{Control} : Quality Gate bloquant fondé sur les seuils du contrat, re-mesure à
+  \code{v1-final} avec les mêmes outils, tableau de bord avant/après
+  (\code{docs/tableau-de-bord.md}) et supervision après déploiement.
+\end{itemize}
+
+\textbf{Répartition.} Define et Analyze sont communs à toute l'équipe. Pour Measure, Improve et
+Control, chaque membre est responsable d'un périmètre, indiqué en tête de chacune de ses parties :
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Q{3.4cm} Y Q{4.4cm}@{}}\toprule
+\rowcolor{gris}\textbf{Membre} & \textbf{Périmètre} & \textbf{Plan d'action / indicateurs}\\\midrule
+Malek Belhouchet & Sécurité : confidentialité, intégrité, tests d'accès, conteneurisation et contrôles DevSecOps & lignes 1--4 et 13 ; S1, S2\\
+Ghaya Ammari & Responsabilité et modularité : audit des endpoints, impersonation, couplage, cycles & lignes 5--8 ; S3, S4, M2, M3\\
+Yosr Ben Abroug & Testabilité, complexité, duplication, pipeline, déploiement et indicateurs DORA & lignes 9--12 et 14 ; M1, M4 à M7, DORA\\
+Chaima Hizaoui & Applications web (performance, accessibilité) et qualité à l'utilisation (campagne d'usage) & lignes 15--18 ; W1, W2, U1 à U5\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Usage de l'IA.} Les assistants d'IA utilisés, les tâches concernées, ce qui a été
+conservé ou rejeté et l'analyse critique sont déclarés dans \code{docs/IA.md}.
+
+% ------------------------------------------------------------
+% Phases
+% ------------------------------------------------------------
+\phase{Phase 1 --- Define}
+\chapitre{chapitre-define}{Define : questionnaire, modèles de qualité et audit (équipe)}
+\chapitre{contrat-qualite}{Contrat de qualité (équipe)}
+\chapitre{audit-devops}{Audit DevOps de l'existant (équipe)}
+
+\phase{Phase 2 --- Measure}
+\chapitre{chapitre-measure}{Measure : l'état zéro (périmètres nommés par section)}
+
+\phase{Phase 3 --- Analyze}
+\chapitre{chapitre-analyze}{Analyze : Pareto, Ishikawa, points chauds et plan d'action (équipe)}
+
+\phase{Phase 4 --- Improve}
+\chapitre{improve/malek-improve}{Sécurité, tests d'accès, conteneurisation et DevSecOps (Malek Belhouchet)}
+\chapitre{improve/ghaya-improve}{Responsabilité et modularité : cycle, impersonation, audit et couplage (Ghaya Ammari)}
+\chapitre{improve/yosr-improve}{Tests, complexité, duplication, pipeline et déploiement (Yosr Ben Abroug)}
+\chapitre{improve/chaima-improve}{Applications web, performance, accessibilité et préparation de l'usage (Chaima Hizaoui)}
+
+\phase{Phase 5 --- Control}
+\chapitre{control/malek-control}{Sécurité : re-mesure, écarts et verrous (Malek Belhouchet)}
+\chapitre{control/ghaya-control}{Responsabilité et modularité : re-mesure, écarts et verrous (Ghaya Ammari)}
+\chapitre{control/yosr-control}{Testabilité, analysabilité et livraison : re-mesure, écarts et verrous (Yosr Ben Abroug)}
+\chapitre{control/chaima-control}{Applications web et qualité à l'utilisation : re-mesure, écarts et verrous (Chaima Hizaoui)}
+\chapitre{control/bilan-control}{Bilan commun : seuils atteints, seuils manqués et suite (équipe)}
+
+% ------------------------------------------------------------
+% Conclusion
+% ------------------------------------------------------------
+\phantomsection\addcontentsline{toc}{section}{Conclusion}
+\section*{Conclusion}
+
+Le tableau de bord suit 18~indicateurs. Treize sont mesurés à \code{v1-final} :
+\textbf{10~atteignent leur seuil} et \textbf{3~ne l'atteignent pas} (S1, M2 et M6), chacun avec
+son explication dans le bilan. Les cinq indicateurs d'usage (U1 à U5) sont mesurés sur
+5~participants réels, complétés par une inspection assistée par IA ; ils sont présentés avec leur
+nature et sans verdict sur les seuils fixés pour 15~participants.
+
+Les acquis sont verrouillés par le pipeline : la branche \code{main} n'accepte que des PR
+relues et vertes, le Quality Gate et les contrôles de sécurité font échouer le build quand un
+seuil du contrat est franchi, et le déploiement vers le staging est suivi d'une vérification de
+santé automatique.
+
+Trois enseignements ressortent du projet :
+\begin{itemize}
+\item \textbf{Un seuil sans contrôle automatique dérive.} S1 et M6 ont été manqués à cause de
+  changements faits avant qu'un contrôle existe, ou sans contrôle adapté.
+\item \textbf{Un indicateur peut contredire une bonne idée.} Séparer les services améliorait la
+  conception, mais dégradait M2 : il faut lire un chiffre avec ce qu'il mesure.
+\item \textbf{Re-mesurer sert à trouver des problèmes}, pas seulement à confirmer : des CVE
+  critiques ont été publiées en cours de projet, sans aucun changement de notre code.
+\end{itemize}
+
+Pour la suite, la priorité est de contrôler les frontends sur chaque PR (compilation, puis
+performance et accessibilité), de découper les deux méthodes trop complexes de
+\code{ApplicationService}, de livrer plus souvent et par petits lots, et d'installer un staging
+permanent pour poursuivre la campagne d'usage jusqu'à 15~participants.
+
+% ------------------------------------------------------------
+% Annexe : livrables du dépôt
+% ------------------------------------------------------------
+\phantomsection\addcontentsline{toc}{section}{Annexe --- Livrables du dépôt}
+\section*{Annexe --- Livrables du dépôt}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Q{5cm} Y@{}}\toprule
+\rowcolor{gris}\textbf{Livrable} & \textbf{Emplacement}\\\midrule
+Code de l'application & \code{backend/}, \code{frontend-public/}, \code{backoffice-admin/}\\
+Dockerfiles multi-stage & \code{backend/Dockerfile}, \code{frontend-public/Dockerfile}, \code{backoffice-admin/Dockerfile}\\
+Application et base de données & \code{compose.yaml}\\
+Variables attendues & \code{.env.example}\\
+Pipelines & \code{.github/workflows/} : \code{ci.yml}, \code{analyse.yml}, \code{securite.yml}, \code{deploiement.yml}\\
+Infrastructure as Code & \code{infra/}\\
+Déploiement vers le staging & \code{scripts/deploy.sh}\\
+Contrat de qualité & \code{docs/contrat-qualite.md}\\
+Tableau de bord avant/après & \code{docs/tableau-de-bord.md}\\
+Déclaration d'usage de l'IA & \code{docs/IA.md}\\
+Rapports d'outils & \code{docs/mesures/v0/} (état zéro), \code{docs/mesures/v1/} (final)\\
+Questionnaire et campagne d'usage & \code{docs/questionnaire/}, \code{docs/usage-staging/}\\
+Documentation & \code{README.md}\\
+Tags & \code{v0-baseline}, \code{v1-final}\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

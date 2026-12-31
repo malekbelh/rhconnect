@@ -6,6 +6,10 @@
 | **Rapports** | [`docs/mesures/v0/`](mesures/v0/resume.md) | [`docs/mesures/v0-rejoue/`](mesures/v0-rejoue/resume.md) (sécurité) | [`docs/mesures/v1/`](mesures/v1/resume.md) : [M1, M4 à M7](mesures/v1/testabilite-analysabilite-v1.md), [DORA](mesures/v1/dora-v1.md), sécurité, responsabilité et modularité, [web](mesures/v1/lighthouse-v1.csv) ; usage : [`usage-staging/`](usage-staging/tableau-depouillement-staging.md) |
 | **Commande** | déjà faite, **ne pas relancer** | `ETAPES=securite scripts/analyse.sh v0-baseline docs/mesures/v0-rejoue` | `NOUVEAU_CODE_DEPUIS=v0-baseline scripts/analyse.sh v1-final docs/mesures/v1` |
 
+**Captures du pipeline (Quality Gate bloquant)** :
+- [pipeline vert](captures/pipeline-vert.png) : run `52123096145`, fusion de la PR #74 vers `main`, les 6 étapes réussies ;
+- [pipeline rouge](captures/pipeline-rouge.png) : run `51779216384`, PR #50 (code sans test), l'étape « Analyse (SonarQube et Quality Gate) » échoue et la publication est sautée ; PR fermée sans fusion.
+
 ⚠️ **Ne jamais relancer une mesure dans `docs/mesures/v0/`** : ce dossier contient les rapports de la phase 2,
 dont plusieurs rédigés à la main ; une nouvelle exécution les remplacerait. Pour rejouer `v0`, utiliser
 `docs/mesures/v0-rejoue/`. `NOUVEAU_CODE_DEPUIS=v0-baseline` est indispensable pour `v1` : sans lui,
